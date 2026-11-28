@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>لوحة متابعة نتائج الطلاب</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f7fc;font-family:Arial,Tahoma,sans-serif;color:#1b2540;direction:rtl}
+.w{max-width:960px;margin:0 auto;padding:14px}.hero{background:linear-gradient(135deg,#1e5fc0,#5b3fd0);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.hero h1{margin:0 0 4px;font-size:22px}.hero p{margin:0;opacity:.9;font-size:13px}
+.card{background:#fff;border:1px solid #dfe6f3;border-radius:16px;padding:14px;margin-bottom:12px}
+.st{display:flex;gap:10px;flex-wrap:wrap}.st div{flex:1;min-width:110px;background:#eaf1ff;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:#51607f}.st b{display:block;font-size:22px;color:#1b2540}
+select,button{font-family:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid #c9d4ea;background:#fff;margin:2px}button.d{color:#b3261e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid #edf1f8;text-align:right}th{color:#51607f;font-size:12px}
+tr.n td{background:#fff8d6}.g{color:#14833b;font-weight:bold}.m{color:#b26a00;font-weight:bold}.r{color:#c62828;font-weight:bold}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#14833b;margin-left:6px}.dot.x{background:#c62828}
+bdi{unicode-bidi:isolate}.sub{font-size:12px;color:#51607f}.tw{overflow-x:auto}details{margin:0}summary{cursor:pointer;color:#1e5fc0;font-size:12px}</style></head>
+<body><div class="w"><div class="hero"><h1>📊 لوحة متابعة النتائج</h1><p>تظهر نتيجة كل طالب هنا فور انتهائه من ورقة العمل <span id="live"><span class="dot x"></span>جارٍ الاتصال</span></p></div>
+<div class="card"><div class="st"><div><b id="c1">0</b>عدد التسليمات</div><div><b id="c2">0%</b>المتوسط</div><div><b id="c3">0</b>أعلى درجة %</div><div><b id="c4">0</b>أقل درجة %</div></div></div>
+<div class="card"><select id="fw"><option value="">كل الأوراق</option></select><select id="fc"><option value="">كل الفصول</option></select><button onclick="exp()">تصدير CSV</button><button class="d" onclick="clr()">مسح اللوحة من هذا الجهاز</button>
+<div class="tw"><table><thead><tr><th>#</th><th>الطالب</th><th>الصف / الفصل</th><th>الورقة</th><th>الدرجة</th><th>النسبة</th><th>وقت التسليم</th><th>التعليل</th></tr></thead><tbody id="tb"></tbody></table></div><p class="sub" id="up"></p></div></div>
+<script>
+const T='cwe7cb69a625a7740006a1',SK='dash_'+T,NAMES={mol:'المول (أول ثانوي)',gas:'الغازات (ثاني ثانوي)'};
+let S={};try{S=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+let seen=new Set(Object.keys(S)),first=true;
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wn=k=>NAMES[k]||NAMES[Object.keys(NAMES).find(x=>(k||'').toLowerCase().includes(x))]||k||'-';
+function tm(t){return new Date(t).toLocaleString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'})}
+function draw(){const a=Object.values(S).sort((x,y)=>y.ts-x.ts),fw=document.getElementById('fw'),fc=document.getElementById('fc');
+ const ws=[...new Set(a.map(s=>s.k))],cs=[...new Set(a.map(s=>s.cls))];
+ const fv=fw.value,cv=fc.value;
+ fw.innerHTML='<option value="">كل الأوراق</option>'+ws.map(k=>'<option value="'+e(k)+'"'+(k==fv?' selected':'')+'>'+e(wn(k))+'</option>').join('');
+ fc.innerHTML='<option value="">كل الفصول</option>'+cs.map(k=>'<option value="'+e(k)+'"'+(k==cv?' selected':'')+'>'+e(k)+'</option>').join('');
+ const f=a.filter(s=>(!fv||s.k==fv)&&(!cv||s.cls==cv)),p=s=>Math.round(s.score/s.tot*100);
+ c1.textContent=f.length;c2.textContent=f.length?Math.round(f.reduce((x,s)=>x+p(s),0)/f.length)+'%':'0%';c3.textContent=f.length?Math.max(...f.map(p)):0;c4.textContent=f.length?Math.min(...f.map(p)):0;
+ tb.innerHTML=f.map((s,i)=>'<tr'+(s.nw?' class="n"':'')+'><td>'+(f.length-i)+'</td><td><bdi>'+e(s.name)+'</bdi></td><td>'+e(s.grade)+' / <bdi>'+e(s.cls)+'</bdi></td><td>'+e(wn(s.k))+'</td><td><bdi>'+s.score+' / '+s.tot+'</bdi></td><td class="'+(p(s)>=80?'g':p(s)>=50?'m':'r')+'"><bdi>'+p(s)+'%</bdi></td><td><bdi>'+e(tm(s.ts))+'</bdi></td><td>'+(s.w?'<details><summary>عرض</summary>'+e(s.w)+'</details>':'—')+'</td></tr>').join('')||'<tr><td colspan="8" class="sub">لا توجد نتائج بعد. ستظهر هنا فور تسليم أول طالب.</td></tr>';
+}
+async function pull(){try{const r=await fetch('https://ntfy.sh/'+T+'/json?poll=1&since=all',{cache:'no-store'});const t=await r.text();let add=0;
+ t.split('\n').filter(Boolean).forEach(l=>{try{const m=JSON.parse(l);if(m.event!='message')return;const o=JSON.parse(m.message);if(!o||!o.id||!o.name||!(o.tot>0))return;if(!S[o.id]){o.nw=!first;S[o.id]=o;add++}}catch(x){}});
+ if(add){try{const c={};Object.values(S).forEach(s=>{c[s.id]=Object.assign({},s,{nw:0})});localStorage.setItem(SK,JSON.stringify(c))}catch(x){}draw();setTimeout(()=>{Object.values(S).forEach(s=>s.nw=0)},8000)}
+ first=false;live.innerHTML='<span class="dot"></span>مباشر';up.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh'})+' (يتجدد تلقائياً كل 4 ثوانٍ)'}catch(x){live.innerHTML='<span class="dot x"></span>انقطع الاتصال، تتم إعادة المحاولة'}}
+function clr(){if(confirm('مسح النتائج المعروضة من هذا الجهاز؟')){S={};localStorage.removeItem(SK);draw()}}
+function exp(){const a=Object.values(S).sort((x,y)=>x.ts-y.ts),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const csv='\uFEFF'+['الطالب','الصف','الفصل','الورقة','الدرجة','من','وقت التسليم','التعليل'].map(q).join(',')+'\n'+a.map(s=>[s.name,s.grade,s.cls,wn(s.k),s.score,s.tot,new Date(s.ts).toLocaleString('en-GB',{timeZone:'Asia/Riyadh'}),s.w].map(q).join(',')).join('\n');
+ const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='results.csv';l.click()}
+fw.onchange=fc.onchange=draw;draw();pull();setInterval(pull,4000);
+</script></body></html>
