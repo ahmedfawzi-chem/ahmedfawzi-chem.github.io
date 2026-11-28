@@ -47,7 +47,7 @@ return `<h3>حاسبة الغازات: جراهام ودالتون</h3><div clas
 let h=`<div class="fb ok"><b>قانون جراهام:</b> ${H.ltr('rate('+a[0]+') ÷ rate('+b[0]+') = √('+b[1]+' ÷ '+a[1]+') = '+r.toFixed(2))}<br>${r>1.005?'الغاز (أ) أسرع انتشاراً بنحو '+r.toFixed(2)+' مرة.':r<0.995?'الغاز (ب) أسرع انتشاراً بنحو '+(1/r).toFixed(2)+' مرة.':'الغازان لهما معدل الانتشار نفسه.'}</div>`;
 const p3=LB.pt-LB.p1-LB.p2;h+=p3>=0?`<div class="fb ok"><b>قانون دالتون:</b> ${H.ltr('P₃ = '+LB.pt+' − '+LB.p1+' − '+LB.p2+' = '+(+p3.toFixed(3))+' atm')}</div>`:`<div class="fb no">مجموع الضغطين الجزيئيين أكبر من الضغط الكلي، راجع القيم.</div>`;
 h+=`<div class="fb ok"><b>تحويل الوحدات:</b> ${H.ltr(LB.atm+' atm = '+(+(LB.atm*101.3).toFixed(1))+' kPa = '+(+(LB.atm*760).toFixed(1))+' mmHg')}</div>`;return h}});
-const LIVE='https://ntfy.sh/cwe7cb69a625a7740006a1';
+const SBU='https://ibmvzhjaszppinovwgfm.supabase.co',SBK='sb_publishable_3y0jhr5S6fTGDRfJZKY-sg_rd7WGnvj';
 function boot0(CFG, root) {
 root.setAttribute('dir','rtl');root.setAttribute('lang','ar');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -142,8 +142,8 @@ function finish() {
   CODE = enc({id, name: U.name, cls: U.cls, grade: U.grade, ts: Date.now(), ans, w: Wd ? W : '', mark: null, score: c.ok});
   SENT = 0; view = 'res'; render();
   try {
-    const pl = JSON.stringify({id, k: CFG.key, name: U.name, cls: U.cls, grade: U.grade, ts: Date.now(), score: c.ok, tot: auto.length, w: Wd ? String(W).slice(0, 700) : ''});
-    fetch(LIVE, {method: 'POST', body: pl}).then(r => { SENT = r.ok ? 1 : -1; const e = $('#sent'); if (e) e.innerHTML = sentTxt(); }).catch(() => { SENT = -1; const e = $('#sent'); if (e) e.innerHTML = sentTxt(); });
+    const pl = JSON.stringify({worksheet: CFG.key, student_name: U.name, class: U.cls, grade: U.grade, score: c.ok, total: auto.length, percentage: Math.round(c.ok / auto.length * 100), explanation: Wd ? String(W).slice(0, 1400) : '', client_id: id});
+    fetch(SBU + '/rest/v1/results', {method: 'POST', headers: {'apikey': SBK, 'Authorization': 'Bearer ' + SBK, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}, body: pl}).then(r => { SENT = (r.ok || r.status == 409) ? 1 : -1; const e = $('#sent'); if (e) e.innerHTML = sentTxt(); }).catch(() => { SENT = -1; const e = $('#sent'); if (e) e.innerHTML = sentTxt(); });
   } catch (e) { SENT = -1; }
 }
 function sentTxt() { return SENT == 1 ? '✅ تم إرسال نتيجتك إلى معلمك تلقائياً.' : SENT == -1 ? '⚠️ تعذر الإرسال التلقائي (تحقق من الاتصال). انسخ الرمز أدناه وأرسله لمعلمك.' : '⏳ جارٍ إرسال نتيجتك إلى معلمك…'; }
