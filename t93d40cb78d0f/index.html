@@ -12,12 +12,12 @@ tr.n td{background:#fff8d6}.g{color:#14833b;font-weight:bold}.m{color:#b26a00;fo
 bdi{unicode-bidi:isolate}.sub{font-size:12px;color:#51607f}.tw{overflow-x:auto}details{margin:0}summary{cursor:pointer;color:#1e5fc0;font-size:12px}</style></head>
 <body><div class="w"><div class="hero"><h1>📊 لوحة متابعة النتائج</h1><p>تظهر نتيجة كل طالب هنا فور انتهائه من ورقة العمل <span id="live"><span class="dot x"></span>جارٍ الاتصال</span></p></div>
 <div class="card"><div class="st"><div><b id="c1">0</b>عدد التسليمات</div><div><b id="c2">0%</b>المتوسط</div><div><b id="c3">0</b>أعلى درجة %</div><div><b id="c4">0</b>أقل درجة %</div></div></div>
-<div class="card"><select id="fw"><option value="">كل الأوراق</option></select><select id="fc"><option value="">كل الفصول</option></select><button onclick="exp()">تصدير CSV</button><button class="d" onclick="clr()">مسح اللوحة من هذا الجهاز</button>
+<div class="card"><select id="fw"><option value="">كل الأوراق</option></select><select id="fc"><option value="">كل الفصول</option></select><button onclick="exp()">تصدير CSV</button>
 <div class="tw"><table><thead><tr><th>#</th><th>الطالب</th><th>الصف / الفصل</th><th>الورقة</th><th>الدرجة</th><th>النسبة</th><th>وقت التسليم</th><th>التعليل</th></tr></thead><tbody id="tb"></tbody></table></div><p class="sub" id="up"></p></div></div>
 <script>
-const T='cwe7cb69a625a7740006a1',SK='dash_'+T,NAMES={mol:'المول (أول ثانوي)',gas:'الغازات (ثاني ثانوي)'};
-let S={};try{S=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
-let seen=new Set(Object.keys(S)),first=true;
+const SBU='https://ibmvzhjaszppinovwgfm.supabase.co',SBK='sb_publishable_3y0jhr5S6fTGDRfJZKY-sg_rd7WGnvj',DK='ka8f5385f38c7b76b56559ef4',SK='dash_v2',NAMES={mol:'المول (أول ثانوي)',gas:'الغازات (ثاني ثانوي)'};
+let S={};
+let seen=new Set(),first=true;
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wn=k=>NAMES[k]||NAMES[Object.keys(NAMES).find(x=>(k||'').toLowerCase().includes(x))]||k||'-';
 function tm(t){return new Date(t).toLocaleString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'})}
@@ -30,10 +30,11 @@ function draw(){const a=Object.values(S).sort((x,y)=>y.ts-x.ts),fw=document.getE
  c1.textContent=f.length;c2.textContent=f.length?Math.round(f.reduce((x,s)=>x+p(s),0)/f.length)+'%':'0%';c3.textContent=f.length?Math.max(...f.map(p)):0;c4.textContent=f.length?Math.min(...f.map(p)):0;
  tb.innerHTML=f.map((s,i)=>'<tr'+(s.nw?' class="n"':'')+'><td>'+(f.length-i)+'</td><td><bdi>'+e(s.name)+'</bdi></td><td>'+e(s.grade)+' / <bdi>'+e(s.cls)+'</bdi></td><td>'+e(wn(s.k))+'</td><td><bdi>'+s.score+' / '+s.tot+'</bdi></td><td class="'+(p(s)>=80?'g':p(s)>=50?'m':'r')+'"><bdi>'+p(s)+'%</bdi></td><td><bdi>'+e(tm(s.ts))+'</bdi></td><td>'+(s.w?'<details><summary>عرض</summary>'+e(s.w)+'</details>':'—')+'</td></tr>').join('')||'<tr><td colspan="8" class="sub">لا توجد نتائج بعد. ستظهر هنا فور تسليم أول طالب.</td></tr>';
 }
-async function pull(){try{const r=await fetch('https://ntfy.sh/'+T+'/json?poll=1&since=all',{cache:'no-store'});const t=await r.text();let add=0;
- t.split('\n').filter(Boolean).forEach(l=>{try{const m=JSON.parse(l);if(m.event!='message')return;const o=JSON.parse(m.message);if(!o||!o.id||!o.name||String(o.name).includes('تجريبي')||!(o.tot>0))return;if(!S[o.id]){o.nw=!first;S[o.id]=o;add++}}catch(x){}});
- if(add){try{const c={};Object.values(S).forEach(s=>{c[s.id]=Object.assign({},s,{nw:0})});localStorage.setItem(SK,JSON.stringify(c))}catch(x){}draw();setTimeout(()=>{Object.values(S).forEach(s=>s.nw=0)},8000)}
- first=false;live.innerHTML='<span class="dot"></span>مباشر';up.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh'})+' (يتجدد تلقائياً كل 4 ثوانٍ)'}catch(x){live.innerHTML='<span class="dot x"></span>انقطع الاتصال، تتم إعادة المحاولة'}}
+async function pull(){try{const r=await fetch(SBU+'/rest/v1/rpc/get_results',{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({k:DK}),cache:'no-store'});if(!r.ok)throw new Error(r.status);const rows=await r.json();const N={};let add=0;
+ rows.forEach(x=>{if(String(x.student_name).includes('تجريبي'))return;const id=x.client_id||('r'+x.id);const o=S[id]||{};if(!seen.has(id)){seen.add(id);if(!first)o.nw=1}N[id]={id,k:x.worksheet,name:x.student_name,cls:x.class,grade:x.grade,score:x.score,tot:x.total,w:x.explanation,ts:new Date(x.submitted_at).getTime(),nw:o.nw};add++});
+ const changed=Object.keys(N).length!=Object.keys(S).length;S=N;if(changed||first)draw();
+ if(Object.values(S).some(s=>s.nw))setTimeout(()=>{Object.values(S).forEach(s=>s.nw=0);draw()},8000);
+ first=false;live.innerHTML='<span class="dot"></span>مباشر';up.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh'})+' (يتجدد تلقائياً كل 4 ثوانٍ، والنتائج محفوظة بشكل دائم)'}catch(x){live.innerHTML='<span class="dot x"></span>انقطع الاتصال، تتم إعادة المحاولة'}}
 function clr(){if(confirm('مسح النتائج المعروضة من هذا الجهاز؟')){S={};localStorage.removeItem(SK);draw()}}
 function exp(){const a=Object.values(S).sort((x,y)=>x.ts-y.ts),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const csv='\uFEFF'+['الطالب','الصف','الفصل','الورقة','الدرجة','من','وقت التسليم','التعليل'].map(q).join(',')+'\n'+a.map(s=>[s.name,s.grade,s.cls,wn(s.k),s.score,s.tot,new Date(s.ts).toLocaleString('en-GB',{timeZone:'Asia/Riyadh'}),s.w].map(q).join(',')).join('\n');
  const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='results.csv';l.click()}
