@@ -268,8 +268,8 @@ function buildStates(st){
 function buildBoil(st){
   st.innerHTML='<h3>📊 درجة الغليان تكشف قوة التجاذب</h3>';const D=[['CH₄','الميثان',-164,'قوى تشتت فقط (ضعيفة)'],['NH₃','الأمونيا',-33.4,'رابطة هيدروجينية'],['H₂O','الماء',100,'روابط هيدروجينية أقوى (O أعلى سالبية من N)']];let sel=2;
   const cv=mkCanvas(st,.5);const o=document.createElement('div');o.className='res';st.appendChild(o);const chips=document.createElement('div');chips.className='chips';D.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0]+' – '+d[1];if(i==2)b.className='on';b.onclick=()=>{sel=i;[...chips.children].forEach(x=>x.className='');b.className='on'};chips.appendChild(b)});st.insertBefore(chips,cv.c);
-  let grow=0;loop((dt)=>{grow=Math.min(1,grow+dt*1.2);const {ctx,W,H}=cv;ctx.clearRect(0,0,W,H);const zero=H*.62,sc=(H*.5)/164;ctx.strokeStyle='#5f86c9';ctx.beginPath();ctx.moveTo(10,zero);ctx.lineTo(W-10,zero);ctx.stroke();txt(ctx,'0°C',24,zero-9,12,'#bcd0f5');
-    D.forEach((d,i)=>{const bw=W/5,x=W*(.18+i*.3);const h=-d[2]*sc*grow;ctx.fillStyle=i==sel?'#ffb35c':'#4b84e0';if(h>0)ctx.fillRect(x,zero-h,bw,h);else ctx.fillRect(x,zero,bw,-h);txt(ctx,'\u202D'+d[2]+'°C\u202C',x+bw/2,h>0?zero-h-14:zero-h+14,15,'#fff');txt(ctx,d[0],x+bw/2,H-14,16,'#ffe066')});
+  let grow=0;loop((dt)=>{grow=Math.min(1,grow+dt*1.2);const {ctx,W,H}=cv;ctx.clearRect(0,0,W,H);const zero=H*.42,sc=(H*.34)/164;ctx.strokeStyle='#5f86c9';ctx.beginPath();ctx.moveTo(10,zero);ctx.lineTo(W-10,zero);ctx.stroke();txt(ctx,'0°C',24,zero-9,12,'#bcd0f5');
+    D.forEach((d,i)=>{const bw=W/5,x=W*(.18+i*.3);const h=d[2]*sc*grow;ctx.fillStyle=i==sel?'#ffb35c':'#4b84e0';if(h>0)ctx.fillRect(x,zero-h,bw,h);else ctx.fillRect(x,zero,bw,-h);txt(ctx,'\u202D'+d[2]+'°C\u202C',x+bw/2,h>0?zero-h-14:zero-h+14,15,'#fff');txt(ctx,d[0],x+bw/2,H-14,16,'#ffe066')});
     o.innerHTML='<b>'+D[sel][1]+' ('+D[sel][0]+')</b>: '+D[sel][3]+'. كلما قويت القوى بين الجزيئات احتاجت طاقة أكبر للتغلب عليها فارتفعت درجة الغليان.'})}
 /* ===== pages ===== */
 const BOOK={key:'gas',title:'الغازات وقوى التجاذب',pages:[]};
