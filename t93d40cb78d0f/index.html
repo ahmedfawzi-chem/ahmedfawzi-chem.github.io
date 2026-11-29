@@ -10,12 +10,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;b
 tr.n td{background:#fff8d6}.g{color:#14833b;font-weight:bold}.m{color:#b26a00;font-weight:bold}.r{color:#c62828;font-weight:bold}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#14833b;margin-left:6px}.dot.x{background:#c62828}
 bdi{unicode-bidi:isolate}.sub{font-size:12px;color:#51607f}.tw{overflow-x:auto}details{margin:0}summary{cursor:pointer;color:#1e5fc0;font-size:12px}</style></head>
-<body><div class="w"><div class="hero"><h1>📊 لوحة متابعة النتائج</h1><p>تظهر نتيجة كل طالب هنا فور انتهائه من ورقة العمل <span id="live"><span class="dot x"></span>جارٍ الاتصال</span></p></div>
+<body><div class="w"><div id="lg" class="card" style="display:none;max-width:380px;margin:60px auto;text-align:center"><h2 style="margin:0 0 10px">🔒 لوحة المعلم</h2><p class="sub">أدخل كلمة السر للدخول</p><input id="pw" type="password" autocomplete="current-password" dir="ltr" style="width:100%;padding:12px;border-radius:10px;border:1px solid #c9d4ea;font-size:16px;margin:8px 0" onkeydown="if(event.key==='Enter')go()"><button onclick="go()" style="width:100%;background:#1e5fc0;color:#fff;border:0;padding:12px">دخول</button><p id="lerr" class="r" style="font-size:13px"></p></div><div id="app" style="display:none"><div class="hero"><h1>📊 لوحة متابعة النتائج</h1><p>تظهر نتيجة كل طالب هنا فور انتهائه من ورقة العمل <span id="live"><span class="dot x"></span>جارٍ الاتصال</span></p></div>
 <div class="card"><div class="st"><div><b id="c1">0</b>عدد التسليمات</div><div><b id="c2">0%</b>المتوسط</div><div><b id="c3">0</b>أعلى درجة %</div><div><b id="c4">0</b>أقل درجة %</div></div></div>
 <div class="card"><select id="fw"><option value="">كل الأوراق</option></select><select id="fc"><option value="">كل الفصول</option></select><button onclick="exp()">تصدير CSV</button>
-<div class="tw"><table><thead><tr><th>#</th><th>الطالب</th><th>الصف / الفصل</th><th>الورقة</th><th>الدرجة</th><th>النسبة</th><th>وقت التسليم</th><th>التعليل</th></tr></thead><tbody id="tb"></tbody></table></div><p class="sub" id="up"></p></div></div>
+<div class="tw"><table><thead><tr><th>#</th><th>الطالب</th><th>الصف / الفصل</th><th>الورقة</th><th>الدرجة</th><th>النسبة</th><th>وقت التسليم</th><th>التعليل</th></tr></thead><tbody id="tb"></tbody></table></div><p class="sub" id="up"></p></div></div><p style="text-align:center"><button onclick="out()">تسجيل الخروج</button></p></div>
 <script>
-const SBU='https://ibmvzhjaszppinovwgfm.supabase.co',SBK='sb_publishable_3y0jhr5S6fTGDRfJZKY-sg_rd7WGnvj',DK='ka8f5385f38c7b76b56559ef4',SK='dash_v2',NAMES={mol:'المول (أول ثانوي)',gas:'الغازات (ثاني ثانوي)'};
+const SBU='https://ibmvzhjaszppinovwgfm.supabase.co',SBK='sb_publishable_3y0jhr5S6fTGDRfJZKY-sg_rd7WGnvj',PK='dash_pw',SK='dash_v2',NAMES={mol:'المول (أول ثانوي)',gas:'الغازات (ثاني ثانوي)'};
 let S={};
 let seen=new Set(),first=true;
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -30,13 +30,18 @@ function draw(){const a=Object.values(S).sort((x,y)=>y.ts-x.ts),fw=document.getE
  c1.textContent=f.length;c2.textContent=f.length?Math.round(f.reduce((x,s)=>x+p(s),0)/f.length)+'%':'0%';c3.textContent=f.length?Math.max(...f.map(p)):0;c4.textContent=f.length?Math.min(...f.map(p)):0;
  tb.innerHTML=f.map((s,i)=>'<tr'+(s.nw?' class="n"':'')+'><td>'+(f.length-i)+'</td><td><bdi>'+e(s.name)+'</bdi></td><td>'+e(s.grade)+' / <bdi>'+e(s.cls)+'</bdi></td><td>'+e(wn(s.k))+'</td><td><bdi>'+s.score+' / '+s.tot+'</bdi></td><td class="'+(p(s)>=80?'g':p(s)>=50?'m':'r')+'"><bdi>'+p(s)+'%</bdi></td><td><bdi>'+e(tm(s.ts))+'</bdi></td><td>'+(s.w?'<details><summary>عرض</summary>'+e(s.w)+'</details>':'—')+'</td></tr>').join('')||'<tr><td colspan="8" class="sub">لا توجد نتائج بعد. ستظهر هنا فور تسليم أول طالب.</td></tr>';
 }
-async function pull(){try{const r=await fetch(SBU+'/rest/v1/rpc/get_results',{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({k:DK}),cache:'no-store'});if(!r.ok)throw new Error(r.status);const rows=await r.json();const N={};let add=0;
+async function pull(){if(!PW||busy)return;busy=1;try{const r=await fetch(SBU+'/rest/v1/rpc/get_results',{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({k:PW}),cache:'no-store'});if(r.status==400||r.status==401||r.status==403||r.status==404){PW='';localStorage.removeItem(PK);need('كلمة السر غير صحيحة، حاول مرة أخرى');return}if(!r.ok)throw new Error(r.status);ok();const rows=await r.json();const N={};let add=0;
  rows.forEach(x=>{if(String(x.student_name).includes('تجريبي'))return;const id=x.client_id||('r'+x.id);const o=S[id]||{};if(!seen.has(id)){seen.add(id);if(!first)o.nw=1}N[id]={id,k:x.worksheet,name:x.student_name,cls:x.class,grade:x.grade,score:x.score,tot:x.total,w:x.explanation,ts:new Date(x.submitted_at).getTime(),nw:o.nw};add++});
  const changed=Object.keys(N).length!=Object.keys(S).length;S=N;if(changed||first)draw();
  if(Object.values(S).some(s=>s.nw))setTimeout(()=>{Object.values(S).forEach(s=>s.nw=0);draw()},8000);
- first=false;live.innerHTML='<span class="dot"></span>مباشر';up.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh'})+' (يتجدد تلقائياً كل 4 ثوانٍ، والنتائج محفوظة بشكل دائم)'}catch(x){live.innerHTML='<span class="dot x"></span>انقطع الاتصال، تتم إعادة المحاولة'}}
+ first=false;live.innerHTML='<span class="dot"></span>مباشر';up.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh'})+' (يتجدد تلقائياً كل 4 ثوانٍ، والنتائج محفوظة بشكل دائم)'}catch(x){live.innerHTML='<span class="dot x"></span>انقطع الاتصال، تتم إعادة المحاولة'}busy=0}
 function clr(){if(confirm('مسح النتائج المعروضة من هذا الجهاز؟')){S={};localStorage.removeItem(SK);draw()}}
 function exp(){const a=Object.values(S).sort((x,y)=>x.ts-y.ts),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const csv='\uFEFF'+['الطالب','الصف','الفصل','الورقة','الدرجة','من','وقت التسليم','التعليل'].map(q).join(',')+'\n'+a.map(s=>[s.name,s.grade,s.cls,wn(s.k),s.score,s.tot,new Date(s.ts).toLocaleString('en-GB',{timeZone:'Asia/Riyadh'}),s.w].map(q).join(',')).join('\n');
  const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='results.csv';l.click()}
-fw.onchange=fc.onchange=draw;draw();pull();setInterval(pull,4000);
+let PW=localStorage.getItem(PK)||'',busy=0;
+function need(m){document.getElementById('lg').style.display='block';document.getElementById('app').style.display='none';document.getElementById('lerr').textContent=m||''}
+function ok(){document.getElementById('lg').style.display='none';document.getElementById('app').style.display='block'}
+function go(){const v=document.getElementById('pw').value.trim();if(!v)return;PW=v;localStorage.setItem(PK,v);document.getElementById('pw').value='';document.getElementById('lerr').textContent='';pull()}
+function out(){PW='';localStorage.removeItem(PK);S={};first=true;need('')}
+fw.onchange=fc.onchange=draw;draw();if(PW){pull()}else need('');setInterval(pull,4000);
 </script></body></html>
