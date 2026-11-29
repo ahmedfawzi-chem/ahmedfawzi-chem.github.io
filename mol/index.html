@@ -56,7 +56,7 @@ const TF = ['صحيحة ✓', 'خاطئة ✗'];
 const ITEMS = CFG.items, G = CFG.groups, T = CFG.terms;
 const auto = ITEMS.filter(i => i.orig && !i.t), pr = ITEMS.filter(i => !i.orig);
 const S = [...ITEMS.filter(i => i.orig), {lab: 1}, ...ITEMS.filter(i => !i.orig)];
-let SENT = 0, U = {}, R = {}, W = '', Wd = 0, cur = 0, view = 'home', sel = null, SUBS = [], isT = false, tq = '', tc = '', openId = null, msg = '', CODE = '', csvText = '';
+let PL = '', SENT = 0, U = {}, R = {}, W = '', Wd = 0, cur = 0, view = 'home', sel = null, SUBS = [], isT = false, tq = '', tc = '', openId = null, msg = '', CODE = '', csvText = '';
 let LB = CFG.labInit ? JSON.parse(JSON.stringify(CFG.labInit)) : {};
 const A = {}, C = {};
 const $ = s => root.querySelector(s);
@@ -139,21 +139,28 @@ function finish() {
   const c = calc(), ans = {};
   ITEMS.filter(i => !i.t).forEach(i => { if (R[i.id]) ans[i.id] = {f: R[i.id].first, ok: R[i.id].ok ? 1 : 0}; });
   const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  CODE = enc({id, name: U.name, cls: U.cls, grade: U.grade, ts: Date.now(), ans, w: Wd ? W : '', mark: null, score: c.ok});
+  
   SENT = 0; view = 'res'; render();
-  try {
-    const pl = JSON.stringify({worksheet: CFG.key, student_name: U.name, class: U.cls, grade: U.grade, score: c.ok, total: auto.length, percentage: Math.round(c.ok / auto.length * 100), explanation: Wd ? String(W).slice(0, 1400) : '', client_id: id});
-    fetch(SBU + '/rest/v1/results', {method: 'POST', headers: {'apikey': SBK, 'Authorization': 'Bearer ' + SBK, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}, body: pl}).then(r => { SENT = (r.ok || r.status == 409) ? 1 : -1; const e = $('#sent'); if (e) e.innerHTML = sentTxt(); }).catch(() => { SENT = -1; const e = $('#sent'); if (e) e.innerHTML = sentTxt(); });
-  } catch (e) { SENT = -1; }
+  PL = JSON.stringify({worksheet: CFG.key, student_name: U.name, class: U.cls, grade: U.grade, score: c.ok, total: auto.length, percentage: Math.round(c.ok / auto.length * 100), explanation: Wd ? String(W).slice(0, 1400) : '', client_id: id});
+  sendRes(0);
 }
-function sentTxt() { return SENT == 1 ? '✅ تم إرسال نتيجتك إلى معلمك تلقائياً.' : SENT == -1 ? '⚠️ تعذر الإرسال التلقائي (تحقق من الاتصال). انسخ الرمز أدناه وأرسله لمعلمك.' : '⏳ جارٍ إرسال نتيجتك إلى معلمك…'; }
+function sentUI() { const e = $('#sent'); if (e) e.innerHTML = sentTxt(); }
+function sendRes(n) {
+  if (SENT == 1) return; SENT = 0; sentUI();
+  let ok = false;
+  const fail = () => { if (n < 3) setTimeout(() => sendRes(n + 1), 2500 * (n + 1)); else { SENT = -1; sentUI(); } };
+  try {
+    fetch(SBU + '/rest/v1/results', {method: 'POST', headers: {'apikey': SBK, 'Authorization': 'Bearer ' + SBK, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}, body: PL}).then(r => { if (r.ok || r.status == 409) { SENT = 1; sentUI(); } else fail(); }).catch(fail);
+  } catch (e) { fail(); }
+}
+A.retry = () => { sendRes(0); };
+function sentTxt() { return SENT == 1 ? '✅ تم إرسال نتيجتك إلى معلمك تلقائياً.' : SENT == -1 ? '⚠️ لم تصل نتيجتك بعد، تأكد من الاتصال بالإنترنت ثم اضغط «حاول مرة أخرى».<br><button class="or np" data-a="retry" style="margin-top:8px">🔄 حاول مرة أخرى</button>' : '⏳ جارٍ إرسال نتيجتك إلى معلمك…'; }
 function vRes() {
   const c = calc(), pc = Math.round(c.ok / auto.length * 100);
   return `<div class="hero card"><div style="font-size:48px">🏆</div><h1>أحسنت! انتهيت من ورقة العمل</h1></div><div class="card"><div class="grid"><div><b>الطالب</b>${esc(U.name)}</div><div><b>الصف</b>${esc(U.grade)}</div><div><b>الفصل</b>${esc(U.cls)}</div></div>
 <div class="stat"><div><b>${c.ok} / ${auto.length}</b>الدرجة (الأسئلة المصححة آلياً)</div><div><b>${pc}%</b>النسبة</div><div><b>${c.ok}</b>إجابات صحيحة</div><div><b>${c.no}</b>إجابات خاطئة</div><div><b>${c.un}</b>بلا إجابة</div><div><b>${Wd ? 1 : 0}</b>سؤال بانتظار مراجعة المعلم (التعليل)</div></div>
 <p>التدريب الإضافي (لا يدخل في الدرجة): <b>${c.pok} / ${c.pn}</b></p>
-<h3>📨 إرسال النتيجة</h3><p id="sent" style="font-weight:bold">${sentTxt()}</p><p class="sub">احتياطاً: إن ظهرت رسالة تعذر الإرسال، انسخ الرمز التالي وأرسله لمعلمك.</p><textarea id="code" readonly rows="4" dir="ltr" data-c="sel">${CODE}</textarea>
-<div class="row np"><button data-a="rev">مراجعة الأخطاء</button><button class="gh" data-a="newS">طالب جديد</button></div></div>`;
+<h3>📨 إرسال النتيجة</h3><p id="sent" style="font-weight:bold">${sentTxt()}</p><div class="row np"><button data-a="rev">مراجعة الأخطاء</button><button class="gh" data-a="newS">طالب جديد</button></div></div>`;
 }
 A.rev = () => { view = 'rev'; render(); };
 A.newS = () => { simReset(); R = {}; W = ''; Wd = 0; U = {}; LB = CFG.labInit ? JSON.parse(JSON.stringify(CFG.labInit)) : {}; view = 'home'; render(); };
