@@ -372,7 +372,7 @@ function g2Next(){
  setRound('g2',G2.round,G2.st);
  const letter=TRAIN_LETTERS[rnd(TRAIN_LETTERS.length)];
  const correct=rnd(3);G2.ans=correct;
- const spoken=letter+HARAKAT[correct][2];
+ const spoken=letter+HARAKAT[correct][0];
  $('#g2-ask').innerHTML='اسمع الصوت واسحب العربة الصحيحة إلى القطار 🚂 (أو اضغط العربة ثم اضغط القطار)';
  speak(spoken,'ar');
  const t=$('#g2-target');t.textContent='؟';t.classList.remove('filled');t.dataset.l=letter;
@@ -384,7 +384,7 @@ function g2Next(){
   c.onclick=()=>{
    if(picked===c){picked=null;c.classList.remove('picked');return}
    if(picked)picked.classList.remove('picked');picked=c;c.classList.add('picked');
-   speak(letter+HARAKAT[h][2],'ar');
+   speak(letter+HARAKAT[h][0],'ar');
   };
   enableDrag(c,t,()=>g2Check(+c.dataset.h,letter,c));
   row.appendChild(c);
@@ -397,14 +397,14 @@ function g2Check(h,letter,el){
   record('g2',true);G2.st++;sfxGood();
   t.textContent=letter+HARAKAT[h][0];t.classList.add('filled');
   el.style.visibility='hidden';
-  feedback(true,'أحسنت! هذه '+HARAKAT[h][1]+' 🎉');speak(letter+HARAKAT[h][2]+'! أحسنت','ar');
+  feedback(true,'أحسنت! هذه '+HARAKAT[h][1]+' 🎉');speak(letter+HARAKAT[h][0]+'! أحسنت','ar');
   setTimeout(g2Next,1400);
  }else{
   record('g2',false);sfxTry();el.classList.add('wrong-shake');feedback(false,'ليس هذا الصوت، اسمع وحاول 💪');
   setTimeout(()=>el.classList.remove('wrong-shake'),450);
  }
 }
-$('#g2-replay').onclick=()=>{const t=$('#g2-target');if(t.dataset.l)speak(t.dataset.l+HARAKAT[G2.ans][2],'ar')};
+$('#g2-replay').onclick=()=>{const t=$('#g2-target');if(t.dataset.l)speak(t.dataset.l+HARAKAT[G2.ans][0],'ar')};
 /* drag helper (pointer events, touch+mouse) */
 function enableDrag(el,zone,onDrop){
  el.addEventListener('pointerdown',e=>{
@@ -508,11 +508,11 @@ function g5Play(){
  }else if(t==='drag'){
   const letter=TRAIN_LETTERS[rnd(TRAIN_LETTERS.length)];const correct=rnd(3);
   box.innerHTML='<h4>🚂 التحدي '+(i+1)+': اسمع واسحب الحركة الصحيحة إلى الدائرة</h4>';
-  speak(letter+HARAKAT[correct][2],'ar');
+  speak(letter+HARAKAT[correct][0],'ar');
   const zone=document.createElement('div');zone.className='dropzone';zone.textContent=letter+' ؟';
   const row=document.createElement('div');row.className='choices';let picked=null;
   shuffle([0,1,2]).forEach((h,k)=>{const b=document.createElement('button');b.className='choice';b.style.background=['#e91e63','#0288d1','#2e9e4a'][k];b.textContent=letter+HARAKAT[h][0];
-   b.onclick=()=>{if(picked)picked.style.outline='';picked=b;b.style.outline='4px solid #ffd54a';speak(letter+HARAKAT[h][2],'ar')};
+   b.onclick=()=>{if(picked)picked.style.outline='';picked=b;b.style.outline='4px solid #ffd54a';speak(letter+HARAKAT[h][0],'ar')};
    b.dataset.h=h;
    enableDrag(b,zone,()=>chk(h));row.appendChild(b)});
   function chk(h){if(h===correct){zone.textContent=letter+HARAKAT[h][0];zone.classList.add('filled');g5ok('صحيح! هذه '+HARAKAT[h][1]+' 🎉')}else g5bad('ليس هذا الصوت 💪')}
