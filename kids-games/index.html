@@ -299,7 +299,26 @@ const MELODY=[523,587,659,784,659,587,523,392,440,523,587,659,587,523,440,392];
 let mstep=0;
 function startMusic(){if(musicTimer||S.muted)return;musicTimer=setInterval(()=>{tone(MELODY[mstep%MELODY.length],.28,'sine',.05,0);mstep++},340)}
 function stopMusic(){clearInterval(musicTimer);musicTimer=null}
-function speak(text,lang){try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=lang==='en'?.8:.85;u.pitch=1.15;const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith(lang==='en'?'en':'ar'));if(vs.length)u.voice=vs[0];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let VOICES=[],TTS_HINT=false;
+function loadVoices(){try{VOICES=(typeof speechSynthesis!=='undefined'&&speechSynthesis.getVoices())||[]}catch(e){VOICES=[]}}
+function pickVoice(lang){const p=lang==='en'?'en':'ar';const vs=VOICES.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(p));return (p==='ar'?(vs.find(v=>/sa|eg/i.test(v.lang))||vs[0]):(vs.find(v=>/us/i.test(v.lang))||vs[0]))||null}
+function ttsHint(){if(TTS_HINT)return;TTS_HINT=true;const t=document.createElement('div');t.style.cssText='position:fixed;bottom:10px;left:10px;right:10px;background:#fff3cd;color:#7a5c00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:800;text-align:center;z-index:999;box-shadow:0 4px 14px #0003';t.textContent='🔇 النطق مش متاح في المتصفح ده. افتح اللينك في متصفح كروم عشان تسمع الأصوات';document.body.appendChild(t);setTimeout(()=>t.remove(),9000)}
+function speak(text,lang){
+ try{
+  if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){ttsHint();return}
+  try{speechSynthesis.resume()}catch(e){}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang==='en'?'en-US':'ar-SA';u.rate=lang==='en'?.8:.85;u.pitch=1.15;
+  if(!VOICES.length)loadVoices();
+  const v=pickVoice(lang);if(v)u.voice=v;
+  u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')ttsHint()};
+  if(!VOICES.length&&performance.now()>4000)ttsHint();
+  speechSynthesis.cancel();
+  setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){ttsHint()}},70);
+ }catch(e){ttsHint()}
+}
+function ttsWarm(){try{if(typeof speechSynthesis==='undefined')return;speechSynthesis.resume();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('pointerdown',function w(){document.removeEventListener('pointerdown',w);ttsWarm()})
 /* ================= FX ================= */
 function feedback(good,txt){const c=$('#fb-card');c.className='fb-card '+(good?'fb-good':'fb-try');c.innerHTML='<span class="big">'+(good?'🌟':'💪')+'</span>'+txt;$('#fb').classList.add('on');setTimeout(()=>$('#fb').classList.remove('on'),good?900:1100)}
 function confetti(n){for(let i=0;i<(n||40);i++){const d=document.createElement('div');d.className='cf';d.textContent=['🎉','⭐','🎊','✨','🎈'][rnd(5)];d.style.left=rnd(100)+'vw';d.style.fontSize=(16+rnd(24))+'px';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
@@ -590,7 +609,7 @@ function renderCert(){
  try{$('#cert-date').textContent=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}catch(e){}
 }
 /* ================= INIT ================= */
-try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+try{loadVoices();if(typeof speechSynthesis!=='undefined'){speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,1500);setTimeout(loadVoices,4000)}}catch(e){}
 renderHome();
 if(!S.name)setTimeout(()=>$('#namedlg').classList.add('on'),600);
 </script>
