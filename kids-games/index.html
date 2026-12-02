@@ -264,6 +264,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 </div>
 <div id="fb"><div class="fb-card" id="fb-card"></div></div>
 <div id="namedlg"><div class="nd-card"><h3>😍 ما اسمك يا بطل؟</h3><input id="name-input" maxlength="20" placeholder="اكتب اسمك"><br><button id="btn-savename">🚀 ابدأ اللعب</button></div></div>
+<script src="audio-data1.js"></script>
+<script src="audio-data2.js"></script>
 <script>
 'use strict';
 /* ================= DATA ================= */
@@ -303,7 +305,7 @@ let VOICES=[],TTS_HINT=false;
 function loadVoices(){try{VOICES=(typeof speechSynthesis!=='undefined'&&speechSynthesis.getVoices())||[]}catch(e){VOICES=[]}}
 function pickVoice(lang){const p=lang==='en'?'en':'ar';const vs=VOICES.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(p));return (p==='ar'?(vs.find(v=>/sa|eg/i.test(v.lang))||vs[0]):(vs.find(v=>/us/i.test(v.lang))||vs[0]))||null}
 function ttsHint(){if(TTS_HINT)return;TTS_HINT=true;const t=document.createElement('div');t.style.cssText='position:fixed;bottom:10px;left:10px;right:10px;background:#fff3cd;color:#7a5c00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:800;text-align:center;z-index:999;box-shadow:0 4px 14px #0003';t.textContent='🔇 النطق مش متاح في المتصفح ده. افتح اللينك في متصفح كروم عشان تسمع الأصوات';document.body.appendChild(t);setTimeout(()=>t.remove(),9000)}
-function speak(text,lang){
+function speakTTS(text,lang){
  try{
   if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){ttsHint();return}
   try{speechSynthesis.resume()}catch(e){}
@@ -317,8 +319,20 @@ function speak(text,lang){
   setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){ttsHint()}},70);
  }catch(e){ttsHint()}
 }
-function ttsWarm(){try{if(typeof speechSynthesis==='undefined')return;speechSynthesis.resume();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+function ttsWarm(){try{ac()}catch(e){}try{if(typeof speechSynthesis==='undefined')return;speechSynthesis.resume();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 document.addEventListener('pointerdown',function w(){document.removeEventListener('pointerdown',w);ttsWarm()})
+/* ================= VOICE CLIPS ================= */
+const CLIP4TEXT={},CLIPTXT={},CLIPB={};
+let clipSrc=null,speakTk=0;
+function clipBuf(key){return new Promise(res=>{if(CLIPB[key])return res(CLIPB[key]);const d=(window.AUDIO_DATA||{})[key];if(!d)return res(null);const c=ac();if(!c)return res(null);try{const bin=atob(d);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);c.decodeAudioData(arr.buffer,b=>{CLIPB[key]=b;res(b)},()=>res(null))}catch(e){res(null)}})}
+function playClipBuf(b){return new Promise(res=>{try{const c=ac();if(!c)return res(false);if(clipSrc){try{clipSrc.onended=null;clipSrc.stop()}catch(e){}clipSrc=null}const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.onended=()=>{if(clipSrc===s)clipSrc=null;res(true)};clipSrc=s;s.start()}catch(e){res(false)}})}
+function speakKeys(keys){const tk=++speakTk;(async()=>{for(const k of keys){if(!k)continue;const b=await clipBuf(k);if(tk!==speakTk)return;if(b)await playClipBuf(b);else{const t=CLIPTXT[k];if(t)speakTTS(t[0],t[1])}}})()}
+function speak(text,lang){const k=CLIP4TEXT[text];if(k){speakKeys([k]);return}speakTTS(text,lang)}
+LETTERS.forEach((L,i)=>{CLIP4TEXT[L[1]]='n'+i;CLIPTXT['n'+i]=[L[1],'ar']});
+TRAIN_LETTERS.forEach((ch,ti)=>{HARAKAT.forEach((h,hi)=>{const k='c'+ti+'_'+hi;CLIP4TEXT[ch+h[0]]=k;CLIPTXT[k]=[ch+h[0],'ar']})});
+NUMWORDS.forEach((w,i)=>{if(!i)return;CLIP4TEXT[w]='w'+i;CLIPTXT['w'+i]=[w,'en']});
+[['ph_good','أحسنت'],['ph_try','حاول مرة أخرى'],['ph_chest','أكمل التحديات أولًا يا بطل'],['pre_q','أين حرف'],['pre_press','اضغط حرف']].forEach(r=>{CLIP4TEXT[r[1]]=r[0];CLIPTXT[r[0]]=[r[1],'ar']});
+CLIPTXT['pre_find']=['Find number','en'];
 /* ================= FX ================= */
 function feedback(good,txt){const c=$('#fb-card');c.className='fb-card '+(good?'fb-good':'fb-try');c.innerHTML='<span class="big">'+(good?'🌟':'💪')+'</span>'+txt;$('#fb').classList.add('on');setTimeout(()=>$('#fb').classList.remove('on'),good?900:1100)}
 function confetti(n){for(let i=0;i<(n||40);i++){const d=document.createElement('div');d.className='cf';d.textContent=['🎉','⭐','🎊','✨','🎈'][rnd(5)];d.style.left=rnd(100)+'vw';d.style.fontSize=(16+rnd(24))+'px';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
@@ -368,7 +382,7 @@ function g1Next(){
  const pool=shuffle(LETTERS).slice(0,G1.round<4?4:G1.round<7?6:8);
  const target=pool[rnd(pool.length)];G1.target=target;
  $('#g1-ask').innerHTML='أين حرف <b style="color:#e91e63">«'+target[1]+'»</b>؟ اضغط عليه! 🫧';
- speak('أين حرف '+target[1]+'؟','ar');
+ speakKeys(['pre_q',CLIP4TEXT[target[1]]]);
  const area=$('#g1-area');area.innerHTML='';
  const colors=[['#ff5f8f','#e91e63'],['#ffa63e','#f57c00'],['#38c6ff','#0288d1'],['#66d96a','#2e9e4a'],['#b06bff','#6d28d9'],['#ff6f61','#d84315'],['#4dd0e1','#00838f'],['#ffd54a','#ff9d00']];
  pool.forEach((L,i)=>{
@@ -384,7 +398,7 @@ function g1Next(){
   area.appendChild(b);
  });
 }
-$('#g1-replay').onclick=()=>{if(G1.target)speak('أين حرف '+G1.target[1]+'؟','ar')};
+$('#g1-replay').onclick=()=>{if(G1.target)speakKeys(['pre_q',CLIP4TEXT[G1.target[1]]])};
 /* ================= GAME 2: diacritics train ================= */
 let G2={};
 function g2Start(){G2={round:0,st:0};g2Next()}
@@ -419,7 +433,7 @@ function g2Check(h,letter,el){
   record('g2',true);G2.st++;sfxGood();
   t.textContent=letter+HARAKAT[h][0];t.classList.add('filled');
   el.style.visibility='hidden';
-  feedback(true,'أحسنت! هذه '+HARAKAT[h][1]+' 🎉');speak(letter+HARAKAT[h][0]+'! أحسنت','ar');
+  feedback(true,'أحسنت! هذه '+HARAKAT[h][1]+' 🎉');speakKeys([CLIP4TEXT[letter+HARAKAT[h][0]],'ph_good']);
   setTimeout(g2Next,1400);
  }else{
   record('g2',false);sfxTry();el.classList.add('wrong-shake');feedback(false,'ليس هذا الصوت، اسمع وحاول 💪');
@@ -460,7 +474,7 @@ function g3Next(){
  const nums=shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,count);
  const target=nums[rnd(nums.length)];G3.target=target;
  $('#g3-ask').innerHTML='افرقع بالون رقم <b class="en" style="font-size:26px">'+target+' — '+NUMWORDS[target]+'</b> 🎈';
- speak('Find number '+NUMWORDS[target].toLowerCase(),'en');
+ speakKeys(['pre_find','w'+target]);
  const area=$('#g3-area');area.innerHTML='';
  const colors=[['#ff5f8f','#e91e63'],['#ffa63e','#f57c00'],['#38c6ff','#0288d1'],['#66d96a','#2e9e4a'],['#b06bff','#6d28d9'],['#ffd54a','#ff9d00']];
  nums.forEach((n,i)=>{
@@ -476,7 +490,7 @@ function g3Next(){
   area.appendChild(b);
  });
 }
-$('#g3-replay').onclick=()=>{if(G3.target)speak('Find number '+NUMWORDS[G3.target].toLowerCase(),'en')};
+$('#g3-replay').onclick=()=>{if(G3.target)speakKeys(['pre_find','w'+G3.target])};
 /* ================= GAME 4: count the animals ================= */
 let G4={};
 function g4Start(){G4={round:0,st:0};g4Next()}
@@ -524,7 +538,7 @@ function g5Play(){
  if(t==='choose'){
   const pool=shuffle(LETTERS).slice(0,3);const tg=pool[rnd(3)];
   box.innerHTML='<h4>🫧 التحدي '+(i+1)+': اضغط حرف «'+tg[1]+'»</h4>';
-  speak('اضغط حرف '+tg[1],'ar');
+  speakKeys(['pre_press',CLIP4TEXT[tg[1]]]);
   const row=document.createElement('div');row.className='choices';
   pool.forEach((L,k)=>{const b=document.createElement('button');b.className='choice';b.style.background=['#e91e63','#0288d1','#2e9e4a'][k];b.textContent=L[0];b.onclick=()=>L[0]===tg[0]?g5ok():g5bad();row.appendChild(b)});
   box.appendChild(row);
