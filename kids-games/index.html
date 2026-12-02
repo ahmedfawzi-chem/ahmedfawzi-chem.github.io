@@ -356,8 +356,9 @@ function g1Next(){
   b.style.left=(4+rnd(76))+'%';b.style.top=(6+rnd(70))+'%';
   b.style.animationDelay=(Math.random()*1.5)+'s';b.style.animationDuration=(2.6+Math.random()*1.6)+'s';
   b.onclick=()=>{
-   if(L[0]===target[0]){record('g1',true);G1.st++;sfxPop();sfxGood();b.classList.add('popped');feedback(true,['أحسنت! 🎉','رائع! ⭐','ممتاز! 🎈'][rnd(3)]);setTimeout(g1Next,950)}
-   else{record('g1',false);sfxTry();b.classList.add('wrong-shake');feedback(false,'حاول مرة أخرى يا بطل 💪');speak('حاول مرة أخرى','ar');setTimeout(()=>b.classList.remove('wrong-shake'),450)}
+   speak(L[1],'ar');
+   if(L[0]===target[0]){record('g1',true);G1.st++;sfxPop();sfxGood();b.classList.add('popped');feedback(true,['أحسنت! 🎉','رائع! ⭐','ممتاز! 🎈'][rnd(3)]);setTimeout(()=>speak('أحسنت','ar'),850);setTimeout(g1Next,1250)}
+   else{record('g1',false);sfxTry();b.classList.add('wrong-shake');feedback(false,'هذا حرف «'+L[1]+'» — حاول مرة أخرى 💪');setTimeout(()=>speak('حاول مرة أخرى','ar'),850);setTimeout(()=>b.classList.remove('wrong-shake'),450)}
   };
   area.appendChild(b);
  });
@@ -447,7 +448,8 @@ function g3Next(){
   b.style.left=(4+i*(88/count)+rnd(6))+'%';b.style.top=(12+rnd(62))+'%';
   b.style.animationDelay=(Math.random()*1.4)+'s';b.style.animationDuration=(2.8+Math.random()*1.4)+'s';
   b.onclick=()=>{
-   if(n===target){record('g3',true);G3.st++;sfxPop();sfxGood();b.classList.add('popped');feedback(true,NUMWORDS[n]+'! رائع 🎉');speak(NUMWORDS[n],'en');setTimeout(g3Next,1100)}
+   speak(NUMWORDS[n],'en');
+   if(n===target){record('g3',true);G3.st++;sfxPop();sfxGood();b.classList.add('popped');feedback(true,NUMWORDS[n]+'! رائع 🎉');setTimeout(g3Next,1100)}
    else{record('g3',false);sfxTry();b.classList.add('wrong-shake');feedback(false,'هذا رقم '+n+' — حاول مرة أخرى 💪');setTimeout(()=>b.classList.remove('wrong-shake'),450)}
   };
   area.appendChild(b);
