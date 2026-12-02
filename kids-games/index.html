@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>🎮 مدينة ألعاب البطل الصغير</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;padding:0;min-height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;overflow-x:hidden}
+body{background:linear-gradient(180deg,#7ec8ff 0%,#b8e6ff 45%,#ffe9a8 100%);color:#223}
+button{font-family:inherit;cursor:pointer;border:0}
+.cloud{position:fixed;font-size:52px;opacity:.85;animation:drift linear infinite;pointer-events:none;z-index:0}
+@keyframes drift{from{transform:translateX(-15vw)}to{transform:translateX(110vw)}}
+.sun{position:fixed;top:14px;left:18px;font-size:56px;animation:spin 24s linear infinite;pointer-events:none;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+#app{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:10px 12px 40px}
+.screen{display:none;animation:pop .45s}
+.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+/* ====== home ====== */
+.city-title{text-align:center;margin:6px 0 2px;font-size:clamp(26px,6vw,44px);font-weight:900;color:#fff;text-shadow:0 3px 0 #e91e8c,0 6px 14px #0003}
+.city-sub{text-align:center;font-size:clamp(14px,3vw,19px);font-weight:800;color:#6d28a8;margin:0 0 10px}
+.park{display:flex;justify-content:center;align-items:flex-end;gap:8px;font-size:clamp(30px,7vw,52px);margin:2px 0 4px}
+.park span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.park span:nth-child(2){animation-delay:.3s}.park span:nth-child(3){animation-delay:.6s}.park span:nth-child(4){animation-delay:.9s}.park span:nth-child(5){animation-delay:1.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hud{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.pill{background:#fff;border-radius:30px;padding:8px 16px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #0002;display:flex;align-items:center;gap:6px}
+.pill.big{font-size:18px;border:3px solid #ffd54a}
+.pill button{background:none;font-size:18px;font-weight:900}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
+.gcard{position:relative;border-radius:22px;padding:16px 10px 12px;text-align:center;color:#fff;box-shadow:0 6px 0 #0003;transition:transform .15s;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.gcard:active{transform:scale(.95)}
+.gcard .ic{font-size:46px;filter:drop-shadow(0 3px 3px #0003)}
+.gcard .nm{font-size:18px;font-weight:900}
+.gcard .st{font-size:13px;font-weight:800;background:#ffffff33;border-radius:14px;padding:2px 10px}
+.gcard .badge{position:absolute;top:-10px;left:-8px;font-size:30px;transform:rotate(-14deg)}
+.g1{background:linear-gradient(160deg,#ff5f8f,#e91e63)}
+.g2{background:linear-gradient(160deg,#ffa63e,#f57c00)}
+.g3{background:linear-gradient(160deg,#38c6ff,#0288d1)}
+.g4{background:linear-gradient(160deg,#66d96a,#2e9e4a)}
+.g5{background:linear-gradient(160deg,#b06bff,#6d28d9)}
+.home-actions{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.abtn{border-radius:20px;padding:12px 22px;font-size:17px;font-weight:900;color:#fff;box-shadow:0 4px 0 #0003;transition:transform .12s}
+.abtn:active{transform:scale(.94)}
+.ab-report{background:linear-gradient(160deg,#26c6da,#00838f)}
+.ab-cert{background:linear-gradient(160deg,#ffd54a,#ff9d00);color:#5d3a00}
+.ab-music{background:linear-gradient(160deg,#8b9dc3,#47597e)}
+.footer-credit{text-align:center;margin-top:26px;font-size:13px;font-weight:700;color:#0008}
+/* ====== game shell ====== */
+.topbar{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+.backbtn{background:#fff;border-radius:16px;padding:9px 16px;font-size:16px;font-weight:900;box-shadow:0 3px 0 #0002}
+.ghud{flex:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.ghud .pill{padding:6px 13px;font-size:14.5px}
+.gtitle{text-align:center;font-size:clamp(20px,4.6vw,30px);font-weight:900;color:#fff;text-shadow:0 2px 0 #0005;margin:2px 0 2px}
+.ask{text-align:center;font-size:clamp(17px,4vw,24px);font-weight:900;color:#4a1a78;background:#fffbe8;border-radius:18px;padding:10px 14px;margin:8px auto;max-width:640px;box-shadow:0 4px 0 #0002}
+.ask .en{direction:ltr;unicode-bidi:isolate;color:#0277bd}
+.replay{margin:0 auto 6px;display:block;background:#6d28d9;color:#fff;border-radius:50px;padding:10px 22px;font-size:17px;font-weight:900;box-shadow:0 4px 0 #0004}
+.replay:active{transform:scale(.94)}
+/* play areas */
+.area{position:relative;border-radius:26px;background:linear-gradient(180deg,#ffffffcc,#ffffff88);box-shadow:inset 0 0 0 3px #fff,0 6px 16px #0002;min-height:340px;overflow:hidden;margin-top:8px}
+/* bubbles */
+.bubble{position:absolute;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#fff;text-shadow:0 2px 3px #0005;box-shadow:inset -6px -8px 14px #0003,inset 6px 8px 12px #ffffff66,0 6px 12px #0003;animation:floaty 3s ease-in-out infinite;transition:transform .15s}
+.bubble:active{transform:scale(1.12)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.bubble.popped{animation:bpop .45s forwards}
+@keyframes bpop{40%{transform:scale(1.35);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.wrong-shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+/* balloons */
+.balloon{position:absolute;width:70px;height:88px;border-radius:50% 50% 48% 48%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 3px #0004;box-shadow:inset -8px -10px 16px #0002,0 8px 14px #0002;animation:floaty 3.4s ease-in-out infinite}
+.balloon:after{content:'';position:absolute;bottom:-16px;left:50%;width:2px;height:16px;background:#0004}
+/* train */
+.train-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 8px}
+.engine{display:flex;align-items:center;gap:0;font-size:52px}
+.engine .car-letter{background:#fff;border:4px dashed #6d28d9;border-radius:16px;min-width:92px;min-height:92px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#333;margin-right:-6px}
+.engine .car-letter.filled{border-style:solid;background:#e8ffe9;border-color:#2e9e4a}
+.cars-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.car{background:linear-gradient(180deg,#ff8a65,#e64a19);border-radius:16px;width:96px;height:96px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:#fff;text-shadow:0 2px 3px #0004;box-shadow:0 5px 0 #0003;transition:transform .15s;touch-action:none}
+.car:nth-child(2){background:linear-gradient(180deg,#4fc3f7,#0277bd)}
+.car:nth-child(3){background:linear-gradient(180deg,#aed581,#558b2f)}
+.car.dragging{opacity:.75;transform:scale(1.1);z-index:50;position:fixed;pointer-events:none}
+.car.picked{outline:4px solid #ffd54a;transform:scale(1.06)}
+/* answers row (animals etc.) */
+.answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:14px}
+.ans{background:#fff;border-radius:20px;min-width:108px;padding:14px 16px;text-align:center;box-shadow:0 5px 0 #0002;transition:transform .12s}
+.ans:active{transform:scale(.93)}
+.ans .num{font-size:40px;font-weight:900;color:#6d28d9;line-height:1}
+.ans .word{font-size:20px;font-weight:900;color:#0277bd;direction:ltr}
+.ans.picked{outline:4px solid #ffd54a;transform:scale(1.05)}
+.zoo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:20px 14px;min-height:170px}
+.zoo .an{font-size:clamp(34px,8vw,52px);animation:bob 2s ease-in-out infinite}
+.zoo .an:nth-child(odd){animation-delay:.4s}
+/* treasure map */
+.map{position:relative;border-radius:26px;background:linear-gradient(160deg,#f7e3b0,#eec873);box-shadow:inset 0 0 0 3px #fff8,0 6px 16px #0003;padding:18px 10px;margin-top:8px}
+.path{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.stop{width:58px;height:58px;border-radius:50%;background:#fff;border:4px solid #b07f2e;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 0 #0002}
+.stop.done{background:#c8f7c5;border-color:#2e9e4a}
+.stop.now{border-color:#e91e63;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.14)}}
+.chest{text-align:center;font-size:76px;cursor:pointer;transition:transform .2s}
+.chest.ready{animation:pulse 1.2s infinite}
+.chal{background:#fff;border-radius:20px;padding:14px;margin-top:6px;box-shadow:0 5px 0 #0002}
+.chal h4{margin:0 0 10px;font-size:19px;color:#6d28d9;text-align:center}
+.pair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:0 auto}
+.pair{height:64px;border-radius:14px;background:#fff;border:3px solid #b07f2e;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#6d28d9}
+.pair.done{background:#c8f7c5;border-color:#2e9e4a}
+.pair.sel{border-color:#e91e63}
+.dropzone{border:4px dashed #6d28d9;border-radius:16px;min-height:84px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;background:#f7f2ff;margin:8px auto;max-width:260px;color:#333}
+.dropzone.filled{border-style:solid;background:#e8ffe9;border-color:#2e9e4a}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.choice{border-radius:16px;min-width:76px;padding:12px 14px;font-size:30px;font-weight:900;color:#fff;box-shadow:0 4px 0 #0003;touch-action:none}
+.miss-seq{display:flex;gap:10px;justify-content:center;font-size:34px;font-weight:900;color:#4a1a78;margin:8px 0}
+.miss-seq .hole{background:#fff;border:3px dashed #e91e63;border-radius:12px;min-width:52px;min-height:52px;display:flex;align-items:center;justify-content:center;color:#e91e63}
+/* feedback overlay */
+#fb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:90;pointer-events:none}
+#fb.on{display:flex}
+.fb-card{background:#fff;border-radius:30px;padding:26px 40px;text-align:center;font-size:30px;font-weight:900;box-shadow:0 12px 40px #0005;animation:pop .4s}
+.fb-card .big{font-size:64px;display:block;margin-bottom:6px}
+.fb-good{color:#1b8a3c}.fb-try{color:#e67700}
+/* report */
+.rep-card{background:#fff;border-radius:22px;padding:14px 16px;margin:10px 0;box-shadow:0 4px 0 #0002}
+.rep-card h3{margin:0 0 8px;font-size:19px;color:#6d28d9}
+.bar-row{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:800;font-size:15px}
+.bar-row .lbl{width:130px}
+.bar{flex:1;height:22px;background:#eee;border-radius:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#ffd54a,#ff9d00);transition:width .6s}
+.pct{font-size:26px;font-weight:900;color:#e67700;text-align:center}
+/* certificate */
+.cert-frame{background:linear-gradient(160deg,#fffbe8,#fff3c4);border:10px solid #ffd54a;outline:4px dashed #ff9d00;outline-offset:-18px;border-radius:26px;padding:34px 18px;text-align:center;margin-top:10px;box-shadow:0 10px 30px #0003}
+.cert-frame h2{font-size:clamp(26px,6vw,40px);color:#d48800;margin:0 0 6px}
+.cert-frame .cname{font-size:clamp(24px,5.4vw,34px);font-weight:900;color:#6d28d9;margin:10px 0;border-bottom:3px dotted #b07f2e;display:inline-block;padding:0 18px 4px}
+.cert-frame p{font-size:17px;font-weight:800;color:#5d3a00;margin:6px 0}
+.cert-frame .stars-line{font-size:30px}
+/* name dialog */
+#namedlg{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:99}
+#namedlg.on{display:flex}
+.nd-card{background:#fff;border-radius:26px;padding:26px;text-align:center;max-width:340px;animation:pop .4s}
+.nd-card h3{margin:0 0 12px;color:#6d28d9;font-size:22px}
+.nd-card input{font-size:22px;font-weight:800;text-align:center;border:3px solid #b07f2e;border-radius:14px;padding:10px;width:90%;font-family:inherit}
+.nd-card button{margin-top:14px;background:linear-gradient(160deg,#66d96a,#2e9e4a);color:#fff;border-radius:18px;padding:12px 30px;font-size:18px;font-weight:900}
+/* confetti */
+.cf{position:fixed;top:-20px;z-index:95;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:480px){
+ .bubble{width:62px;height:62px;font-size:28px}
+ .balloon{width:58px;height:74px;font-size:25px}
+ .car{width:78px;height:78px;font-size:38px}
+ .engine .car-letter{min-width:76px;min-height:76px;font-size:36px}
+ .ans{min-width:88px;padding:10px}
+ .bar-row .lbl{width:96px;font-size:13.5px}
+}
+@media print{body{background:#fff}.topbar,.home-actions,.backbtn{display:none!important}.cert-frame{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="sun">☀️</div>
+<div class="cloud" style="top:8%;animation-duration:46s">☁️</div>
+<div class="cloud" style="top:20%;animation-duration:64s;animation-delay:-20s;font-size:38px">☁️</div>
+<div class="cloud" style="top:4%;animation-duration:55s;animation-delay:-35s;font-size:44px">⛅</div>
+<div id="app">
+
+<!-- ================= HOME ================= -->
+<section class="screen on" id="scr-home">
+  <h1 class="city-title">🎮 مدينة ألعاب البطل الصغير</h1>
+  <p class="city-sub">العب وتعلّم الحروف والحركات والأرقام الإنجليزية 🎡</p>
+  <div class="park"><span>🎡</span><span>🎢</span><span>🎠</span><span>🎪</span><span>🎈</span></div>
+  <div class="hud">
+    <div class="pill big">⭐ <span id="h-stars">0</span></div>
+    <div class="pill big">🪙 <span id="h-points">0</span></div>
+    <div class="pill">🏅 <span id="h-badges">0</span>/5</div>
+    <div class="pill">👦 <span id="h-name">البطل</span> <button id="btn-editname" title="تغيير الاسم">✏️</button></div>
+  </div>
+  <div class="games-grid" id="games-grid"></div>
+  <div class="home-actions">
+    <button class="abtn ab-report" id="btn-report">📊 تقريري</button>
+    <button class="abtn ab-cert" id="btn-cert">🎓 شهادتي</button>
+    <button class="abtn ab-music" id="btn-music">🔊 الموسيقى</button>
+  </div>
+  <p class="footer-credit">إعداد الأستاذ أحمد فوزي</p>
+</section>
+
+<!-- ================= GAME 1: letters ================= -->
+<section class="screen" id="scr-g1">
+  <div class="topbar"><button class="backbtn" data-home>🏠 رجوع</button>
+    <div class="ghud"><div class="pill">⭐ <span class="g-stars">0</span></div><div class="pill">سؤال <span class="g-round">1</span>/10</div></div></div>
+  <h2 class="gtitle">🫧 اصطياد الحرف</h2>
+  <div class="ask" id="g1-ask">...</div>
+  <button class="replay" id="g1-replay">🔊 اسمع الحرف</button>
+  <div class="area" id="g1-area"></div>
+</section>
+
+<!-- ================= GAME 2: train ================= -->
+<section class="screen" id="scr-g2">
+  <div class="topbar"><button class="backbtn" data-home>🏠 رجوع</button>
+    <div class="ghud"><div class="pill">⭐ <span class="g-stars">0</span></div><div class="pill">سؤال <span class="g-round">1</span>/10</div></div></div>
+  <h2 class="gtitle">🚂 قطار الحركات</h2>
+  <div class="ask" id="g2-ask">...</div>
+  <button class="replay" id="g2-replay">🔊 اسمع الصوت</button>
+  <div class="area train-wrap" id="g2-area">
+    <div class="engine">🚂<div class="car-letter" id="g2-target"></div></div>
+    <div class="cars-row" id="g2-cars"></div>
+  </div>
+</section>
+
+<!-- ================= GAME 3: balloons ================= -->
+<section class="screen" id="scr-g3">
+  <div class="topbar"><button class="backbtn" data-home>🏠 رجوع</button>
+    <div class="ghud"><div class="pill">⭐ <span class="g-stars">0</span></div><div class="pill">سؤال <span class="g-round">1</span>/10</div></div></div>
+  <h2 class="gtitle">🎈 فرقعة البالونات</h2>
+  <div class="ask" id="g3-ask">...</div>
+  <button class="replay" id="g3-replay">🔊 اسمع الرقم</button>
+  <div class="area" id="g3-area"></div>
+</section>
+
+<!-- ================= GAME 4: animals ================= -->
+<section class="screen" id="scr-g4">
+  <div class="topbar"><button class="backbtn" data-home>🏠 رجوع</button>
+    <div class="ghud"><div class="pill">⭐ <span class="g-stars">0</span></div><div class="pill">سؤال <span class="g-round">1</span>/10</div></div></div>
+  <h2 class="gtitle">🦁 عدّ الحيوانات</h2>
+  <div class="ask" id="g4-ask">...</div>
+  <div class="area"><div class="zoo" id="g4-zoo"></div><div class="answers" id="g4-ans"></div></div>
+</section>
+
+<!-- ================= GAME 5: treasure ================= -->
+<section class="screen" id="scr-g5">
+  <div class="topbar"><button class="backbtn" data-home>🏠 رجوع</button>
+    <div class="ghud"><div class="pill">⭐ <span class="g-stars">0</span></div><div class="pill">تحدي <span class="g-round">1</span>/6</div></div></div>
+  <h2 class="gtitle">🗺️ تحدي الكنز</h2>
+  <div class="map">
+    <div class="path" id="g5-path"></div>
+    <div class="chest" id="g5-chest">🧰</div>
+    <div class="chal" id="g5-chal"></div>
+  </div>
+</section>
+
+<!-- ================= REPORT ================= -->
+<section class="screen" id="scr-report">
+  <div class="topbar"><button class="backbtn" data-home>🏠 رجوع</button></div>
+  <h2 class="gtitle">📊 تقرير البطل</h2>
+  <div class="rep-card"><div class="pct" id="rep-pct">0%</div><p style="text-align:center;font-weight:800;margin:4px 0">نسبة الإنجاز الكلية</p></div>
+  <div class="rep-card"><h3>🎯 المهارات</h3><div id="rep-skills"></div></div>
+  <div class="rep-card"><h3>🎮 الألعاب</h3><div id="rep-games"></div></div>
+  <div class="rep-card"><h3>🏅 الأوسمة</h3><div id="rep-badges" style="font-size:17px;font-weight:800"></div></div>
+</section>
+
+<!-- ================= CERTIFICATE ================= -->
+<section class="screen" id="scr-cert">
+  <div class="topbar"><button class="backbtn" data-home>🏠 رجوع</button></div>
+  <div class="cert-frame">
+    <div style="font-size:52px">🎓🏆🎓</div>
+    <h2>شهادة «أنا بطل التعلم»</h2>
+    <p>تشهد مدينة ألعاب البطل الصغير بأن</p>
+    <div class="cname" id="cert-name">البطل</div>
+    <p>تعلّم باللعب: الحروف العربية، والحركات (الفتحة والضمة والكسرة)،<br>والأرقام الإنجليزية من 1 إلى 10</p>
+    <div class="stars-line">⭐ <span id="cert-stars">0</span> نجمة &nbsp;•&nbsp; 🪙 <span id="cert-points">0</span> نقطة &nbsp;•&nbsp; 🏅 <span id="cert-badges">0</span> أوسمة</div>
+    <p id="cert-date" style="font-size:14px"></p>
+  </div>
+  <div class="home-actions"><button class="abtn ab-report" id="btn-print">🖨️ اطبع الشهادة</button></div>
+</section>
+
+</div>
+<div id="fb"><div class="fb-card" id="fb-card"></div></div>
+<div id="namedlg"><div class="nd-card"><h3>😍 ما اسمك يا بطل؟</h3><input id="name-input" maxlength="20" placeholder="اكتب اسمك"><br><button id="btn-savename">🚀 ابدأ اللعب</button></div></div>
+<script>
+'use strict';
+/* ================= DATA ================= */
+const LETTERS=[['ا','ألف'],['ب','باء'],['ت','تاء'],['ث','ثاء'],['ج','جيم'],['ح','حاء'],['خ','خاء'],['د','دال'],['ذ','ذال'],['ر','راء'],['ز','زاي'],['س','سين'],['ش','شين'],['ص','صاد'],['ض','ضاد'],['ط','طاء'],['ظ','ظاء'],['ع','عين'],['غ','غين'],['ف','فاء'],['ق','قاف'],['ك','كاف'],['ل','لام'],['م','ميم'],['ن','نون'],['ه','هاء'],['و','واو'],['ي','ياء']];
+const HARAKAT=[['َ','الفتحة','a'],['ُ','الضمة','u'],['ِ','الكسرة','i']];
+const TRAIN_LETTERS=['ب','م','س','ت','ن','ل','ف','ك'];
+const NUMWORDS=['','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN'];
+const ANIMALS=[['🐱','القطط'],['🐶','الكلاب'],['🐰','الأرانب'],['🦁','الأسود'],['🐸','الضفادع'],['🐥','الكتكوت'],['🦆','البط'],['🐢','السلاحف'],['🐠','الأسماك'],['🦋','الفراشات']];
+const GAMES=[
+ {id:'g1',ic:'🫧',nm:'اصطياد الحرف',badge:'بطل الحروف',cls:'g1'},
+ {id:'g2',ic:'🚂',nm:'قطار الحركات',badge:'سائق القطار',cls:'g2'},
+ {id:'g3',ic:'🎈',nm:'فرقعة البالونات',badge:'صائد البالونات',cls:'g3'},
+ {id:'g4',ic:'🦁',nm:'عدّ الحيوانات',badge:'صديق الحيوانات',cls:'g4'},
+ {id:'g5',ic:'🗺️',nm:'تحدي الكنز',badge:'فاتح الكنز',cls:'g5'}];
+const SKILL_OF={g1:'حروف',g2:'حركات',g3:'أرقام',g4:'أرقام',g5:'كنز'};
+/* ================= STATE ================= */
+let S={name:'',stars:0,points:0,badges:{},g:{},muted:false};
+try{const s=localStorage.getItem('batal_city_v1');if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem('batal_city_v1',JSON.stringify(S))}catch(e){}}
+GAMES.forEach(g=>{if(!S.g[g.id])S.g[g.id]={stars:0,plays:0,c:0,w:0}});
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const rnd=n=>Math.floor(Math.random()*n);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ================= AUDIO ================= */
+let AC=null,musicTimer=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,dur,type,vol,when){const c=ac();if(!c||S.muted)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,c.currentTime+when);g.gain.linearRampToValueAtTime(vol||.18,c.currentTime+when+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+when+dur);o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+dur+.05)}
+const sfxPop=()=>{tone(700,.12,'square',.15,0);tone(1000,.1,'square',.12,.05)};
+const sfxGood=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.2,i*.09))};
+const sfxTry=()=>{tone(300,.25,'sine',.14,0);tone(240,.3,'sine',.12,.12)};
+const sfxWin=()=>{[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.3,'triangle',.22,i*.12))};
+const MELODY=[523,587,659,784,659,587,523,392,440,523,587,659,587,523,440,392];
+let mstep=0;
+function startMusic(){if(musicTimer||S.muted)return;musicTimer=setInterval(()=>{tone(MELODY[mstep%MELODY.length],.28,'sine',.05,0);mstep++},340)}
+function stopMusic(){clearInterval(musicTimer);musicTimer=null}
+function speak(text,lang){try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=lang==='en'?.8:.85;u.pitch=1.15;const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith(lang==='en'?'en':'ar'));if(vs.length)u.voice=vs[0];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* ================= FX ================= */
+function feedback(good,txt){const c=$('#fb-card');c.className='fb-card '+(good?'fb-good':'fb-try');c.innerHTML='<span class="big">'+(good?'🌟':'💪')+'</span>'+txt;$('#fb').classList.add('on');setTimeout(()=>$('#fb').classList.remove('on'),good?900:1100)}
+function confetti(n){for(let i=0;i<(n||40);i++){const d=document.createElement('div');d.className='cf';d.textContent=['🎉','⭐','🎊','✨','🎈'][rnd(5)];d.style.left=rnd(100)+'vw';d.style.fontSize=(16+rnd(24))+'px';d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
+/* ================= NAV ================= */
+function show(id){$$('.screen').forEach(s=>s.classList.remove('on'));$('#scr-'+id).classList.add('on');window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-home]');if(b){renderHome();show('home')}});
+function heroName(){return S.name||'البطل'}
+/* ================= HOME ================= */
+function renderHome(){
+ $('#h-stars').textContent=S.stars;$('#h-points').textContent=S.points;
+ $('#h-badges').textContent=Object.keys(S.badges).length;
+ $('#h-name').textContent=heroName();
+ const grid=$('#games-grid');grid.innerHTML='';
+ GAMES.forEach(g=>{
+  const b=document.createElement('button');b.className='gcard '+g.cls;
+  b.innerHTML=(S.badges[g.id]?'<span class="badge">🏅</span>':'')+'<span class="ic">'+g.ic+'</span><span class="nm">'+g.nm+'</span><span class="st">⭐ '+S.g[g.id].stars+'</span>';
+  b.onclick=()=>{startGame(g.id)};grid.appendChild(b);
+ });
+ $('#btn-music').textContent=S.muted?'🔇 صامت':'🔊 الموسيقى';
+}
+$('#btn-music').onclick=()=>{S.muted=!S.muted;save();if(S.muted)stopMusic();else startMusic();renderHome()};
+$('#btn-report').onclick=()=>{renderReport();show('report')};
+$('#btn-cert').onclick=()=>{renderCert();show('cert')};
+$('#btn-print').onclick=()=>window.print();
+$('#btn-editname').onclick=()=>{$('#namedlg').classList.add('on');$('#name-input').value=S.name;setTimeout(()=>$('#name-input').focus(),100)};
+$('#btn-savename').onclick=()=>{S.name=$('#name-input').value.trim();save();$('#namedlg').classList.remove('on');renderHome();startMusic()};
+document.addEventListener('pointerdown',function once(){startMusic();document.removeEventListener('pointerdown',once)});
+/* ================= SCORING ================= */
+function record(gid,ok){if(ok){S.stars++;S.points+=10;S.g[gid].stars++;S.g[gid].c++}else S.g[gid].w++;save()}
+function finishGame(gid){
+ S.g[gid].plays++;
+ const g=GAMES.find(x=>x.id===gid);
+ const isNew=!S.badges[gid];if(isNew)S.badges[gid]=true;save();
+ sfxWin();confetti(60);
+ feedback(true,'رائع يا '+heroName()+'!'+(isNew?'<br>🏅 وسام جديد: '+g.badge:'<br>أكملت '+g.nm));
+ setTimeout(()=>{renderHome();show('home')},2100);
+}
+function startGame(id){if(id==='g1')g1Start();if(id==='g2')g2Start();if(id==='g3')g3Start();if(id==='g4')g4Start();if(id==='g5')g5Start();show(id)}
+function setRound(scr,r,n){$('#scr-'+scr+' .g-round').textContent=r;$('#scr-'+scr+' .g-stars').textContent=n}
+/* ================= GAME 1: catch letter ================= */
+let G1={};
+function g1Start(){G1={round:0,st:0};g1Next()}
+function g1Next(){
+ G1.round++;
+ if(G1.round>10){finishGame('g1');return}
+ setRound('g1',G1.round,G1.st);
+ const pool=shuffle(LETTERS).slice(0,G1.round<4?4:G1.round<7?6:8);
+ const target=pool[rnd(pool.length)];G1.target=target;
+ $('#g1-ask').innerHTML='أين حرف <b style="color:#e91e63">«'+target[1]+'»</b>؟ اضغط عليه! 🫧';
+ speak('أين حرف '+target[1]+'؟','ar');
+ const area=$('#g1-area');area.innerHTML='';
+ const colors=[['#ff5f8f','#e91e63'],['#ffa63e','#f57c00'],['#38c6ff','#0288d1'],['#66d96a','#2e9e4a'],['#b06bff','#6d28d9'],['#ff6f61','#d84315'],['#4dd0e1','#00838f'],['#ffd54a','#ff9d00']];
+ pool.forEach((L,i)=>{
+  const b=document.createElement('button');b.className='bubble';b.textContent=L[0];
+  const c=colors[i%colors.length];b.style.background='radial-gradient(circle at 30% 25%,'+c[0]+','+c[1]+')';
+  b.style.left=(4+rnd(76))+'%';b.style.top=(6+rnd(70))+'%';
+  b.style.animationDelay=(Math.random()*1.5)+'s';b.style.animationDuration=(2.6+Math.random()*1.6)+'s';
+  b.onclick=()=>{
+   if(L[0]===target[0]){record('g1',true);G1.st++;sfxPop();sfxGood();b.classList.add('popped');feedback(true,['أحسنت! 🎉','رائع! ⭐','ممتاز! 🎈'][rnd(3)]);setTimeout(g1Next,950)}
+   else{record('g1',false);sfxTry();b.classList.add('wrong-shake');feedback(false,'حاول مرة أخرى يا بطل 💪');speak('حاول مرة أخرى','ar');setTimeout(()=>b.classList.remove('wrong-shake'),450)}
+  };
+  area.appendChild(b);
+ });
+}
+$('#g1-replay').onclick=()=>{if(G1.target)speak('أين حرف '+G1.target[1]+'؟','ar')};
+/* ================= GAME 2: diacritics train ================= */
+let G2={};
+function g2Start(){G2={round:0,st:0};g2Next()}
+function g2Next(){
+ G2.round++;
+ if(G2.round>10){finishGame('g2');return}
+ setRound('g2',G2.round,G2.st);
+ const letter=TRAIN_LETTERS[rnd(TRAIN_LETTERS.length)];
+ const correct=rnd(3);G2.ans=correct;
+ const spoken=letter+HARAKAT[correct][2];
+ $('#g2-ask').innerHTML='اسمع الصوت واسحب العربة الصحيحة إلى القطار 🚂 (أو اضغط العربة ثم اضغط القطار)';
+ speak(spoken,'ar');
+ const t=$('#g2-target');t.textContent='؟';t.classList.remove('filled');t.dataset.l=letter;
+ const row=$('#g2-cars');row.innerHTML='';
+ const order=shuffle([0,1,2]);
+ let picked=null;
+ order.forEach(h=>{
+  const c=document.createElement('button');c.className='car';c.textContent=letter+HARAKAT[h][0];c.dataset.h=h;
+  c.onclick=()=>{
+   if(picked===c){picked=null;c.classList.remove('picked');return}
+   if(picked)picked.classList.remove('picked');picked=c;c.classList.add('picked');
+   speak(letter+HARAKAT[h][2],'ar');
+  };
+  enableDrag(c,t,()=>g2Check(+c.dataset.h,letter,c));
+  row.appendChild(c);
+ });
+ t.onclick=()=>{if(picked){const c=picked;picked=null;g2Check(+c.dataset.h,letter,c)}};
+}
+function g2Check(h,letter,el){
+ const t=$('#g2-target');
+ if(h===G2.ans){
+  record('g2',true);G2.st++;sfxGood();
+  t.textContent=letter+HARAKAT[h][0];t.classList.add('filled');
+  el.style.visibility='hidden';
+  feedback(true,'أحسنت! هذه '+HARAKAT[h][1]+' 🎉');speak(letter+HARAKAT[h][2]+'! أحسنت','ar');
+  setTimeout(g2Next,1400);
+ }else{
+  record('g2',false);sfxTry();el.classList.add('wrong-shake');feedback(false,'ليس هذا الصوت، اسمع وحاول 💪');
+  setTimeout(()=>el.classList.remove('wrong-shake'),450);
+ }
+}
+$('#g2-replay').onclick=()=>{const t=$('#g2-target');if(t.dataset.l)speak(t.dataset.l+HARAKAT[G2.ans][2],'ar')};
+/* drag helper (pointer events, touch+mouse) */
+function enableDrag(el,zone,onDrop){
+ el.addEventListener('pointerdown',e=>{
+  if(el.style.visibility==='hidden')return;
+  const startX=e.clientX,startY=e.clientY;let moved=false;
+  const ghost=el;
+  const mv=ev=>{
+   const dx=ev.clientX-startX,dy=ev.clientY-startY;
+   if(!moved&&Math.hypot(dx,dy)>14){moved=true;ghost.classList.add('dragging')}
+   if(moved){ghost.style.left=(ev.clientX-ghost.offsetWidth/2)+'px';ghost.style.top=(ev.clientY-ghost.offsetHeight/2)+'px'}
+  };
+  const up=ev=>{
+   document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);
+   if(moved){
+    ghost.classList.remove('dragging');ghost.style.left='';ghost.style.top='';
+    const z=zone.getBoundingClientRect();
+    if(ev.clientX>z.left-24&&ev.clientX<z.right+24&&ev.clientY>z.top-24&&ev.clientY<z.bottom+24)onDrop();
+   }
+  };
+  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
+ });
+}
+/* ================= GAME 3: pop number balloon ================= */
+let G3={};
+function g3Start(){G3={round:0,st:0};g3Next()}
+function g3Next(){
+ G3.round++;
+ if(G3.round>10){finishGame('g3');return}
+ setRound('g3',G3.round,G3.st);
+ const count=G3.round<4?3:G3.round<7?4:6;
+ const nums=shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,count);
+ const target=nums[rnd(nums.length)];G3.target=target;
+ $('#g3-ask').innerHTML='افرقع بالون رقم <b class="en" style="font-size:26px">'+target+' — '+NUMWORDS[target]+'</b> 🎈';
+ speak('Find number '+NUMWORDS[target].toLowerCase(),'en');
+ const area=$('#g3-area');area.innerHTML='';
+ const colors=[['#ff5f8f','#e91e63'],['#ffa63e','#f57c00'],['#38c6ff','#0288d1'],['#66d96a','#2e9e4a'],['#b06bff','#6d28d9'],['#ffd54a','#ff9d00']];
+ nums.forEach((n,i)=>{
+  const b=document.createElement('button');b.className='balloon';b.textContent=n;
+  const c=colors[i%colors.length];b.style.background='radial-gradient(circle at 32% 25%,'+c[0]+','+c[1]+')';
+  b.style.left=(4+i*(88/count)+rnd(6))+'%';b.style.top=(12+rnd(62))+'%';
+  b.style.animationDelay=(Math.random()*1.4)+'s';b.style.animationDuration=(2.8+Math.random()*1.4)+'s';
+  b.onclick=()=>{
+   if(n===target){record('g3',true);G3.st++;sfxPop();sfxGood();b.classList.add('popped');feedback(true,NUMWORDS[n]+'! رائع 🎉');speak(NUMWORDS[n],'en');setTimeout(g3Next,1100)}
+   else{record('g3',false);sfxTry();b.classList.add('wrong-shake');feedback(false,'هذا رقم '+n+' — حاول مرة أخرى 💪');setTimeout(()=>b.classList.remove('wrong-shake'),450)}
+  };
+  area.appendChild(b);
+ });
+}
+$('#g3-replay').onclick=()=>{if(G3.target)speak('Find number '+NUMWORDS[G3.target].toLowerCase(),'en')};
+/* ================= GAME 4: count the animals ================= */
+let G4={};
+function g4Start(){G4={round:0,st:0};g4Next()}
+function g4Next(){
+ G4.round++;
+ if(G4.round>10){finishGame('g4');return}
+ setRound('g4',G4.round,G4.st);
+ const an=ANIMALS[rnd(ANIMALS.length)];
+ const maxN=G4.round<4?5:G4.round<7?8:10;
+ const count=1+rnd(maxN);G4.ans=count;
+ $('#g4-ask').innerHTML='كم عدد '+an[1]+'؟ 👀 اختر الرقم الإنجليزي الصحيح';
+ const zoo=$('#g4-zoo');zoo.innerHTML='';
+ for(let i=0;i<count;i++){const s=document.createElement('span');s.className='an';s.textContent=an[0];s.style.animationDelay=(i*.13)+'s';zoo.appendChild(s)}
+ const opts=new Set([count]);
+ while(opts.size<3){const x=Math.max(1,Math.min(10,count+(rnd(5)-2)));opts.add(x)}
+ const row=$('#g4-ans');row.innerHTML='';
+ shuffle([...opts]).forEach(n=>{
+  const b=document.createElement('button');b.className='ans';
+  b.innerHTML='<div class="num">'+n+'</div><div class="word">'+NUMWORDS[n]+'</div>';
+  b.onclick=()=>{
+   if(n===count){record('g4',true);G4.st++;sfxGood();feedback(true,'صح! '+an[0]+' × '+count+' = <span class="en">'+NUMWORDS[n]+'</span> 🎉');speak(NUMWORDS[n],'en');setTimeout(g4Next,1400)}
+   else{record('g4',false);sfxTry();b.classList.add('wrong-shake');feedback(false,'عدّ الحيوانات ببطء وحاول ثانية 💪');setTimeout(()=>b.classList.remove('wrong-shake'),450)}
+  };
+  row.appendChild(b);
+ });
+}
+/* ================= GAME 5: treasure challenge ================= */
+let G5={};
+const STOPS=['🫧','🚂','🎈','🧩','🔢','👑'];
+function g5Start(){G5={idx:0,st:0,done:[false,false,false,false,false,false]};renderPath();g5Play()}
+function renderPath(){
+ const p=$('#g5-path');p.innerHTML='';
+ STOPS.forEach((ic,i)=>{const d=document.createElement('div');d.className='stop'+(G5.done[i]?' done':i===G5.idx?' now':'');d.textContent=G5.done[i]?'✅':ic;p.appendChild(d)});
+ $('#g5-chest').textContent=G5.done.every(Boolean)?'💰':'🧰';
+ $('#g5-chest').classList.toggle('ready',G5.done.every(Boolean));
+ setRound('g5',Math.min(G5.idx+1,6),G5.st);
+}
+function g5ok(msg){record('g5',true);G5.st++;sfxGood();feedback(true,msg||'أحسنت! 🎉');G5.done[G5.idx]=true;setTimeout(()=>{G5.idx++;renderPath();if(G5.done.every(Boolean)){$('#g5-chal').innerHTML='<h4>🎉 فتحت كل الأقفال! اضغط الصندوق وخذ كنزك 👇</h4>';sfxWin()}else g5Play()},1100)}
+function g5bad(msg){record('g5',false);sfxTry();feedback(false,msg||'حاول مرة أخرى 💪')}
+function g5Play(){
+ renderPath();
+ const box=$('#g5-chal');const i=G5.idx;box.innerHTML='';
+ const types=['choose','drag','pairs','missing','hear','lettermiss'];
+ const t=types[i%types.length];
+ if(t==='choose'){
+  const pool=shuffle(LETTERS).slice(0,3);const tg=pool[rnd(3)];
+  box.innerHTML='<h4>🫧 التحدي '+(i+1)+': اضغط حرف «'+tg[1]+'»</h4>';
+  speak('اضغط حرف '+tg[1],'ar');
+  const row=document.createElement('div');row.className='choices';
+  pool.forEach((L,k)=>{const b=document.createElement('button');b.className='choice';b.style.background=['#e91e63','#0288d1','#2e9e4a'][k];b.textContent=L[0];b.onclick=()=>L[0]===tg[0]?g5ok():g5bad();row.appendChild(b)});
+  box.appendChild(row);
+ }else if(t==='drag'){
+  const letter=TRAIN_LETTERS[rnd(TRAIN_LETTERS.length)];const correct=rnd(3);
+  box.innerHTML='<h4>🚂 التحدي '+(i+1)+': اسمع واسحب الحركة الصحيحة إلى الدائرة</h4>';
+  speak(letter+HARAKAT[correct][2],'ar');
+  const zone=document.createElement('div');zone.className='dropzone';zone.textContent=letter+' ؟';
+  const row=document.createElement('div');row.className='choices';let picked=null;
+  shuffle([0,1,2]).forEach((h,k)=>{const b=document.createElement('button');b.className='choice';b.style.background=['#e91e63','#0288d1','#2e9e4a'][k];b.textContent=letter+HARAKAT[h][0];
+   b.onclick=()=>{if(picked)picked.style.outline='';picked=b;b.style.outline='4px solid #ffd54a';speak(letter+HARAKAT[h][2],'ar')};
+   b.dataset.h=h;
+   enableDrag(b,zone,()=>chk(h));row.appendChild(b)});
+  function chk(h){if(h===correct){zone.textContent=letter+HARAKAT[h][0];zone.classList.add('filled');g5ok('صحيح! هذه '+HARAKAT[h][1]+' 🎉')}else g5bad('ليس هذا الصوت 💪')}
+  zone.onclick=()=>{if(picked)chk(+picked.dataset.h)};
+  box.appendChild(zone);box.appendChild(row);
+ }else if(t==='pairs'){
+  const nums=shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,3);
+  box.innerHTML='<h4>🧩 التحدي '+(i+1)+': طابق كل رقم مع كلمته الإنجليزية</h4>';
+  const grid=document.createElement('div');grid.className='pair-grid';let sel=null,left=nums.length;
+  const cells=shuffle(nums.map(n=>({v:n,k:'n'})).concat(nums.map(n=>({v:n,k:'w'}))));
+  cells.forEach(c=>{const b=document.createElement('button');b.className='pair';b.textContent=c.k==='n'?c.v:NUMWORDS[c.v];if(c.k==='w')b.style.direction='ltr';
+   b.onclick=()=>{
+    if(b.classList.contains('done'))return;
+    if(!sel){sel=b;b.classList.add('sel');return}
+    if(sel===b){b.classList.remove('sel');sel=null;return}
+    const a=sel._c,d=c;
+    if(a.k!==d.k&&a.v===d.v){sel.classList.add('done');b.classList.add('done');sel.classList.remove('sel');sel=null;sfxPop();left--;if(left===0)g5ok('طابقتها كلها! 🎉')}
+    else{sel.classList.remove('sel');sel=null;g5bad('ليست مطابقة، حاول ثانية 💪')}
+   };
+   b._c=c;grid.appendChild(b)});
+  box.appendChild(grid);
+ }else if(t==='missing'){
+  const start=1+rnd(6);const seq=[start,start+1,start+2,start+3];const hole=rnd(4);
+  box.innerHTML='<h4>🔢 التحدي '+(i+1)+': ما الرقم الناقص؟</h4>';
+  const s=document.createElement('div');s.className='miss-seq';
+  seq.forEach((n,k)=>{const d=document.createElement('div');if(k===hole){d.className='hole';d.textContent='؟'}else d.textContent=n;s.appendChild(d)});
+  const row=document.createElement('div');row.className='choices';
+  const opts=new Set([seq[hole]]);while(opts.size<3)opts.add(Math.max(1,Math.min(10,seq[hole]+(rnd(5)-2))));
+  shuffle([...opts]).forEach((n,k)=>{const b=document.createElement('button');b.className='choice';b.style.background=['#e91e63','#0288d1','#2e9e4a'][k];b.textContent=n;b.onclick=()=>n===seq[hole]?g5ok('صحيح! الرقم الناقص '+n+' 🎉'):g5bad();row.appendChild(b)});
+  box.appendChild(s);box.appendChild(row);
+ }else if(t==='hear'){
+  const nums=shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,3);const tg=nums[rnd(3)];
+  box.innerHTML='<h4>🎈 التحدي '+(i+1)+': اسمع الكلمة واضغط رقمها — <button class="replay" style="display:inline-block;margin:0;padding:6px 14px" id="g5-hear">🔊 اسمع</button></h4>';
+  speak(NUMWORDS[tg],'en');
+  box.querySelector('#g5-hear').onclick=()=>speak(NUMWORDS[tg],'en');
+  const row=document.createElement('div');row.className='choices';
+  nums.forEach((n,k)=>{const b=document.createElement('button');b.className='choice';b.style.background=['#e91e63','#0288d1','#2e9e4a'][k];b.textContent=n;b.onclick=()=>n===tg?g5ok(NUMWORDS[n]+' = '+n+' 🎉'):g5bad('اسمع وحاول ثانية 💪');row.appendChild(b)});
+  box.appendChild(row);
+ }else{
+  const order=['ا','ب','ت','ث','ج'];const hole=1+rnd(3);
+  box.innerHTML='<h4>👑 التحدي الأخير: ما الحرف الناقص في الترتيب؟</h4>';
+  const s=document.createElement('div');s.className='miss-seq';
+  order.forEach((L,k)=>{const d=document.createElement('div');if(k===hole){d.className='hole';d.textContent='؟'}else d.textContent=L;s.appendChild(d)});
+  const row=document.createElement('div');row.className='choices';
+  const wrongs=shuffle(LETTERS.filter(l=>!order.includes(l[0]))).slice(0,2).map(l=>l[0]);
+  shuffle([order[hole]].concat(wrongs)).forEach((L,k)=>{const b=document.createElement('button');b.className='choice';b.style.background=['#e91e63','#0288d1','#2e9e4a'][k];b.textContent=L;b.onclick=()=>L===order[hole]?g5ok('ممتاز! الحرف الناقص '+L+' 👑'):g5bad();row.appendChild(b)});
+  box.appendChild(s);box.appendChild(row);
+ }
+}
+$('#g5-chest').onclick=()=>{
+ if(G5.done&&G5.done.every(Boolean)){
+  $('#g5-chal').innerHTML='<h4>💰 وجدت الكنز يا '+heroName()+'! أنت بطل حقيقي 👑</h4>';
+  finishGame('g5');
+ }else{speak('أكمل التحديات أولًا يا بطل','ar');feedback(false,'أكمل التحديات الستة أولًا 🔒')}
+};
+/* ================= REPORT ================= */
+function bar(lbl,ok,bad){const t=ok+bad;const p=t?Math.round(ok/t*100):0;return '<div class="bar-row"><span class="lbl">'+lbl+'</span><div class="bar"><i style="width:'+p+'%"></i></div><span>'+p+'%</span><span style="color:#1b8a3c">✔'+ok+'</span><span style="color:#c0392b">✖'+bad+'</span></div>'}
+function renderReport(){
+ const played=GAMES.filter(g=>S.g[g.id].plays>0).length;
+ $('#rep-pct').textContent=Math.round(played/5*100)+'%';
+ const a=S.g.g3.c+S.g.g4.c,b=S.g.g3.w+S.g.g4.w;
+ $('#rep-skills').innerHTML=bar('🔤 الحروف العربية',S.g.g1.c,S.g.g1.w)+bar('🚂 الحركات',S.g.g2.c,S.g.g2.w)+bar('🔢 الأرقام الإنجليزية',a,b);
+ $('#rep-games').innerHTML=GAMES.map(g=>{const d=S.g[g.id];return '<div class="bar-row"><span class="lbl">'+g.ic+' '+g.nm+'</span><span>⭐ '+d.stars+'</span><span>🎮 لعب '+d.plays+' مرة</span><span style="color:#1b8a3c">✔'+d.c+'</span><span style="color:#c0392b">✖'+d.w+'</span></div>'}).join('');
+ $('#rep-badges').innerHTML=GAMES.map(g=>S.badges[g.id]?('🏅 '+g.badge+'<br>'):('▫️ '+g.badge+' — لم يُكتسب بعد<br>')).join('');
+}
+/* ================= CERTIFICATE ================= */
+function renderCert(){
+ $('#cert-name').textContent=heroName();
+ $('#cert-stars').textContent=S.stars;$('#cert-points').textContent=S.points;
+ $('#cert-badges').textContent=Object.keys(S.badges).length;
+ try{$('#cert-date').textContent=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}catch(e){}
+}
+/* ================= INIT ================= */
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+renderHome();
+if(!S.name)setTimeout(()=>$('#namedlg').classList.add('on'),600);
+</script>
+</body>
+</html>
