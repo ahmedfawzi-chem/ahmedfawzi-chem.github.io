@@ -236,12 +236,12 @@ function fmt(x){return x.toFixed(2)}
 function rad(c){return rat(c)>LIMIT}
 
 /* ---------- wheel ---------- */
-var DEFAULT_NAMES=["المعلم الأول","المعلم الثاني","المعلم الثالث","المعلم الرابع","المعلم الخامس","المعلم السادس"];
+var DEFAULT_NAMES=["فهد الشمالن", "عبدالرحمن القرني", "خالد الرشيدي", "خالد محمد", "أحمد مجرشي", "يوسف الكثيري", "صالح سالمان", "أحمد صالح", "عصام الشافعي", "إيهاب شعبان", "هاني فتح الله", "حسام الحسن", "محمد طبانة", "فخري عبد الحميد", "إبراهيم النجار", "محمد نافع", "أحمد ليسي", "أحمد عيسى", "علاء خيال", "محمد رمضان", "يوسف كشك", "نادر البيطار", "محمد قطب", "عبدالعزيز موسى", "السيد عبدالباسط", "أحمد مقدم", "أحمد داود", "أحمد زيوار", "وائل الفيفي", "عصام عبد الرحمن", "أحمد الشيخ", "أحمد شحاتة"];
 var names=[],rot=0,spinning=false;
-try{var sv=localStorage.getItem("ai_names");if(sv)DEFAULT_NAMES=JSON.parse(sv)}catch(e){}
+try{var sv=localStorage.getItem("ai_names2");if(sv)DEFAULT_NAMES=JSON.parse(sv)}catch(e){}
 $("namesBox").value=DEFAULT_NAMES.join("\n");
 function readNames(){return $("namesBox").value.split("\n").map(function(s){return s.trim()}).filter(Boolean)}
-function namesChanged(){names=readNames();try{localStorage.setItem("ai_names",JSON.stringify(names))}catch(e){}drawWheel(rot);$("picked").classList.remove("on")}
+function namesChanged(){names=readNames();try{localStorage.setItem("ai_names2",JSON.stringify(names))}catch(e){}drawWheel(rot);$("picked").classList.remove("on")}
 function resetNames(){$("namesBox").value=DEFAULT_NAMES.join("\n");namesChanged()}
 names=readNames();
 function drawWheel(a){
@@ -287,7 +287,7 @@ function finishPick(i){
  inspector=names[i];fanfare();
  $("pickedName").textContent=inspector;$("picked").classList.add("on");
  $("whoTag").style.display="";$("whoTag").textContent="المفتش: "+inspector;
- if($("rm").checked&&names.length>1){names.splice(i,1);$("namesBox").value=names.join("\n");try{localStorage.setItem("ai_names",JSON.stringify(names))}catch(e){}setTimeout(function(){if(!spinning)drawWheel(rot)},1200)}
+ if($("rm").checked&&names.length>1){names.splice(i,1);$("namesBox").value=names.join("\n");try{localStorage.setItem("ai_names2",JSON.stringify(names))}catch(e){}setTimeout(function(){if(!spinning)drawWheel(rot)},1200)}
  else if($("rm").checked&&names.length==1){names=[];$("namesBox").value="";}
 }
 
