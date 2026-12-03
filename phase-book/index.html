@@ -291,7 +291,7 @@ th{background:linear-gradient(135deg,#3d4fb8,#26328c)}tr:nth-child(even) td{back
 <section class="page" id="p4"><div class="hd"><div><h1>ثالثًا: مخطط الحالة الفيزيائية (الطور)</h1><small>الضغط × درجة الحرارة · النقطة الثلاثية · النقطة الحرجة</small></div><div class="lg"></div></div>
 <div class="pre">متغيران يتحكمان في حالة المادة: <b>الضغط</b> و<b>درجة الحرارة</b>. <b>مخطط الحالة الفيزيائية:</b> رسم بياني للضغط مقابل درجة الحرارة، تقسّمه منحنيات إلى ثلاث مناطق: صلب وسائل وغاز. وعلى الخط الفاصل نفسه يتعايش الطوران معًا.</div>
 <div class="im"><div class="stp smp"><span class="lbl">النقطة الثلاثية (A)</span>النقطة التي توجد عندها حالات المادة الثلاث معًا في اتزان.</div><div class="stp smp"><span class="lbl">النقطة الحرجة (B)</span>النقطة التي <b>لا يمكن بعدها أن تكون المادة سائلة</b> مهما زاد الضغط.</div><div class="stp"><span class="lbl">درجتا التجمد والغليان العاديتان</span>تُقرآن على المخطط عند ضغط <bdi class="l">1.00 atm</bdi>.<span class="tk-e"> قارن ميل منحنى الانصهار في مخطط الماء بميله في مخطط ثاني أكسيد الكربون: في الماء يميل قليلًا نحو اليسار (الثلج أقل كثافة من الماء)، وفي ثاني أكسيد الكربون نحو اليمين. وعند <bdi class="l">1 atm</bdi> يتسامى ثاني أكسيد الكربون ولا ينصهر، ولهذا سمي «الجليد الجاف».</span></div></div>
-<div class="stage"><h3>جرب بنفسك: حرّك النقطة على مخطط الماء واكتشف الحالة</h3><div id="pdSvg"></div><div class="ctl"><span style="font-weight:800">الحرارة:</span><input type="range" id="pdT" min="-20" max="160" value="25" step="1" style="flex:1;min-width:100px"><bdi class="l" id="pdTv" style="font-weight:800">25 °C</bdi></div><div class="ctl"><span style="font-weight:800">الضغط:</span><input type="range" id="pdP" min="0" max="100" value="50" step="1" style="flex:1;min-width:100px"><bdi class="l" id="pdPv" style="font-weight:800">1.00 atm</bdi></div><div class="res" id="pdRes">حرّك المنزلقين. جرّب ما سأل عنه الكتاب: <bdi class="l">100 °C</bdi> و <bdi class="l">2.00 atm</bdi> — ما الحالة؟</div></div>
+<div class="stage"><h3>جرب بنفسك: حرّك النقطة على مخطط الماء واكتشف الحالة</h3><div id="pdSvg"></div><div class="ctl"><span style="font-weight:800">الحرارة:</span><input type="range" id="pdT" min="-20" max="160" value="25" step="1" style="flex:1;min-width:100px"><bdi class="l" id="pdTv" style="font-weight:800">25 °C</bdi></div><div class="ctl"><span style="font-weight:800">الضغط:</span><input type="range" id="pdP" min="0" max="100" value="50" step="1" style="flex:1;min-width:100px"><bdi class="l" id="pdPv" style="font-weight:800">1.00 atm</bdi></div><div class="ctl" style="justify-content:center"><button class="b o" id="pdA">الانتقال إلى النقطة الثلاثية A (<bdi class="l">0.01 °C ، 0.006 atm</bdi>)</button></div><div class="res" id="pdRes">حرّك المنزلقين. جرّب ما سأل عنه الكتاب: <bdi class="l">100 °C</bdi> و <bdi class="l">2.00 atm</bdi> — ما الحالة؟</div></div>
 <div id="qc4"></div>
 <div class="foot">إعداد الأستاذ: أحمد فوزي</div><div class="pn">7</div></section>
 <section class="page" id="p5"><div class="hd"><div><h1>الملخص والاختبار الختامي</h1><small>7 أسئلة من تقويم الكتاب (27-33)</small></div><div class="lg"></div></div>
@@ -517,19 +517,21 @@ const dot=E('circle',{r:8,fill:'#e91e63',stroke:'#fff','stroke-width':2},svg);
 let T=25,P=1;
 function place(){
  dot.setAttribute('cx',tx(T));dot.setAttribute('cy',py(P));
+ const fP=p=>p>=1?p.toFixed(2):p.toPrecision(3);
  $('#pdTv').textContent=T+' °C';
- $('#pdPv').textContent=P.toFixed(2)+' atm';
+ $('#pdPv').textContent=fP(P)+' atm';
  let state;
  if(T>=374)state='غاز (فوق درجة الحرارة الحرجة، لا يمكن إسالته)';
  else if(T>=0.01){const pb=Math.exp(lnPv(T));const r=P/pb;state=r>1.15?'سائل':r<0.85?'غاز':'على منحنى الغليان: سائل وبخار معًا'}
  else{const pb=Math.exp(lnPs(T));const r=P/pb;state=r>1.3?'صلب':r<0.7?'غاز':'على منحنى التسامي: صلب وغاز معًا'}
- if(Math.abs(T-0.01)<=2&&P>=0.005&&P<=0.0072)state='النقطة الثلاثية (A): توجد حالات المادة الثلاث معًا في اتزان!';
+ if(Math.abs(T-0.01)<=0.5&&P>=0.0054&&P<=0.0066)state='النقطة الثلاثية (A): توجد حالات المادة الثلاث معًا في اتزان! ('+T+' °C ، '+fP(P)+' atm)';
  else if(Math.abs(T-0.01)<10&&P>0.003&&P<0.015)state+=' (قريب من النقطة الثلاثية A)';
- $('#pdRes').innerHTML='عند <bdi class="l">'+T+' °C</bdi> و <bdi class="l">'+P.toFixed(2)+' atm</bdi> يكون الماء: <b style="color:#a86e00">'+state+'</b>';
+ $('#pdRes').innerHTML='عند <bdi class="l">'+T+' °C</bdi> و <bdi class="l">'+fP(P)+' atm</bdi> يكون الماء: <b style="color:#a86e00">'+state+'</b>';
 }
 place();
 $('#pdT').oninput=e=>{T=+e.target.value;place()};
 $('#pdP').oninput=e=>{P=Math.pow(10,-3+(+e.target.value/100)*(Math.log10(3)+3));place()};
+const pdA=$('#pdA');if(pdA)pdA.onclick=()=>{T=0.01;P=0.006;$('#pdT').value=0;$('#pdP').value=22;place()};
 })();
 /* ===== quiz ===== */
 const Q=[
@@ -565,4 +567,4 @@ function renderAch(){
 renderAch();
 fit();upd();
 
-</script></body></html>
+</script><!-- v2-triplepoint --></body></html>
