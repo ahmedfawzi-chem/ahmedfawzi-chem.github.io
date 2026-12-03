@@ -268,7 +268,7 @@ function boom(nm){
 }
 function closeRev(){$("rev").classList.remove("on");setTimeout(function(){drawWheel(rot)},50);go(2)}
 /* table */
-var cases=[],order=[],done=[],rotz=[],cur=0;
+var cases=[],order=[],done=[],rotz=[],cur=0,stepShown=0;
 function newSet(){
  var R=shuffle(POOL.filter(rad)),S=shuffle(POOL.filter(function(c){return !rad(c)}));
  cases=shuffle(R.slice(0,4).concat(S.slice(0,4)));done=cases.map(function(){return false});layout();renderTable();
@@ -286,20 +286,24 @@ function pick(i){
  if(done[i])return;$("danger").classList.remove("on");cur=i;var c=cases[i];
  $("inspName2").textContent=inspector||"—";
  $("eName").textContent=c[1];$("vA").textContent=c[3];$("vZ").textContent=c[2];$("vSym").textContent=c[0];$("fZ").textContent=c[2];$("fA").textContent=c[3];
- ["c1","c2","c3"].forEach(function(k){$(k).className="";$(k).innerHTML=""});
+ stepShown=0;["c1","c2","c3"].forEach(function(k){$(k).className="";$(k).innerHTML=""});
  $("stamp").className="stamp";$("stamp").textContent="";$("ask").style.display="";$("fb").textContent="";$("fb").className="fb";$("geiger").style.display="none";$("after").style.display="none";
  var dz=document.querySelector(".dossier");dz.classList.remove("scan");void dz.offsetWidth;dz.classList.add("scan");document.body.className="";go(3);beep(1200,.08,.04);beep(1600,.08,.04,.12);
 }
-function showCalc(){
+function fillStep(k){
  var c=cases[cur],N=c[3]-c[2],r=rat(c);
- $("c1").innerHTML='<span class="ltr">N = A − Z = '+c[3]+' − '+c[2]+' = <b>'+N+'</b></span>';
- $("c2").innerHTML='<span class="ltr">N/P = N ÷ Z = '+N+' ÷ '+c[2]+' ≈ <b>'+fmt(r)+'</b></span>';
- $("c3").innerHTML=fmt(r)+(rad(c)?' <b style="color:#d1432f">أكبر من 1.55</b>':' <b style="color:#1f9d6a">أقل من 1.55 أو يساويه</b>');
- [0,1,2].forEach(function(k){setTimeout(function(){$("c"+(k+1)).className="show"},k*700)});
+ if(k===0)$("c1").innerHTML='<span class="ltr">N = A − Z = '+c[3]+' − '+c[2]+' = <b>'+N+'</b></span>';
+ if(k===1)$("c2").innerHTML='<span class="ltr">N/P = N ÷ Z = '+N+' ÷ '+c[2]+' ≈ <b>'+fmt(r)+'</b></span>';
+ if(k===2)$("c3").innerHTML=fmt(r)+(rad(c)?' <b style="color:#d1432f">أكبر من 1.55</b>':' <b style="color:#1f9d6a">أقل من 1.55 أو يساويه</b>');
+}
+function showCalc(){
+ if(stepShown>2)return;
+ fillStep(stepShown);
+ var k=stepShown;setTimeout(function(){$("c"+(k+1)).className="show"},60);stepShown++;
 }
 function decide(sayRad){
  var c=cases[cur],ok=sayRad===rad(c);done[cur]=true;
- $("ask").style.display="none";showCalc();
+ $("ask").style.display="none";for(var sk=0;sk<3;sk++){fillStep(sk);$("c"+(sk+1)).className="show";}stepShown=3;
  var s=$("stamp");s.textContent=rad(c)?"مشع ☢":"مستقر ✓";s.className="stamp "+(rad(c)?"rad":"stb");void s.offsetWidth;s.classList.add("go");
  $("fb").className="fb "+(ok?"ok":"no");
  $("fb").textContent=ok?"قرار صحيح! أحسنت يا مفتش 👏":"راجعوا الحساب: الحكم الصحيح هو "+(rad(c)?"مشع":"مستقر");
