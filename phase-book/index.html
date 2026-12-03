@@ -320,7 +320,10 @@ function bd(s){return String(s).replace(/(\d[\d.,]*(?:\s*(?:atm|kPa|mol|g|K|°C)
 const PAGES=$$('.page');let cur=0;const seen=new Set([0]);
 const dots=$('#dots');PAGES.forEach((p,i)=>{const d=document.createElement('i');if(!i)d.className='on';d.onclick=()=>go(i);dots.appendChild(d)});
 function upd(){$('#ind').textContent=(cur+1)+' / '+PAGES.length;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i===cur));$('#pv').disabled=cur===0;$('#nx').disabled=cur===PAGES.length-1;const pc=Math.round(seen.size/PAGES.length*100);$('#pts').textContent='التقدم: '+pc+'%'}
-function go(i){i=clamp(i,0,PAGES.length-1);PAGES[cur].classList.remove('on');cur=i;seen.add(i);const p=PAGES[i];p.classList.add('on');p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip');upd();window.scrollTo(0,0)}
+const WR=$('#wrap');
+function fit(){const w=Math.min(innerWidth*.985,1900),sc=w/794;PAGES.forEach(p=>{p.style.transform='scale('+sc+')'});WR.style.width=w+'px';WR.style.height=PAGES[cur].offsetHeight*sc+'px'}
+addEventListener('resize',fit);
+function go(i){i=clamp(i,0,PAGES.length-1);PAGES[cur].classList.remove('on');cur=i;seen.add(i);const p=PAGES[i];p.classList.add('on');p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip');fit();upd();window.scrollTo(0,0)}
 $('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);
 $('#startb').onclick=()=>go(1);
 $('#pr').onclick=()=>window.print();
@@ -560,6 +563,6 @@ function renderAch(){
  $('#pcb').onclick=()=>window.print();
 }
 renderAch();
-upd();
+fit();upd();
 
 </script></body></html>
