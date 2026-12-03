@@ -524,7 +524,7 @@ function place(){
  if(T>=374)state='غاز (فوق درجة الحرارة الحرجة، لا يمكن إسالته)';
  else if(T>=0.01){const pb=Math.exp(lnPv(T));const r=P/pb;state=r>1.15?'سائل':r<0.85?'غاز':'على منحنى الغليان: سائل وبخار معًا'}
  else{const pb=Math.exp(lnPs(T));const r=P/pb;state=r>1.3?'صلب':r<0.7?'غاز':'على منحنى التسامي: صلب وغاز معًا'}
- if(Math.abs(T-0.01)<=0.5&&P>=0.0054&&P<=0.0066)state='النقطة الثلاثية (A): توجد حالات المادة الثلاث معًا في اتزان! ('+T+' °C ، '+fP(P)+' atm)';
+ if(Math.abs(T-0.01)<=0.5&&P>=0.0054&&P<=0.0066)state='النقطة الثلاثية (A): توجد حالات المادة الثلاث معًا في اتزان! (<bdi class="l">'+T+' °C</bdi> ، <bdi class="l">'+fP(P)+' atm</bdi>)';
  else if(Math.abs(T-0.01)<10&&P>0.003&&P<0.015)state+=' (قريب من النقطة الثلاثية A)';
  $('#pdRes').innerHTML='عند <bdi class="l">'+T+' °C</bdi> و <bdi class="l">'+fP(P)+' atm</bdi> يكون الماء: <b style="color:#a86e00">'+state+'</b>';
 }
