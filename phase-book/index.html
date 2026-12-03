@@ -429,7 +429,7 @@ E('rect',{x:60,y:130,width:180,height:70,fill:'#9ec9f5'},svg); // liquid
 E('text',{x:150,y:170,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#173a63'},svg,'ماء سائل');
 let vap=[];
 function vp(t){return clamp(101.3*Math.exp((t-100)/22),1,220)} // rough vapor pressure kPa
-function boil(){return closed&&vp(T)>=101.3}
+function boil(){return !closed&&vp(T)>=101.3}
 function draw(){
  const n=Math.round(clamp(vp(T)/12,1,14));
  while(vap.length<n){const c=E('circle',{cx:70+Math.random()*160,cy:75+Math.random()*50,r:4.5,fill:'#f5a800'},svg);vap.push({c,ph:Math.random()*6.28})}
@@ -451,10 +451,9 @@ function upd(){
  const h=clamp(vp(T)*0.75,2,170);bar1.setAttribute('y',200-h);bar1.setAttribute('height',h);
  pvT.textContent=Math.round(vp(T))+' kPa';
  $('#vpTv').textContent=T+' °C';
- let m='ضغط البخار الآن ≈ '+Math.round(vp(T))+' kPa. ';
- if(!closed)m+='الوعاء مفتوح: الجسيمات المتبخرة تهرب إلى الجو ولا يتراكم ضغط بخار.';
- else if(boil())m+='تساوى ضغط البخار مع الضغط الجوي (101.3 kPa) — الماء يغلي! لاحظ الفقاعات داخل السائل.';
- else m+='الوعاء مغلق: يتراكم البخار فوق السائل ويولّد ضغط بخار يزداد بارتفاع الحرارة.';
+ let m='ضغط البخار عند هذه الحرارة ≈ '+Math.round(vp(T))+' kPa. ';
+ if(!closed){if(vp(T)>=101.3)m+='تساوى ضغط البخار مع الضغط الجوي (101.3 kPa) — الماء يغلي! لاحظ الفقاعات داخل السائل، وتثبت درجة الحرارة عند 100 °C ما دام الغليان مستمرًا.';else m+='الوعاء مفتوح: الجسيمات المتبخرة تهرب إلى الجو (تبخر سطحي)، ولم يصل ضغط البخار بعد إلى الضغط الجوي فلا يغلي.'}
+ else m+='الوعاء مغلق: يتراكم البخار فوق السائل حتى يتساوى معدلا التبخر والتكاثف، فينشأ ضغط بخار يزداد بارتفاع الحرارة. (لا يُقاس الغليان هنا على الضغط الجوي لأن الوعاء محكم الإغلاق.)';
  $('#vpRes').textContent=m;
 }
 upd();
@@ -524,7 +523,8 @@ function place(){
  if(T>=374)state='غاز (فوق درجة الحرارة الحرجة، لا يمكن إسالته)';
  else if(T>=0.01){const pb=Math.exp(lnPv(T));const r=P/pb;state=r>1.15?'سائل':r<0.85?'غاز':'على منحنى الغليان: سائل وبخار معًا'}
  else{const pb=Math.exp(lnPs(T));const r=P/pb;state=r>1.3?'صلب':r<0.7?'غاز':'على منحنى التسامي: صلب وغاز معًا'}
- if(Math.abs(T-0.01)<6&&P>0.004&&P<0.012)state='قريب من النقطة الثلاثية: صلب وسائل وغاز معًا!';
+ if(Math.abs(T-0.01)<=2&&P>=0.005&&P<=0.0072)state='النقطة الثلاثية (A): توجد حالات المادة الثلاث معًا في اتزان!';
+ else if(Math.abs(T-0.01)<10&&P>0.003&&P<0.015)state+=' (قريب من النقطة الثلاثية A)';
  $('#pdRes').innerHTML='عند <bdi class="l">'+T+' °C</bdi> و <bdi class="l">'+P.toFixed(2)+' atm</bdi> يكون الماء: <b style="color:#a86e00">'+state+'</b>';
 }
 place();
