@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>خطوات حل الأيزوميرات</title>
+<style>
+:root{color-scheme:light only;--ink:#10203f;--navy:#1d3d7a;--red:#d1432f;--line:#9db4d6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#dfe8f4;overflow:hidden;font-family:Arial,Tahoma,sans-serif}
+#st{position:absolute;left:0;top:0;width:1280px;height:720px;background:#fff;transform-origin:0 0;border:6px solid #8aa3c7;padding:22px 34px;color:var(--ink)}
+h1{margin:0 0 14px;text-align:center;font-size:54px;color:var(--navy);line-height:1.2}
+.g{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:14px;height:560px}
+.c{border:3px solid var(--line);border-radius:18px;padding:12px 14px;background:#f6f9ff;display:flex;flex-direction:column}
+.n{width:50px;height:50px;border-radius:50%;background:var(--navy);color:#fff;font-size:30px;font-weight:bold;display:flex;align-items:center;justify-content:center;flex:none}
+.c h2{margin:6px 0 4px;font-size:30px;color:var(--navy);line-height:1.25}
+.c p{margin:0;font-size:25px;line-height:1.4;font-weight:bold}
+.r{color:var(--red)}
+#rot{display:none;position:fixed;inset:0;background:#fff;color:var(--navy);font-size:30px;font-weight:bold;text-align:center;align-items:center;justify-content:center;padding:20px;z-index:9}
+</style>
+</head>
+<body>
+<div id="st">
+<h1>خطوات حل الأيزوميرات</h1>
+<div class="g">
+<div class="c"><div class="n">1</div><h2>حدّد النوع</h2><p>من الصيغة العامة: ألكان، ألكين، كحول وإيثر، ألدهيد وكيتون، حمض وإستر.</p></div>
+<div class="c"><div class="n">2</div><h2>السلسلة المستقيمة</h2><p>اربط كل ذرات الكربون في خط واحد. هذا أول أيزومر.</p></div>
+<div class="c"><div class="n">3</div><h2>الموضع</h2><p>ثبّت هيكل الكربون وحرّك <span class="r">OH</span> أو <span class="r">Cl</span> أو الرابطة الثنائية من كربون إلى آخر.</p></div>
+<div class="c"><div class="n">4</div><h2>السلسلة المتفرعة</h2><p>خذ كربونًا من الطرف واربطه في المنتصف، ثم اعمل الموضع على الهيكل الجديد.</p></div>
+<div class="c"><div class="n">5</div><h2>لا تكرر</h2><p>لو رسمت المركب من قبل، فهو الأيزومر نفسه. لا تعدّه مرتين.</p></div>
+<div class="c"><div class="n">6</div><h2>الحلقية</h2><p>للصيغة <span dir="ltr" style="unicode-bidi:isolate">C<sub>n</sub>H<sub>2n</sub></span>: ارسم حلقة بعدد الكربونات، وأصغرها المثلث، ثم أخرج فرعًا.</p></div>
+<div class="c"><div class="n">7</div><h2>المجموعة الوظيفية</h2><p>بدّل بين نوعي المركب (كحول وإيثر، ألدهيد وكيتون، حمض وإستر) وكرر الخطوات.</p></div>
+<div class="c"><div class="n">8</div><h2>عدّ الأيزوميرات</h2><p>اجمع كل ما حصلت عليه من الأنواع كلها.</p></div>
+</div>
+</div>
+<div id="rot">دوّر الجوال بالعرض لتظهر الشاشة كاملة</div>
+<script>
+function fit(){var s=document.getElementById('st'),w=innerWidth,h=innerHeight;
+ document.getElementById('rot').style.display=(h>w*1.1)?'flex':'none';
+ var k=Math.min(w/1280,h/720);s.style.transform='scale('+k+')';
+ s.style.left=((w-1280*k)/2)+'px';s.style.top=((h-720*k)/2)+'px'}
+addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
+</script>
+</body>
+</html>
