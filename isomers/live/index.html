@@ -52,6 +52,7 @@ h1{font-size:46px;margin:0 0 10px}
 .i{padding-top:14px!important}
 .fm{text-align:left!important;line-height:1.1}
 .fm .a.br.on::after{top:-20px!important;font-size:15px!important;line-height:1.2}
+.rg svg{height:36px;width:auto;display:block}
 </style>
 </head>
 <body>
@@ -122,6 +123,8 @@ var D={
 ['CH3–{{O}}–CH(CH3)–CH3','ميثيل أيزوبروبيل إيثر','إيثر'],
 ['CH3–CH2–{{O}}–CH2–CH3','ثنائي إيثيل إيثر','إيثر']]}
 };
+var SN={1:'حدّد النوع',2:'السلسلة المستقيمة',3:'الموضع',4:'السلسلة المتفرعة',5:'لا تكرر',6:'الحلقية',7:'المجموعة الوظيفية',8:'عدّ الأيزوميرات'};
+function stp(x){return x.replace(/الخطوة (\d)/,function(m,n){return 'الخطوة '+n+' ('+SN[n]+')'})}
 function sub(x){return x.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>')}
 function fm(x){if(x=='@R4')return RING4;if(x=='@R3')return RING3;
  return sub(x.replace(/\{\{(.*?)\}\}/g,'<i>$1</i>'))}
@@ -145,7 +148,7 @@ function pick(k){cur=k;shown=0;var d=D[k];
  var q=function(x){return '<span dir="ltr" style="unicode-bidi:isolate">'+sub(x)+'</span>'};$('hd').innerHTML=q(d.h[0])+' '+d.h[3]+' '+q(d.h[1])+' إذن '+d.h[2]
  var L=$('lst');L.innerHTML='';
  d.i.forEach(function(it,n){var e=document.createElement('div');e.className='i';
-  e.innerHTML='<div class="n">'+(n+1)+'</div><div class="b"><div class="fm">'+build(it[0])+'</div><div class="nm">'+it[1]+'</div><div class="st">'+it[2]+'</div></div>';L.appendChild(e)});
+  e.innerHTML='<div class="n">'+(n+1)+'</div><div class="b"><div class="fm">'+build(it[0])+'</div><div class="nm">'+it[1]+'</div><div class="st">'+stp(it[2])+'</div></div>';L.appendChild(e)});
  $('tot').style.display='none';$('tot').textContent='العدد النهائي: '+d.t+' أيزوميرات';
  $('nx').style.display='';$('all').style.display='';upd()}
 function upd(){var els=$('lst').children;for(var i=0;i<els.length;i++){var was=els[i].className.indexOf(' s')>-1;els[i].className='i'+(i<shown?' s':'')+(els[i].p&&els[i].className.indexOf('done')>-1?' done':'');if(i<shown&&!was)play(els[i])}
