@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
 <title>معمل بيكريل الافتراضي - العرض المباشر</title>
@@ -121,11 +121,11 @@ header h1{font-size:40px}
 .note{font-size:18px}
 #fsBtn{position:fixed;left:10px;top:8px;z-index:9;margin:0}
 footer{font-size:14px;margin-top:4px}
-html,body{overflow:hidden;height:100%}#rot{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1d2d5c;color:#fff;text-align:center;font-weight:bold;font-size:16px;padding:8px}@media(orientation:portrait){#rot{display:block}}
+html,body{overflow:hidden;height:100%;touch-action:manipulation}button{touch-action:manipulation;-webkit-user-select:none;user-select:none}#rot{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1d2d5c;color:#fff;text-align:center;font-weight:bold;font-size:16px;padding:8px}
+#lab .row .btn{font-size:19px;padding:9px 12px}#lab .note{font-size:15px;line-height:1.5}#lab .step{padding:3px 0}.films figcaption{font-size:18px;line-height:1.3}.res{font-size:22px;margin:4px 0}
 </style>
 </head>
 <body>
-<div id="rot">دوّر الموبايل ليصير أعرض وأوضح</div>
 <div class="wrap" id="wrap">
 <button class="btn sec" id="fsBtn" style="padding:6px 14px;font-size:16px">ملء الشاشة</button>
 <header class="hero">
@@ -175,7 +175,7 @@ html,body{overflow:hidden;height:100%}#rot{display:none;position:fixed;left:0;ri
   <div class="hud"><span id="hDay">اليوم ٠</span><span id="hLight">الضوء داخل الدرج: ٠</span><span id="hHit">وصل إلى الفيلم: ٠</span></div><div class="stage"><canvas id="scene"></canvas></div>
   <div class="pbar"><i id="pb"></i></div>
   <p class="note">الخطوط والنقاط المضيئة والذرة وبلورات الفيلم المكبّرة كلها تمثيل توضيحي: الإشعاع في الحقيقة لا يُرى، ولا تظهر صورة على الفيلم إلا بعد التحميض.</p>
-  <div class="row" style="margin-top:8px"><button class="btn" id="bRun">ابدأ التجربة</button><button class="btn sec" id="bOv">التمثيل التوضيحي: يعمل</button><button class="btn sec" id="bSnd">الصوت: يعمل</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="bRun">ابدأ التجربة</button><button class="btn sec" id="bOv">التمثيل التوضيحي: يعمل</button><button class="btn sec" id="bTest">تجربة الصوت</button><button class="btn sec" id="bSnd">الصوت: يعمل</button></div>
  </div></div>
  <div class="step"><div class="num">٥</div><div class="b"><h3>حمّض الفيلم وافحصه</h3>
   <div class="row"><button class="btn" id="bDev" disabled>حمّض الفيلم</button></div>
@@ -491,8 +491,29 @@ if(ov&&running&&act){
  if(s&&day>0){if(fr_<.15)nr=act?"الدرج مغلق: لا يدخله ضوء أبداً":"الدرج مغلق: لا يدخله ضوء أبداً";else if(!act)nr=s.ctl?"لا شيء يصدر من الدرج نحو الفيلم":"لا إشعاع يصل إلى الفيلم";else if(fr_<.5)nr=sel.b==="lead"?"الرصاص السميك يوقف معظم الإشعاع":"الإشعاع ينفذ من الورق الأسود";else if(fr_<.999)nr="يتكوّن أثر كامن لا يُرى في بلورات الفيلم";else nr="انتهت المدة: أخرج الفيلم وحمّضه"}
  cap(nr,LW/2,LH-30);
 }
-function click(){if(!audio||!sndOn)return;var n=audio.currentTime;if(n-(click.l||0)<.04)return;click.l=n;try{var o=audio.createOscillator(),g=audio.createGain();o.type="square";o.frequency.value=1200+Math.random()*900;g.gain.value=.04;g.gain.exponentialRampToValueAtTime(.0001,n+.02);o.connect(g);g.connect(audio.destination);o.start(n);o.stop(n+.025)}catch(e){}}
-function step(dt){rateS=rateS*.93+hStep*7;hStep=0;
+var NB=null;
+function noiseBuf(){if(NB)return NB;var n=Math.floor(audio.sampleRate*.035),b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);NB=b;return b}
+function unlockAudio(){
+ if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}}
+ try{if(audio.state!=="running"&&audio.resume)audio.resume()}catch(e){}
+ if(!unlockAudio.d){unlockAudio.d=1;try{var b=audio.createBuffer(1,1,22050),sr=audio.createBufferSource();sr.buffer=b;sr.connect(audio.destination);sr.start(0)}catch(e){}}
+}
+["touchend","click","pointerup","keydown"].forEach(function(ev){document.addEventListener(ev,unlockAudio,{passive:true})});
+function click(v){
+ if(!audio||!sndOn||audio.state!=="running")return;
+ var n=audio.currentTime;if(n-(click.l||0)<.022)return;click.l=n;click.n=(click.n||0)+1;
+ try{
+  var sr=audio.createBufferSource();sr.buffer=noiseBuf();sr.playbackRate.value=.8+Math.random()*.5;
+  var f=audio.createBiquadFilter();f.type="bandpass";f.frequency.value=2000+Math.random()*2200;f.Q.value=.7;
+  var g=audio.createGain();g.gain.value=(v||1)*1.0;
+  sr.connect(f);f.connect(g);g.connect(audio.destination);sr.start(n);
+  var o=audio.createOscillator(),g2=audio.createGain();o.type="square";o.frequency.value=1500+Math.random()*700;
+  g2.gain.setValueAtTime((v||1)*.22,n);g2.gain.exponentialRampToValueAtTime(.0001,n+.018);
+  o.connect(g2);g2.connect(audio.destination);o.start(n);o.stop(n+.02);
+ }catch(e){}
+}
+function testBeep(){unlockAudio();var k=0;(function nx(){click(1);if(++k<7)setTimeout(nx,70+Math.random()*90)})()}
+function step(dt){if(running&&Math.random()<dt*1.3)click(.45);rateS=rateS*.93+hStep*7;hStep=0;
  var s=S(sel.s),bar=Bz(sel.b);
  var rate=s&&s.act?95*s.act:0;
  var n=rate*dt;var cnt=Math.floor(n)+(Math.random()<n-Math.floor(n)?1:0);
@@ -508,7 +529,7 @@ function step(dt){rateS=rateS*.93+hStep*7;hStep=0;
 }
 var tStart=0,DUR=6000,lastT=0;
 function run(){
- if(!sel.s||running)return;if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audio&&audio.state==="suspended")audio.resume();running=true;parts=[];hits=0;devDone=false;$("bDev").disabled=true;
+ if(!sel.s||running)return;unlockAudio();running=true;parts=[];hits=0;devDone=false;$("bDev").disabled=true;
  $("bRun").disabled=true;$("resTxt").innerHTML="الفيلم داخل الدرج الآن...";tStart=performance.now();lastT=tStart;
  requestAnimationFrame(tick);
 }
@@ -565,6 +586,7 @@ var mc=$("movie"),mcx=mc.getContext("2d"),mTime=0,mPlaying=false,mT0=null,mStart
 function mfit(){var w=mc.parentNode.clientWidth;mc.width=w*DPR;mc.height=w*450/800*DPR;mc.style.height=(w*450/800)+"px";if(mc.width>0)drawMovie(mcx,mc.width,mc.height,mTime)}
 function mstart(){mTime=0;mT0=null;mPlaying=true;mStarted=true}
 $("mPlay").onclick=mstart;
+$("bTest").onclick=testBeep;
 $("bSnd").onclick=function(){sndOn=!sndOn;this.textContent="الصوت: "+(sndOn?"يعمل":"متوقف")};
 var mh=/m=([\d.]+)/.exec(location.hash);if(mh){mTime=+mh[1];mStarted=true}
 if(window.IntersectionObserver&&!mh){new IntersectionObserver(function(en){if(en[0].isIntersecting&&!mStarted)mstart()},{threshold:.4}).observe(mc)}else if(!mh){mstart()}
@@ -609,7 +631,11 @@ function showConcl(){
  $("evid").innerHTML=t;$("concl").classList.add("on");$("concl").scrollIntoView({behavior:"smooth",block:"center"});
 }
 $("fsBtn").onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}else if(d.webkitRequestFullscreen){d.webkitRequestFullscreen()}};
-function scaleIt(){var w=$("wrap");w.style.transform="none";var W=1500,H=w.offsetHeight;var sc=Math.min(innerWidth/W,innerHeight/H);w.style.transform="scale("+sc+")";w.style.left=Math.max(0,(innerWidth-W*sc)/2)+"px";w.style.top=Math.max(0,(innerHeight-H*sc)/2)+"px"}
+var lw=0,lh=0;
+function scaleIt(){var w=$("wrap");lw=innerWidth;lh=innerHeight;w.style.transform="none";var W=1500,H=w.offsetHeight,iw=innerWidth,ih=innerHeight;
+ if(ih>iw*1.05){var sc=Math.min(ih/W,iw/H);w.style.transform="rotate(90deg) scale("+sc+")";w.style.left=((iw-H*sc)/2+H*sc)+"px";w.style.top=Math.max(0,(ih-W*sc)/2)+"px"}
+ else{var sc=Math.min(iw/W,ih/H);w.style.transform="scale("+sc+")";w.style.left=Math.max(0,(iw-W*sc)/2)+"px";w.style.top=Math.max(0,(ih-H*sc)/2)+"px"}}
+setInterval(function(){if(lw!==innerWidth||lh!==innerHeight)scaleIt()},400);
 addEventListener("resize",scaleIt);addEventListener("orientationchange",function(){setTimeout(scaleIt,200)});
 build();buildChoices();fit();mfit();dfit();gate();requestAnimationFrame(loop);scaleIt();setTimeout(scaleIt,300);
 </script>
