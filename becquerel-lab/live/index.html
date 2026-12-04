@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>معمل بيكريل الافتراضي - العرض المباشر</title>
+<style>
+:root{color-scheme:light only;--ink:#14213d;--navy:#1d2d5c;--gold:#f2b01e;--red:#d1432f;--green:#1f9d6a;--cream:#fbf7ea;--line:#d9d2bd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Tahoma,sans-serif;line-height:1.7;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+header{text-align:center;padding:14px 8px 6px}
+header h1{margin:0;font-size:clamp(26px,6vw,44px);color:var(--navy)}
+header .by{font-size:clamp(13px,2.6vw,16px);color:#6a6450;margin-top:2px}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
+.hook{border-color:var(--gold);background:#fffaf0}
+.hook h2,.card h2{margin:0 0 6px;font-size:clamp(19px,4vw,26px);color:var(--navy)}
+.hook p{margin:4px 0;font-size:clamp(16px,3.4vw,21px)}
+.hook .q{font-weight:bold;color:#a35f00}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.step:first-of-type{border-top:0}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:18px}
+.step .b{flex:1;min-width:0}
+.step h3{margin:0 0 6px;font-size:clamp(16px,3.4vw,20px)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;color:var(--ink);min-height:46px}
+.opt small{display:block;color:#6a6450;font-size:12px;line-height:1.2}
+.opt b{font-size:17px}
+.opt.on{border-color:var(--navy);background:#e8edfb;box-shadow:0 0 0 2px var(--navy) inset}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:6px;vertical-align:-2px;border:1px solid #0003}
+.btn{border:0;border-radius:14px;padding:12px 26px;font:inherit;font-weight:bold;font-size:clamp(16px,3.4vw,20px);cursor:pointer;background:var(--gold);color:#241a00;box-shadow:0 4px 0 #b57d00}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b57d00}
+.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:0 4px 0 #aab3cf}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stage{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#efe3c8}
+.stage canvas{display:block;width:100%;height:auto}
+.hud{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:clamp(12px,2.8vw,15px);font-weight:bold}
+.hud span{background:#fffd;border:1px solid var(--line);border-radius:10px;padding:2px 8px}
+.pbar{height:8px;background:#e6dfc9;border-radius:6px;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;width:0;background:var(--gold)}
+.note{font-size:clamp(12px,2.8vw,14px);color:#6a6450;margin:6px 0 0}
+.films{display:flex;gap:12px;flex-wrap:wrap}
+.films figure{margin:0;flex:1;min-width:150px;text-align:center}
+.films canvas{width:100%;height:auto;border-radius:10px;border:3px solid #6f7f72;background:#dfe6df}
+.films figcaption{font-weight:bold;margin-top:4px}
+.res{font-size:clamp(15px,3.4vw,19px)}
+.res b.f0{color:var(--green)}.res b.f1{color:#a35f00}.res b.f2{color:#c05a00}.res b.f3{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,3vw,16px)}
+th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:right}
+th{background:#f3eed8;color:var(--navy)}
+td.f0{color:var(--green);font-weight:bold}td.f1{color:#a35f00;font-weight:bold}td.f2{color:#c05a00;font-weight:bold}td.f3{color:var(--red);font-weight:bold}
+.choice{display:block;width:100%;text-align:right;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.choice.bad{border-color:var(--red);background:#fdecea}
+.choice.good{border-color:var(--green);background:#e8f6ef}
+.why{display:none;margin-top:6px;font-size:.95em}
+.choice.bad .why,.choice.good .why{display:block}
+.concl{display:none;border-color:var(--green);background:#f1faf5}
+.concl.on{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.concl li{margin:4px 0}
+footer{text-align:center;color:#6a6450;font-size:14px;margin-top:20px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hero{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;text-align:right;padding:22px 16px;border-radius:22px;border:2px solid var(--gold);background:linear-gradient(135deg,#fffaf0,#f3f7d6 60%,#e6f6f1)}
+.hero .ht{flex:1;min-width:230px}
+.hero h1{font-size:clamp(28px,6.5vw,48px)}
+.atom{position:relative;width:124px;height:124px;flex:none}
+.nuc{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle,#fff7a8,#b9d93a 60%,#8fb01f);box-shadow:0 0 22px 8px #d4ec5a99;animation:pl 2s ease-in-out infinite}
+.orb{position:absolute;inset:0;border:2px solid #1d2d5c55;border-radius:50%}
+.orb::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#12b5a6;box-shadow:0 0 10px #12b5a6}
+.o1{animation:s1 5s linear infinite}.o2{animation:s2 7s linear infinite}.o3{animation:s3 6s linear infinite}
+@keyframes s1{from{transform:rotate(0deg) scaleY(.38)}to{transform:rotate(360deg) scaleY(.38)}}
+@keyframes s2{from{transform:rotate(60deg) scaleY(.38)}to{transform:rotate(420deg) scaleY(.38)}}
+@keyframes s3{from{transform:rotate(120deg) scaleY(.38)}to{transform:rotate(480deg) scaleY(.38)}}
+@keyframes pl{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.nuc,.orb{animation:none}}
+.movie .stage{background:#f6efdc}
+.evb{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ev{flex:1;min-width:120px;text-align:center;background:#fffbe8;border:2px solid var(--gold);border-radius:14px;padding:10px 8px;opacity:0}
+.ev b{display:block;font-size:clamp(17px,3.6vw,22px);color:var(--navy)}.ev span{font-size:clamp(13px,3vw,16px)}
+.arw{align-self:center;font-size:30px;font-weight:bold;color:var(--gold);opacity:0}
+.big{opacity:0;text-align:center;font-size:clamp(18px,4vw,26px);font-weight:bold;color:var(--navy);background:linear-gradient(90deg,#f3f7d6,#e6f6f1);border:2px solid var(--green);border-radius:16px;padding:12px;margin:8px 0}
+.big small{display:block;font-size:clamp(26px,6vw,40px);color:#b57d00;text-shadow:0 0 18px #f2b01e88}
+.concl.on .ev1{animation:pop .6s both .1s}.concl.on .a1{animation:pop .4s both .6s}.concl.on .ev2{animation:pop .6s both .9s}.concl.on .a2{animation:pop .4s both 1.4s}.concl.on .ev3{animation:pop .6s both 1.7s}.concl.on .big{animation:pop .8s both 2.6s}
+
+/* LIVE / projector mode */
+.card.movie,.card.hook,.card.hist,.card.pred,.card.concl,.card.srcs{display:none!important}
+section.card:not(#lab){display:none!important}
+.wrap{max-width:1800px;padding:8px 18px 20px}
+header.hero{padding:2px 8px;margin:0}
+header.hero .atom{display:none}
+header h1{font-size:clamp(24px,3.2vw,40px)}
+#lab{margin:6px 0;padding:10px 16px}
+#lab>h2{display:none}
+#lab{display:grid;grid-template-columns:repeat(6,1fr);column-gap:22px}
+#lab .step{border-top:0;grid-column:span 6;padding:6px 0}
+@media(min-width:1000px){
+ #lab{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;align-items:start}
+ #lab .step:nth-of-type(1){grid-column:1;grid-row:1}
+ #lab .step:nth-of-type(2){grid-column:1;grid-row:2}
+ #lab .step:nth-of-type(3){grid-column:1;grid-row:3}
+ #lab .step:nth-of-type(4){grid-column:2;grid-row:1/4}
+ #lab .step:nth-of-type(5){grid-column:3;grid-row:1/4}
+ header.hero{padding:0}
+ header h1{font-size:clamp(22px,2.4vw,34px)}
+ header .by{display:none}
+ .opt{min-height:48px;padding:6px 12px}
+ #optSample{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #optSample .opt{width:100%}
+ .btn{font-size:clamp(17px,1.5vw,24px);padding:10px 18px}
+}
+
+#lab .step h3{font-size:clamp(18px,2vw,26px)}
+.opt{min-height:56px;padding:10px 16px}
+.opt b{font-size:clamp(18px,1.9vw,26px)}
+.opt small{font-size:clamp(13px,1.2vw,16px)}
+.btn{font-size:clamp(20px,2vw,28px);padding:14px 30px}
+.hud{font-size:clamp(14px,1.5vw,20px)}
+.films figcaption{font-size:clamp(15px,1.5vw,22px)}
+.res{font-size:clamp(18px,2vw,26px)}
+.note{font-size:clamp(13px,1.3vw,18px)}
+#fsBtn{display:block;margin:4px auto}@media(min-width:1000px){#fsBtn{position:fixed;left:12px;top:10px;z-index:9;margin:0}}
+footer{font-size:14px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<button class="btn sec" id="fsBtn" style="padding:6px 14px;font-size:16px">ملء الشاشة</button>
+<header class="hero">
+ <div class="atom"><i class="nuc"></i><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+ <div class="ht"><h1>معمل بيكريل الافتراضي</h1>
+ <div class="by">يورانيوم بجوار فيلم تصوير في درج مظلم: ماذا حدث للفيلم؟</div></div>
+</header>
+
+<section class="card movie">
+ <h2>شاهد ما حدث داخل الدرج</h2>
+ <div class="stage"><canvas id="movie"></canvas></div>
+ <div class="pbar"><i id="mpb"></i></div>
+ <div class="row" style="margin-top:8px"><button class="btn sec" id="mPlay">أعد المشاهدة</button></div>
+</section>
+
+<section class="card hook">
+ <h2>القصة</h2>
+ <p>في درج مظلم وُضع ملح من اليورانيوم بجوار لوح تصوير ملفوف بورق أسود سميك.</p>
+ <p>لم يصل أي ضوء إلى الفيلم. ومع ذلك، حين حُمِّض الفيلم ظهر عليه تغيّم.</p>
+ <p class="q">ما تفسيرك لما حدث؟ وما دليلك؟ جرّب بنفسك في المعمل.</p>
+</section>
+
+<section class="card hist">
+ <h2>من التاريخ: ماذا فعل بيكريل فعلاً؟</h2>
+ <p>في عام ١٨٩٦ استعمل العالم الفرنسي هنري بيكريل <b>ملحاً من اليورانيوم</b> و<b>لوح تصوير</b> (لوح مغطى بمستحلب بروميد الفضة) ملفوفاً بورقتين سميكتين من الورق الأسود. كان يظن أن ضوء الشمس هو سبب الأثر، ثم وضع الأدوات في درج مظلم لأن الجو كان غائماً. وحين حمّض الألواح يوم ١ مارس وجد صوراً قوية لأملاح اليورانيوم.</p>
+ <p>في هذا المعمل نستعمل <b>فيلم تصوير</b> بدلاً من اللوح الزجاجي لتبسيط التجربة، وعينة يورانيوم بدلاً من الملح.</p>
+</section>
+
+<section class="card pred" id="predCard">
+ <h2>توقّع أولاً</h2>
+ <p>لوحان متطابقان ملفوفان بالورق الأسود نفسه، في درجين مظلمين. بجوار الأول ملح يورانيوم، ولا شيء بجوار الثاني. بعد أيام نحمّض اللوحين. <b>على أيهما سيظهر أثر؟</b></p>
+ <div id="predOpts">
+  <button class="choice" data-p="A"><b>على اللوح الذي بجواره اليورانيوم فقط</b></button>
+  <button class="choice" data-p="B"><b>على اللوح الذي بلا عينة فقط</b></button>
+  <button class="choice" data-p="C"><b>على اللوحين معاً</b></button>
+  <button class="choice" data-p="N"><b>لن يظهر شيء على أي منهما</b></button>
+ </div>
+ <p class="note" id="predNote">اختر توقعك أولاً، فتُفتح التجربة بعد ذلك.</p>
+</section>
+
+<section class="card" id="lab">
+ <h2>المعمل</h2>
+ <div class="step"><div class="num">١</div><div class="b"><h3>اختر العينة</h3><div class="opts" id="optSample"></div></div></div>
+ <div class="step"><div class="num">٢</div><div class="b"><h3>اختر ما يفصل العينة عن الفيلم</h3><div class="opts" id="optBar"></div></div></div>
+ <div class="step"><div class="num">٣</div><div class="b"><h3>اختر مدة بقاء العينة بجوار الفيلم</h3><div class="opts" id="optDays"></div></div></div>
+ <div class="step"><div class="num">٤</div><div class="b"><h3>شغّل التجربة وراقب الدرج</h3>
+  <div class="hud"><span id="hDay">اليوم ٠</span><span id="hLight">الضوء داخل الدرج: ٠</span><span id="hHit">وصل إلى الفيلم: ٠</span></div><div class="stage"><canvas id="scene"></canvas></div>
+  <div class="pbar"><i id="pb"></i></div>
+  <p class="note">الخطوط والنقاط المضيئة والذرة وبلورات الفيلم المكبّرة كلها تمثيل توضيحي: الإشعاع في الحقيقة لا يُرى، ولا تظهر صورة على الفيلم إلا بعد التحميض.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" id="bRun">ابدأ التجربة</button><button class="btn sec" id="bOv">التمثيل التوضيحي: يعمل</button><button class="btn sec" id="bSnd">الصوت: يعمل</button></div>
+ </div></div>
+ <div class="step"><div class="num">٥</div><div class="b"><h3>حمّض الفيلم وافحصه</h3>
+  <div class="row"><button class="btn" id="bDev" disabled>حمّض الفيلم</button></div>
+  <div class="stage" style="margin-top:10px"><canvas id="dark"></canvas></div>
+  <div class="films" style="margin-top:10px">
+   <figure><canvas id="fFilm" width="360" height="220"></canvas><figcaption>اللوح الذي بجواره العينة</figcaption></figure>
+   <figure><canvas id="fRef" width="360" height="220"></canvas><figcaption>لوح مماثل بدون عينة (للمقارنة)</figcaption></figure>
+  </div>
+  <p class="res" id="resTxt">شغّل التجربة أولًا ثم حمّض الفيلم.</p>
+ </div></div>
+</section>
+
+<section class="card">
+ <h2>سجل التجارب</h2>
+ <table><thead><tr><th>العينة</th><th>الفاصل</th><th>المدة</th><th>حالة الفيلم</th></tr></thead><tbody id="tb"><tr><td colspan="4" style="color:#6a6450">لا توجد تجارب بعد. جرّب عينتين على الأقل وقارن.</td></tr></tbody></table>
+ <div class="row" style="margin-top:8px"><button class="btn sec" id="bClear">مسح السجل</button></div>
+</section>
+
+<section class="card">
+ <h2>ما تفسيرك؟</h2>
+ <p class="note" id="gate">جرّب عينتين على الأقل وحمّض فيلميهما، ثم اختر التفسير الذي يدعمه دليلك.</p>
+ <div id="choices"></div>
+</section>
+
+<section class="card concl" id="concl">
+ <h2>الخلاصة</h2>
+ <div class="evb">
+  <div class="ev ev1"><b>ظلام تام</b><span>لا ضوء داخل الدرج</span></div><div class="arw a1">+</div>
+  <div class="ev ev2"><b>ورق أسود</b><span>لا ينفذ منه الضوء</span></div><div class="arw a2">+</div>
+  <div class="ev ev3"><b>يورانيوم</b><span>الأثر يظهر بعد التحميض</span></div>
+ </div>
+ <div class="big">إذن: عناصر تُصدر إشعاعاً بنفسها <small>النشاط الإشعاعي</small></div>
+ <ul>
+  <li>بعض العناصر تُصدر إشعاعًا من نفسها دون أي ضوء أو حرارة.</li>
+  <li>هذا الإشعاع غير مرئي، وينفذ من الورق الأسود فيترك أثراً كامناً في الفيلم لا يظهر إلا بعد التحميض.</li>
+  <li>الرصاص السميك يمتص معظم الإشعاع، فيقل التغيّم كثيرًا.</li>
+  <li>نسمّي هذه الخاصية <b>النشاط الإشعاعي</b>، وقد اكتشفها بيكريل عام ١٨٩٦ مع أملاح اليورانيوم، حين وجد أن اللوح تأثر داخل الدرج المظلم دون ضوء الشمس.</li>
+ </ul>
+ <p id="evid" class="res"></p>
+</section>
+
+<section class="card srcs"><h2>المصادر</h2>
+ <p class="note"><a href="https://www.aps.org/apsnews/2008/02/becquerel-discovers-radioactivity" target="_blank" rel="noopener"><span class="ltr">APS News: Becquerel discovers radioactivity (2008)</span></a></p>
+ <p class="note"><a href="https://lamethodecurie.fr/en/article12.html" target="_blank" rel="noopener"><span class="ltr">Curie Museum: The discovery of uranium rays</span></a></p>
+</section>
+<footer>إعداد الأستاذ: أحمد فوزي</footer>
+</div>
+
+<script id="mjs">
+/* MOVIE + DARKROOM (shared drawing code) */
+function hr(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function rr2(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function ez(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function cl(x){return Math.max(0,Math.min(1,x))}
+var ARD=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ard(n){return String(n).replace(/\d/g,function(d){return ARD[d]})}
+function capPill(c,w,y,t,sz){c.font="bold "+(sz||24)+"px Arial";c.textAlign="center";var tw=c.measureText(t).width+34;c.fillStyle="rgba(255,255,255,.94)";rr2(c,w/2-tw/2,y-(sz||24)-4,tw,(sz||24)+16,14);c.fill();c.strokeStyle="#e0cf9a";c.lineWidth=2;c.stroke();c.fillStyle="#1d2d5c";c.fillText(t,w/2,y)}
+function oreC(c,x,y,sc,T,glow0){var glow=false;
+ c.save();c.translate(x,y);
+ if(glow){var rad=120+22*(.5+.5*Math.sin(T*2.4)),hg=c.createRadialGradient(0,-8,6,0,-8,rad);hg.addColorStop(0,"rgba(222,246,90,.8)");hg.addColorStop(.35,"rgba(190,230,70,.3)");hg.addColorStop(1,"rgba(190,230,70,0)");c.fillStyle=hg;c.beginPath();c.arc(0,-8,rad,0,7);c.fill()}
+ var P=[[-46,10],[-38,-14],[-18,-34],[8,-40],[34,-26],[48,-2],[40,18],[10,26],[-22,24]];
+ c.beginPath();P.forEach(function(p,i){var px=p[0]*sc,py=p[1]*sc;i?c.lineTo(px,py):c.moveTo(px,py)});c.closePath();
+ var g=c.createLinearGradient(-40*sc,-40*sc,40*sc,26*sc);g.addColorStop(0,"#8a9a4c");g.addColorStop(1,"#3e4a26");c.fillStyle=g;c.fill();c.strokeStyle="#0003";c.lineWidth=2;c.stroke();
+ c.fillStyle="#ffffff40";c.beginPath();c.moveTo(-30*sc,-8*sc);c.lineTo(-14*sc,-28*sc);c.lineTo(0,-30*sc);c.lineTo(-12*sc,-10*sc);c.fill();
+ if(glow){c.fillStyle="#eefa8a";for(var i=0;i<9;i++){var a=i*2.1,tw=.5+.5*Math.sin(T*5+i*1.7);c.globalAlpha=.35+.65*tw;c.beginPath();c.arc(Math.cos(a)*(10+i*3)*sc,Math.sin(a*1.3)*(10+i*1.6)*sc-6*sc,2.4,0,7);c.fill()}c.globalAlpha=1}
+ c.restore();
+}
+function grainsC(c,mx,my,mr,prog,T){
+ c.beginPath();c.arc(mx,my,mr,0,7);c.fillStyle="#f7f3e3";c.fill();
+ c.save();c.beginPath();c.arc(mx,my,mr-3,0,7);c.clip();
+ for(var i=0;i<120;i++){var a=hr(i)*6.283,r=Math.sqrt(hr(i+500))*(mr-12),o=hr(i+900),d=cl((prog-o)*5),s=3+hr(i+77)*2.6;
+  var gx=mx+Math.cos(a)*r,gy=my+Math.sin(a)*r;c.fillStyle="rgb("+Math.round(214-120*d)+","+Math.round(218-122*d)+","+Math.round(224-120*d)+")";c.beginPath();c.arc(gx,gy,s,0,7);c.fill();
+  if(d>0){c.fillStyle="rgba(120,90,200,"+(.35+.65*d)+")";c.beginPath();c.arc(gx,gy,.9+1.3*d,0,7);c.fill()}}
+ c.restore();c.strokeStyle="#8f7a4e";c.lineWidth=4;c.beginPath();c.arc(mx,my,mr,0,7);c.stroke();
+}
+function nucC(c,ax,ay,ar_,T){
+ c.beginPath();c.arc(ax,ay,ar_,0,7);var ag=c.createRadialGradient(ax,ay,5,ax,ay,ar_);ag.addColorStop(0,"#fffbe0");ag.addColorStop(1,"#f1f5c8");c.fillStyle=ag;c.fill();
+ c.save();c.beginPath();c.arc(ax,ay,ar_-3,0,7);c.clip();
+ for(var i=0;i<4;i++){var t=((T*.8+i/4)%1),an=i*1.7+.4;c.globalAlpha=1-t;c.strokeStyle="#12b5a6";c.lineWidth=3;c.beginPath();c.moveTo(ax+Math.cos(an)*t*ar_*.6,ay+Math.sin(an)*t*ar_*.6);c.lineTo(ax+Math.cos(an)*(t*ar_+14),ay+Math.sin(an)*(t*ar_+14));c.stroke();c.fillStyle="#0a8f84";c.beginPath();c.arc(ax+Math.cos(an)*t*ar_*1.05,ay+Math.sin(an)*t*ar_*1.05,4,0,7);c.fill()}
+ c.globalAlpha=1;
+ for(var i=0;i<12;i++){var a=i*2.4,r=7+(i%3)*5,jx=Math.sin(T*9+i)*1.6,jy=Math.cos(T*8+i*2)*1.6;c.fillStyle=i%2?"#d1432f":"#3b6fd6";c.beginPath();c.arc(ax+Math.cos(a)*r+jx,ay+Math.sin(a)*r+jy,6,0,7);c.fill()}
+ c.restore();c.strokeStyle="#8f7a4e";c.lineWidth=4;c.beginPath();c.arc(ax,ay,ar_,0,7);c.stroke();
+}
+function ovBadge(c,x,y,w){c.font="bold 17px Arial";c.textAlign="center";c.fillStyle="#fff3cf";rr2(c,x,y,w,32,10);c.fill();c.strokeStyle="#d9a21c";c.lineWidth=2;c.stroke();c.fillStyle="#7a4b00";c.fillText("تمثيل توضيحي: الإشعاع في الحقيقة لا يُرى",x+w/2,y+22)}
+var LBL="الفيلم";
+function plateC(c,x,y,w,h,txt){
+ var g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,"#34343c");g.addColorStop(1,"#18181d");rr2(c,x,y,w,h,8);c.fillStyle=g;c.fill();c.strokeStyle="#000";c.lineWidth=3;c.stroke();
+ c.strokeStyle="#ffffff22";c.lineWidth=1.5;c.beginPath();c.moveTo(x+6,y+6);c.lineTo(x+w/2,y+h*.45);c.lineTo(x+w-6,y+6);c.stroke();c.beginPath();c.moveTo(x+6,y+h-6);c.lineTo(x+w/2,y+h*.55);c.lineTo(x+w-6,y+h-6);c.stroke();
+ if(txt){c.fillStyle="#fff";c.font="bold "+Math.round(h*.16)+"px Arial";c.textAlign="center";c.fillText(txt,x+w/2,y+h/2+6)}
+}
+function roomM(c,t,w,h){
+ var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#f6efdc");g.addColorStop(1,"#e8dcbc");c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle="#d3bf90";c.fillRect(0,330,w,120);c.fillStyle="#b9a574";c.fillRect(0,330,w,8);
+ var bx=150,by=110,bw=500,bh=220;
+ var lp=t<16?(t<4.5?0:ez((t-4.5)/1.5)):1-ez((t-16.4)/1.4);
+ var la=t<16?(t<5.4?1:cl(1-(t-5.4)/1.1)):cl((t-16)/1.0);
+ c.fillStyle="#a68446";rr2(c,bx-16,by-16,bw+32,bh+32,18);c.fill();
+ c.fillStyle="#ecdeb4";rr2(c,bx,by,bw,bh,10);c.fill();c.strokeStyle="#7a5f30";c.lineWidth=3;c.stroke();
+ var rs=t<16?ez((t-1.4)/1.3):1;var ry=-70+(250-(-70))*rs; if(t>=16)ry=250;
+ var bounce=t>2.7&&t<3.3?-Math.sin((t-2.7)/.6*Math.PI)*14:0;
+ var py=205,ps=1,px=190;if(t>=17.6){var s=ez((t-17.6)/2.2);py=205-s*105;px=190+s*210;ps=1+.5*s}
+ c.save();c.translate(px,py);c.scale(ps,ps);plateC(c,0,0,160,115,"لوح");c.restore();
+ if(t<16||true){var rx=500;if(t>=18){rx=500+ez((t-18)/2)*180}oreC(c,rx,(t>=16?250:ry)+bounce,.9,t,false)}
+ if(lp>0){c.fillStyle="#b99358";rr2(c,bx,by,bw*lp,bh,10);c.fill();c.strokeStyle="#7a5f30";c.lineWidth=3;c.stroke();if(lp>.95){c.fillStyle="#fff";c.font="bold 30px Arial";c.textAlign="center";c.fillText("درج مغلق",bx+bw/2,by+bh/2+10)}}
+ /* lamp */
+ c.strokeStyle="#6a6450";c.lineWidth=3;c.beginPath();c.moveTo(690,0);c.lineTo(690,52);c.stroke();
+ if(la>0){var lg=c.createRadialGradient(690,70,5,690,70,420);lg.addColorStop(0,"rgba(255,226,120,"+(.65*la)+")");lg.addColorStop(1,"rgba(255,226,120,0)");c.fillStyle=lg;c.fillRect(0,0,w,h)}
+ c.fillStyle="#7d7655";c.beginPath();c.moveTo(668,56);c.lineTo(712,56);c.lineTo(722,74);c.lineTo(658,74);c.closePath();c.fill();
+ c.fillStyle=la>.05?"#ffe27a":"#cfc9ad";c.beginPath();c.arc(690,82,12,0,7);c.fill();
+ var da=t<16?cl((t-5.6)/1.2)*.55:(1-la)*.55;if(da>0){c.fillStyle="rgba(24,32,72,"+da+")";c.fillRect(0,0,w,h)}
+ var cp="";if(t<4.5)cp="في الدرج: لوح تصوير ملفوف بورق أسود، وبجواره ملح يورانيوم";else if(t<7)cp="يُغلق الدرج فلا يدخله أي ضوء";else if(t<18)cp="بعد أيام: يُفتح الدرج ويُخرج اللوح";else cp="الآن نحمّض اللوح لنرى ما حدث له";
+ capPill(c,w,418,cp,24);
+}
+function insideM(c,t,w,h){
+ var u=t-7;
+ var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#2a3358");g.addColorStop(1,"#3f4a7a");c.fillStyle=g;c.fillRect(0,0,w,h);
+ var vg=c.createRadialGradient(w/2,h/2,120,w/2,h/2,520);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.35)");c.fillStyle=vg;c.fillRect(0,0,w,h);
+ c.fillStyle="#ffffff10";for(var i=0;i<26;i++){c.beginPath();c.arc(hr(i)*w+Math.sin(t*.6+i)*14,hr(i+40)*h+Math.cos(t*.5+i)*10,1.6+hr(i+80)*1.6,0,7);c.fill()}
+ var FX=60,FW=230,FY=205,FH=190;
+ plateC(c,FX,FY,FW,FH,"");c.fillStyle="#fff";c.font="bold 22px Arial";c.textAlign="center";c.fillText("لوح تصوير",FX+FW/2,FY+FH/2-2);c.font="17px Arial";c.fillStyle="#d4d4dc";c.fillText("ملفوف بورق أسود",FX+FW/2,FY+FH/2+24);
+ var SX=655,SY=330;
+ /* rock rings */
+ /* beam */
+ var ba=cl((u-.8)/1.2);if(ba>0){var bg=c.createLinearGradient(SX,0,FX+FW,0);bg.addColorStop(0,"rgba(214,240,90,"+(.20*ba)+")");bg.addColorStop(1,"rgba(40,220,200,"+(.16*ba)+")");c.fillStyle=bg;c.beginPath();c.moveTo(SX-25,SY-8);c.lineTo(FX+FW,FY-8);c.lineTo(FX+FW,FY+FH+8);c.lineTo(SX-25,SY+10);c.closePath();c.fill()}
+ oreC(c,SX,SY,1.15,t,false);
+ /* rays */
+ c.lineCap="round";
+ for(var i=0;i<140;i++){
+  var ts=1+i*.062,age=u-ts;if(age<0)continue;var sx=SX-30+hr(i+5)*24,sl=(hr(i)-.5)*.5,sp=330;var dist=age*sp,x=sx-dist,xe=FX+FW;
+  if(x>xe){var y=SY-6+dist*sl;c.globalAlpha=.3;c.strokeStyle="#28dcc8";c.lineWidth=11;c.beginPath();c.moveTo(x+26,y-26*sl);c.lineTo(x,y);c.stroke();c.globalAlpha=1;c.strokeStyle="#bffff4";c.lineWidth=3;c.beginPath();c.moveTo(x+26,y-26*sl);c.lineTo(x,y);c.stroke()}
+  else{var ta=(xe-x)/sp,yy=SY-6+(sx-xe)*sl;if(ta<.45){var rr_=ta/.45;c.strokeStyle="rgba(242,176,30,"+(1-rr_)+")";c.lineWidth=3;c.beginPath();c.arc(xe,yy,5+rr_*22,0,7);c.stroke()}}
+ }
+ /* film glow */
+ var prog=cl((u-2.5)/6.5)*.8;
+ /* insets */
+ var mx=175,my=118;c.setLineDash([6,6]);c.strokeStyle="#c9b57a";c.lineWidth=2;c.beginPath();c.moveTo(mx,my+60);c.lineTo(FX+FW/2,FY);c.stroke();c.beginPath();c.moveTo(SX,125+60);c.lineTo(SX,SY-55);c.stroke();c.setLineDash([]);
+ grainsC(c,mx,my,60,prog,t);capPill(c,2*mx,my+60+30,"أثر كامن (رسم توضيحي مكبّر)",17);
+ nucC(c,SX,125,60,t);capPill(c,2*SX,125+60+30,"نواة اليورانيوم (رسم توضيحي)",17);
+ /* days + light */
+ var n=Math.min(5,1+Math.floor(u/9*5));
+ c.fillStyle="#fffbe8";rr2(c,w/2-70,66,140,56,12);c.fill();c.strokeStyle="#f2b01e";c.lineWidth=3;c.stroke();c.fillStyle="#d1432f";c.fillRect(w/2-70,66,140,16);c.fillStyle="#1d2d5c";c.font="bold 26px Arial";c.textAlign="center";c.fillText("اليوم "+ard(n),w/2,108);
+ c.fillStyle="#fffbe8f2";rr2(c,16,12,250,34,10);c.fill();c.fillStyle="#1d2d5c";c.font="bold 18px Arial";c.fillText("الضوء داخل الدرج: ٠",141,35);
+ if(u>=1.0)ovBadge(c,w-356,12,340);
+ var cp=u<3.5?"في الظلام التام لا يُرى شيء. نرسم الإشعاع هنا للتوضيح":u<6.5?"الإشعاع غير المرئي ينفذ من الورق الأسود إلى اللوح":"يتكوّن أثر كامن في اللوح، ولا يظهر إلا بعد التحميض";
+ capPill(c,w,h-22,cp,24);
+}
+function drawDark(c,W,H,p,f,T){
+ var k=W/800,w=800,h=H/k;c.direction="rtl";c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);
+ var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#fbe9e5");g.addColorStop(1,"#f0cdc5");c.fillStyle=g;c.fillRect(0,0,w,h);
+ var pu=.5+.5*Math.sin(T*3);var sg=c.createRadialGradient(700,50,4,700,50,260);sg.addColorStop(0,"rgba(255,70,60,"+(.55+.2*pu)+")");sg.addColorStop(1,"rgba(255,70,60,0)");c.fillStyle=sg;c.fillRect(0,0,w,h);
+ c.fillStyle="#d1432f";c.beginPath();c.arc(700,50,15,0,7);c.fill();c.fillStyle="#fff8";c.beginPath();c.arc(695,45,5,0,7);c.fill();
+ c.fillStyle="#a8473d";c.font="bold 17px Arial";c.textAlign="center";c.fillText("غرفة التحميض: ضوء أحمر خافت",640,92);
+ c.strokeStyle="#8b6a5c";c.lineWidth=3;c.beginPath();c.moveTo(60,34);c.lineTo(560,34);c.stroke();
+ var TY=h-140,TH=84;
+ c.fillStyle="#d4d9de";rr2(c,140,TY-6,520,TH+6,16);c.fill();
+ var yAbove=50,yIn=TY-62,fy;
+ if(p<=0)fy=-190;else if(p<.18)fy=-190+(yAbove+190)*ez(p/.18);else if(p<.30)fy=yAbove+(yIn-yAbove)*ez((p-.18)/.12);else if(p<.74)fy=yIn+Math.sin(T*3)*3;else if(p<.86)fy=yIn+(yAbove-yIn)*ez((p-.74)/.12);else fy=yAbove;
+ var fr=f*cl((p-.30)/.44);
+ var FW=230,FH=150,FXX=400-FW/2;
+ if(p>0){
+  var cr=Math.round(223-185*fr),cg=Math.round(230-188*fr),cb=Math.round(223-177*fr);
+  c.fillStyle="rgb("+cr+","+cg+","+cb+")";rr2(c,FXX,fy,FW,FH,8);c.fill();c.strokeStyle="#6f7f72";c.lineWidth=3;c.stroke();
+  c.save();rr2(c,FXX,fy,FW,FH,8);c.clip();for(var i=0;i<140;i++){c.fillStyle="rgba(20,24,28,"+(fr*(.15+.5*hr(i+3)))+")";c.fillRect(FXX+hr(i)*FW,fy+hr(i+90)*FH,2+hr(i+7)*3,2+hr(i+31)*3)}c.restore();
+  if(p>=.86){c.fillStyle="#6a5a50";rr2(c,FXX+FW/2-14,fy-18,28,22,4);c.fill()}
+ }
+ c.fillStyle="rgba(255,206,130,.5)";rr2(c,150,TY+14,500,TH-18,12);c.fill();c.strokeStyle="rgba(190,140,70,.7)";c.lineWidth=2;c.beginPath();c.moveTo(150,TY+14);for(var x=150;x<=650;x+=10)c.lineTo(x,TY+14+Math.sin(T*3+x*.05)*2);c.stroke();
+ c.strokeStyle="#9aa3ab";c.lineWidth=4;rr2(c,140,TY-6,520,TH+6,16);c.stroke();
+ if(p>.3&&p<.74){c.strokeStyle="rgba(190,140,70,.8)";c.lineWidth=2;for(var i=0;i<14;i++){var by=(TY+TH-8)-((T*38+hr(i+9)*140)%100);c.beginPath();c.arc(300+hr(i)*200,by,2+hr(i+4)*3,0,7);c.stroke()}}
+ if(p>.74&&p<.9){var fa=Math.sin((p-.74)/.16*Math.PI);var fg=c.createRadialGradient(400,fy+FH/2,10,400,fy+FH/2,320);fg.addColorStop(0,"rgba(255,255,255,"+(.9*fa)+")");fg.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=fg;c.fillRect(0,0,w,h);
+  c.strokeStyle="rgba(242,176,30,"+fa+")";c.lineWidth=4;for(var i=0;i<12;i++){var a=i*.5236;c.beginPath();c.moveTo(400+Math.cos(a)*(150+fa*20),fy+FH/2+Math.sin(a)*(110+fa*20));c.lineTo(400+Math.cos(a)*(200+fa*60),fy+FH/2+Math.sin(a)*(150+fa*60));c.stroke()}}
+ var cp=p<=0?"اضغط «حمّض الفيلم» بعد انتهاء التجربة":p<.30?"نضع "+LBL+" في محلول التحميض":p<.74?"الصورة تظهر ببطء":p<.86?"يُرفع "+LBL+" من المحلول":(f>=.04?"المفاجأة: ظهر أثر بلا أي ضوء!":"لا أثر: لم يتغيّر شيء");
+ capPill(c,w,h-12,cp,24);
+}
+function drawMovie(c,W,H,t){
+ var k=W/800,w=800,h=H/k;c.direction="rtl";c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);
+ if(t<7||(t>=16&&t<20))roomM(c,t,w,h);else if(t<16)insideM(c,t,w,h);else{LBL="اللوح";drawDark(c,W,H,cl((t-20)/4.2),.8,t);LBL="الفيلم";c.setTransform(k,0,0,k,0,0);if(t>24.6){var a=ez((t-24.6)/.6);c.globalAlpha=a;capPill(c,w,262,"ما تفسيرك؟ جرّب بنفسك في المعمل",30);c.globalAlpha=1}}
+ var fa=0,bs=[7,16,20];for(var i=0;i<3;i++)fa=Math.max(fa,1-Math.abs(t-bs[i])/.35);
+ if(fa>0){c.fillStyle="rgba(255,255,255,"+cl(fa)+")";c.fillRect(0,0,w,h)}
+ if(t<.5){c.fillStyle="rgba(255,255,255,"+(1-t/.5)+")";c.fillRect(0,0,w,h)}
+}
+
+</script>
+<script>
+var SAMPLES=[
+ {id:"U",sym:"U",name:"يورانيوم",z:92,act:.6,col:"x",ore:["#7d8a45","#3e4a26"]},
+ {id:"Fe",sym:"Fe",name:"حديد",z:26,act:0,col:"x",ore:["#8a7060","#54443a"]},
+ {id:"Cu",sym:"Cu",name:"نحاس",z:29,act:0,col:"x",ore:["#d98b57","#9a5428"]},
+ {id:"Al",sym:"Al",name:"ألومنيوم",z:13,act:0,col:"x",ore:["#e4e8ec","#a9b1b8"]},
+ {id:"none",sym:"—",name:"بدون عينة",z:"",act:0,col:null,ctl:true}
+];
+var BARS=[{id:"paper",name:"ورق أسود فقط",tr:1},{id:"lead",name:"ورق أسود + صفيحة رصاص سميكة",tr:.05}];
+var DAYS=[1,3,7];
+var sel={s:null,b:"paper",d:3};
+var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
+function $(i){return document.getElementById(i)}
+function build(){
+ var h="";SAMPLES.forEach(function(s){h+='<button class="opt" data-s="'+s.id+'"><b>'+(s.col?'':'')+s.name+'</b><small>'+(s.z!==""?'<span class="ltr">'+s.sym+'</span> | العدد الذري '+ar(s.z):'فيلم ملفوف وحده')+'</small></button>'});
+ $("optSample").innerHTML=h;
+ h="";BARS.forEach(function(b){h+='<button class="opt" data-b="'+b.id+'"><b>'+b.name+'</b></button>'});$("optBar").innerHTML=h;
+ h="";DAYS.forEach(function(d){h+='<button class="opt" data-d="'+d+'"><b>'+(d==1?"يوم واحد":d==3?"٣ أيام":"٧ أيام")+'</b></button>'});$("optDays").innerHTML=h;
+ mark();
+}
+function mark(){
+ [].forEach.call(document.querySelectorAll("[data-s]"),function(e){e.classList.toggle("on",e.dataset.s===sel.s)});
+ [].forEach.call(document.querySelectorAll("[data-b]"),function(e){e.classList.toggle("on",e.dataset.b===sel.b)});
+ [].forEach.call(document.querySelectorAll("[data-d]"),function(e){e.classList.toggle("on",+e.dataset.d===sel.d)});
+ $("bRun").disabled=!sel.s||running||!pred;
+ if(!running)drawScene(curDay);
+}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-s],[data-b],[data-d]");if(!t||running||!pred)return;
+ if(t.dataset.s)sel.s=t.dataset.s;if(t.dataset.b)sel.b=t.dataset.b;if(t.dataset.d)sel.d=+t.dataset.d;
+ devDone=false;curDay=0;$("bDev").disabled=true;mark();
+});
+function S(id){for(var i=0;i<SAMPLES.length;i++)if(SAMPLES[i].id===id)return SAMPLES[i]}
+function Bz(id){for(var i=0;i<BARS.length;i++)if(BARS[i].id===id)return BARS[i]}
+
+/* scene */
+var cv=$("scene"),cx=cv.getContext("2d"),LW=800,LH=520,DPR=1,T=0;
+function fit(){var w=cv.parentNode.clientWidth;DPR=Math.min(window.devicePixelRatio||1,2);cv.width=w*DPR;cv.height=w*LH/LW*DPR;cv.style.height=(w*LH/LW)+"px";drawScene(curDay,0)}
+window.addEventListener("resize",function(){fit();mfit();dfit()});
+var FILM={x:60,y:205,w:230,h:210},SPOS={x:655,y:315},LEADX=430;
+var ov=true,pred=null,predDone=false,rateS=0,hStep=0,audio=null,sndOn=true;var parts=[],hits=0,running=false,curDay=0,devDone=false,lastRun=null;
+var GR=[];(function(){for(var i=0;i<120;i++){var a=Math.random()*6.283,r=Math.sqrt(Math.random())*46;GR.push({x:Math.cos(a)*r,y:Math.sin(a)*r,s:3+Math.random()*2.6,o:Math.random()})}})();
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function mix(a,b,t){return Math.round(a+(b-a)*t)}
+function ore(sc,col,glow){
+ var P=[[-46,10],[-38,-14],[-18,-34],[8,-40],[34,-26],[48,-2],[40,18],[10,26],[-22,24]];
+ cx.beginPath();P.forEach(function(p,i){var x=p[0]*sc,y=p[1]*sc;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.closePath();
+ var g=cx.createLinearGradient(-40*sc,-40*sc,40*sc,26*sc);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);cx.fillStyle=g;cx.fill();cx.strokeStyle="#0003";cx.lineWidth=2;cx.stroke();
+ cx.fillStyle="#ffffff40";cx.beginPath();cx.moveTo(-30*sc,-8*sc);cx.lineTo(-14*sc,-28*sc);cx.lineTo(0,-30*sc);cx.lineTo(-12*sc,-10*sc);cx.fill();
+ if(glow){cx.fillStyle="#e9f77c";for(var i=0;i<9;i++){var a=i*2.1,tw=.5+.5*Math.sin(T*5+i*1.7);cx.globalAlpha=.35+.65*tw;cx.beginPath();cx.arc(Math.cos(a)*(10+i*3)*sc,Math.sin(a*1.3)*(10+i*1.6)*sc-6*sc,2.2,0,7);cx.fill()}cx.globalAlpha=1}
+}
+function cap(t,x,y){cx.font="bold 17px Arial";cx.textAlign="center";var w=cx.measureText(t).width+16;cx.fillStyle="#fffffff0";rr(x-w/2,y-18,w,26,10);cx.fill();cx.fillStyle="#4a4026";cx.fillText(t,x,y)}
+function drawScene(day){
+ var k=cv.width/LW;cx.direction="rtl";cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,LW,LH);
+ var s=sel.s?S(sel.s):null,act=s&&s.act?s.act:0,pulse=.5+.5*Math.sin(T*2.4);
+ var fv=(s&&day>0)?fogOf()*Math.min(1,day/sel.d):0;
+ var g=cx.createLinearGradient(0,0,0,LH);g.addColorStop(0,"#f6f2e4");g.addColorStop(1,"#e5dcc2");cx.fillStyle=g;cx.fillRect(0,0,LW,LH);
+ /* drawer top bar */
+ var gb=cx.createLinearGradient(0,0,0,52);gb.addColorStop(0,"#a68a57");gb.addColorStop(1,"#86703f");cx.fillStyle=gb;cx.fillRect(0,0,LW,52);
+ cx.fillStyle="#fff";cx.font="bold 22px Arial";cx.textAlign="center";cx.fillText("داخل الدرج: ظلام تام",270,34);
+ cx.strokeStyle="#fff";cx.lineWidth=3;cx.beginPath();cx.arc(36,22,11,0,7);cx.stroke();cx.beginPath();cx.moveTo(33,36);cx.lineTo(39,36);cx.stroke();
+ cx.strokeStyle="#ff6b5a";cx.beginPath();cx.moveTo(20,38);cx.lineTo(52,8);cx.stroke();
+ /* interior */
+ rr(14,64,LW-28,LH-78,20);var g2=cx.createLinearGradient(0,64,0,LH);g2.addColorStop(0,"#dcd6c4");g2.addColorStop(1,"#c6bda3");cx.fillStyle=g2;cx.fill();cx.strokeStyle="#a09470";cx.lineWidth=3;cx.stroke();
+ cx.save();rr(14,64,LW-28,LH-78,20);cx.clip();
+ cx.strokeStyle="#0000000e";cx.lineWidth=2;for(var y=110;y<LH;y+=50){cx.beginPath();cx.moveTo(0,y);cx.lineTo(LW,y+6);cx.stroke()}
+ var vg=cx.createRadialGradient(LW/2,LH/2,150,LW/2,LH/2,520);vg.addColorStop(0,"#00000000");vg.addColorStop(1,"#00000030");cx.fillStyle=vg;cx.fillRect(0,0,LW,LH);
+ cx.restore();
+ /* beam */
+if(ov&&running&&act){
+  var fx=FILM.x+FILM.w,tx=sel.b==="lead"?LEADX+22:fx,al=(.10+.07*pulse)*(sel.b==="lead"?1:1);
+  var bg=cx.createLinearGradient(SPOS.x,0,tx,0);bg.addColorStop(0,"rgba(190,230,60,"+(al*2)+")");bg.addColorStop(1,"rgba(18,181,166,"+al+")");
+  cx.fillStyle=bg;cx.beginPath();cx.moveTo(SPOS.x-25,SPOS.y-8);cx.lineTo(tx,FILM.y-8);cx.lineTo(tx,FILM.y+FILM.h+8);cx.lineTo(SPOS.x-25,SPOS.y+10);cx.closePath();cx.fill();
+ }
+ /* film pack */
+ cx.save();
+ var fg=cx.createLinearGradient(FILM.x,FILM.y,FILM.x+FILM.w,FILM.y+FILM.h);fg.addColorStop(0,"#34343c");fg.addColorStop(1,"#1a1a1f");
+ rr(FILM.x,FILM.y,FILM.w,FILM.h,10);cx.fillStyle=fg;cx.fill();cx.strokeStyle="#000";cx.lineWidth=3;cx.stroke();
+ cx.strokeStyle="#ffffff1c";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(FILM.x+8,FILM.y+8);cx.lineTo(FILM.x+FILM.w/2,FILM.y+FILM.h*.42);cx.lineTo(FILM.x+FILM.w-8,FILM.y+8);cx.stroke();
+ cx.beginPath();cx.moveTo(FILM.x+8,FILM.y+FILM.h-8);cx.lineTo(FILM.x+FILM.w/2,FILM.y+FILM.h*.58);cx.lineTo(FILM.x+FILM.w-8,FILM.y+FILM.h-8);cx.stroke();
+ cx.restore();
+ cx.fillStyle="#fff";cx.font="bold 21px Arial";cx.textAlign="center";cx.fillText("فيلم تصوير",FILM.x+FILM.w/2,FILM.y+FILM.h/2-2);cx.font="17px Arial";cx.fillStyle="#d4d4dc";cx.fillText("ملفوف بورق أسود سميك",FILM.x+FILM.w/2,FILM.y+FILM.h/2+22);
+ /* film edge glow when exposed */
+ /* film magnifier: silver bromide grains */
+ var mx=175,my=118,mr=60;
+ cx.setLineDash([6,6]);cx.strokeStyle="#7b6f4c";cx.lineWidth=2;cx.beginPath();cx.moveTo(mx,my+mr);cx.lineTo(FILM.x+FILM.w/2,FILM.y);cx.stroke();cx.setLineDash([]);
+ cx.beginPath();cx.arc(mx,my,mr,0,7);cx.fillStyle="#f7f3e3";cx.fill();
+ cx.save();cx.beginPath();cx.arc(mx,my,mr-3,0,7);cx.clip();
+ GR.forEach(function(q){var d=Math.max(0,Math.min(1,(fv-q.o)*5));cx.fillStyle="rgb("+mix(214,94,d)+","+mix(218,96,d)+","+mix(224,104,d)+")";cx.beginPath();cx.arc(mx+q.x,my+q.y,q.s,0,7);cx.fill();if(d>0){cx.fillStyle="rgba(120,90,200,"+(.35+.65*d)+")";cx.beginPath();cx.arc(mx+q.x,my+q.y,.9+1.3*d,0,7);cx.fill()}});
+ cx.restore();cx.strokeStyle="#8f7a4e";cx.lineWidth=4;cx.beginPath();cx.arc(mx,my,mr,0,7);cx.stroke();
+ cap("أثر كامن (رسم توضيحي مكبّر)",mx,my+mr+22);
+ /* lead plate */
+ if(sel.b==="lead"){var lg=cx.createLinearGradient(LEADX,0,LEADX+24,0);lg.addColorStop(0,"#b6bfca");lg.addColorStop(.5,"#7e8896");lg.addColorStop(1,"#5c6573");cx.fillStyle=lg;rr(LEADX,150,24,270,5);cx.fill();cx.strokeStyle="#434b57";cx.lineWidth=2;cx.stroke();cx.fillStyle="#fff";cx.font="bold 16px Arial";cx.save();cx.translate(LEADX+13,290);cx.rotate(-Math.PI/2);cx.textAlign="center";cx.fillText("رصاص",0,5);cx.restore()}
+ /* sample */
+ cx.save();cx.translate(SPOS.x,SPOS.y);
+ cx.fillStyle="#b9b19a";cx.strokeStyle="#7f775f";cx.lineWidth=3;cx.beginPath();cx.ellipse(0,32,78,24,0,0,7);cx.fill();cx.stroke();
+ cx.fillStyle="#cfc8b2";cx.beginPath();cx.ellipse(0,28,66,17,0,0,7);cx.fill();
+ if(s&&s.col)ore(1.1,s.ore,false);
+ cx.restore();
+ cx.fillStyle="#14213d";cx.font="bold 22px Arial";cx.textAlign="center";cx.fillText(s?(s.ctl?"لا توجد عينة":s.id==="U"?"ملح يورانيوم":"عينة "+s.name):"اختر عينة",SPOS.x,SPOS.y+78);
+ /* atom magnifier */
+ if(ov&&s&&s.id==="U"){
+  var ax=655,ay=125,ar_=62;
+  cx.setLineDash([6,6]);cx.strokeStyle="#7b6f4c";cx.lineWidth=2;cx.beginPath();cx.moveTo(ax,ay+ar_);cx.lineTo(SPOS.x,SPOS.y-48);cx.stroke();cx.setLineDash([]);
+  cx.beginPath();cx.arc(ax,ay,ar_,0,7);var ag=cx.createRadialGradient(ax,ay,5,ax,ay,ar_);ag.addColorStop(0,"#fffbe0");ag.addColorStop(1,"#f1f5c8");cx.fillStyle=ag;cx.fill();
+  cx.save();cx.beginPath();cx.arc(ax,ay,ar_-3,0,7);cx.clip();
+  for(var i=0;i<4;i++){var t=((T*.8+i/4)%1),an=i*1.7+.4;cx.globalAlpha=1-t;cx.strokeStyle="#12b5a6";cx.lineWidth=3;cx.beginPath();cx.moveTo(ax+Math.cos(an)*t*ar_*.6,ay+Math.sin(an)*t*ar_*.6);cx.lineTo(ax+Math.cos(an)*(t*ar_+14),ay+Math.sin(an)*(t*ar_+14));cx.stroke();cx.fillStyle="#0a8f84";cx.beginPath();cx.arc(ax+Math.cos(an)*t*ar_*1.05,ay+Math.sin(an)*t*ar_*1.05,4,0,7);cx.fill()}
+  cx.globalAlpha=1;
+  for(var i=0;i<12;i++){var a=i*2.4,r=7+(i%3)*5,jx=Math.sin(T*9+i)*1.6,jy=Math.cos(T*8+i*2)*1.6;cx.fillStyle=i%2?"#d1432f":"#3b6fd6";cx.beginPath();cx.arc(ax+Math.cos(a)*r+jx,ay+Math.sin(a)*r+jy,6,0,7);cx.fill()}
+  cx.restore();cx.strokeStyle="#8f7a4e";cx.lineWidth=4;cx.beginPath();cx.arc(ax,ay,ar_,0,7);cx.stroke();
+  cap("نواة اليورانيوم (رسم توضيحي)",ax,ay+ar_+22);
+ }
+ /* ripples, meter */
+ var gx=430,gy=150,gr=50;cx.fillStyle="#fffdf0";cx.beginPath();cx.arc(gx,gy,gr,Math.PI,0);cx.lineTo(gx+gr,gy+14);cx.lineTo(gx-gr,gy+14);cx.closePath();cx.fill();cx.strokeStyle="#8f7a4e";cx.lineWidth=3;cx.stroke();
+ for(var i=0;i<=6;i++){var a=Math.PI+i*Math.PI/6;cx.strokeStyle=i>4?"#d1432f":"#6a6450";cx.lineWidth=2;cx.beginPath();cx.moveTo(gx+Math.cos(a)*(gr-12),gy+Math.sin(a)*(gr-12));cx.lineTo(gx+Math.cos(a)*(gr-4),gy+Math.sin(a)*(gr-4));cx.stroke()}
+ var na=Math.PI+.12+Math.min(1,rateS/38)*(Math.PI-.24)+(rateS>2?Math.sin(T*40)*.03:0);cx.strokeStyle="#d1432f";cx.lineWidth=3;cx.beginPath();cx.moveTo(gx,gy);cx.lineTo(gx+Math.cos(na)*(gr-10),gy+Math.sin(na)*(gr-10));cx.stroke();cx.fillStyle="#1d2d5c";cx.beginPath();cx.arc(gx,gy,5,0,7);cx.fill();
+ cap("عدّاد الإشعاع",gx,gy+40);
+ /* particles */
+ cx.lineCap="round";
+ if(ov){var bw_=cx.measureText("").width;cx.font="bold 17px Arial";cx.fillStyle="#fff3cf";rr(444,10,342,32,10);cx.fill();cx.strokeStyle="#d9a21c";cx.lineWidth=2;cx.stroke();cx.fillStyle="#7a4b00";cx.textAlign="center";cx.fillText("تمثيل توضيحي: الإشعاع في الحقيقة لا يُرى",615,32)}
+ for(var i=0;ov&&i<parts.length;i++){var p=parts[i];
+  cx.globalAlpha=Math.max(0,p.a)*.3;cx.strokeStyle="#12b5a6";cx.lineWidth=11;cx.beginPath();cx.moveTo(p.x-p.vx*.07,p.y-p.vy*.07);cx.lineTo(p.x,p.y);cx.stroke();
+  cx.globalAlpha=Math.max(0,p.a);cx.strokeStyle="#0a8f84";cx.lineWidth=3;cx.beginPath();cx.moveTo(p.x-p.vx*.07,p.y-p.vy*.07);cx.lineTo(p.x,p.y);cx.stroke();
+  cx.fillStyle="#d9fff9";cx.beginPath();cx.arc(p.x,p.y,3.5,0,7);cx.fill();
+  if(p.spark){cx.strokeStyle="#f2b01e";cx.lineWidth=3;cx.beginPath();cx.arc(p.x,p.y,6+(1-p.a)*22,0,7);cx.stroke()}
+  cx.globalAlpha=1}
+ var nr="اختر عينة ثم اضغط «ابدأ التجربة»";
+ if(s&&s.ctl)nr="لا توجد عينة: الفيلم وحده في الدرج";else if(s&&!act)nr="هذه العينة لا تُصدر أي إشعاع";else if(act)nr="اليورانيوم يُصدر إشعاعاً غير مرئي، وهذا الدرج مظلم تماماً";
+ var fr_=day/sel.d;
+ if(s&&day>0){if(fr_<.15)nr=act?"الدرج مغلق: لا يدخله ضوء أبداً":"الدرج مغلق: لا يدخله ضوء أبداً";else if(!act)nr=s.ctl?"لا شيء يصدر من الدرج نحو الفيلم":"لا إشعاع يصل إلى الفيلم";else if(fr_<.5)nr=sel.b==="lead"?"الرصاص السميك يوقف معظم الإشعاع":"الإشعاع ينفذ من الورق الأسود";else if(fr_<.999)nr="يتكوّن أثر كامن لا يُرى في بلورات الفيلم";else nr="انتهت المدة: أخرج الفيلم وحمّضه"}
+ cap(nr,LW/2,LH-30);
+}
+function click(){if(!audio||!sndOn)return;var n=audio.currentTime;if(n-(click.l||0)<.04)return;click.l=n;try{var o=audio.createOscillator(),g=audio.createGain();o.type="square";o.frequency.value=1200+Math.random()*900;g.gain.value=.04;g.gain.exponentialRampToValueAtTime(.0001,n+.02);o.connect(g);g.connect(audio.destination);o.start(n);o.stop(n+.025)}catch(e){}}
+function step(dt){rateS=rateS*.93+hStep*7;hStep=0;
+ var s=S(sel.s),bar=Bz(sel.b);
+ var rate=s&&s.act?95*s.act:0;
+ var n=rate*dt;var cnt=Math.floor(n)+(Math.random()<n-Math.floor(n)?1:0);
+ for(var i=0;i<cnt;i++){var ang=Math.random()<.85?Math.PI+(Math.random()-.5)*.8:Math.random()*6.283;var sp=200+Math.random()*140;
+  parts.push({x:SPOS.x-34+Math.random()*30,y:SPOS.y-10+Math.random()*16,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,a:1,stop:0,lead:false,paper:false})}
+ for(var i=parts.length-1;i>=0;i--){var p=parts[i];
+  if(p.stop){p.a-=dt*3;if(p.a<=0)parts.splice(i,1);continue}
+  var ox=p.x;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(sel.b==="lead"&&!p.lead&&ox>LEADX+24&&p.x<=LEADX+24&&p.y>150&&p.y<420){p.lead=true;if(Math.random()>bar.tr){p.stop=1;p.spark=1;p.a=1;continue}}
+  if(p.x<=FILM.x+FILM.w&&p.x>FILM.x&&p.y>FILM.y&&p.y<FILM.y+FILM.h&&!p.paper){p.paper=true;p.vx*=.85;p.vy*=.85;if(Math.random()<.8){p.stop=1;p.spark=1;p.a=1;if(!p.counted){hits++;hStep++;p.counted=1;click()}}}
+  if(p.x<16||p.x>LW-16||p.y<66||p.y>LH-16)parts.splice(i,1);
+ }
+}
+var tStart=0,DUR=6000,lastT=0;
+function run(){
+ if(!sel.s||running)return;if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audio&&audio.state==="suspended")audio.resume();running=true;parts=[];hits=0;devDone=false;$("bDev").disabled=true;
+ $("bRun").disabled=true;$("resTxt").innerHTML="الفيلم داخل الدرج الآن...";tStart=performance.now();lastT=tStart;
+ requestAnimationFrame(tick);
+}
+function tick(t){
+ T=t/1000;var el=t-tStart,dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ curDay=Math.min(sel.d,sel.d*el/DUR);
+ step(dt);drawScene(curDay,dt);
+ $("pb").style.width=Math.min(100,100*el/DUR)+"%";
+ $("hDay").textContent="اليوم "+ar(Math.ceil(curDay))+" من "+ar(sel.d);
+ $("hHit").textContent="وصل إلى الفيلم: "+ar(hits);
+ if(el<DUR)requestAnimationFrame(tick);else finish();
+}
+function fogOf(){var s=S(sel.s),b=Bz(sel.b);if(!s.act)return 0;return 1-Math.exp(-.55*s.act*Math.pow(sel.d,.8)*b.tr)}
+function finish(){
+ running=false;lastRun={s:sel.s,b:sel.b,d:sel.d,f:fogOf(),logged:false};
+ parts.length=0;curDay=sel.d;drawScene(curDay,0);$("pb").style.width="100%";$("bRun").disabled=false;$("bDev").disabled=false;
+ $("resTxt").innerHTML="انتهت المدة. أخرج الفيلم وحمّضه لترى ما حدث.";
+}
+$("bRun").onclick=run;
+$("predOpts").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b||pred)return;pred=b.dataset.p;
+ [].forEach.call(document.querySelectorAll("[data-p]"),function(x){x.classList.toggle("good",x===b)});
+ sel.s="U";sel.b="paper";sel.d=3;mark();
+ $("predNote").innerHTML="سجّلنا توقعك. الآن شغّل التجربة بنفسك ثم حمّض الفيلم وقارن مع اللوح الذي بلا عينة.";
+ $("lab").scrollIntoView({behavior:"smooth",block:"start"})});
+$("bOv").onclick=function(){ov=!ov;this.textContent="التمثيل التوضيحي: "+(ov?"يعمل":"متوقف")};
+/* film */
+function fogLevel(f){return f<.04?0:f<.25?1:f<.55?2:3}
+var FL=["لا يوجد تغيّم","تغيّم خفيف","تغيّم متوسط","تغيّم شديد"];
+function paintFilm(c,f){
+ var x=c.getContext("2d"),W=c.width,H=c.height,im=x.createImageData(W,H),d=im.data;
+ for(var j=0;j<H;j++)for(var i=0;i<W;i++){
+  var k=(j*W+i)*4,n=Math.random(),a=f*(.45+.55*(i/W))*(.75+.5*n)+(f<.02?0:0);if(a>.97)a=.97;
+  var bg=[223,230,223],fg=[38,42,46];
+  d[k]=bg[0]*(1-a)+fg[0]*a;d[k+1]=bg[1]*(1-a)+fg[1]*a;d[k+2]=bg[2]*(1-a)+fg[2]*a;d[k+3]=255;
+ }
+ x.putImageData(im,0,0);
+}
+paintFilm($("fRef"),0);paintFilm($("fFilm"),0);
+function ph(id){var x=$(id).getContext("2d");x.fillStyle="#3d4a40";x.font="bold 22px Arial";x.textAlign="center";x.direction="rtl";x.fillText("يظهر بعد التحميض فقط",180,116)}ph("fFilm");ph("fRef");
+var dk=$("dark"),dc=dk.getContext("2d"),dkP=-1,dkF=0,dkT0=0,dkFin=true,DEVDUR=4600;
+function dfit(){var w=dk.parentNode.clientWidth;dk.width=w*DPR;dk.height=w*340/800*DPR;dk.style.height=(w*340/800)+"px";drawDark(dc,dk.width,dk.height,dkP,dkF,T)}
+$("bDev").onclick=function(){
+ if(!lastRun||devDone)return;devDone=true;var r=lastRun;$("bDev").disabled=true;dkF=r.f;dkP=0.0001;dkT0=performance.now();dkFin=false;
+ setTimeout(function(){
+  paintFilm($("fFilm"),r.f);paintFilm($("fRef"),0);
+  if(!predDone&&pred&&r.s==="U"&&r.b==="paper"){predDone=true;var okp=pred==="A";$("predNote").innerHTML=(okp?"<b style=\"color:#1f9d6a\">توقعك صحيح.</b> ":"<b style=\"color:#c05a00\">توقعك لم يصح.</b> ")+"ظهر الأثر على اللوح الذي بجواره اليورانيوم فقط، أما اللوح الذي بلا عينة فبقي سليماً."}
+  var lv=fogLevel(r.f);
+  $("resTxt").innerHTML="حالة الفيلم: <b class='f"+lv+"'>"+FL[lv]+"</b>";
+  if(!r.logged){r.logged=true;logRow(r,lv)}
+  gate();
+ },DEVDUR);
+};
+var mc=$("movie"),mcx=mc.getContext("2d"),mTime=0,mPlaying=false,mT0=null,mStarted=false,MDUR=26;
+function mfit(){var w=mc.parentNode.clientWidth;mc.width=w*DPR;mc.height=w*450/800*DPR;mc.style.height=(w*450/800)+"px";if(mc.width>0)drawMovie(mcx,mc.width,mc.height,mTime)}
+function mstart(){mTime=0;mT0=null;mPlaying=true;mStarted=true}
+$("mPlay").onclick=mstart;
+$("bSnd").onclick=function(){sndOn=!sndOn;this.textContent="الصوت: "+(sndOn?"يعمل":"متوقف")};
+var mh=/m=([\d.]+)/.exec(location.hash);if(mh){mTime=+mh[1];mStarted=true}
+if(window.IntersectionObserver&&!mh){new IntersectionObserver(function(en){if(en[0].isIntersecting&&!mStarted)mstart()},{threshold:.4}).observe(mc)}else if(!mh){mstart()}
+function loop(t){T=t/1000;
+ if(mPlaying){if(mT0===null)mT0=t-mTime*1000;mTime=(t-mT0)/1000;if(mTime>=MDUR){mTime=MDUR;mPlaying=false}}
+ $("mpb").style.width=(100*mTime/MDUR)+"%";if(mc.width>0)drawMovie(mcx,mc.width,mc.height,mTime);
+ if(dkT0&&!dkFin){dkP=Math.min(1,(t-dkT0)/DEVDUR);if(dkP>=1)dkFin=true}
+ drawDark(dc,dk.width,dk.height,dkP,dkF,T);
+ if(!running)drawScene(curDay);requestAnimationFrame(loop)}
+var rows=[];
+function logRow(r,lv){rows.push({s:r.s,b:r.b,d:r.d,lv:lv});drawTable()}
+function drawTable(){
+ if(!rows.length){$("tb").innerHTML='<tr><td colspan="4" style="color:#6a6450">لا توجد تجارب بعد. جرّب عينتين على الأقل وقارن.</td></tr>';return}
+ var h="";rows.forEach(function(r){h+="<tr><td>"+S(r.s).name+"</td><td>"+(r.b==="lead"?"ورق + رصاص":"ورق أسود")+"</td><td>"+(r.d==1?"يوم":ar(r.d)+" أيام")+"</td><td class='f"+r.lv+"'>"+FL[r.lv]+"</td></tr>"});
+ $("tb").innerHTML=h;
+}
+$("bClear").onclick=function(){rows=[];drawTable();gate();$("concl").classList.remove("on");buildChoices()};
+/* explanation */
+var CH=[
+ {t:"تسرّب ضوء إلى الدرج فغيّم الفيلم.",ok:0,why:"مقياس الضوء داخل الدرج يقرأ صفرًا، والفيلم الاحتياطي بقي سليمًا. ولو كان الضوء هو السبب لتغيّمت أفلام كل التجارب."},
+ {t:"بعض العناصر تُصدر من نفسها إشعاعًا غير مرئي ينفذ من الورق الأسود ويؤثر في الفيلم.",ok:1,why:"الدليل: تغيّم الفيلم مع عناصر معينة فقط، ولم يتغيّم مع غيرها في الظروف نفسها. وحين وُضع الرصاص السميك قلّ التغيّم لأنه يمتص الإشعاع."},
+ {t:"الورق الأسود نفسه هو الذي أفسد الفيلم.",ok:0,why:"الفيلم الملفوف بالورق وحده بقي سليمًا. والورق نفسه استُعمل في كل التجارب، لكن التغيّم ظهر مع بعضها فقط."},
+ {t:"حرارة الدرج هي التي أثّرت في الفيلم.",ok:0,why:"كل العينات وُضعت في الدرج نفسه، ومع ذلك لم يتغيّم الفيلم مع بعضها. فالسبب في العينة وليس في الدرج."}
+];
+function buildChoices(){
+ var h="";CH.forEach(function(c,i){h+='<button class="choice" data-c="'+i+'"><b>'+c.t+'</b><div class="why"></div></button>'});$("choices").innerHTML=h;
+}
+function haveEvidence(){var fogged=rows.some(function(r){return r.lv>0}),clean=rows.some(function(r){return r.lv===0});return rows.length>=2&&fogged&&clean}
+function gate(){
+ var ok=haveEvidence();
+ $("gate").textContent=ok?"عندك دليل كافٍ. اختر التفسير الأنسب.":(rows.length<2?"جرّب عينتين على الأقل وحمّض فيلميهما، ثم اختر التفسير الذي يدعمه دليلك.":"قارن بين عينة تغيّم معها الفيلم وعينة لم يتغيّم معها.");
+}
+$("choices").addEventListener("click",function(e){
+ var b=e.target.closest(".choice");if(!b)return;
+ if(!haveEvidence()){$("gate").style.color="#c05a00";$("gate").textContent="أحتاج دليلًا أولًا: جرّب عينة تُغيّم الفيلم وعينة لا تغيّمه، ثم ارجع إلى هنا.";return}
+ var c=CH[+b.dataset.c];b.classList.remove("good","bad");b.classList.add(c.ok?"good":"bad");b.querySelector(".why").textContent=(c.ok?"صحيح. ":"ليس صحيحًا. ")+c.why;
+ if(c.ok){showConcl()}
+});
+function showConcl(){
+ var rad=[],non=[];rows.forEach(function(r){var n=S(r.s).name;if(S(r.s).ctl)return;if(r.b==="lead")return;var a=r.lv>0?rad:non;if(a.indexOf(n)<0)a.push(n)});
+ var t="";if(rad.length)t+="العناصر التي غيّمت الفيلم في تجاربك: <b>"+rad.join("، ")+"</b>. ";if(non.length)t+="العناصر التي لم تغيّمه: <b>"+non.join("، ")+"</b>.";
+ $("evid").innerHTML=t;$("concl").classList.add("on");$("concl").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("fsBtn").onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}else if(d.webkitRequestFullscreen){d.webkitRequestFullscreen()}};
+build();buildChoices();fit();mfit();dfit();gate();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
