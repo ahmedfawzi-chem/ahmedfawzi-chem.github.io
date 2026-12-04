@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>طريقة حل أسئلة الأيزوميرات</title>
+<style>
+:root{color-scheme:light only;--ink:#14213d;--navy:#1d3d7a;--red:#d1432f;--green:#1f9d6a;--bg:#f4f9ff;--line:#c9d9ee}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif;line-height:1.8;overflow-x:hidden}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 50px}
+header{text-align:center;padding:16px 8px 6px}
+header h1{margin:0;font-size:34px;color:var(--navy)}
+header .sub{font-size:17px;color:#4a5a78}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:24px;color:var(--navy)}
+.card p{margin:6px 0;font-size:19px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.step:first-of-type{border-top:0}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:18px}
+.step .b{flex:1;min-width:0;font-size:19px}
+.step .b b{color:var(--navy)}
+.f{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial,sans-serif;font-weight:bold;font-size:20px;letter-spacing:.2px}
+.f .r{color:var(--red)}
+.iso{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fafcff}
+.iso .n{flex:none;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.iso .nm{color:#4a5a78;font-size:16px}
+.iso .why{width:100%;font-size:16px;color:#2f6b3d}
+.tag{display:inline-block;background:#e8f0fc;color:var(--navy);border-radius:8px;padding:0 10px;font-size:15px;font-weight:bold;margin-left:6px}
+.tool{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.tool label{font-size:15px;color:#4a5a78;display:block}
+.tool select{width:100%;font:inherit;font-size:20px;padding:8px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.out{border:2px solid var(--navy);border-radius:14px;padding:10px 14px;background:#eef4fd;font-size:19px}
+.out .t{font-size:22px;font-weight:bold;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:17px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:#e8f0fc;color:var(--navy)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 18px;font:inherit;font-size:20px;font-weight:bold;cursor:pointer;color:var(--ink);min-height:46px}
+.opt.ok{border-color:var(--green);background:#e6f6ee}
+.opt.bad{border-color:var(--red);background:#fdebe7}
+.fb{font-size:19px;font-weight:bold;margin:6px 0}
+.fb.ok{color:var(--green)} .fb.bad{color:var(--red)}
+.ans{display:none}
+.ans.show{display:block}
+.score{font-size:20px;font-weight:bold;color:var(--navy);text-align:center}
+.btn{border:0;border-radius:12px;padding:10px 22px;font:inherit;font-weight:bold;font-size:18px;cursor:pointer;background:var(--navy);color:#fff}
+.sig{text-align:center;color:#4a5a78;margin-top:18px;font-size:17px}
+svg.ring{vertical-align:middle;margin:0 6px}
+@media(max-width:520px){.tool{grid-template-columns:repeat(2,1fr)}header h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>طريقة حل أسئلة الأيزوميرات</h1>
+<div class="sub">خطوات ثابتة تطبّقها على أي صيغة جزيئية، من كتيب «الأشباح الكيميائية (1)»</div>
+</header>
+
+<div class="card">
+<h2>ما الأيزوميرات؟</h2>
+<p>مركبات لها نفس الصيغة الجزيئية (نفس النوع والعدد من الذرات)، لكنها تختلف في الصيغة البنائية (طريقة ترتيب الذرات وتوصيلها ببعضها).</p>
+<p>مثال: الصيغة <span class="f" data-f="C4H10"></span> تعطينا مركبين مختلفين، فهما أيزوميرات:</p>
+<div class="iso"><span class="n">1</span><span class="f" data-f="CH3–CH2–CH2–CH3"></span><span class="nm">بيوتان</span></div>
+<div class="iso"><span class="n">2</span><span class="f" data-f="CH3–CH(CH3)–CH3"></span><span class="nm">2-ميثيل بروبان</span></div>
+</div>
+
+<div class="card">
+<h2>الخطوة الأولى: اعرف نوع صيغتك</h2>
+<p>اختر عدد الذرات في صيغتك، وستعرف نوع المركب وما الذي ستحسبه.</p>
+<div class="tool">
+<div><label>عدد ذرات C</label><select id="sC"></select></div>
+<div><label>عدد ذرات H</label><select id="sH"></select></div>
+<div><label>عدد ذرات O</label><select id="sO"><option>0</option><option>1</option><option>2</option></select></div>
+<div><label>ذرة Cl</label><select id="sCl"><option value="0">لا يوجد</option><option value="1">1</option></select></div>
+</div>
+<div class="out" id="out"></div>
+<p style="font-size:16px;color:#4a5a78">الهالوجين (Cl) يُحسب مثل ذرة هيدروجين عند معرفة النوع.</p>
+<table>
+<tr><th>الصيغة العامة</th><th>النوع</th><th>الأيزوميرات التي تحسبها</th></tr>
+<tr><td><span class="f" data-f="CnH2n+2"></span></td><td>ألكان</td><td>سلسلة</td></tr>
+<tr><td><span class="f" data-f="CnH2n"></span></td><td>ألكين</td><td>سلسلة + موضع + حلقية</td></tr>
+<tr><td><span class="f" data-f="CnH2n+2O"></span> (الكان + O)</td><td>كحول وإيثر</td><td>موضع + سلسلة، ثم الإيثر</td></tr>
+<tr><td><span class="f" data-f="CnH2nO"></span> (الكين + O)</td><td>ألدهيد وكيتون</td><td>موضع + سلسلة</td></tr>
+<tr><td><span class="f" data-f="CnH2nO2"></span> (الكين + O2)</td><td>حمض كربوكسيلي وإستر</td><td>موضع + سلسلة</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>ترتيب الحل</h2>
+<div class="step"><div class="num">1</div><div class="b"><b>حدّد النوع</b> من الصيغة العامة كما في الجدول، لتعرف أي الأنواع تحسب.</div></div>
+<div class="step"><div class="num">2</div><div class="b"><b>ارسم السلسلة المستقيمة أولًا:</b> اربط كل ذرات الكربون في خط واحد. هذا أول أيزومر.</div></div>
+<div class="step"><div class="num">3</div><div class="b"><b>الموضع (لو فيه مجموعة أو رابطة ثنائية):</b> ثبّت هيكل ذرات الكربون وحرّك المجموعة (OH أو Cl) أو الرابطة الثنائية أو الثلاثية من كربون إلى كربون آخر.</div></div>
+<div class="step"><div class="num">4</div><div class="b"><b>السلسلة المتفرعة:</b> خذ ذرة كربون من الطرف واربطها في المنتصف، ثم اشتغل على الموضع في الهيكل الجديد. بعدها خذ كربونًا آخر واعمل التفرع التالي.</div></div>
+<div class="step"><div class="num">5</div><div class="b"><b>لا تكرر:</b> لو وصلت إلى مركب رسمته من قبل (مثل أن تدوّر الرسم)، فهو الأيزومر نفسه ولا تعدّه مرة ثانية.</div></div>
+<div class="step"><div class="num">6</div><div class="b"><b>الحلقية (لو الصيغة CnH2n):</b> ارسم حلقة بعدد ذرات الكربون، ثم أنقص الحلقة واحدة واحدة مع إخراج فرع. أصغر حلقة هي المثلث، ولا توجد حلقة من ذرتي كربون.</div></div>
+<div class="step"><div class="num">7</div><div class="b"><b>المجموعة الوظيفية:</b> بدّل بين نوعي المركب (كحول وإيثر، ألدهيد وكيتون، حمض وإستر) وطبّق الخطوات نفسها على كل نوع.</div></div>
+<div class="step"><div class="num">8</div><div class="b"><b>عدّ الأيزوميرات</b> التي حصلت عليها كلها، ولا تحسب الفراغية هنا.</div></div>
+</div>
+
+<div class="card">
+<h2>مثال 1: ألكان C5H12 (أيزوميرات السلسلة)</h2>
+<div class="step"><div class="num">1</div><div class="b">الصيغة <span class="f" data-f="C5H12"></span> تطابق <span class="f" data-f="CnH2n+2"></span> إذن ألكان، فنحسب السلسلة فقط.</div></div>
+<div class="iso"><span class="n">1</span><span class="f" data-f="CH3–CH2–CH2–CH2–CH3"></span><span class="nm">بنتان</span><span class="why">الخطوة 2: كل الكربونات في خط واحد.</span></div>
+<div class="iso"><span class="n">2</span><span class="f" data-f="CH3–CH(CH3)–CH2–CH3"></span><span class="nm">2-ميثيل بيوتان</span><span class="why">الخطوة 4: أخذنا كربونًا من الطرف وربطناه في منتصف السلسلة.</span></div>
+<div class="iso"><span class="n">3</span><span class="f" data-f="CH3–C(CH3)2–CH3"></span><span class="nm">2,2-ثنائي ميثيل بروبان</span><span class="why">أخذنا كربونًا آخر وربطناه في المنتصف نفسه.</span></div>
+<p><b>انتبه:</b> لو أخذت فرعًا من الكربون رقم 2 وربطته بالكربون رقم 3 ستحصل على 2-ميثيل بيوتان مرة أخرى. هذا تكرار فلا تعدّه.</p>
+<p class="score">العدد النهائي: 3 أيزوميرات</p>
+</div>
+
+<div class="card">
+<h2>مثال 2: كحول وإيثر C3H8O</h2>
+<div class="step"><div class="num">1</div><div class="b">الصيغة <span class="f" data-f="C3H8O"></span> هي (الكان + O) أي <span class="f" data-f="CnH2n+2O"></span>: كحول وإيثر.</div></div>
+<p><span class="tag">الكحول</span> مجموعته الوظيفية <span class="f"><span class="r">OH</span></span>. نثبّت هيكل الكربون ونحرّك OH (أيزوميرات الموضع):</p>
+<div class="iso"><span class="n">1</span><span class="f" data-f="CH3–CH2–CH2–{{OH}}"></span><span class="nm">1-بروبانول</span></div>
+<div class="iso"><span class="n">2</span><span class="f" data-f="CH3–CH({{OH}})–CH3"></span><span class="nm">2-بروبانول</span><span class="why">نقلنا OH من الكربون 1 إلى الكربون 2. الكربون 3 يعطي الأيزومر الأول نفسه.</span></div>
+<p><span class="tag">الإيثر</span> مجموعته الوظيفية <span class="f"><span class="r">–O–</span></span> وتوجد بين ذرتي كربون. ننقل O بين الكربونات:</p>
+<div class="iso"><span class="n">3</span><span class="f" data-f="CH3–{{O}}–CH2–CH3"></span><span class="nm">إيثيل ميثيل إيثر</span></div>
+<p class="score">العدد النهائي: 3 أيزوميرات</p>
+</div>
+
+<div class="card">
+<h2>مثال 3: ألكين C4H8 (سلسلة + موضع + حلقية)</h2>
+<div class="step"><div class="num">1</div><div class="b">الصيغة <span class="f" data-f="C4H8"></span> تطابق <span class="f" data-f="CnH2n"></span> إذن ألكين، وفيه رابطة ثنائية، ويمكن أن يكون حلقيًّا.</div></div>
+<p><span class="tag">الموضع</span> نثبّت الهيكل ونحرّك الرابطة الثنائية:</p>
+<div class="iso"><span class="n">1</span><span class="f" data-f="CH2{{=}}CH–CH2–CH3"></span><span class="nm">1-بيوتين</span></div>
+<div class="iso"><span class="n">2</span><span class="f" data-f="CH3–CH{{=}}CH–CH3"></span><span class="nm">2-بيوتين</span><span class="why">نقلنا الرابطة الثنائية إلى الكربونين 2 و3. لو نقلناها أكثر نرجع إلى 1-بيوتين.</span></div>
+<p><span class="tag">السلسلة</span> نحوّل السلسلة إلى متفرعة، ثم نعمل الموضع عليها (لو لا توجد إجابة ثانية يكفي أيزومر واحد):</p>
+<div class="iso"><span class="n">3</span><span class="f" data-f="CH2{{=}}C(CH3)–CH3"></span><span class="nm">2-ميثيل-1-بروبين</span></div>
+<p><span class="tag">الحلقية</span> بعدد ذرات الكربون ارسم الحلقة، ثم أنقص حلقة وأخرج فرعًا ميثيل:</p>
+<div class="iso"><span class="n">4</span>
+<svg class="ring" width="60" height="60" viewBox="0 0 60 60"><rect x="12" y="12" width="36" height="36" fill="none" stroke="#14213d" stroke-width="3"/></svg><span class="nm">بيوتان حلقي</span></div>
+<div class="iso"><span class="n">5</span>
+<svg class="ring" width="110" height="60" viewBox="0 0 110 60"><polygon points="12,48 46,48 29,14" fill="none" stroke="#14213d" stroke-width="3"/><line x1="46" y1="48" x2="70" y2="34" stroke="#14213d" stroke-width="3"/><text x="72" y="40" font-size="20" font-weight="bold" fill="#d1432f" font-family="Arial">CH3</text></svg><span class="nm">ميثيل بروبان حلقي</span></div>
+<p class="score">العدد النهائي: 5 أيزوميرات</p>
+</div>
+
+<div class="card">
+<h2>مثال 4: ألدهيد وكيتون C4H8O</h2>
+<div class="step"><div class="num">1</div><div class="b">الصيغة <span class="f" data-f="C4H8O"></span> هي (الكين + O) أي <span class="f" data-f="CnH2nO"></span>: ألدهيد وكيتون. المجموعة الوظيفية للكيتون والألدهيد هي الكربونيل <span class="f"><span class="r">C=O</span></span>.</div></div>
+<p><span class="tag">الألدهيد</span> المجموعة <span class="f"><span class="r">CHO</span></span> تكون دائمًا في طرف السلسلة، فلا ينفع نقلها. نحسب متشكلات السلسلة فقط:</p>
+<div class="iso"><span class="n">1</span><span class="f" data-f="CH3–CH2–CH2–{{CHO}}"></span><span class="nm">بيوتانال</span></div>
+<div class="iso"><span class="n">2</span><span class="f" data-f="CH3–CH(CH3)–{{CHO}}"></span><span class="nm">2-ميثيل بروبانال</span></div>
+<p><span class="tag">الكيتون</span> مجموعة الكربونيل تكون بين ذرتي كربون، لذلك لا تكون في الطرف:</p>
+<div class="iso"><span class="n">3</span><span class="f" data-f="CH3–{{CO}}–CH2–CH3"></span><span class="nm">2-بيوتانون</span></div>
+<p class="score">العدد النهائي: 3 أيزوميرات</p>
+</div>
+
+<div class="card">
+<h2>مثال 5: حمض وإستر C3H6O2</h2>
+<div class="step"><div class="num">1</div><div class="b">الصيغة <span class="f" data-f="C3H6O2"></span> هي (الكين + O2) أي <span class="f" data-f="CnH2nO2"></span>: حمض كربوكسيلي وإستر.</div></div>
+<p><span class="tag">الحمض</span> المجموعة الوظيفية <span class="f"><span class="r">COOH</span></span> تكون في طرف السلسلة:</p>
+<div class="iso"><span class="n">1</span><span class="f" data-f="CH3–CH2–{{COOH}}"></span><span class="nm">حمض البروبانويك</span></div>
+<p><span class="tag">الإستر</span> المجموعة الوظيفية <span class="f"><span class="r">COO</span></span> بصيغة <span class="f">R–<span class="r">COO</span>–R</span>:</p>
+<div class="iso"><span class="n">2</span><span class="f" data-f="CH3–{{COO}}–CH3"></span><span class="nm">إيثانوات الميثيل (أسيتات الميثيل)</span></div>
+<div class="iso"><span class="n">3</span><span class="f" data-f="H–{{COO}}–CH2–CH3"></span><span class="nm">ميثانوات الإيثيل (فورمات الإيثيل)</span></div>
+<p class="score">العدد النهائي: 3 أيزوميرات</p>
+</div>
+
+<div class="card">
+<h2>جرّب بنفسك</h2>
+<p>احسب عدد الأيزوميرات بالخطوات، ثم اختر الإجابة وسيظهر الحل كاملًا.</p>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</div>
+
+<div class="sig">إعداد الأستاذ: أحمد فوزي</div>
+</div>
+
+<script>
+function F(s){
+ s=s.replace(/\{\{([^}]*)\}\}/g,'\u0001$1\u0002');
+ s=s.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+ return s.replace(/\u0001/g,'<span class="r">').replace(/\u0002/g,'</span>');
+}
+document.querySelectorAll('[data-f]').forEach(function(e){e.innerHTML=F(e.getAttribute('data-f'))});
+/* أداة تحديد النوع */
+var sC=document.getElementById('sC'),sH=document.getElementById('sH'),sO=document.getElementById('sO'),sCl=document.getElementById('sCl'),out=document.getElementById('out');
+for(var i=1;i<=8;i++){sC.add(new Option(i,i))}
+for(var j=1;j<=20;j++){sH.add(new Option(j,j))}
+sC.value=5;sH.value=12;
+function fmt(){var n=+sC.value,h=+sH.value,o=+sO.value,c=+sCl.value;var s='C'+(n>1?n:'')+'H'+h+(c?'Cl':'')+(o?'O'+(o>1?o:''):'');return s}
+function upd(){
+ var n=+sC.value,h=+sH.value,o=+sO.value,c=+sCl.value,e=h+c,t,d;
+ if(o===0){
+  if(e===2*n+2){t='ألكان';d='نوع واحد من الأيزوميرات: <b>السلسلة</b> فقط'+(c?'، ثم حرّك ذرة Cl بين الكربونات (الموضع)':'')+'.'}
+  else if(e===2*n){t='ألكين، وقد يكون حلقيًّا';d='احسب <b>الموضع</b> للرابطة الثنائية، ثم <b>السلسلة</b>، ثم <b>الحلقية</b>.'}
+  else{t='خارج أمثلة الكتيب';d='جرّب صيغة تطابق إحدى الصيغ العامة في الجدول.'}
+ }else if(o===1){
+  if(e===2*n+2){t='كحول وإيثر';d='الكحول (OH): <b>موضع</b> ثم <b>سلسلة</b>. ثم الإيثر (–O–): انقل O بين ذرات الكربون.'}
+  else if(e===2*n){t='ألدهيد وكيتون';d='الألدهيد (CHO) في الطرف دائمًا: <b>سلسلة</b> فقط. الكيتون (C=O) بين كربونين: <b>موضع</b> و<b>سلسلة</b>.'}
+  else{t='خارج أمثلة الكتيب';d='جرّب صيغة تطابق إحدى الصيغ العامة في الجدول.'}
+ }else{
+  if(e===2*n){t='حمض كربوكسيلي وإستر';d='الحمض (COOH) في الطرف: <b>سلسلة</b>. الإستر (COO) بصيغة R–COO–R: غيّر موضع COO بين الكربونات.'}
+  else{t='خارج أمثلة الكتيب';d='جرّب صيغة تطابق إحدى الصيغ العامة في الجدول.'}
+ }
+ out.innerHTML='<div class="t">'+t+'</div><div>صيغتك: <span class="f">'+F(fmt())+'</span></div><div>'+d+'</div>';
+}
+[sC,sH,sO,sCl].forEach(function(s){s.onchange=upd});upd();
+/* الاختبار */
+var Q=[
+{f:'C6H14',a:5,opts:[3,4,5,6],why:'ألكان (CnH2n+2): سلسلة فقط.',list:[['CH3–CH2–CH2–CH2–CH2–CH3','هكسان'],['CH3–CH(CH3)–CH2–CH2–CH3','2-ميثيل بنتان'],['CH3–CH2–CH(CH3)–CH2–CH3','3-ميثيل بنتان'],['CH3–C(CH3)2–CH2–CH3','2,2-ثنائي ميثيل بيوتان'],['CH3–CH(CH3)–CH(CH3)–CH3','2,3-ثنائي ميثيل بيوتان']]},
+{f:'C4H9Cl',a:4,opts:[2,3,4,5],why:'ألكان فيه ذرة Cl: ثبّت الهيكل وحرّك Cl، ثم اعمل التفرع.',list:[['CH3–CH2–CH2–CH2–{{Cl}}','1-كلوروبيوتان'],['CH3–CH2–CH({{Cl}})–CH3','2-كلوروبيوتان'],['CH3–CH(CH3)–CH2–{{Cl}}','1-كلورو-2-ميثيل بروبان'],['CH3–C(CH3)({{Cl}})–CH3','2-كلورو-2-ميثيل بروبان']]},
+{f:'C4H10O',a:7,opts:[4,5,6,7],why:'(الكان + O): كحول وإيثر. الكحولات 4 والإيثرات 3.',list:[['CH3–CH2–CH2–CH2–{{OH}}','1-بيوتانول'],['CH3–CH2–CH({{OH}})–CH3','2-بيوتانول'],['CH3–CH(CH3)–CH2–{{OH}}','2-ميثيل-1-بروبانول'],['CH3–C(CH3)({{OH}})–CH3','2-ميثيل-2-بروبانول'],['CH3–{{O}}–CH2–CH2–CH3','ميثيل بروبيل إيثر'],['CH3–{{O}}–CH(CH3)–CH3','ميثيل أيزوبروبيل إيثر'],['CH3–CH2–{{O}}–CH2–CH3','ثنائي إيثيل إيثر']]}
+];
+var quiz=document.getElementById('quiz'),done=0,right=0;
+Q.forEach(function(q,qi){
+ var d=document.createElement('div');d.className='step';
+ var html='<div class="num">'+(qi+1)+'</div><div class="b"><div>كم عدد أيزوميرات الصيغة <span class="f">'+F(q.f)+'</span> ؟</div><div class="opts">';
+ q.opts.forEach(function(o){html+='<button class="opt" data-q="'+qi+'" data-o="'+o+'">'+o+'</button>'});
+ html+='</div><div class="fb" id="fb'+qi+'"></div><div class="ans" id="an'+qi+'"><p>'+q.why+'</p>';
+ q.list.forEach(function(x,k){html+='<div class="iso"><span class="n">'+(k+1)+'</span><span class="f">'+F(x[0])+'</span><span class="nm">'+x[1]+'</span></div>'});
+ html+='<p>(لم نحسب الأيزوميرات الفراغية)</p></div></div>';
+ d.innerHTML=html;quiz.appendChild(d);
+});
+quiz.addEventListener('click',function(ev){
+ var b=ev.target.closest('.opt');if(!b)return;
+ var qi=+b.dataset.q,q=Q[qi],v=+b.dataset.o,fb=document.getElementById('fb'+qi);
+ if(fb.dataset.done)return;
+ fb.dataset.done=1;done++;
+ var ok=v===q.a;if(ok)right++;
+ b.classList.add(ok?'ok':'bad');
+ quiz.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(x){if(+x.dataset.o===q.a)x.classList.add('ok')});
+ fb.className='fb '+(ok?'ok':'bad');
+ fb.textContent=ok?'إجابة صحيحة':'الإجابة الصحيحة: '+q.a+' أيزوميرات، راجع الحل أدناه';
+ document.getElementById('an'+qi).classList.add('show');
+ document.getElementById('score').textContent='النتيجة: '+right+' من '+Q.length+(done<Q.length?' (أجبت عن '+done+')':'');
+});
+</script>
+</body>
+</html>
