@@ -19,12 +19,35 @@ h1{margin:0 0 14px;text-align:center;font-size:54px;color:var(--navy);line-heigh
 .c p{margin:0;font-size:25px;line-height:1.4;font-weight:bold}
 .r{color:var(--red)}
 #rot{display:none;position:fixed;inset:0;background:#fff;color:var(--navy);font-size:30px;font-weight:bold;text-align:center;align-items:center;justify-content:center;padding:20px;z-index:9}
+
+#bar{display:flex;gap:10px;justify-content:center;margin:0 0 12px;direction:ltr}
+#bar button{font:bold 30px Arial;padding:6px 16px;border:3px solid var(--line);background:#f6f9ff;color:var(--navy);border-radius:14px;cursor:pointer}
+#bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+h1{font-size:46px;margin:0 0 10px}
+.g{height:500px}
+#sol{display:none;height:560px;position:relative}
+#hd{font-size:30px;font-weight:bold;color:var(--navy);text-align:center;margin:0 0 8px;line-height:1.3}
+#lst{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);grid-template-columns:repeat(2,1fr);gap:8px;height:440px}
+.i{display:none;align-items:center;gap:14px;border:3px solid var(--line);border-radius:16px;background:#f6f9ff;padding:2px 14px}
+.i.s{display:flex}
+.i .n{width:44px;height:44px;font-size:26px}
+.i .b{flex:1;min-width:0}
+.fm{direction:ltr;unicode-bidi:isolate;text-align:right;font:bold 31px Arial;color:var(--ink);white-space:nowrap}
+.fm i{font-style:normal;color:var(--red)}
+.nm{font-size:23px;font-weight:bold;color:var(--navy)}
+.st{font-size:19px;color:var(--red);font-weight:bold}
+#ft{position:absolute;left:0;right:0;bottom:-16px;height:60px;display:flex;gap:14px;align-items:center;justify-content:center}
+#ft button{font:bold 28px Arial;padding:4px 36px;border:3px solid var(--navy);background:var(--navy);color:#fff;border-radius:14px;cursor:pointer}
+#ft button.w{background:#fff;color:var(--navy)}
+#tot{font-size:34px;font-weight:bold;color:var(--red);display:none}
 </style>
 </head>
 <body>
 <div id="st">
-<h1>خطوات حل الأيزوميرات</h1>
-<div class="g">
+<div id="bar"></div>
+<h1 id="h1">خطوات حل الأيزوميرات</h1>
+<div id="sol"><div id="hd"></div><div id="lst"></div><div id="ft"><button id="nx">التالي</button><button class="w" id="all">إظهار الكل</button><button class="w" id="hm">الخطوات</button><span id="tot"></span></div></div>
+<div class="g" id="home">
 <div class="c"><div class="n">1</div><h2>حدّد النوع</h2><p>من الصيغة العامة: ألكان، ألكين، كحول وإيثر، ألدهيد وكيتون، حمض وإستر.</p></div>
 <div class="c"><div class="n">2</div><h2>السلسلة المستقيمة</h2><p>اربط كل ذرات الكربون في خط واحد. هذا أول أيزومر.</p></div>
 <div class="c"><div class="n">3</div><h2>الموضع</h2><p>ثبّت هيكل الكربون وحرّك <span class="r">OH</span> أو <span class="r">Cl</span> أو الرابطة الثنائية من كربون إلى آخر.</p></div>
@@ -41,6 +64,76 @@ function fit(){var s=document.getElementById('st'),w=innerWidth,h=innerHeight;
  document.getElementById('rot').style.display=(h>w*1.1)?'flex':'none';
  var k=Math.min(w/1280,h/720);s.style.transform='scale('+k+')';
  s.style.left=((w-1280*k)/2)+'px';s.style.top=((h-720*k)/2)+'px'}
+
+var RING4='<svg width="70" height="50" viewBox="0 0 70 50"><rect x="14" y="6" width="38" height="38" fill="none" stroke="#10203f" stroke-width="4"/></svg>';
+var RING3='<svg width="120" height="50" viewBox="0 0 120 50"><polygon points="8,44 44,44 26,8" fill="none" stroke="#10203f" stroke-width="4"/><line x1="44" y1="44" x2="68" y2="30" stroke="#10203f" stroke-width="4"/><text x="70" y="38" font-size="26" font-weight="bold" fill="#d1432f" font-family="Arial">CH3</text></svg>';
+var D={
+'C5H12':{h:["C5H12","CnH2n+2","ألكان: نحسب السلسلة فقط","تطابق"],t:3,i:[
+['CH3–CH2–CH2–CH2–CH3','بنتان','الخطوة 2: كل الكربونات في خط واحد'],
+['CH3–CH(CH3)–CH2–CH3','2-ميثيل بيوتان','الخطوة 4: كربون من الطرف إلى المنتصف'],
+['CH3–C(CH3)2–CH3','2,2-ثنائي ميثيل بروبان','الخطوة 4: كربون آخر إلى المنتصف نفسه']]},
+'C3H8O':{h:["C3H8O","CnH2n+2O","كحول وإيثر","هي"],t:3,i:[
+['CH3–CH2–CH2–{{OH}}','1-بروبانول','كحول: الخطوة 2 والموضع 1'],
+['CH3–CH({{OH}})–CH3','2-بروبانول','كحول: الخطوة 3 نقلنا OH'],
+['CH3–{{O}}–CH2–CH3','إيثيل ميثيل إيثر','إيثر: الخطوة 7']]},
+'C4H8':{h:["C4H8","CnH2n","ألكين، ويمكن أن يكون حلقيًّا","تطابق"],t:5,i:[
+['CH2{{=}}CH–CH2–CH3','1-بيوتين','الخطوة 2'],
+['CH3–CH{{=}}CH–CH3','2-بيوتين','الخطوة 3 نقلنا الرابطة الثنائية'],
+['CH2{{=}}C(CH3)–CH3','2-ميثيل-1-بروبين','الخطوة 4 السلسلة المتفرعة'],
+['@R4','بيوتان حلقي','الخطوة 6 الحلقية'],
+['@R3','ميثيل بروبان حلقي','الخطوة 6 أنقصنا حلقة وأخرجنا فرعًا']]},
+'C4H8O':{h:["C4H8O","CnH2nO","ألدهيد وكيتون","هي"],t:3,i:[
+['CH3–CH2–CH2–{{CHO}}','بيوتانال','ألدهيد: الخطوة 2 (في الطرف دائمًا)'],
+['CH3–CH(CH3)–{{CHO}}','2-ميثيل بروبانال','ألدهيد: الخطوة 4'],
+['CH3–{{CO}}–CH2–CH3','2-بيوتانون','كيتون: بين كربونين']]},
+'C3H6O2':{h:["C3H6O2","CnH2nO2","حمض وإستر","هي"],t:3,i:[
+['CH3–CH2–{{COOH}}','حمض البروبانويك','حمض: COOH في الطرف'],
+['CH3–{{COO}}–CH3','إيثانوات الميثيل','إستر: R–COO–R'],
+['H–{{COO}}–CH2–CH3','ميثانوات الإيثيل','إستر: نبدّل أطراف COO']]},
+'C6H14':{h:["C6H14","CnH2n+2","ألكان: نحسب السلسلة فقط","تطابق"],t:5,i:[
+['CH3–CH2–CH2–CH2–CH2–CH3','هكسان','الخطوة 2: خط واحد'],
+['CH3–CH(CH3)–CH2–CH2–CH3','2-ميثيل بنتان','الخطوة 4: فرع على الكربون 2'],
+['CH3–CH2–CH(CH3)–CH2–CH3','3-ميثيل بنتان','الخطوة 4: فرع على الكربون 3'],
+['CH3–C(CH3)2–CH2–CH3','2,2-ثنائي ميثيل بيوتان','الخطوة 4: فرعان على الكربون 2'],
+['CH3–CH(CH3)–CH(CH3)–CH3','2,3-ثنائي ميثيل بيوتان','الخطوة 4: فرع على 2 وفرع على 3']]},
+'C4H9Cl':{h:["C4H9Cl","CnH2n+1Cl","هالوجين ألكان: نحرّك Cl على كل هيكل","هي"],t:4,i:[
+['CH3–CH2–CH2–CH2–{{Cl}}','1-كلوروبيوتان','هيكل مستقيم: Cl على الكربون 1'],
+['CH3–CH2–CH({{Cl}})–CH3','2-كلوروبيوتان','هيكل مستقيم: Cl على الكربون 2'],
+['CH3–CH(CH3)–CH2–{{Cl}}','1-كلورو-2-ميثيل بروبان','هيكل متفرع: Cl على الطرف'],
+['CH3–C({{Cl}})(CH3)–CH3','2-كلورو-2-ميثيل بروبان','هيكل متفرع: Cl على الكربون الأوسط']]},
+'C4H10O':{h:["C4H10O","CnH2n+2O","كحول وإيثر","هي"],t:7,i:[
+['CH3–CH2–CH2–CH2–{{OH}}','1-بيوتانول','كحول: مستقيم'],
+['CH3–CH2–CH({{OH}})–CH3','2-بيوتانول','كحول: مستقيم'],
+['CH3–CH(CH3)–CH2–{{OH}}','2-ميثيل-1-بروبانول','كحول: متفرع'],
+['CH3–C({{OH}})(CH3)–CH3','2-ميثيل-2-بروبانول','كحول: متفرع'],
+['CH3–{{O}}–CH2–CH2–CH3','ميثيل بروبيل إيثر','إيثر'],
+['CH3–{{O}}–CH(CH3)–CH3','ميثيل أيزوبروبيل إيثر','إيثر'],
+['CH3–CH2–{{O}}–CH2–CH3','ثنائي إيثيل إيثر','إيثر']]}
+};
+function sub(x){return x.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>')}
+function fm(x){if(x=='@R4')return RING4;if(x=='@R3')return RING3;
+ return sub(x.replace(/\{\{(.*?)\}\}/g,'<i>$1</i>'))}
+function esc(x){return x}
+var bar=document.getElementById('bar'),cur=null,shown=0;
+function $(i){return document.getElementById(i)}
+Object.keys(D).forEach(function(k){var b=document.createElement('button');b.innerHTML=sub(k);b.onclick=function(){pick(k)};b.id='b'+k;bar.appendChild(b)});
+function pick(k){cur=k;shown=0;var d=D[k];
+ [].forEach.call(bar.children,function(b){b.className=(b.id=='b'+k)?'on':''});
+ $('home').style.display='none';$('sol').style.display='block';$('h1').style.display='none';
+ var q=function(x){return '<span dir="ltr" style="unicode-bidi:isolate">'+sub(x)+'</span>'};$('hd').innerHTML=q(d.h[0])+' '+d.h[3]+' '+q(d.h[1])+' إذن '+d.h[2]
+ var L=$('lst');L.innerHTML='';
+ d.i.forEach(function(it,n){var e=document.createElement('div');e.className='i';
+  e.innerHTML='<div class="n">'+(n+1)+'</div><div class="b"><div class="fm">'+fm(it[0])+'</div><div class="nm">'+it[1]+'</div><div class="st">'+it[2]+'</div></div>';L.appendChild(e)});
+ $('tot').style.display='none';$('tot').textContent='العدد النهائي: '+d.t+' أيزوميرات';
+ $('nx').style.display='';$('all').style.display='';upd()}
+function upd(){var els=$('lst').children;for(var i=0;i<els.length;i++)els[i].className='i'+(i<shown?' s':'');
+ var done=shown>=els.length;$('tot').style.display=done?'inline':'none';
+ $('nx').style.display=done?'none':'';$('all').style.display=done?'none':''}
+$('nx').onclick=function(){shown++;upd()};
+$('all').onclick=function(){shown=99;upd()};
+$('hm').onclick=function(){cur=null;$('home').style.display='';$('sol').style.display='none';$('h1').style.display='';
+ [].forEach.call(bar.children,function(b){b.className=''})};
+var hh=decodeURIComponent(location.hash.slice(1));if(D[hh]){pick(hh);if(location.search.indexOf('all')>-1){shown=99;upd()}}
 addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
 </script>
 </body>
