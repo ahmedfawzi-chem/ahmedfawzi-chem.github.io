@@ -399,7 +399,7 @@ var cv=$("scene"),cx=cv.getContext("2d"),LW=800,LH=520,DPR=1,T=0;
 function fit(){var w=cv.parentNode.clientWidth;DPR=Math.min(window.devicePixelRatio||1,2);cv.width=w*DPR;cv.height=w*LH/LW*DPR;cv.style.height=(w*LH/LW)+"px";drawScene(curDay,0)}
 window.addEventListener("resize",function(){fit();mfit();dfit()});
 var FILM={x:60,y:205,w:230,h:210},SPOS={x:655,y:315},LEADX=430;
-var ov=true,pred=null,predDone=false,rateS=0,hStep=0,audio=null,sndOn=true;var parts=[],hits=0,running=false,curDay=0,devDone=false,lastRun=null;
+var ov=true,pred="live",predDone=true,rateS=0,hStep=0,audio=null,sndOn=true;var parts=[],hits=0,running=false,curDay=0,devDone=false,lastRun=null;
 var GR=[];(function(){for(var i=0;i<120;i++){var a=Math.random()*6.283,r=Math.sqrt(Math.random())*46;GR.push({x:Math.cos(a)*r,y:Math.sin(a)*r,s:3+Math.random()*2.6,o:Math.random()})}})();
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 function mix(a,b,t){return Math.round(a+(b-a)*t)}
