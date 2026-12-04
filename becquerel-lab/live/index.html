@@ -123,6 +123,21 @@ header h1{font-size:40px}
 footer{font-size:14px;margin-top:4px}
 html,body{overflow:hidden;height:100%;touch-action:manipulation}button{touch-action:manipulation;-webkit-user-select:none;user-select:none}#rot{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1d2d5c;color:#fff;text-align:center;font-weight:bold;font-size:16px;padding:8px}
 #lab .row .btn{font-size:19px;padding:9px 12px}#lab .note{font-size:15px;line-height:1.5}#lab .step{padding:3px 0}.films figcaption{font-size:18px;line-height:1.3}.res{font-size:22px;margin:4px 0}
+#lab{grid-template-columns:290px 1fr 300px!important;column-gap:16px!important}
+#lab .step h3{font-size:21px;margin-bottom:4px}
+#lab .num{width:30px;height:30px;font-size:16px}
+#optSample{gap:6px!important}
+.opt{min-height:44px!important;padding:5px 8px!important}
+.opt b{font-size:21px!important}.opt small{font-size:13px!important}
+#lab .step:nth-of-type(4) .hud{font-size:18px;flex-wrap:nowrap;margin-bottom:4px}
+#lab .step:nth-of-type(4) .note{font-size:14px;margin:4px 0}
+#lab .row .btn{font-size:20px;padding:10px 14px}
+#lab .step:nth-of-type(5) .btn{font-size:20px}
+.films{flex-wrap:nowrap!important;gap:8px!important}.films figure{min-width:0!important}
+.films figcaption{font-size:15px!important}
+.res{font-size:19px!important}
+header h1{font-size:30px!important}
+header.hero{padding:0!important}
 </style>
 </head>
 <body>
@@ -632,7 +647,7 @@ function showConcl(){
 }
 $("fsBtn").onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}else if(d.webkitRequestFullscreen){d.webkitRequestFullscreen()}};
 var lw=0,lh=0;
-function scaleIt(){var w=$("wrap");lw=innerWidth;lh=innerHeight;w.style.transform="none";var W=1500,H=w.offsetHeight,iw=innerWidth,ih=innerHeight;
+function scaleIt(){var w=$("wrap");lw=innerWidth;lh=innerHeight;w.style.transform="none";var iw=innerWidth,ih=innerHeight,asp=Math.max(iw,ih)/Math.min(iw,ih),W=Math.round(Math.max(1500,Math.min(1800,1500*asp/1.78)));w.style.width=W+"px";var H=w.offsetHeight;
  if(ih>iw*1.05){var sc=Math.min(ih/W,iw/H);w.style.transform="rotate(90deg) scale("+sc+")";w.style.left=((iw-H*sc)/2+H*sc)+"px";w.style.top=Math.max(0,(ih-W*sc)/2)+"px"}
  else{var sc=Math.min(iw/W,ih/H);w.style.transform="scale("+sc+")";w.style.left=Math.max(0,(iw-W*sc)/2)+"px";w.style.top=Math.max(0,(ih-H*sc)/2)+"px"}}
 setInterval(function(){if(lw!==innerWidth||lh!==innerHeight)scaleIt()},400);
