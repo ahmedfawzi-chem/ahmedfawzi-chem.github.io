@@ -12,43 +12,43 @@
 html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Tahoma,sans-serif;line-height:1.7;overflow-x:hidden}
 .wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
 header{text-align:center;padding:14px 8px 6px}
-header h1{margin:0;font-size:clamp(26px,6vw,44px);color:var(--navy)}
-header .by{font-size:clamp(13px,2.6vw,16px);color:#6a6450;margin-top:2px}
+header h1{margin:0;font-size:44px;color:var(--navy)}
+header .by{font-size:16px;color:#6a6450;margin-top:2px}
 .card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
 .hook{border-color:var(--gold);background:#fffaf0}
-.hook h2,.card h2{margin:0 0 6px;font-size:clamp(19px,4vw,26px);color:var(--navy)}
-.hook p{margin:4px 0;font-size:clamp(16px,3.4vw,21px)}
+.hook h2,.card h2{margin:0 0 6px;font-size:26px;color:var(--navy)}
+.hook p{margin:4px 0;font-size:21px}
 .hook .q{font-weight:bold;color:#a35f00}
 .step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
 .step:first-of-type{border-top:0}
 .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:18px}
 .step .b{flex:1;min-width:0}
-.step h3{margin:0 0 6px;font-size:clamp(16px,3.4vw,20px)}
+.step h3{margin:0 0 6px;font-size:20px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;color:var(--ink);min-height:46px}
 .opt small{display:block;color:#6a6450;font-size:12px;line-height:1.2}
 .opt b{font-size:17px}
 .opt.on{border-color:var(--navy);background:#e8edfb;box-shadow:0 0 0 2px var(--navy) inset}
 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:6px;vertical-align:-2px;border:1px solid #0003}
-.btn{border:0;border-radius:14px;padding:12px 26px;font:inherit;font-weight:bold;font-size:clamp(16px,3.4vw,20px);cursor:pointer;background:var(--gold);color:#241a00;box-shadow:0 4px 0 #b57d00}
+.btn{border:0;border-radius:14px;padding:12px 26px;font:inherit;font-weight:bold;font-size:20px;cursor:pointer;background:var(--gold);color:#241a00;box-shadow:0 4px 0 #b57d00}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b57d00}
 .btn.sec{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:0 4px 0 #aab3cf}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .stage{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#efe3c8}
 .stage canvas{display:block;width:100%;height:auto}
-.hud{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:clamp(12px,2.8vw,15px);font-weight:bold}
+.hud{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:15px;font-weight:bold}
 .hud span{background:#fffd;border:1px solid var(--line);border-radius:10px;padding:2px 8px}
 .pbar{height:8px;background:#e6dfc9;border-radius:6px;overflow:hidden;margin-top:8px}
 .pbar i{display:block;height:100%;width:0;background:var(--gold)}
-.note{font-size:clamp(12px,2.8vw,14px);color:#6a6450;margin:6px 0 0}
+.note{font-size:14px;color:#6a6450;margin:6px 0 0}
 .films{display:flex;gap:12px;flex-wrap:wrap}
 .films figure{margin:0;flex:1;min-width:150px;text-align:center}
 .films canvas{width:100%;height:auto;border-radius:10px;border:3px solid #6f7f72;background:#dfe6df}
 .films figcaption{font-weight:bold;margin-top:4px}
-.res{font-size:clamp(15px,3.4vw,19px)}
+.res{font-size:19px}
 .res b.f0{color:var(--green)}.res b.f1{color:#a35f00}.res b.f2{color:#c05a00}.res b.f3{color:var(--red)}
-table{width:100%;border-collapse:collapse;font-size:clamp(13px,3vw,16px)}
+table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:right}
 th{background:#f3eed8;color:var(--navy)}
 td.f0{color:var(--green);font-weight:bold}td.f1{color:#a35f00;font-weight:bold}td.f2{color:#c05a00;font-weight:bold}td.f3{color:var(--red);font-weight:bold}
@@ -65,7 +65,7 @@ footer{text-align:center;color:#6a6450;font-size:14px;margin-top:20px}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .hero{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;text-align:right;padding:22px 16px;border-radius:22px;border:2px solid var(--gold);background:linear-gradient(135deg,#fffaf0,#f3f7d6 60%,#e6f6f1)}
 .hero .ht{flex:1;min-width:230px}
-.hero h1{font-size:clamp(28px,6.5vw,48px)}
+.hero h1{font-size:48px}
 .atom{position:relative;width:124px;height:124px;flex:none}
 .nuc{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle,#fff7a8,#b9d93a 60%,#8fb01f);box-shadow:0 0 22px 8px #d4ec5a99;animation:pl 2s ease-in-out infinite}
 .orb{position:absolute;inset:0;border:2px solid #1d2d5c55;border-radius:50%}
@@ -79,24 +79,24 @@ footer{text-align:center;color:#6a6450;font-size:14px;margin-top:20px}
 .movie .stage{background:#f6efdc}
 .evb{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
 .ev{flex:1;min-width:120px;text-align:center;background:#fffbe8;border:2px solid var(--gold);border-radius:14px;padding:10px 8px;opacity:0}
-.ev b{display:block;font-size:clamp(17px,3.6vw,22px);color:var(--navy)}.ev span{font-size:clamp(13px,3vw,16px)}
+.ev b{display:block;font-size:22px;color:var(--navy)}.ev span{font-size:16px}
 .arw{align-self:center;font-size:30px;font-weight:bold;color:var(--gold);opacity:0}
-.big{opacity:0;text-align:center;font-size:clamp(18px,4vw,26px);font-weight:bold;color:var(--navy);background:linear-gradient(90deg,#f3f7d6,#e6f6f1);border:2px solid var(--green);border-radius:16px;padding:12px;margin:8px 0}
-.big small{display:block;font-size:clamp(26px,6vw,40px);color:#b57d00;text-shadow:0 0 18px #f2b01e88}
+.big{opacity:0;text-align:center;font-size:26px;font-weight:bold;color:var(--navy);background:linear-gradient(90deg,#f3f7d6,#e6f6f1);border:2px solid var(--green);border-radius:16px;padding:12px;margin:8px 0}
+.big small{display:block;font-size:40px;color:#b57d00;text-shadow:0 0 18px #f2b01e88}
 .concl.on .ev1{animation:pop .6s both .1s}.concl.on .a1{animation:pop .4s both .6s}.concl.on .ev2{animation:pop .6s both .9s}.concl.on .a2{animation:pop .4s both 1.4s}.concl.on .ev3{animation:pop .6s both 1.7s}.concl.on .big{animation:pop .8s both 2.6s}
 
 /* LIVE / projector mode */
 .card.movie,.card.hook,.card.hist,.card.pred,.card.concl,.card.srcs{display:none!important}
 section.card:not(#lab){display:none!important}
-.wrap{max-width:1800px;padding:8px 18px 20px}
+.wrap{width:1500px;max-width:none;padding:8px 18px 20px;position:absolute;top:0;left:0;transform-origin:0 0}
 header.hero{padding:2px 8px;margin:0}
 header.hero .atom{display:none}
-header h1{font-size:clamp(24px,3.2vw,40px)}
+header h1{font-size:40px}
 #lab{margin:6px 0;padding:10px 16px}
 #lab>h2{display:none}
 #lab{display:grid;grid-template-columns:repeat(6,1fr);column-gap:22px}
 #lab .step{border-top:0;grid-column:span 6;padding:6px 0}
-@media(min-width:1000px){
+
  #lab{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;align-items:start}
  #lab .step:nth-of-type(1){grid-column:1;grid-row:1}
  #lab .step:nth-of-type(2){grid-column:1;grid-row:2}
@@ -104,29 +104,29 @@ header h1{font-size:clamp(24px,3.2vw,40px)}
  #lab .step:nth-of-type(4){grid-column:2;grid-row:1/4}
  #lab .step:nth-of-type(5){grid-column:3;grid-row:1/4}
  header.hero{padding:0}
- header h1{font-size:clamp(22px,2.4vw,34px)}
+ header h1{font-size:34px}
  header .by{display:none}
  .opt{min-height:48px;padding:6px 12px}
  #optSample{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #optSample .opt{width:100%}
- .btn{font-size:clamp(17px,1.5vw,24px);padding:10px 18px}
-}
-
-#lab .step h3{font-size:clamp(18px,2vw,26px)}
+ .btn{font-size:24px;padding:10px 18px}
+#lab .step h3{font-size:26px}
 .opt{min-height:56px;padding:10px 16px}
-.opt b{font-size:clamp(18px,1.9vw,26px)}
-.opt small{font-size:clamp(13px,1.2vw,16px)}
-.btn{font-size:clamp(20px,2vw,28px);padding:14px 30px}
-.hud{font-size:clamp(14px,1.5vw,20px)}
-.films figcaption{font-size:clamp(15px,1.5vw,22px)}
-.res{font-size:clamp(18px,2vw,26px)}
-.note{font-size:clamp(13px,1.3vw,18px)}
-#fsBtn{display:block;margin:4px auto}@media(min-width:1000px){#fsBtn{position:fixed;left:12px;top:10px;z-index:9;margin:0}}
+.opt b{font-size:26px}
+.opt small{font-size:16px}
+.btn{font-size:28px;padding:14px 30px}
+.hud{font-size:20px}
+.films figcaption{font-size:22px}
+.res{font-size:26px}
+.note{font-size:18px}
+#fsBtn{position:fixed;left:10px;top:8px;z-index:9;margin:0}
 footer{font-size:14px;margin-top:4px}
+html,body{overflow:hidden;height:100%}#rot{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1d2d5c;color:#fff;text-align:center;font-weight:bold;font-size:16px;padding:8px}@media(orientation:portrait){#rot{display:block}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="rot">دوّر الموبايل ليصير أعرض وأوضح</div>
+<div class="wrap" id="wrap">
 <button class="btn sec" id="fsBtn" style="padding:6px 14px;font-size:16px">ملء الشاشة</button>
 <header class="hero">
  <div class="atom"><i class="nuc"></i><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
@@ -609,7 +609,9 @@ function showConcl(){
  $("evid").innerHTML=t;$("concl").classList.add("on");$("concl").scrollIntoView({behavior:"smooth",block:"center"});
 }
 $("fsBtn").onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}else if(d.webkitRequestFullscreen){d.webkitRequestFullscreen()}};
-build();buildChoices();fit();mfit();dfit();gate();requestAnimationFrame(loop);
+function scaleIt(){var w=$("wrap");w.style.transform="none";var W=1500,H=w.offsetHeight;var sc=Math.min(innerWidth/W,innerHeight/H);w.style.transform="scale("+sc+")";w.style.left=Math.max(0,(innerWidth-W*sc)/2)+"px";w.style.top=Math.max(0,(innerHeight-H*sc)/2)+"px"}
+addEventListener("resize",scaleIt);addEventListener("orientationchange",function(){setTimeout(scaleIt,200)});
+build();buildChoices();fit();mfit();dfit();gate();requestAnimationFrame(loop);scaleIt();setTimeout(scaleIt,300);
 </script>
 </body>
 </html>
