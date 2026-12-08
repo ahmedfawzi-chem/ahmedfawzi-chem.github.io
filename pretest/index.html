@@ -17,28 +17,29 @@ input{width:100%;padding:12px;border-radius:10px;border:2px solid #2a4a7c;backgr
 .b:disabled{opacity:.4}
 .bar{height:8px;background:#2a4a7c;border-radius:4px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#FFC94D;width:0;transition:width .3s}
 .big{font-size:44px;color:#FFC94D;text-align:center;font-weight:bold}
+.ok{color:#6fe39a;font-weight:bold}.no{color:#ff8a8a;font-weight:bold}
+.r{border-right:4px solid #2a4a7c;padding-right:10px;margin:14px 0}
+.r.g{border-color:#6fe39a}.r.x{border-color:#ff8a8a}
 .c{text-align:center}
 </style></head><body><div class="w" id="app"></div>
 <script>
 var SBU='https://ibmvzhjaszppinovwgfm.supabase.co',SBK='sb_publishable_3y0jhr5S6fTGDRfJZKY-sg_rd7WGnvj';
-var Q=[
-["النشاط الإشعاعي هو:",["تفاعل كيميائي بين عنصرين","خاصية النواة غير المستقرة على إصدار إشعاعات من تلقاء نفسها","اتحاد نواتين لتكوين نواة أكبر","فقدان الذرة لإلكتروناتها"],1],
-["أي الإشعاعات النووية التالية شحنتها سالبة؟",["ألفا","بيتا السالب","جاما","كلها موجبة"],1],
-["في المجال الكهربي، أي الإشعاعات لا تنحرف؟",["ألفا","بيتا السالب","جاما","ألفا وبيتا معًا"],2],
-["التحلل الإشعاعي هو:",["تغيّر تلقائي في تركيب النواة غير المستقرة لتصبح أكثر استقرارًا","اتحاد ذرتين لتكوين جزيء","إضافة إلكترونات إلى الذرة","تبخر مادة مشعة"],0],
-["نواة نسبة النيوترونات إلى البروتونات (N/P) فيها أكبر من 1.53، فالأرجح أنها:",["مستقرة","غير مستقرة (مشعة)","لا علاقة للنسبة بالاستقرار","عنصر غازي"],1]
-];
+var T='الاختبار القبلي',KEY='pretest-radioactivity',GR='اختبار قبلي - معلمون';
+var Q=[["قال معلم: «النشاط الإشعاعي والتحلل الإشعاعي شيء واحد». أي عبارة تصحح كلامه؟", ["كلاهما يعني اتحاد نواتين لتكوين نواة أكبر", "النشاط الإشعاعي خاصية للنواة غير المستقرة، والتحلل الإشعاعي هو العملية التي يتغير بها تركيب النواة لتصبح أكثر استقرارًا", "التحلل الإشعاعي خاصية، والنشاط الإشعاعي عملية تحدث للإلكترونات", "الفرق بينهما في لون الإشعاع فقط"], 1, "النشاط الإشعاعي صفة للنواة غير المستقرة (تصدر إشعاعات تلقائيًا)، أما التحلل فهو التغيّر الذي يحدث في تركيبها لتصبح أكثر استقرارًا."], ["في تجربة المجال الكهربي انحرف أحد الإشعاعات نحو اللوح الموجب. ما هو، ولماذا؟", ["ألفا، لأنها موجبة الشحنة", "جاما، لأنها متعادلة", "بيتا السالب، لأنه سالب الشحنة فينجذب إلى الموجب", "نيوترون، لأنه ثقيل"], 2, "الشحنة السالبة تنجذب إلى اللوح الموجب، وبيتا السالب هو الإشعاع سالب الشحنة بين الثلاثة."], ["عكسنا قطبية اللوحين في التجربة. ماذا نلاحظ؟", ["لا يتغير شيء لأي إشعاع", "ينعكس انحراف ألفا وبيتا السالب، ويبقى مسار جاما مستقيمًا", "تنحرف جاما بدلًا منهما", "تتوقف النواة عن الإشعاع"], 1, "ألفا وبيتا مشحونتان فينعكس اتجاه قوتهما، أما جاما فلا شحنة لها فلا تتأثر."], ["أغلقنا المجال الكهربي في التجربة. ماذا يحدث للإشعاع الصادر من المصدر؟", ["يتوقف المصدر عن الإشعاع", "يستمر المصدر في الإشعاع لكن دون انحراف كهربي", "تتحول ألفا إلى جاما", "تنحرف كلها لأعلى"], 1, "المجال الكهربي لا يتحكم في تحلل النواة، فإغلاقه يلغي الانحراف فقط ولا يوقف المصدر."], ["نواة عددها الذري 50 وعددها الكتلي 130. حسب القاعدة (N/P أكبر من 1.53 = مشعة)، ما الحكم الصحيح؟", ["مشعة، لأن N/P = 1.6", "مستقرة، لأن N/P = 1.6", "مشعة، لأن N/P = 2.6", "مستقرة، لأن N/P = 0.6"], 0, "عدد النيوترونات = 130 − 50 = 80، و N/P = 80 ÷ 50 = 1.6، وهي أكبر من 1.53 فالنواة غالبًا مشعة."]];
 var A=[],i=0,nm='',app=document.getElementById('app');
-function start(){app.innerHTML='<h1>الاختبار القبلي</h1><div class="sub">النشاط الإشعاعي والتحلل الإشعاعي · 5 أسئلة قصيرة</div><div class="card"><div class="q">اكتب اسمك</div><input id="n" placeholder="الاسم" autocomplete="off"><button class="b" id="go" disabled>ابدأ</button></div>';
+function esc(x){return String(x).replace(/[<>&]/g,'')}
+function start(){app.innerHTML='<h1>'+T+'</h1><div class="sub">النشاط الإشعاعي والتحلل الإشعاعي · 5 أسئلة</div><div class="card"><div class="q">اكتب اسمك</div><input id="n" placeholder="الاسم" autocomplete="off"><button class="b" id="go" disabled>ابدأ</button></div>';
 var n=document.getElementById('n'),g=document.getElementById('go');n.oninput=function(){g.disabled=n.value.trim().length<2};g.onclick=function(){nm=n.value.trim();show()}}
-function show(){var q=Q[i];var h='<h1>الاختبار القبلي</h1><div class="bar"><i style="width:'+(i/5*100)+'%"></i></div><div class="sub">سؤال '+(i+1)+' من 5</div><div class="card"><div class="q">'+q[0]+'</div>';
+function show(){var q=Q[i];var h='<h1>'+T+'</h1><div class="bar"><i style="width:'+(i/5*100)+'%"></i></div><div class="sub">سؤال '+(i+1)+' من 5</div><div class="card"><div class="q">'+q[0]+'</div>';
 q[1].forEach(function(o,k){h+='<button class="o" data-k="'+k+'">'+o+'</button>'});
-h+='<button class="b" id="nx" disabled>'+(i==4?'إرسال':'التالي')+'</button></div>';app.innerHTML=h;var sel=-1,nx=document.getElementById('nx');
+h+='<button class="b" id="nx" disabled>'+(i==4?'إنهاء وإرسال':'التالي')+'</button></div>';app.innerHTML=h;var sel=-1,nx=document.getElementById('nx');
 document.querySelectorAll('.o').forEach(function(b){b.onclick=function(){document.querySelectorAll('.o').forEach(function(x){x.classList.remove('s')});b.classList.add('s');sel=+b.dataset.k;nx.disabled=false}});
 nx.onclick=function(){A[i]=sel;i++;if(i<5)show();else fin()}}
 function fin(){var s=0;Q.forEach(function(q,k){if(A[k]==q[2])s++});
-app.innerHTML='<div class="card c"><h1>شكرًا '+nm.replace(/[<>&]/g,'')+'</h1><div class="sub" id="st">جارٍ إرسال إجابتك...</div><div class="big">تم</div><div class="sub">تم تسجيل إجابتك. سنراجع الإجابات معًا في الحصة.</div></div>';
+var h='<div class="card c"><h1>'+esc(nm)+'</h1><div class="big" dir="ltr">'+s+' / 5</div><div class="sub" id="st">جارٍ إرسال إجابتك...</div></div>';
+Q.forEach(function(q,k){var ok=A[k]==q[2];h+='<div class="card"><div class="r '+(ok?'g':'x')+'"><div class="q">'+(k+1)+'. '+q[0]+'</div><div class="'+(ok?'ok':'no')+'">'+(ok?'إجابتك صحيحة':'إجابتك غير صحيحة')+'</div>'+(ok?'':'<div>إجابتك: '+q[1][A[k]]+'</div>')+'<div>الإجابة الصحيحة: '+q[1][q[2]]+'</div><div class="sub">'+q[3]+'</div></div></div>'});
+app.innerHTML=h;
 var ex=Q.map(function(q,k){return (k+1)+':'+(A[k]+1)}).join(' ');
-fetch(SBU+'/rest/v1/results',{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({worksheet:'pretest-radioactivity',student_name:nm,"class":'المعلمون',grade:'اختبار قبلي - معلمون',score:s,total:5,percentage:Math.round(s/5*100),explanation:'إجابات: '+ex})}).then(function(r){document.getElementById('st').textContent=r.ok?'وصلت إجابتك.':'تعذر الإرسال، أبلغ المعلم.'}).catch(function(){document.getElementById('st').textContent='تعذر الإرسال، أبلغ المعلم.'})}
+fetch(SBU+'/rest/v1/results',{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({worksheet:KEY,student_name:nm,"class":'المعلمون',grade:GR,score:s,total:5,percentage:Math.round(s/5*100),explanation:'إجابات: '+ex})}).then(function(r){document.getElementById('st').textContent=r.ok?'وصلت إجابتك.':'تعذر الإرسال، أبلغ المعلم.'}).catch(function(){document.getElementById('st').textContent='تعذر الإرسال، أبلغ المعلم.'})}
 start();
 </script></body></html>
