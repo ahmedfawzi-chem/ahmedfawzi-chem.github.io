@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>الاختبار القبلي: النشاط الإشعاعي والتحلل الإشعاعي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B1E3A;color:#F5F5F5;font-family:Arial,Tahoma,sans-serif;line-height:1.7}
+.w{max-width:640px;margin:0 auto;padding:18px}
+h1{color:#FFC94D;font-size:22px;margin:8px 0}
+.sub{color:#9fb4d4;font-size:14px;margin-bottom:14px}
+.card{background:#123058;border:1px solid #2a4a7c;border-radius:14px;padding:16px;margin:12px 0}
+.q{font-size:18px;font-weight:bold;margin-bottom:10px}
+.o{display:block;width:100%;text-align:right;background:#0B1E3A;color:#F5F5F5;border:2px solid #2a4a7c;border-radius:10px;padding:12px;margin:8px 0;font-size:16px;font-family:inherit}
+.o.s{border-color:#FFC94D;background:#1b3d6e}
+input{width:100%;padding:12px;border-radius:10px;border:2px solid #2a4a7c;background:#fff;color:#0B1E3A;font-size:16px;font-family:inherit}
+.b{background:#FFC94D;color:#0B1E3A;border:0;border-radius:12px;padding:14px;font-size:18px;font-weight:bold;width:100%;margin-top:10px;font-family:inherit}
+.b:disabled{opacity:.4}
+.bar{height:8px;background:#2a4a7c;border-radius:4px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#FFC94D;width:0;transition:width .3s}
+.big{font-size:44px;color:#FFC94D;text-align:center;font-weight:bold}
+.c{text-align:center}
+</style></head><body><div class="w" id="app"></div>
+<script>
+var SBU='https://ibmvzhjaszppinovwgfm.supabase.co',SBK='sb_publishable_3y0jhr5S6fTGDRfJZKY-sg_rd7WGnvj';
+var Q=[
+["النشاط الإشعاعي هو:",["تفاعل كيميائي بين عنصرين","خاصية النواة غير المستقرة على إصدار إشعاعات من تلقاء نفسها","اتحاد نواتين لتكوين نواة أكبر","فقدان الذرة لإلكتروناتها"],1],
+["جسيم ألفا هو في الحقيقة:",["إلكترون سريع","موجة كهرومغناطيسية","نواة هيليوم شحنتها +2","نيوترون حر"],2],
+["في المجال الكهربي، أي الإشعاعات لا تنحرف؟",["ألفا","بيتا السالب","جاما","ألفا وبيتا معًا"],2],
+["عند تحلل ألفا لنواة غير مستقرة، ماذا يحدث؟",["يزيد العدد الذري بمقدار 1","ينقص العدد الذري بمقدار 2 والكتلي بمقدار 4","لا يتغير العنصر","ينقص العدد الكتلي بمقدار 2 فقط"],1],
+["نواة نسبة النيوترونات إلى البروتونات (N/P) فيها أكبر من 1.53، فالأرجح أنها:",["مستقرة","غير مستقرة (مشعة)","لا علاقة للنسبة بالاستقرار","عنصر غازي"],1]
+];
+var A=[],i=0,nm='',app=document.getElementById('app');
+function start(){app.innerHTML='<h1>الاختبار القبلي</h1><div class="sub">النشاط الإشعاعي والتحلل الإشعاعي · 5 أسئلة قصيرة</div><div class="card"><div class="q">اكتب اسمك</div><input id="n" placeholder="الاسم" autocomplete="off"><button class="b" id="go" disabled>ابدأ</button></div>';
+var n=document.getElementById('n'),g=document.getElementById('go');n.oninput=function(){g.disabled=n.value.trim().length<2};g.onclick=function(){nm=n.value.trim();show()}}
+function show(){var q=Q[i];var h='<h1>الاختبار القبلي</h1><div class="bar"><i style="width:'+(i/5*100)+'%"></i></div><div class="sub">سؤال '+(i+1)+' من 5</div><div class="card"><div class="q">'+q[0]+'</div>';
+q[1].forEach(function(o,k){h+='<button class="o" data-k="'+k+'">'+o+'</button>'});
+h+='<button class="b" id="nx" disabled>'+(i==4?'إرسال':'التالي')+'</button></div>';app.innerHTML=h;var sel=-1,nx=document.getElementById('nx');
+document.querySelectorAll('.o').forEach(function(b){b.onclick=function(){document.querySelectorAll('.o').forEach(function(x){x.classList.remove('s')});b.classList.add('s');sel=+b.dataset.k;nx.disabled=false}});
+nx.onclick=function(){A[i]=sel;i++;if(i<5)show();else fin()}}
+function fin(){var s=0;Q.forEach(function(q,k){if(A[k]==q[2])s++});
+app.innerHTML='<div class="card c"><h1>شكرًا '+nm.replace(/[<>&]/g,'')+'</h1><div class="sub" id="st">جارٍ إرسال إجابتك...</div><div class="big">تم</div><div class="sub">تم تسجيل إجابتك. سنراجع الإجابات معًا في الحصة.</div></div>';
+var ex=Q.map(function(q,k){return (k+1)+':'+(A[k]+1)}).join(' ');
+fetch(SBU+'/rest/v1/results',{method:'POST',headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({worksheet:'pretest-radioactivity',student_name:nm,"class":'المعلمون',grade:'اختبار قبلي - معلمون',score:s,total:5,percentage:Math.round(s/5*100),explanation:'إجابات: '+ex})}).then(function(r){document.getElementById('st').textContent=r.ok?'وصلت إجابتك.':'تعذر الإرسال، أبلغ المعلم.'}).catch(function(){document.getElementById('st').textContent='تعذر الإرسال، أبلغ المعلم.'})}
+start();
+</script></body></html>
