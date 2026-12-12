@@ -205,6 +205,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@page{size:A4 portrait;margin:10mm}@media print{html,body{background:white!important}#bar{display:none!important}#wrap{width:100%;margin:0}.page,.page[hidden]{display:block!important;min-height:265mm;width:100%;margin:0;box-shadow:none;break-after:page;transform:none!important}.page:last-child{break-after:auto}.cv{min-height:240mm}.page button,.page input[type=range]{display:none}.objective .ob .it{display:block!important}.extension{display:block!important}}
 
 .teaching{border:1px solid #b7d8e6;border-inline-start:5px solid #0a8a9f;padding:14px 17px;border-radius:12px;background:#f1fbfc;margin:15px 0 17px}.teaching h2{margin:0 0 8px;border:0}.teaching p{margin:.55em 0}.teaching p strong{color:#0b2a5b}.teaching.warm{background:#fff7de;border-color:#dfbf69}.mode-copy{font-weight:bold}
+
+.diff{margin:16px 0 18px;padding:13px 16px;border:1px solid #aed0dc;border-inline-start:5px solid #0a8a9f;border-radius:12px;background:#edf7fb}.diff h2{margin:0 0 9px;border:0}.diff-nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.diff-nav button{flex:1}.diff-nav button[aria-pressed=true]{background:#096957;color:white}.diff [hidden]{display:none!important}.diff :where(p,details){margin:8px 0}.diff [data-diff='2'] details{background:#fff6da}@media(max-width:430px){.diff-nav{display:grid;grid-template-columns:1fr}.diff-nav button{width:100%}}
 </style>
 </head>
 <body>
@@ -251,12 +253,7 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <div class="lg">
 </div>
 </div>
-<h1 class="mainq">ماذا يحدث للهواء داخل المحقنة؟</h1>
-<div class="teaching warm"><h2>تهيئة: لماذا تقاوم المحقنة الضغط؟</h2><p><strong>ابدأ بالسؤال:</strong> تخيّل محقنة مسدودة بلا إبرة. إذا دفعت المكبس إلى الداخل، ما الذي تغيّر: حجم الهواء أم كمية الهواء؟</p><p><strong>اربط الإجابة بالدرس:</strong> لا تكشف الإجابة أولًا. اطلب من الطلاب التنبؤ بما يحدث للضغط، ثم قارن قراءتين في معمل بويل مع تثبيت الحرارة.</p></div>
-
-<p>تخيّل محقنة مسدودة الطرف فيها هواء. ادفع المكبس قليلًا. هل تتغيّر كمية الهواء؟ ولماذا تشعر بأن دفع المكبس أصبح أصعب؟</p>
-<p class="panel">توقّع أولًا، ثم جرّب معمل بويل خلال الشرح.</p>
-<p class="foot">إعداد الأستاذ: أحمد فوزي</p>
+<h1 class="mainq">لماذا يكبر بالون الهواء في مكان دافئ؟</h1><div class="teaching warm"><p>تخيّل بالونًا مرنًا مربوطًا. لاحظت أنه أصغر في مكان بارد، ثم كبر قليلًا بعد نقله إلى مكان أدفأ. إذا لم نضف إليه هواءً، فما الذي تغيّر؟</p><p><strong>ناقش قبل الشرح:</strong> اطلب توقّعًا قبل الإجابة: هل زادت كمية الهواء، أم تغيّر حجمه بسبب تغيّر الحرارة؟ ثم اسأل: ماذا لو كان الهواء نفسه في وعاء صلب لا يتمدّد؟</p><details><summary>أظهر التفسير بعد النقاش</summary><p>في البالون المغلق تبقى كمية الهواء نفسها. وعند ضغط ثابت تقريبًا، يستطيع الغاز أن يشغل حجمًا أكبر عند ارتفاع درجة الحرارة. أما الوعاء الصلب فلا يتمدّد، فيزداد الضغط بدلًا من الحجم.</p></details></div><p class="foot">إعداد الأستاذ: أحمد فوزي</p>
 </section>
 <section class="page objective" id="po">
 <div class="hd">
@@ -301,14 +298,15 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s3">
 <div class="hd">
 <div>
-<h1>أولًا: بويل · الأحد، الحصة ٥</h1>
+<h1>قانون بويل</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
 <h1 class="mainq">ماذا يحدث للضغط عندما نصغّر الحجم؟</h1>
-<div class="teaching"><h2>الشرح: قانون بويل</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ثبوت كمية الغاز ودرجة حرارته، لا يتغير متوسط سرعة الجسيمات. إذا صغّرنا الحجم، تصطدم الجسيمات بمساحة محددة من الجدار مرات أكثر في الزمن نفسه، فيزداد الضغط.</p><p><strong>كيف نطبّقها؟:</strong> عند تقليل الحجم إلى النصف يتضاعف الضغط. راقب حاصل ضرب الضغط في الحجم في القراءتين؛ يبقى ثابتًا.</p></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>عندما تدفع مكبس محقنة مسدودة، يشغل الهواء حجمًا أصغر. لا يخرج هواء منها.</p><p><strong>الخلاصة:</strong> عند ثبوت الحرارة، تكون اصطدامات الجسيمات بكل جزء من الجدار أكثر تكرارًا، فيرتفع الضغط.</p></div><div data-diff="1" hidden><p>ابدأ من ٤ لترات وضغط جوي واحد. خفّض الحجم إلى لترين: توقّع ضغطين جويين ثم تحقّق بالمحاكاة.</p><details><summary>أظهر الحل والتفسير</summary><p>نصف الحجم يعني ضعف الضغط؛ لأن حاصل ضربهما يبقى ثابتًا.</p></details></div><div data-diff="2" hidden><p>في المعمل حرّك المؤشر من ١ إلى ٢٫٥ لتر، ثم من ٢٫٥ إلى ٤ لترات. سجّل الضغط عند الأحجام الثلاثة. قارن انخفاض الضغط في الخطوتين: هل الانخفاض متساوٍ مع أن الحجم زاد ١٫٥ لتر في كل مرة؟</p><details><summary>قارن إجابتك بالتفسير</summary><p>عند الأحجام ١ و٢٫٥ و٤ لترات، يعرض المعمل ٤ و١٫٦ و١ ضغط جوي على الترتيب. انخفض الضغط ٢٫٤ ضغط جوي أولًا، ثم ٠٫٦ فقط. إذن انخفاض الضغط ليس متساويًا، لأن العلاقة عكسية وليست خطًا مستقيمًا.</p></details></div></aside>
+<details class="expanded"><summary>الشرح بالتفصيل</summary><div class="teaching"><h2>الشرح: قانون بويل</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ثبوت كمية الغاز ودرجة حرارته، لا يتغير متوسط سرعة الجسيمات. إذا صغّرنا الحجم، تصطدم الجسيمات بمساحة محددة من الجدار مرات أكثر في الزمن نفسه، فيزداد الضغط.</p><p><strong>كيف نطبّقها؟:</strong> عند تقليل الحجم إلى النصف يتضاعف الضغط. راقب حاصل ضرب الضغط في الحجم في القراءتين؛ يبقى ثابتًا.</p></div></details>
 
 
 <div class="panel">
@@ -332,14 +330,15 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s4">
 <div class="hd">
 <div>
-<h1>ثانيًا: شارل وجاي–لوساك · الاثنين، الحصة ٥</h1>
+<h1>قانون شارل</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
 <h1 class="mainq">عند ثبوت الضغط، يزداد الحجم بالتسخين</h1>
-<div class="teaching"><h2>الشرح: قانون شارل</h2><p><strong>الفكرة خطوة بخطوة:</strong> الضغط وكمية الغاز ثابتان. عند التسخين تتحرك الجسيمات أسرع، فيتحرك المكبس الحر إلى الخارج ويكبر الحجم حتى يعود الضغط إلى قيمته.</p><p><strong>كيف نطبّقها؟:</strong> قارن الحجمين بعد تحويل درجة الحرارة إلى كلفن. إذا زادت الحرارة المطلقة بنسبة معينة، زاد الحجم بالنسبة نفسها.</p></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>تخيّل بالونًا مرنًا. عند تدفئة الهواء داخله، يستطيع البالون التمدد بدل أن يبقى على الحجم نفسه.</p><p><strong>الخلاصة:</strong> في نموذجنا الضغط ثابت. لذلك يزيد الحجم كلما زادت الحرارة بالكلفن.</p></div><div data-diff="1" hidden><p>حجم الغاز لتران عند ٣٠٠ كلفن. احسب حجمه عند ٤٥٠ كلفن دون تغيير الضغط.</p><details><summary>أظهر الحل والتفسير</summary><p>الحجم الجديد ٣ لترات؛ ضربنا في النسبة ٤٥٠ ÷ ٣٠٠.</p></details></div><div data-diff="2" hidden><p>قال طالب إن تسخين غاز من ٣٠ إلى ٦٠ مئوية يضاعف حجمه عند ضغط ثابت. صحّح كلامه.</p><details><summary>قارن إجابتك بالتفسير</summary><p>نحو ٣٠٣ إلى ٣٣٣ كلفن، أي أن الحجم يزداد بنحو ١٠٪ فقط.</p></details></div></aside>
+<details class="expanded"><summary>الشرح بالتفصيل</summary><div class="teaching"><h2>الشرح: قانون شارل</h2><p><strong>الفكرة خطوة بخطوة:</strong> الضغط وكمية الغاز ثابتان. عند التسخين تتحرك الجسيمات أسرع، فيتحرك المكبس الحر إلى الخارج ويكبر الحجم حتى يعود الضغط إلى قيمته.</p><p><strong>كيف نطبّقها؟:</strong> قارن الحجمين بعد تحويل درجة الحرارة إلى كلفن. إذا زادت الحرارة المطلقة بنسبة معينة، زاد الحجم بالنسبة نفسها.</p></div></details>
 
 <p>ترتفع سرعة الجسيمات عند التسخين. إذا كان الوعاء مرنًا أو له مكبس حر، يتمدد الغاز حتى يعود الضغط إلى قيمته. لعيّنة ثابتة، الحجم يتناسب طرديًا مع الحرارة المطلقة.</p>
 <div class="formula">V₁/T₁ = V₂/T₂   |   T(K) = t(°C) + 273.15</div>
@@ -353,14 +352,15 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s5">
 <div class="hd">
 <div>
-<h1>ثانيًا: شارل وجاي–لوساك · الاثنين، الحصة ٥</h1>
+<h1>قانون جاي لوساك</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
 <h1 class="mainq">في وعاء صلب، يزداد الضغط بالتسخين</h1>
-<div class="teaching"><h2>الشرح: قانون جاي لوساك</h2><p><strong>الفكرة خطوة بخطوة:</strong> حجم الوعاء الصلب وكمية الغاز ثابتان. لا يستطيع الغاز التمدد؛ لذلك عند التسخين تزيد سرعة الجسيمات وتقوى اصطداماتها بالجدار، فيزداد الضغط.</p><p><strong>كيف نطبّقها؟:</strong> قارنه بقانون شارل: كلاهما يبدأ بتسخين الغاز، لكن في شارل يستطيع الحجم التغيّر، بينما هنا لا يستطيع.</p></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>تخيّل غازًا داخل وعاء صلب مغلق. مهما سخّنته، لا يمكن لجدار الوعاء أن يتمدد في هذا النموذج.</p><p><strong>الخلاصة:</strong> عندما تسخّن الغاز، تزداد سرعة جسيماته ويرتفع الضغط لأن الحجم ثابت.</p></div><div data-diff="1" hidden><p>ضغط غاز ١٫٥٠ ضغط جوي عند ٣٠٠ كلفن. ماذا يصبح عند ٣٦٠ كلفن؟</p><details><summary>أظهر الحل والتفسير</summary><p>الضغط الجديد ١٫٨٠ ضغط جوي؛ ضربنا في ٣٦٠ ÷ ٣٠٠.</p></details></div><div data-diff="2" hidden><p>لو استُبدل الوعاء الصلب بأسطوانة لها مكبس حر يتحرّك عند ضغط ثابت، فأي متغيّر يزيد بدلًا من الضغط؟ ولماذا؟</p><details><summary>قارن إجابتك بالتفسير</summary><p>يزداد الحجم وفق قانون شارل؛ لأن المكبس يستطيع التحرك حتى يبقى الضغط ثابتًا.</p></details></div></aside>
+<details class="expanded"><summary>الشرح بالتفصيل</summary><div class="teaching"><h2>الشرح: قانون جاي لوساك</h2><p><strong>الفكرة خطوة بخطوة:</strong> حجم الوعاء الصلب وكمية الغاز ثابتان. لا يستطيع الغاز التمدد؛ لذلك عند التسخين تزيد سرعة الجسيمات وتقوى اصطداماتها بالجدار، فيزداد الضغط.</p><p><strong>كيف نطبّقها؟:</strong> قارنه بقانون شارل: كلاهما يبدأ بتسخين الغاز، لكن في شارل يستطيع الحجم التغيّر، بينما هنا لا يستطيع.</p></div></details>
 
 <p>الوعاء الصلب لا يسمح للحجم بالزيادة. الجسيمات الأسرع تصطدم بالجدار بقدر أكبر من القوة وبوتيرة أعلى. عند ثبوت الحجم والكمية يتناسب الضغط طرديًا مع الحرارة المطلقة.</p>
 <div class="formula">P₁/T₁ = P₂/T₂</div>
@@ -377,14 +377,15 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s6">
 <div class="hd">
 <div>
-<h1>ثالثًا: القانون العام · الثلاثاء، الحصة ٦</h1>
+<h1>القانون العام للغازات</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
 <h1 class="mainq">يتغيّر الضغط والحجم والحرارة معًا</h1>
-<div class="teaching"><h2>الشرح: متى أستخدم القانون العام؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> ارسم عمودين للحالتين الأولى والثانية واكتب الضغط والحجم والحرارة لكل حالة. ما دامت كمية الغاز ثابتة، استخدم القانون العام عندما لا يثبت أيّ من المتغيّرات الثلاثة.</p><p><strong>كيف نطبّقها؟:</strong> وحّد وحدتي الضغط ووحدتي الحجم في الحالتين، وحوّل درجتي الحرارة إلى كلفن. حدّد المجهول، ثم رتّب المعادلة قبل التعويض.</p></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>لو تغيّرت الحرارة والضغط معًا، لا يكفي أن تسأل أيّهما زاد. اكتب القيم في الحالتين أولًا.</p><p><strong>الخلاصة:</strong> إذا بقي عدد المولات ثابتًا، قارن حاصل ضرب الضغط في الحجم مقسومًا على الحرارة بالكلفن.</p></div><div data-diff="1" hidden><p>غاز حجمه ٢٫٠٠ لتر عند ١٫٠٠ ضغط جوي و٣٠٠ كلفن صار عند ١٫٥٠ ضغط جوي و٣٦٠ كلفن. احسب حجمه الجديد.</p><details><summary>أظهر الحل والتفسير</summary><p>الحجم ١٫٦٠ لتر. افصل المجهول أولًا: اقسم على الضغط الجديد واضرب في نسبة درجتي الحرارة.</p></details></div><div data-diff="2" hidden><p>زاد الضغط والحرارة المطلقة بالنسبة نفسها. ماذا يحدث للحجم؟ استدل من المعادلة.</p><details><summary>قارن إجابتك بالتفسير</summary><p>لا يتغيّر الحجم؛ لأن زيادة الضغط والحرارة بالنسبة نفسها تلغي إحداهما أثر الأخرى.</p></details></div></aside>
+<details class="expanded"><summary>الشرح بالتفصيل</summary><div class="teaching"><h2>الشرح: متى أستخدم القانون العام؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> ارسم عمودين للحالتين الأولى والثانية واكتب الضغط والحجم والحرارة لكل حالة. ما دامت كمية الغاز ثابتة، استخدم القانون العام عندما لا يثبت أيّ من المتغيّرات الثلاثة.</p><p><strong>كيف نطبّقها؟:</strong> وحّد وحدتي الضغط ووحدتي الحجم في الحالتين، وحوّل درجتي الحرارة إلى كلفن. حدّد المجهول، ثم رتّب المعادلة قبل التعويض.</p></div></details>
 
 <p>إذا بقيت كمية الغاز ثابتة ولم يبقَ الضغط أو الحجم أو الحرارة ثابتًا، استخدم القانون العام. اكتب الحالة الأولى والثانية، وحوّل الحرارة إلى كلفن قبل التعويض.</p>
 <div class="formula">P₁V₁/T₁ = P₂V₂/T₂</div>
@@ -430,7 +431,7 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s8">
 <div class="hd">
 <div>
-<h1>الفصل السابع · الأسبوع ١٦ · صفحات ٢٧٣ إلى ٢٨٠</h1>
+<h1>الدرس الثاني · قانون الغاز المثالي</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
@@ -444,23 +445,14 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s9">
 <div class="hd">
 <div>
-<h1>الأربعاء · الحصة ٢</h1>
+<h1>الدرس الثاني · التهيئة</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
-<h1 class="mainq">ما الذي يزداد إذا ضاعفنا عدد الجسيمات؟</h1>
-<div class="teaching warm"><h2>تهيئة: أيّ بالون يحتوي على جسيمات أكثر؟</h2><p><strong>ابدأ بالسؤال:</strong> تخيّل بالونين بالحجم نفسه، أحدهما فيه هيليوم والآخر فيه هواء، مع ثبوت الضغط والحرارة. هل اختلاف نوع الغاز وحده كافٍ للقول إن أحدهما يحتوي على جسيمات أكثر؟</p><p><strong>اربط الإجابة بالدرس:</strong> اطلب من الطلاب تسجيل توقعهم. عند افتراض السلوك المثالي، تساوي الحجم والضغط والحرارة يعني تساوي عدد الجسيمات تقريبًا.</p></div>
-
-<p>تخيّل بالونين فيهما غازان مختلفان عند الضغط والحرارة نفسيهما. إذا تساوى حجماهما، تساوى عدد الجسيمات تقريبًا عند افتراض السلوك المثالي.</p>
-<p>ما تفسير ذلك؟ عند ثبوت الضغط والحرارة، زيادة عدد المولات تتطلّب حجمًا أكبر. الحجم يتناسب طرديًا مع عدد المولات.</p>
-<div class="formula">V₁/n₁ = V₂/n₂</div>
-<details class="answer">
-<summary>ماذا يحدث للحجم إذا تضاعفت المولات وثبت الضغط والحرارة؟</summary>
-<p>يتضاعف. اختلاف نوع الجسيم لا يغيّر العلاقة للغاز المثالي.</p>
-</details>
-<p class="foot">إعداد الأستاذ: أحمد فوزي</p>
+<h1 class="mainq">كيف نعرف كمية الغاز من دون أن نفتح الوعاء؟</h1><div class="teaching warm"><p>أمامك وعاء مغلق فيه غاز غير مرئي. لديك ثلاثة قياسات: حجم الوعاء، وضغط الغاز، ودرجة حرارته. هل تكفي لمعرفة عدد المولات؟</p><p><strong>ناقش قبل الشرح:</strong> اطلب من الطلاب تبرير توقّعهم: هل يكفي الحجم وحده؟ ماذا يمكن أن يختلف بين وعاءين بالحجم نفسه؟</p><details><summary>أظهر التفسير بعد النقاش</summary><p>في نموذج الغاز المثالي تكفي القراءات الثلاث لحساب عدد المولات بقانون الغاز المثالي. أما الحجم وحده فلا يكفي، فقد يتساوى الحجم ويختلف الضغط أو تختلف الحرارة.</p></details></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>إذا تساوى حجم وعاءين، لا تفترض أن عدد الجسيمات فيهما متساوٍ؛ افحص الضغط والحرارة أيضًا.</p><p><strong>الخلاصة:</strong> في نموذج الغاز المثالي، يتساوى عدد الجسيمات إذا تساوت قيم الضغط والحجم والحرارة.</p></div><div data-diff="1" hidden><p>لو ضاعفنا كمية الغاز مع ثبوت الضغط والحرارة، كيف يتغيّر حجم الغاز؟</p><details><summary>أظهر الحل والتفسير</summary><p>يتضاعف الحجم؛ فالحجم وعدد المولات يتناسبان طرديًا.</p></details></div><div data-diff="2" hidden><p>هل يعني تساوي عدد الجسيمات أن كتلة الغاز في الوعاءين متساوية؟ فسّر.</p><details><summary>قارن إجابتك بالتفسير</summary><p>لا. كتلة الجسيم تعتمد على نوعه، لذلك قد تختلف كتلة عينتين لهما عدد الجسيمات نفسه.</p></details></div></aside><p class="foot">إعداد الأستاذ: أحمد فوزي</p>
 </section>
 <section class="page objective" id="po2">
 <div class="hd">
@@ -505,14 +497,15 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s11">
 <div class="hd">
 <div>
-<h1>الأربعاء · الحصة ٢</h1>
+<h1>مبدأ أفوجادرو والحجم المولاري</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
 <h1 class="mainq">مول واحد يشغل نحو ٢٢٫٤ لترًا</h1>
-<div class="teaching"><h2>الشرح: من مبدأ أفوجادرو إلى الحجم المولاري</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ضغط وحرارة ثابتين، زيادة عدد المولات تزيد الحجم بنسبة مماثلة. جرّب تغيير المولات في المعمل وراقب طول شريط الحجم.</p><p><strong>كيف نطبّقها؟:</strong> عند صفر مئوي وضغط جوي واحد، يشغل مول من الغاز المثالي تقريبًا ٢٢٫٤ لترًا، ويشغل مولان نحو ٤٤٫٨ لترًا. إذا تغيّرت الظروف، لا تستخدم هذا الحجم المولاري مباشرة.</p></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>عند صفر مئوي وضغط جوي واحد، يحتاج مول واحد من الغاز المثالي إلى نحو ٢٢٫٤ لترًا.</p><p><strong>الخلاصة:</strong> عند الضغط والحرارة نفسيهما، نصف مول يشغل نصف هذا الحجم، ومولان يشغلان ضعفه.</p></div><div data-diff="1" hidden><p>استخدم المعمل للتحقق من حجم ١٫٥٠ مول عند صفر مئوي وضغط جوي واحد.</p><details><summary>أظهر الحل والتفسير</summary><p>الحجم نحو ٣٣٫٦ لترًا؛ حاصل ضرب ١٫٥٠ في ٢٢٫٤.</p></details></div><div data-diff="2" hidden><p>هل تستخدم عامل ٢٢٫٤ لترًا لكل مول مباشرة عند ٥٠ مئوية وضغط جوي واحد؟</p><details><summary>قارن إجابتك بالتفسير</summary><p>لا. ارتفعت درجة الحرارة عن الشرط المحدد؛ استخدم قانون الغاز المثالي أو قانون شارل إذا كانت لديك حالتان لكمية ثابتة.</p></details></div></aside>
+<details class="expanded"><summary>الشرح بالتفصيل</summary><div class="teaching"><h2>الشرح: من مبدأ أفوجادرو إلى الحجم المولاري</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ضغط وحرارة ثابتين، زيادة عدد المولات تزيد الحجم بنسبة مماثلة. جرّب تغيير المولات في المعمل وراقب طول شريط الحجم.</p><p><strong>كيف نطبّقها؟:</strong> عند صفر مئوي وضغط جوي واحد، يشغل مول من الغاز المثالي تقريبًا ٢٢٫٤ لترًا، ويشغل مولان نحو ٤٤٫٨ لترًا. إذا تغيّرت الظروف، لا تستخدم هذا الحجم المولاري مباشرة.</p></div></details>
 
 <p>هذا عند الظروف المعيارية المستخدمة في الدرس: صفر درجة مئوية وضغط جوي واحد. لا تستخدم ٢٢٫٤ لترًا لكل مول إذا تغيّرت الحرارة أو الضغط.</p>
 <div class="formula">V ≈ n × 22.4 L/mol</div>
@@ -537,14 +530,15 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s12">
 <div class="hd">
 <div>
-<h1>الأربعاء · الحصة ٢</h1>
+<h1>معادلة الغاز المثالي</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
 <h1 class="mainq">قانون واحد، أربعة متغيرات</h1>
-<div class="teaching"><h2>الشرح: ما الفرق بين القانون العام والغاز المثالي؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> القانون العام يقارن حالتين لكمية ثابتة من الغاز. معادلة الغاز المثالي تربط الضغط والحجم والحرارة وعدد المولات في الحالة نفسها.</p><p><strong>كيف نطبّقها؟:</strong> ابدأ بالوحدات: اللتر والضغط الجوي يتوافقان مع ثابت الغاز الظاهر هنا. لا تستخدم السيلزيوس في التعويض، ولا تخلط الضغط الجوي بالكيلوباسكال.</p></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>رموز المعادلة أربعة: الضغط، الحجم، المولات، والحرارة. قبل استخدام الآلة ابحث عن المجهول بين الأربعة.</p><p><strong>الخلاصة:</strong> حوّل الحرارة إلى كلفن، ثم اختر قيمة ثابت الغاز المناسبة لوحدتي الضغط والحجم.</p></div><div data-diff="1" hidden><p>حجم الغاز باللتر وضغطه بالكيلوباسكال. هل تستخدم ٠٫٠٨٢١ مباشرة؟</p><details><summary>أظهر الحل والتفسير</summary><p>لا. حوّل الضغط إلى الضغط الجوي أو استخدم ثابتًا بوحدة لتر·كيلوباسكال لكل مول·كلفن.</p></details></div><div data-diff="2" hidden><p>قارن طلبين: حساب مولات عينة من ثلاث قراءات، وتوقّع حجم العينة نفسها بعد تغيير الضغط والحرارة. ما المعادلة الأنسب لكل طلب؟</p><details><summary>قارن إجابتك بالتفسير</summary><p>الأول: معادلة الغاز المثالي. الثاني: القانون العام للغازات إذا بقيت كمية الغاز ثابتة.</p></details></div></aside>
+<details class="expanded"><summary>الشرح بالتفصيل</summary><div class="teaching"><h2>الشرح: ما الفرق بين القانون العام والغاز المثالي؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> القانون العام يقارن حالتين لكمية ثابتة من الغاز. معادلة الغاز المثالي تربط الضغط والحجم والحرارة وعدد المولات في الحالة نفسها.</p><p><strong>كيف نطبّقها؟:</strong> ابدأ بالوحدات: اللتر والضغط الجوي يتوافقان مع ثابت الغاز الظاهر هنا. لا تستخدم السيلزيوس في التعويض، ولا تخلط الضغط الجوي بالكيلوباسكال.</p></div></details>
 
 <div class="formula">PV = nRT</div>
 <p>الضغط مضروبًا في الحجم يساوي عدد المولات مضروبًا في ثابت الغاز وفي درجة الحرارة المطلقة.</p>
@@ -559,14 +553,15 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s13">
 <div class="hd">
 <div>
-<h1>الخميس · الحصة ٤</h1>
+<h1>حساب عدد المولات</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
 <h1 class="mainq">احسب عدد المولات من ثلاث قراءات</h1>
-<div class="teaching"><h2>الشرح: حلّ المسألة دون خلط الوحدات</h2><p><strong>الفكرة خطوة بخطوة:</strong> اكتب المجهول: عدد المولات. اقسم طرفَي المعادلة على حاصل ضرب ثابت الغاز في درجة الحرارة.</p><p><strong>كيف نطبّقها؟:</strong> بعد التعويض تُلغى وحدات الضغط والحجم والكلفن. تبقى المولات. افحص الناتج: عينة بهذا الحجم عند حرارة الغرفة تقريبًا وضغط جوي واحد يُعقل أن تحتوي نحو مول واحد.</p></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>لإيجاد عدد المولات، اقسم حاصل ضرب الضغط والحجم على حاصل ضرب ثابت الغاز والحرارة بالكلفن.</p><p><strong>الخلاصة:</strong> بعد التعويض، اشطب الوحدات المشتركة. يجب أن تكون الوحدة المتبقية هي المول.</p></div><div data-diff="1" hidden><p>حجم عينة ٢٤٫٦ لترًا عند ٣٠٠ كلفن وضغط جوي واحد. ضع كل قراءة في موضعها قبل الحساب.</p><details><summary>أظهر الحل والتفسير</summary><p>حوالي ١٫٠٠ مول، باستخدام ثابت ٠٫٠٨٢١ المناسب للضغط الجوي واللتر.</p></details></div><div data-diff="2" hidden><p>ما حجم العينة نفسها عند ثبوت الحرارة وانخفاض الضغط إلى نصفه؟ حلّها بالنسب ثم راجع الناتج بالمعادلة.</p><details><summary>قارن إجابتك بالتفسير</summary><p>يتضاعف الحجم إلى نحو ٤٩٫٢ لترًا؛ لأن كمية الغاز والحرارة ثابتتان.</p></details></div></aside>
+<details class="expanded"><summary>الشرح بالتفصيل</summary><div class="teaching"><h2>الشرح: حلّ المسألة دون خلط الوحدات</h2><p><strong>الفكرة خطوة بخطوة:</strong> اكتب المجهول: عدد المولات. اقسم طرفَي المعادلة على حاصل ضرب ثابت الغاز في درجة الحرارة.</p><p><strong>كيف نطبّقها؟:</strong> بعد التعويض تُلغى وحدات الضغط والحجم والكلفن. تبقى المولات. افحص الناتج: عينة بهذا الحجم عند حرارة الغرفة تقريبًا وضغط جوي واحد يُعقل أن تحتوي نحو مول واحد.</p></div></details>
 
 <p>عينة حجمها ٢٤٫٦ لترًا عند ١٫٠٠ ضغط جوي و٣٠٠ كلفن. كم مولًا فيها؟</p>
 <details class="answer">
@@ -587,14 +582,15 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <section class="page " id="s14">
 <div class="hd">
 <div>
-<h1>الخميس · الحصة ٤</h1>
+<h1>الغاز الحقيقي والغاز المثالي</h1>
 <small>قوانين الغازات وقانون الغاز المثالي</small>
 </div>
 <div class="lg">
 </div>
 </div>
 <h1 class="mainq">متى يصبح النموذج المثالي أقرب للواقع؟</h1>
-<div class="teaching"><h2>الشرح: متى يفشل التقريب المثالي؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ضغط مرتفع تتقارب الجسيمات، فلا يمكن إهمال حجمها أو تأثير التجاذب بينها بسهولة. وعند حرارة منخفضة تقل طاقة حركتها، فيصبح للتجاذب أثر أكبر.</p><p><strong>كيف نطبّقها؟:</strong> العكس هو الأقرب إلى السلوك المثالي: ضغط منخفض وحرارة مرتفعة.</p></div>
+<aside class="diff" aria-label="طرق شرح الفكرة"><h2>الفكرة نفسها بثلاث طرق</h2><div class="diff-nav" role="group" aria-label="اختر طريقة الشرح"><button type="button" data-level="0" aria-pressed="true">تبسيط الفكرة</button><button type="button" data-level="1" aria-pressed="false">تطبيق موجّه</button><button type="button" data-level="2" aria-pressed="false">تحدّي التفكير</button></div><div data-diff="0"><p>تخيّل الجسيمات في وعاء كبير ومتباعدة. عندما تكون المسافات كبيرة، يكون أثر حجمها وتجاذبها أقل.</p><p><strong>الخلاصة:</strong> لذلك يقترب الغاز الحقيقي من النموذج المثالي عند ضغط منخفض وحرارة مرتفعة.</p></div><div data-diff="1" hidden><p>أيّ حالة أقرب للمثالية: وعاء بضغط منخفض وحرارة مرتفعة، أم ضغط مرتفع وحرارة منخفضة؟</p><details><summary>أظهر الحل والتفسير</summary><p>الأولى؛ فالجسيمات متباعدة وأثر التجاذب مقارنة بحركتها أقل.</p></details></div><div data-diff="2" hidden><p>في الضغط المرتفع والحرارة المنخفضة، ما الافتراضان اللذان لا يعود إهمالهما مناسبًا؟ اشرح كلًّا على حدة.</p><details><summary>قارن إجابتك بالتفسير</summary><p>الضغط المرتفع يجعل الحجم الفعلي للجسيمات مهمًّا، وانخفاض الحرارة يزيد أهمية التجاذب مقارنة بطاقة حركتها.</p></details></div></aside>
+<details class="expanded"><summary>الشرح بالتفصيل</summary><div class="teaching"><h2>الشرح: متى يفشل التقريب المثالي؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ضغط مرتفع تتقارب الجسيمات، فلا يمكن إهمال حجمها أو تأثير التجاذب بينها بسهولة. وعند حرارة منخفضة تقل طاقة حركتها، فيصبح للتجاذب أثر أكبر.</p><p><strong>كيف نطبّقها؟:</strong> العكس هو الأقرب إلى السلوك المثالي: ضغط منخفض وحرارة مرتفعة.</p></div></details>
 
 <p>يفترض النموذج أن حجم الجسيمات مهمل، وأن قوى التجاذب بينها مهملة، وأن التصادمات مرنة. في الغاز الحقيقي للجسيمات حجم وتتجاذب.</p>
 <p>عند ضغط منخفض تتباعد الجسيمات. وعند حرارة مرتفعة تقل أهمية التجاذب مقارنة بطاقة حركة الجسيمات. عند ضغط مرتفع وحرارة منخفضة يزداد الانحراف.</p>
@@ -647,4 +643,6 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 <script>document.querySelectorAll("main .lg").forEach(e=>e.replaceWith(document.querySelector("#logos").content.cloneNode(true)));
 const pages=[...document.querySelectorAll('.page')],prev=document.querySelector('#pv'),next=document.querySelector('#nx'),status=document.querySelector('#ind');let at=0;const num=n=>n.toLocaleString('ar-SA-u-nu-arab');function go(i,animate=true){at=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>{p.hidden=j!==at;p.classList.toggle('on',j===at);p.classList.remove('flip')});const page=pages[at];if(animate){void page.offsetWidth;page.classList.add('flip')}prev.disabled=at===0;next.disabled=at===pages.length-1;status.textContent=page.classList.contains('objective')?'الأهداف':page.id==='pc'?'اسم الدرس':page.id==='s1'||page.id==='s9'?'التهيئة':page.id==='s8'&&pages.length>9?'الدرس الثاني':page.id==='s7'&&pages.length>9||page.id==='s8'&&pages.length===9||page.id==='s15'?'تطبيق':'الشرح';window.scrollTo(0,0)}function mode(deep){document.body.classList.toggle('enrich',deep);document.querySelector('#sp').textContent=deep?'المسار: إثرائي':'المسار: أساسي';document.querySelectorAll('[data-mode]').forEach(button=>{const yes=(button.dataset.mode==='deep')===deep;button.classList.toggle('sel',yes);button.setAttribute('aria-pressed',yes)})}document.querySelector('#sp').onclick=()=>mode(!document.body.classList.contains('enrich'));document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>mode(button.dataset.mode==='deep'));document.querySelectorAll('[data-go]').forEach(button=>button.onclick=()=>go(+button.dataset.go));prev.onclick=()=>go(at-1);next.onclick=()=>go(at+1);document.querySelector('#pr').onclick=()=>window.print();document.addEventListener('keydown',e=>{if(e.target.matches('input,button,summary')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft')go(at+1);if(e.key==='ArrowRight')go(at-1)});mode(false);go(0,false);const model=document.querySelector('#model'), more=document.querySelector('#more'), reset=document.querySelector('#reset'), count=document.querySelector('#count');let n=0;function add(){if(n===6)return;const vis=document.createElement('span');vis.className='molecule';vis.setAttribute('aria-hidden','true');vis.innerHTML='<span class="atom">H</span><span class="atom o">O</span><span class="atom">H</span>';model.append(vis);n++;count.textContent=`الجزيئات: ${num(n)}، ذرات الهيدروجين: ${num(2*n)}، ذرات الأكسجين: ${num(n)}.`;more.disabled=n===6} if(model){more.onclick=add;reset.onclick=()=>{n=0;model.replaceChildren();add()};add()};const bv=document.querySelector('#bv'); function piston(){let v=+bv.value;document.querySelector('#br').textContent=`الحجم: ${v.toFixed(2)} لتر، الضغط: ${(4/v).toFixed(2)} ضغط جوي.`;document.querySelector('#piston').style.width=(v*20)+'%'};bv.oninput=piston;piston();
 go(0);
-document.querySelectorAll('.quiz').forEach(q=>{const feedback=q.querySelector('[data-reason]');q.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.right==='true'; feedback.textContent=ok?'صحيح. '+feedback.dataset.reason:'حاول مرة أخرى. راجع العلاقة في الشرح أعلاه.';feedback.className=ok?'correct':'try';q.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===b));})}); const mv=document.querySelector('#mv'); if(mv){const update=()=>{const n=Number(mv.value);document.querySelector('#mvout').textContent=`عدد المولات: ${num(n)}. الحجم التقريبي: ${num(Number((n*22.4).toFixed(1)))} لترًا.`;document.querySelector('#volume').style.width=(n/3*100)+'%'};mv.oninput=update;update();}</script></body></html>
+document.querySelectorAll('.quiz').forEach(q=>{const feedback=q.querySelector('[data-reason]');q.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.right==='true'; feedback.textContent=ok?'صحيح. '+feedback.dataset.reason:'حاول مرة أخرى. راجع العلاقة في الشرح أعلاه.';feedback.className=ok?'correct':'try';q.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===b));})}); const mv=document.querySelector('#mv'); if(mv){const update=()=>{const n=Number(mv.value);document.querySelector('#mvout').textContent=`عدد المولات: ${num(n)}. الحجم التقريبي: ${num(Number((n*22.4).toFixed(1)))} لترًا.`;document.querySelector('#volume').style.width=(n/3*100)+'%'};mv.oninput=update;update();}
+document.querySelectorAll('.diff').forEach(block=>{const buttons=[...block.querySelectorAll('[data-level]')],panels=[...block.querySelectorAll('[data-diff]')];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((x,n)=>x.setAttribute('aria-pressed',i===n));panels.forEach((x,n)=>x.hidden=i!==n);});});
+</script></body></html>
