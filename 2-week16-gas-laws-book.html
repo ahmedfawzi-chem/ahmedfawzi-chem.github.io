@@ -203,6 +203,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 :root{color-scheme:only light;--sc:scale(1)}html,body{overflow-wrap:break-word}#bar{padding:7px}#bar button{min-height:42px}#bar button[aria-pressed=true]{background:#096957}#wrap{width:min(794px,calc(100% - 28px));margin:20px auto 36px;overflow:visible}.page{width:100%;margin:0 auto;min-height:850px;padding:22px 27px 64px}.page.on>*{animation:none}.page h1{font-size:34px;line-height:1.25}.hd{margin-bottom:21px}.hd h1{font-size:21px}.hd small{color:#fff}.page p,.page li{font-size:19px;line-height:1.75}.page h2{line-height:1.45;font-size:23px}.page small{display:block;margin-bottom:12px}.cv{min-height:740px}.cv h1{font-size:clamp(40px,7vw,62px)}.foot{display:block;inset:auto 22px 19px;font-size:14px;position:absolute;text-align:center;background:none;color:#345}.label{display:inline-block;padding:6px 12px;border-radius:30px;background:#e5f5f6;color:#0a6070;font-weight:bold;margin-bottom:2px}.mainq{font-size:clamp(25px,4.8vw,39px)!important;color:#0b2a5b}.q{margin:12px 0}.panel,.formula,details,.quiz,.creative{background:#eaf6f8;border:1px solid #cfe7ea;padding:13px 15px;margin:14px 0;border-radius:12px}.formula{direction:ltr;text-align:center;font-size:clamp(16px,3.4vw,24px);font-weight:bold}.switch,.choices{display:flex;gap:8px;flex-wrap:wrap}main button{cursor:pointer}main :where(button):not(.it,.tc,.go){font:700 15px Arial;min-height:42px;padding:6px 12px;background:#fff;color:#0b2a5b;border:1px solid #94b5cf;border-radius:12px}main :where(button)[aria-pressed=true]:not(.tc){background:#096957;color:#fff}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cols>*{min-width:0}.cols .panel{margin:0}.counter{display:flex;flex-wrap:wrap;gap:9px;margin-block:9px}.molecule{display:inline-flex;gap:3px;align-items:center;direction:ltr;animation:rise .25s ease-out}.atom{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#f6d875;color:#17304b;font-weight:bold}.atom.o{background:#a9ded6}.extension{display:none}.enrich details.extension{display:block}input[type=range]{display:block;width:min(100%,410px);min-height:44px;accent-color:#08665c}.vessel{height:34px;background:white;border:2px solid #2f5774;border-radius:9px;overflow:hidden;direction:ltr}.vessel div{height:100%;background:#a9ded6;border-inline-end:5px solid #245271;transition:width .22s}.correct{color:#166444}.try{color:#9d391c}.creative{background:#fff6d9;border-color:#e2c870}.creative h2{margin-top:0}summary{cursor:pointer;font-size:17px;font-weight:700;color:#0a6070}section[hidden]{display:none!important}button:focus-visible,summary:focus-visible{outline:3px solid #326cb0;outline-offset:2px}#ind{background:white;border:1px solid #9db3d6;border-radius:22px;padding:6px 10px}.objective .hd{margin-bottom:18px}.objective .ob .lead{text-align:start!important}.objective .ob .it {text-align:start;font-family:Arial;width:100%}#po .gr,#po2 .gr{grid-template-columns:repeat(2,minmax(0,1fr))}#po .ob .it,#po2 .ob .it{font-size:19px;min-height:120px}#po .it .bn,#po2 .it .bn{pointer-events:none}.ob .it:only-child{grid-column:1/-1} .hd .lg img{max-width:110px;object-fit:contain}.objective-note{color:#345;font-size:15px!important}
 @media(max-width:610px){#wrap{width:calc(100% - 20px);margin-top:11px}.page{padding:14px 13px 50px;min-height:650px}.cv{padding:8px 0 26px;min-height:580px}.cv .sb{font-size:17px}.tcs{flex-wrap:wrap}.tcs .tc{flex:1 0 100%}.hd{padding:9px 10px}.hd h1{font-size:18px}.page p,.page li{font-size:16px}.cols,#po .gr,#po2 .gr{grid-template-columns:1fr}.page h1{font-size:27px}#po .ob .it,#po2 .ob .it{font-size:17px;min-height:100px}#bar button{font-size:12px;padding:6px 8px;min-height:38px}table{font-size:12px}.hd .lg{gap:4px}.hd .lg img{height:24px;max-width:66px}.cv .lg img{height:46px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@page{size:A4 portrait;margin:10mm}@media print{html,body{background:white!important}#bar{display:none!important}#wrap{width:100%;margin:0}.page,.page[hidden]{display:block!important;min-height:265mm;width:100%;margin:0;box-shadow:none;break-after:page;transform:none!important}.page:last-child{break-after:auto}.cv{min-height:240mm}.page button,.page input[type=range]{display:none}.objective .ob .it{display:block!important}.extension{display:block!important}}
+
+.teaching{border:1px solid #b7d8e6;border-inline-start:5px solid #0a8a9f;padding:14px 17px;border-radius:12px;background:#f1fbfc;margin:15px 0 17px}.teaching h2{margin:0 0 8px;border:0}.teaching p{margin:.55em 0}.teaching p strong{color:#0b2a5b}.teaching.warm{background:#fff7de;border-color:#dfbf69}.mode-copy{font-weight:bold}
 </style>
 </head>
 <body>
@@ -250,6 +252,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">ماذا يحدث للهواء داخل المحقنة؟</h1>
+<div class="teaching warm"><h2>تهيئة: لماذا تقاوم المحقنة الضغط؟</h2><p><strong>ابدأ بالسؤال:</strong> تخيّل محقنة مسدودة بلا إبرة. إذا دفعت المكبس إلى الداخل، ما الذي تغيّر: حجم الهواء أم كمية الهواء؟</p><p><strong>اربط الإجابة بالدرس:</strong> لا تكشف الإجابة أولًا. اطلب من الطلاب التنبؤ بما يحدث للضغط، ثم قارن قراءتين في معمل بويل مع تثبيت الحرارة.</p></div>
+
 <p>تخيّل محقنة مسدودة الطرف فيها هواء. ادفع المكبس قليلًا. هل تتغيّر كمية الهواء؟ ولماذا تشعر بأن دفع المكبس أصبح أصعب؟</p>
 <p class="panel">توقّع أولًا، ثم جرّب معمل بويل خلال الشرح.</p>
 <p class="foot">إعداد الأستاذ: أحمد فوزي</p>
@@ -304,7 +308,9 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">ماذا يحدث للضغط عندما نصغّر الحجم؟</h1>
-<p>تخيّل هواءً محصورًا في محقنة مغلقة. إذا قلّ حجم الهواء، يصطدم بجدار المحقنة مرات أكثر في الزمن نفسه تقريبًا؛ فيزداد الضغط. نبقي كمية الغاز ودرجة حرارته ثابتتين.</p>
+<div class="teaching"><h2>الشرح: قانون بويل</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ثبوت كمية الغاز ودرجة حرارته، لا يتغير متوسط سرعة الجسيمات. إذا صغّرنا الحجم، تصطدم الجسيمات بمساحة محددة من الجدار مرات أكثر في الزمن نفسه، فيزداد الضغط.</p><p><strong>كيف نطبّقها؟:</strong> عند تقليل الحجم إلى النصف يتضاعف الضغط. راقب حاصل ضرب الضغط في الحجم في القراءتين؛ يبقى ثابتًا.</p></div>
+
+
 <div class="panel">
 <label for="bv">غيّر حجم الغاز مع ثبوت الحرارة: </label>
 <input id="bv" max="5" min="1" step="0.5" type="range" value="4"/>
@@ -333,6 +339,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">عند ثبوت الضغط، يزداد الحجم بالتسخين</h1>
+<div class="teaching"><h2>الشرح: قانون شارل</h2><p><strong>الفكرة خطوة بخطوة:</strong> الضغط وكمية الغاز ثابتان. عند التسخين تتحرك الجسيمات أسرع، فيتحرك المكبس الحر إلى الخارج ويكبر الحجم حتى يعود الضغط إلى قيمته.</p><p><strong>كيف نطبّقها؟:</strong> قارن الحجمين بعد تحويل درجة الحرارة إلى كلفن. إذا زادت الحرارة المطلقة بنسبة معينة، زاد الحجم بالنسبة نفسها.</p></div>
+
 <p>ترتفع سرعة الجسيمات عند التسخين. إذا كان الوعاء مرنًا أو له مكبس حر، يتمدد الغاز حتى يعود الضغط إلى قيمته. لعيّنة ثابتة، الحجم يتناسب طرديًا مع الحرارة المطلقة.</p>
 <div class="formula">V₁/T₁ = V₂/T₂   |   T(K) = t(°C) + 273.15</div>
 <details class="answer">
@@ -352,6 +360,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">في وعاء صلب، يزداد الضغط بالتسخين</h1>
+<div class="teaching"><h2>الشرح: قانون جاي لوساك</h2><p><strong>الفكرة خطوة بخطوة:</strong> حجم الوعاء الصلب وكمية الغاز ثابتان. لا يستطيع الغاز التمدد؛ لذلك عند التسخين تزيد سرعة الجسيمات وتقوى اصطداماتها بالجدار، فيزداد الضغط.</p><p><strong>كيف نطبّقها؟:</strong> قارنه بقانون شارل: كلاهما يبدأ بتسخين الغاز، لكن في شارل يستطيع الحجم التغيّر، بينما هنا لا يستطيع.</p></div>
+
 <p>الوعاء الصلب لا يسمح للحجم بالزيادة. الجسيمات الأسرع تصطدم بالجدار بقدر أكبر من القوة وبوتيرة أعلى. عند ثبوت الحجم والكمية يتناسب الضغط طرديًا مع الحرارة المطلقة.</p>
 <div class="formula">P₁/T₁ = P₂/T₂</div>
 <details class="answer">
@@ -374,6 +384,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">يتغيّر الضغط والحجم والحرارة معًا</h1>
+<div class="teaching"><h2>الشرح: متى أستخدم القانون العام؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> ارسم عمودين للحالتين الأولى والثانية واكتب الضغط والحجم والحرارة لكل حالة. ما دامت كمية الغاز ثابتة، استخدم القانون العام عندما لا يثبت أيّ من المتغيّرات الثلاثة.</p><p><strong>كيف نطبّقها؟:</strong> وحّد وحدتي الضغط ووحدتي الحجم في الحالتين، وحوّل درجتي الحرارة إلى كلفن. حدّد المجهول، ثم رتّب المعادلة قبل التعويض.</p></div>
+
 <p>إذا بقيت كمية الغاز ثابتة ولم يبقَ الضغط أو الحجم أو الحرارة ثابتًا، استخدم القانون العام. اكتب الحالة الأولى والثانية، وحوّل الحرارة إلى كلفن قبل التعويض.</p>
 <div class="formula">P₁V₁/T₁ = P₂V₂/T₂</div>
 <details class="answer">
@@ -439,6 +451,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">ما الذي يزداد إذا ضاعفنا عدد الجسيمات؟</h1>
+<div class="teaching warm"><h2>تهيئة: أيّ بالون يحتوي على جسيمات أكثر؟</h2><p><strong>ابدأ بالسؤال:</strong> تخيّل بالونين بالحجم نفسه، أحدهما فيه هيليوم والآخر فيه هواء، مع ثبوت الضغط والحرارة. هل اختلاف نوع الغاز وحده كافٍ للقول إن أحدهما يحتوي على جسيمات أكثر؟</p><p><strong>اربط الإجابة بالدرس:</strong> اطلب من الطلاب تسجيل توقعهم. عند افتراض السلوك المثالي، تساوي الحجم والضغط والحرارة يعني تساوي عدد الجسيمات تقريبًا.</p></div>
+
 <p>تخيّل بالونين فيهما غازان مختلفان عند الضغط والحرارة نفسيهما. إذا تساوى حجماهما، تساوى عدد الجسيمات تقريبًا عند افتراض السلوك المثالي.</p>
 <p>ما تفسير ذلك؟ عند ثبوت الضغط والحرارة، زيادة عدد المولات تتطلّب حجمًا أكبر. الحجم يتناسب طرديًا مع عدد المولات.</p>
 <div class="formula">V₁/n₁ = V₂/n₂</div>
@@ -498,6 +512,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">مول واحد يشغل نحو ٢٢٫٤ لترًا</h1>
+<div class="teaching"><h2>الشرح: من مبدأ أفوجادرو إلى الحجم المولاري</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ضغط وحرارة ثابتين، زيادة عدد المولات تزيد الحجم بنسبة مماثلة. جرّب تغيير المولات في المعمل وراقب طول شريط الحجم.</p><p><strong>كيف نطبّقها؟:</strong> عند صفر مئوي وضغط جوي واحد، يشغل مول من الغاز المثالي تقريبًا ٢٢٫٤ لترًا، ويشغل مولان نحو ٤٤٫٨ لترًا. إذا تغيّرت الظروف، لا تستخدم هذا الحجم المولاري مباشرة.</p></div>
+
 <p>هذا عند الظروف المعيارية المستخدمة في الدرس: صفر درجة مئوية وضغط جوي واحد. لا تستخدم ٢٢٫٤ لترًا لكل مول إذا تغيّرت الحرارة أو الضغط.</p>
 <div class="formula">V ≈ n × 22.4 L/mol</div>
 <details class="answer">
@@ -528,6 +544,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">قانون واحد، أربعة متغيرات</h1>
+<div class="teaching"><h2>الشرح: ما الفرق بين القانون العام والغاز المثالي؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> القانون العام يقارن حالتين لكمية ثابتة من الغاز. معادلة الغاز المثالي تربط الضغط والحجم والحرارة وعدد المولات في الحالة نفسها.</p><p><strong>كيف نطبّقها؟:</strong> ابدأ بالوحدات: اللتر والضغط الجوي يتوافقان مع ثابت الغاز الظاهر هنا. لا تستخدم السيلزيوس في التعويض، ولا تخلط الضغط الجوي بالكيلوباسكال.</p></div>
+
 <div class="formula">PV = nRT</div>
 <p>الضغط مضروبًا في الحجم يساوي عدد المولات مضروبًا في ثابت الغاز وفي درجة الحرارة المطلقة.</p>
 <p>الضغط بالضغط الجوي والحجم باللتر؟ اختر ثابت الغاز الموافق، ولا تعوّض عن الحرارة بالسيلزيوس.</p>
@@ -548,6 +566,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">احسب عدد المولات من ثلاث قراءات</h1>
+<div class="teaching"><h2>الشرح: حلّ المسألة دون خلط الوحدات</h2><p><strong>الفكرة خطوة بخطوة:</strong> اكتب المجهول: عدد المولات. اقسم طرفَي المعادلة على حاصل ضرب ثابت الغاز في درجة الحرارة.</p><p><strong>كيف نطبّقها؟:</strong> بعد التعويض تُلغى وحدات الضغط والحجم والكلفن. تبقى المولات. افحص الناتج: عينة بهذا الحجم عند حرارة الغرفة تقريبًا وضغط جوي واحد يُعقل أن تحتوي نحو مول واحد.</p></div>
+
 <p>عينة حجمها ٢٤٫٦ لترًا عند ١٫٠٠ ضغط جوي و٣٠٠ كلفن. كم مولًا فيها؟</p>
 <details class="answer">
 <summary>١. رتّب المعادلة</summary>
@@ -574,6 +594,8 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </div>
 <h1 class="mainq">متى يصبح النموذج المثالي أقرب للواقع؟</h1>
+<div class="teaching"><h2>الشرح: متى يفشل التقريب المثالي؟</h2><p><strong>الفكرة خطوة بخطوة:</strong> عند ضغط مرتفع تتقارب الجسيمات، فلا يمكن إهمال حجمها أو تأثير التجاذب بينها بسهولة. وعند حرارة منخفضة تقل طاقة حركتها، فيصبح للتجاذب أثر أكبر.</p><p><strong>كيف نطبّقها؟:</strong> العكس هو الأقرب إلى السلوك المثالي: ضغط منخفض وحرارة مرتفعة.</p></div>
+
 <p>يفترض النموذج أن حجم الجسيمات مهمل، وأن قوى التجاذب بينها مهملة، وأن التصادمات مرنة. في الغاز الحقيقي للجسيمات حجم وتتجاذب.</p>
 <p>عند ضغط منخفض تتباعد الجسيمات. وعند حرارة مرتفعة تقل أهمية التجاذب مقارنة بطاقة حركة الجسيمات. عند ضغط مرتفع وحرارة منخفضة يزداد الانحراف.</p>
 <details class="answer">
@@ -623,6 +645,6 @@ html,body{background:radial-gradient(1200px 600px at 50% -10%,#fffefb,#e4ecf7)!i
 </div>
 </template>
 <script>document.querySelectorAll("main .lg").forEach(e=>e.replaceWith(document.querySelector("#logos").content.cloneNode(true)));
-const pages=[...document.querySelectorAll('.page')],prev=document.querySelector('#pv'),next=document.querySelector('#nx'),status=document.querySelector('#ind');let at=0;const num=n=>n.toLocaleString('ar-SA-u-nu-arab');function go(i,animate=true){at=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>{p.hidden=j!==at;p.classList.toggle('on',j===at);p.classList.remove('flip')});const page=pages[at];if(animate){void page.offsetWidth;page.classList.add('flip')}prev.disabled=at===0;next.disabled=at===pages.length-1;status.textContent=page.classList.contains('objective')?'أهداف الدرس':num(at+1)+' / '+num(pages.length);window.scrollTo(0,0)}function mode(deep){document.body.classList.toggle('enrich',deep);document.querySelector('#sp').textContent=deep?'المسار: إثرائي':'المسار: أساسي';document.querySelectorAll('[data-mode]').forEach(button=>{const yes=(button.dataset.mode==='deep')===deep;button.classList.toggle('sel',yes);button.setAttribute('aria-pressed',yes)})}document.querySelector('#sp').onclick=()=>mode(!document.body.classList.contains('enrich'));document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>mode(button.dataset.mode==='deep'));document.querySelectorAll('[data-go]').forEach(button=>button.onclick=()=>go(+button.dataset.go));prev.onclick=()=>go(at-1);next.onclick=()=>go(at+1);document.querySelector('#pr').onclick=()=>window.print();document.addEventListener('keydown',e=>{if(e.target.matches('input,button,summary')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft')go(at+1);if(e.key==='ArrowRight')go(at-1)});mode(false);go(0,false);const model=document.querySelector('#model'), more=document.querySelector('#more'), reset=document.querySelector('#reset'), count=document.querySelector('#count');let n=0;function add(){if(n===6)return;const vis=document.createElement('span');vis.className='molecule';vis.setAttribute('aria-hidden','true');vis.innerHTML='<span class="atom">H</span><span class="atom o">O</span><span class="atom">H</span>';model.append(vis);n++;count.textContent=`الجزيئات: ${num(n)}، ذرات الهيدروجين: ${num(2*n)}، ذرات الأكسجين: ${num(n)}.`;more.disabled=n===6} if(model){more.onclick=add;reset.onclick=()=>{n=0;model.replaceChildren();add()};add()};const bv=document.querySelector('#bv'); function piston(){let v=+bv.value;document.querySelector('#br').textContent=`الحجم: ${v.toFixed(2)} لتر، الضغط: ${(4/v).toFixed(2)} ضغط جوي.`;document.querySelector('#piston').style.width=(v*20)+'%'};bv.oninput=piston;piston();
+const pages=[...document.querySelectorAll('.page')],prev=document.querySelector('#pv'),next=document.querySelector('#nx'),status=document.querySelector('#ind');let at=0;const num=n=>n.toLocaleString('ar-SA-u-nu-arab');function go(i,animate=true){at=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>{p.hidden=j!==at;p.classList.toggle('on',j===at);p.classList.remove('flip')});const page=pages[at];if(animate){void page.offsetWidth;page.classList.add('flip')}prev.disabled=at===0;next.disabled=at===pages.length-1;status.textContent=page.classList.contains('objective')?'الأهداف':page.id==='pc'?'اسم الدرس':page.id==='s1'||page.id==='s9'?'التهيئة':page.id==='s8'&&pages.length>9?'الدرس الثاني':page.id==='s7'&&pages.length>9||page.id==='s8'&&pages.length===9||page.id==='s15'?'تطبيق':'الشرح';window.scrollTo(0,0)}function mode(deep){document.body.classList.toggle('enrich',deep);document.querySelector('#sp').textContent=deep?'المسار: إثرائي':'المسار: أساسي';document.querySelectorAll('[data-mode]').forEach(button=>{const yes=(button.dataset.mode==='deep')===deep;button.classList.toggle('sel',yes);button.setAttribute('aria-pressed',yes)})}document.querySelector('#sp').onclick=()=>mode(!document.body.classList.contains('enrich'));document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>mode(button.dataset.mode==='deep'));document.querySelectorAll('[data-go]').forEach(button=>button.onclick=()=>go(+button.dataset.go));prev.onclick=()=>go(at-1);next.onclick=()=>go(at+1);document.querySelector('#pr').onclick=()=>window.print();document.addEventListener('keydown',e=>{if(e.target.matches('input,button,summary')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft')go(at+1);if(e.key==='ArrowRight')go(at-1)});mode(false);go(0,false);const model=document.querySelector('#model'), more=document.querySelector('#more'), reset=document.querySelector('#reset'), count=document.querySelector('#count');let n=0;function add(){if(n===6)return;const vis=document.createElement('span');vis.className='molecule';vis.setAttribute('aria-hidden','true');vis.innerHTML='<span class="atom">H</span><span class="atom o">O</span><span class="atom">H</span>';model.append(vis);n++;count.textContent=`الجزيئات: ${num(n)}، ذرات الهيدروجين: ${num(2*n)}، ذرات الأكسجين: ${num(n)}.`;more.disabled=n===6} if(model){more.onclick=add;reset.onclick=()=>{n=0;model.replaceChildren();add()};add()};const bv=document.querySelector('#bv'); function piston(){let v=+bv.value;document.querySelector('#br').textContent=`الحجم: ${v.toFixed(2)} لتر، الضغط: ${(4/v).toFixed(2)} ضغط جوي.`;document.querySelector('#piston').style.width=(v*20)+'%'};bv.oninput=piston;piston();
 go(0);
 document.querySelectorAll('.quiz').forEach(q=>{const feedback=q.querySelector('[data-reason]');q.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.right==='true'; feedback.textContent=ok?'صحيح. '+feedback.dataset.reason:'حاول مرة أخرى. راجع العلاقة في الشرح أعلاه.';feedback.className=ok?'correct':'try';q.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===b));})}); const mv=document.querySelector('#mv'); if(mv){const update=()=>{const n=Number(mv.value);document.querySelector('#mvout').textContent=`عدد المولات: ${num(n)}. الحجم التقريبي: ${num(Number((n*22.4).toFixed(1)))} لترًا.`;document.querySelector('#volume').style.width=(n/3*100)+'%'};mv.oninput=update;update();}</script></body></html>
