@@ -28,6 +28,24 @@
 .question-body .bopt.bad{background:#803715;border-color:#ffac81;color:#fff5ec;box-shadow:none}
 .question-body .bopt.bad .letter{background:#ffd3ab;color:#542208}
 .question-body .bopt:focus-visible{outline:3px solid #b34e19;outline-offset:2px}
+
+/* Scientific terminology: one word bank and its questions below it. */
+.term-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:4px 0 16px;padding:12px;border:2px solid #518ac1;border-radius:13px;background:#153e69;color:#fff;list-style:none;text-align:center;font-size:clamp(15px,4.7vw,19px);font-weight:800;overflow-wrap:anywhere}
+.term-words li{padding:2px;min-width:0}
+.term-title{margin:0 0 5px;color:#19375e;font-size:17px}
+.term-questions{margin:0;padding:0;list-style:none}
+.term-row{border-top:1px solid #d0dcf7;padding:10px 0 12px}
+.question-body .term-row .prompt{font-size:clamp(16px,4.8vw,21px);margin:0 0 8px}
+.term-num{display:inline-block;min-width:24px;color:#803715}
+.term-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.term-select{width:100%;min-width:0;min-height:45px;border:2px solid #518ac1;border-radius:10px;background:#153e69;color:#fff;font:inherit;font-weight:700;padding:7px 9px;opacity:1}
+.term-select option{background:#153e69;color:#fff}
+.term-select[data-answer=ok]{background:#1a554c;border-color:#82d6a9}
+.term-select[data-answer=incorrect]{background:#803715;border-color:#ffac81}
+.term-controls .action{margin:0;width:auto;white-space:nowrap;padding-inline:10px}
+.term-controls .action[hidden]{display:none}
+.term-status{display:block;margin:8px 0 0;font-size:14px;color:#334c6c}
+.term-row .feedback{margin-top:8px}
 </style><body><main><header class="hero"><span class="tag">تدريب تفاعلي</span><h1 id="review-title" tabindex="-1">مراجعة كيمياء ١</h1><p>اختر نوع السؤال الذي تريد التدريب عليه، ثم تحقّق من إجابتك.</p><div class="bar"><progress id="progress" max="6" value="0" aria-label="الأقسام المجربة"></progress><span id="counter" aria-live="polite"></span></div></header><section class="roster" id="roster-registration" aria-labelledby="roster-heading"><h2 id="roster-heading">تسجيل الحضور للمعلم</h2><form id="roster-form"><label for="roster-name">اسم الطالب (إجباري)</label><input id="roster-name" type="text" maxlength="90" minlength="2" autocomplete="off" required><label for="roster-class">الفصل (إجباري)</label><select id="roster-class" required><option value="" disabled selected>اختر فصلك</option><option>أول ١</option><option>أول ٢</option><option>أول ٣</option><option>أول ٤</option><option>أول ٥</option><option>أول ٦</option></select><button type="submit" id="roster-submit" class="action">ابدأ المراجعة</button><p id="roster-status" role="status"></p></form></section><div id="review" hidden><nav id="menu" class="grid" aria-label="أقسام ورقة العمل"></nav><section id="panel" class="panel" hidden></section><p class="foot">لا تُرسل الإجابات أو تُحفظ بعد إغلاق الصفحة. المقالي للمقارنة مع نموذج الإجابة.</p></div></main>
 <script>
 'use strict';
@@ -80,7 +98,41 @@ function makeFeedback(fb){const f=node('div','',`feedback ${fb?.[0]||''}`);f.id=
  else if(fb[2]){const lines=fb[2].split('\n');lines.forEach((line,i)=>{const why=node('p');if(fb[0]==='incorrect'&&fb[1].startsWith('الإجابة الصحيحة:')&&i===0)why.append(node('b','السبب: '));appendBidi(why,line);f.append(why)})}return f;
 }
 function table(data){const t=node('table','','datagrid');data.forEach((row,i)=>{const r=node('tr');row.forEach(x=>r.append(node(i?'td':'th',x||'____')));t.append(r)});return t}
-function formula(text){const el=node('p','','prompt');text.split('\u200e').forEach((part,i)=>{if(i%2){const b=node('bdi',part);b.dir='ltr';el.append(b)}else{el.append(part)}});return el}function show(i,start=false,focus=''){index=i;document.body.classList.add('passport-open');menu.hidden=true;panel.hidden=false;panel.replaceChildren();const [section,q,s,len]=Q(i);const h=node('h2',section.title);h.tabIndex=-1;
+
+function showTerm(i,start){
+ const section=sections[i], items=bank.term, group=pos[i], groupSize=4, count=Math.ceil(items.length/groupSize), offset=group*groupSize;
+ const questions=items.slice(offset,offset+groupSize), terms=[...new Set(questions.map(q=>q.answers[0]))];
+ for(const word of questions[0].terms){if(terms.length===groupSize)break;if(!terms.includes(word)&&questions.every(q=>q.terms.includes(word)))terms.push(word)}
+ terms.sort((a,b)=>a.localeCompare(b,'ar'));
+ const h=node('h2',section.title);h.tabIndex=-1;
+ const top=node('div','','passport-top');top.append(node('span','⚛ مراجعة كيمياء ١'),btn('الأقسام','back',()=>{home();menu.children[i].focus()}));
+ const banner=node('header','','passport-banner'), line=node('div','','passport-banner-row'), segments=node('div','','segments');
+ line.append(h,node('span',`المجموعة ${ar.format(group+1)} من ${ar.format(count)}`,'passport-counter'));
+ segments.setAttribute('aria-hidden','true');for(let j=0;j<count;j++)segments.append(node('i','',j<group?'past':j===group?'now':''));banner.append(line,segments);
+ const body=node('div','','question-body term-body'), words=node('ul','','term-words'), list=node('ol','','term-questions');
+ words.setAttribute('aria-label','بنك المصطلحات');terms.forEach(word=>words.append(node('li',word)));
+ body.append(words,node('h3','اختر المصطلح المناسب لكل تعريف','term-title'),list);panel.append(top,banner,body);
+ const nav=node('div','','qnav'), prev=btn('المجموعة السابقة','opt',()=>{pos[i]--;show(i,true)}), last=group===count-1;
+ const next=btn(last?'الأقسام':'المجموعة التالية ←','opt',()=>{if(last){home();menu.children[i].focus()}else{pos[i]++;show(i,true)}});
+ prev.id='prev';prev.disabled=group===0;next.id='next';nav.append(prev,next);
+ const status=node('p','','term-status');status.setAttribute('role','status');body.append(status,nav);
+ function update(){const done=questions.filter((_,k)=>state.term[offset+k].done).length;next.disabled=done<questions.length;status.textContent=`أجبت عن ${ar.format(done)} من ${ar.format(questions.length)} في هذه المجموعة.`}
+ questions.forEach((q,k)=>{
+  const n=offset+k, s=state.term[n], row=node('li','','term-row'), prompt=formula(q.prompt), controls=node('div','','term-controls');
+  prompt.id=`term-prompt-${n}`;const digit=node('span',`${ar.format(n+1)}. `,'term-num');digit.setAttribute('aria-hidden','true');prompt.prepend(digit);
+  const input=node('select','','term-select');input.id=`term-answer-${n}`;input.setAttribute('aria-labelledby',prompt.id);
+  const empty=node('option','اختر مصطلحًا');empty.value='';empty.disabled=true;input.append(empty);
+  terms.forEach((word,j)=>{const option=node('option',word);option.value=j;input.append(option)});
+  input.value=s.selected===null?'':String(s.selected);input.disabled=s.done;if(s.done)input.dataset.answer=s.feedback[0];
+  let f=makeFeedback(s.feedback);f.id=`term-feedback-${n}`;
+  const go=btn('تحقّق','action',()=>{s.feedback=check({...q,terms},s,section);input.disabled=s.done;if(s.done)input.dataset.answer=s.feedback[0];go.hidden=s.done;const result=makeFeedback(s.feedback);result.id=f.id;f.replaceWith(result);f=result;track();update();result.focus({preventScroll:true})});
+  go.disabled=s.selected===null;go.hidden=s.done;go.setAttribute('aria-label',`تحقّق من إجابة السؤال ${ar.format(n+1)}`);
+  input.addEventListener('change',()=>{s.selected=input.value===''?null:Number(input.value);go.disabled=s.selected===null});
+  controls.append(input,go);row.append(prompt,controls,f);list.append(row);
+ });
+ update();if(start){h.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function formula(text){const el=node('p','','prompt');text.split('\u200e').forEach((part,i)=>{if(i%2){const b=node('bdi',part);b.dir='ltr';el.append(b)}else{el.append(part)}});return el}function show(i,start=false,focus=''){index=i;document.body.classList.add('passport-open');menu.hidden=true;panel.hidden=false;panel.replaceChildren();if(sections[i].id==='term'){showTerm(i,start);return}const [section,q,s,len]=Q(i);const h=node('h2',section.title);h.tabIndex=-1;
 const top=node('div','','passport-top');top.append(node('span','⚛ مراجعة كيمياء ١'),btn('الأقسام','back',()=>{home();menu.children[i].focus()}));const banner=node('header','','passport-banner');const line=node('div','','passport-banner-row');line.append(h,node('span',`التدريب ${ar.format(pos[i]+1)} من ${ar.format(len)}`,'passport-counter'));const segments=node('div','','segments');segments.setAttribute('aria-hidden','true');const size=Math.min(12,len),now=Math.floor(pos[i]*size/len);for(let j=0;j<size;j++)segments.append(node('i','',j<now?'past':j===now?'now':''));banner.append(line,segments);const body=node('div','','question-body');const glyph=node('span','⚛','qatom');glyph.setAttribute('aria-hidden','true');const tags=node('div','','qtags');tags.append(node('b',`القسم ${ar.format(i+1)} من ${ar.format(sections.length)}`),node('b',q.options||q.terms?'اختر الإجابة':q.left?'كوّن الأزواج':q.fields?'احسب ثم راجع خطوات الحل':'أجب ثم راجع'));body.append(glyph,tags,formula(q.prompt));panel.append(top,banner,body);
 if(q.image){const im=node('img','','chart');im.alt=q.imageAlt;im.src=q.image;body.append(im)}if(q.drawings){const grid=node('div','','match');q.drawings.forEach(d=>{const cell=node('div');const im=node('img','','chart');im.alt=d.alt;im.src=d.src;cell.append(node('strong',d.title),im);grid.append(cell)});body.append(grid)}if(q.given)body.append(formula(q.given));if(q.table)body.append(table(q.table));
 function clear(){s.feedback=null;const f=document.querySelector('#feedback');f.textContent='';f.hidden=true}
