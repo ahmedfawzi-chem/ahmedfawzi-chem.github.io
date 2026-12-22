@@ -46,6 +46,31 @@
 .term-controls .action[hidden]{display:none}
 .term-status{display:block;margin:8px 0 0;font-size:14px;color:#334c6c}
 .term-row .feedback{margin-top:8px}
+
+/* Shared high-contrast colors for controls across review sections. */
+:root{--review-navy:#153e69;--review-blue:#205991;--review-edge:#518ac1;--review-orange:#ffad69;--review-rust:#803715;--review-green:#195349;--review-white:#fff;--review-soft:#d9eaff}
+.question-body .pair,.question-body .opt:not(.bopt){background:var(--review-navy);border:2px solid var(--review-edge);color:var(--review-white)}
+.question-body .pair.paired{background:var(--review-blue);border-color:#78b9ed;color:var(--review-white)}
+.question-body .pair.active{background:var(--review-rust);border:2px solid var(--review-orange);color:#fff8ef;box-shadow:inset 0 0 0 1px var(--review-orange)}
+.question-body .pair.withnum>span{display:grid;place-items:center;min-width:23px;min-height:23px;flex:none;border-radius:50%;background:var(--review-orange);color:#3b1e0b;font-weight:800;margin-inline-start:5px}
+.question-body .action,.roster .action{background:#174e84;color:var(--review-white);border:2px solid var(--review-edge)}
+.question-body .action:disabled,.question-body .qnav .opt:disabled,.question-body .qnav #next:disabled{background:#293e60;color:#d4e1f5;border:2px dashed #8fa8ca;opacity:1;cursor:default}
+.question-body .qnav #next:not(:disabled){background:var(--review-orange);color:#331d13;border:2px solid #a34c1d}
+.question-body .qtags b{background:#235484;color:var(--review-white)}
+.question-body .qtags .private-basic,.question-body .term-origin{background:var(--review-orange)!important;color:#3b1e0b!important}
+.question-body input,.question-body textarea,.roster input,.roster select{background:#193d61;color:var(--review-white);border:2px solid #6ca5da;caret-color:var(--review-orange)}
+.question-body input::placeholder,.question-body textarea::placeholder,.roster input::placeholder{color:var(--review-soft);opacity:1}
+.roster option{background:#193d61;color:var(--review-white)}
+.question-body .datagrid th{background:#235484;color:var(--review-white);border-color:#648fba}
+.question-body .datagrid td{background:#183858;color:var(--review-white);border-color:#648fba}
+.question-body .feedback{background:#1a4d7d;color:var(--review-white);border:2px solid #639bd1}
+.question-body .feedback.ok,.question-body .term-select[data-answer=ok]{background:var(--review-green);color:var(--review-white);border-color:#73c8a7}
+.question-body .feedback.incorrect,.question-body .feedback.warn,.question-body .term-select[data-answer=incorrect]{background:var(--review-rust);color:#fff8ef;border-color:var(--review-orange)}
+.question-body .feedback img,.question-body .chart{background:#fff;padding:3px;border-radius:8px}
+.question-body button:focus-visible,.question-body select:focus-visible,.question-body input:focus-visible,.question-body textarea:focus-visible,.roster input:focus-visible,.roster select:focus-visible,.roster button:focus-visible{outline:3px solid #b24e19;outline-offset:2px}
+#menu .tile .badge,.question-body .bopt .letter{background:#286ca5;color:#fff}
+#menu .tile:nth-child(2n) .badge,#menu .tile:last-child .badge,.question-body .bopt.active .letter,.question-body .bopt.bad .letter{background:var(--review-orange);color:#3b1e0b}
+.question-body .bopt.good .letter{background:#7bd3ae;color:#132f23}
 </style><body><main><header class="hero"><span class="tag">تدريب تفاعلي</span><h1 id="review-title" tabindex="-1">مراجعة كيمياء ١</h1><p>اختر نوع السؤال الذي تريد التدريب عليه، ثم تحقّق من إجابتك.</p><div class="bar"><progress id="progress" max="6" value="0" aria-label="الأقسام المجربة"></progress><span id="counter" aria-live="polite"></span></div></header><section class="roster" id="roster-registration" aria-labelledby="roster-heading"><h2 id="roster-heading">تسجيل الحضور للمعلم</h2><form id="roster-form"><label for="roster-name">اسم الطالب (إجباري)</label><input id="roster-name" type="text" maxlength="90" minlength="2" autocomplete="off" required><label for="roster-class">الفصل (إجباري)</label><select id="roster-class" required><option value="" disabled selected>اختر فصلك</option><option>أول ١</option><option>أول ٢</option><option>أول ٣</option><option>أول ٤</option><option>أول ٥</option><option>أول ٦</option></select><button type="submit" id="roster-submit" class="action">ابدأ المراجعة</button><p id="roster-status" role="status"></p></form></section><div id="review" hidden><nav id="menu" class="grid" aria-label="أقسام ورقة العمل"></nav><section id="panel" class="panel" hidden></section><p class="foot">لا تُرسل الإجابات أو تُحفظ بعد إغلاق الصفحة. المقالي للمقارنة مع نموذج الإجابة.</p></div></main>
 <script>
 'use strict';
