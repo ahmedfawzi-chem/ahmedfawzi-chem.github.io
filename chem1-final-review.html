@@ -17,6 +17,17 @@
 #menu .tile .badge{background:#d4ebff;color:#133458}
 #menu .tile:nth-child(2n) .badge,#menu .tile:last-child .badge{background:#ffd3ab;color:#542208}
 #menu .tile.done{border-color:#8fcda3}#menu .tile:focus-visible{outline:3px solid #ffe4c3;outline-offset:3px}
+
+/* Fix the option buttons themselves, including each answer state, in the review palette. */
+.question-body .bopt{background:#153e69;border-color:#518ac1;color:#fff;opacity:1;box-shadow:none}
+.question-body .bopt .letter{background:#d4ebff;color:#133458}
+.question-body .bopt.active{background:#224d78;border-color:#ffb77e;color:#fff;box-shadow:inset 0 0 0 1px #ffb77e}
+.question-body .bopt.active .letter{background:#ffd3ab;color:#562507}
+.question-body .bopt.good{background:#1a554c;border-color:#82d6a9;color:#fff;box-shadow:none}
+.question-body .bopt.good .letter{background:#c9f5dc;color:#153c32}
+.question-body .bopt.bad{background:#803715;border-color:#ffac81;color:#fff5ec;box-shadow:none}
+.question-body .bopt.bad .letter{background:#ffd3ab;color:#542208}
+.question-body .bopt:focus-visible{outline:3px solid #b34e19;outline-offset:2px}
 </style><body><main><header class="hero"><span class="tag">تدريب تفاعلي</span><h1 id="review-title" tabindex="-1">مراجعة كيمياء ١</h1><p>اختر نوع السؤال الذي تريد التدريب عليه، ثم تحقّق من إجابتك.</p><div class="bar"><progress id="progress" max="6" value="0" aria-label="الأقسام المجربة"></progress><span id="counter" aria-live="polite"></span></div></header><section class="roster" id="roster-registration" aria-labelledby="roster-heading"><h2 id="roster-heading">تسجيل الحضور للمعلم</h2><form id="roster-form"><label for="roster-name">اسم الطالب (إجباري)</label><input id="roster-name" type="text" maxlength="90" minlength="2" autocomplete="off" required><label for="roster-class">الفصل (إجباري)</label><select id="roster-class" required><option value="" disabled selected>اختر فصلك</option><option>أول ١</option><option>أول ٢</option><option>أول ٣</option><option>أول ٤</option><option>أول ٥</option><option>أول ٦</option></select><button type="submit" id="roster-submit" class="action">ابدأ المراجعة</button><p id="roster-status" role="status"></p></form></section><div id="review" hidden><nav id="menu" class="grid" aria-label="أقسام ورقة العمل"></nav><section id="panel" class="panel" hidden></section><p class="foot">لا تُرسل الإجابات أو تُحفظ بعد إغلاق الصفحة. المقالي للمقارنة مع نموذج الإجابة.</p></div></main>
 <script>
 'use strict';
