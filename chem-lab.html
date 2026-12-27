@@ -672,6 +672,8 @@ $('#q').addEventListener('input',e=>{term=e.target.value;renderGrid();});
 
 /* ================= مكتبة المواد ================= */
 const LIB={
+ 'شريط مغنيسيوم':{f:'Mg',st:'صلب',col:'فضي لامع',props:'فلز نشط خفيف، يحترق بلهب أبيض',uses:'الألعاب النارية وسبائك خفيفة',prec:'يحترق بلهب ساطع — لا يُنظر إليه مباشرة'},
+ 'محلول نترات الفضة الشفاف':{f:'AgNO₃',st:'محلول',col:'عديم اللون',props:'يتفاعل مع الفلزات الأكثر نشاطًا',uses:'الكشف عن الكلوريد والطلاء',prec:'يصبغ الجلد — قفازات'},
  'ماء مقطر':{f:'H₂O',st:'سائل',col:'عديم اللون',props:'مذيب قطبي، يغلي عند 100°س',uses:'المحاليل والتفاعلات',prec:'آمن'},
  'حمض هيدروكلوريك مخفف':{f:'HCl (aq)',st:'محلول',col:'عديم اللون',props:'حمض قوي، يوصل الكهرباء',uses:'التفاعل مع الفلزات والكربونات',prec:'حارق — واقي عين وقفازات'},
  'حمض هيدروكلوريك':{f:'HCl (aq)',st:'محلول',col:'عديم اللون',props:'حمض قوي',uses:'التعادل والكشف عن الكربونات',prec:'حارق'},
@@ -740,7 +742,7 @@ function renderProg(){
     const tot=DATA.filter(d=>d.s===s.k).length;
     const dn=DATA.filter(d=>d.s===s.k&&ST.done[d.id]).length;
     const pct=tot?Math.round(dn*100/tot):0;
-    return `<div class="lib-item"><div class="h">${s.name}<span style="margin-inline-start:auto;font-size:12px;color:#5b6b7f">${dn} / ${tot}</span></div>
+    return `<div class="lib-item"><div class="h">${s.name}<span style="margin-inline-start:auto;font-size:12px;color:#5b6b7f">${dn} من ${tot}</span></div>
       <div class="progress"><i style="width:${pct}%"></i></div></div>`;}).join('');
   const bg=BADGES.map(b=>`<span class="chip ${done>=b.c?'done':''}" style="${done>=b.c?'':'opacity:.5'}">${done>=b.c?'🏅':'🔒'} ${b.n} (${b.c})</span>`).join(' ');
   $('#progBox').innerHTML=`<div class="lib-item"><div class="h">النقاط: ${ST.pts||0}</div><div class="note">+10 عند إتمام تجربة، +5 لكل إجابة صحيحة.</div>
