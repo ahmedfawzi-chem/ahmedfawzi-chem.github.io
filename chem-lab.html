@@ -207,6 +207,7 @@ footer.site b{color:var(--navy)}
     <button class="navbtn" data-view="lib">📚 مكتبة المواد</button>
     <button class="navbtn" data-view="nb">📓 دفتر المختبر</button>
     <button class="navbtn" data-view="prog">🏅 تقدّمي</button>
+    <button class="navbtn" data-view="data">📋 بيانات الطلاب</button>
   </div>
 
   <section class="view on" id="view-home">
@@ -228,6 +229,7 @@ footer.site b{color:var(--navy)}
     <div id="nbList"></div>
   </section>
 
+  <section class="view" id="view-data"><h2 style="font-size:20px;margin:18px 0 6px">بيانات الطلاب على هذا الجهاز</h2><div id="dataBox"></div></section>
   <section class="view" id="view-prog">
     <h2 style="font-size:20px;margin:18px 0 6px">تقدّمي وشاراتي</h2>
     <div id="progBox"></div>
@@ -237,6 +239,17 @@ footer.site b{color:var(--navy)}
 <footer class="site"><div class="wrap">معمل الكيمياء الافتراضي — إعداد <b>الأستاذ أحمد فوزي</b> · المحاكاة تعليمية ولا تُغني عن احتياطات المختبر الحقيقي · التجارب المصوّرة ملك أصحابها على يوتيوب</div></footer>
 
 <div class="detail" id="detail"><div class="sheet" id="sheet"></div></div>
+<div class="detail" id="reg" style="z-index:120"><div class="sheet" style="max-width:460px">
+  <div class="sheet-head"><div><h2>👋 عرّفنا بنفسك</h2><div class="meta">الاسم والصف مطلوبين عشان تقدّمك ودرجاتك تتسجل</div></div></div>
+  <div class="sheet-body">
+    <label class="note">الاسم الكامل</label><input class="nb-input" style="min-height:0" id="regName" placeholder="اكتب اسمك">
+    <label class="note" style="display:block;margin-top:10px">الصف</label>
+    <select class="nb-input" style="min-height:0" id="regClass">
+      <option value="">اختر الصف</option><option>أول ثانوي</option><option>ثاني ثانوي</option><option>ثالث ثانوي</option>
+    </select>
+    <div class="note" style="margin-top:10px">بياناتك بتتحفظ على جهازك، وبتُرسل لمعلمك لو التتبّع مفعّل.</div>
+    <div class="tools" style="margin-top:10px"><button class="tool go" id="regSave">ابدأ التجارب</button></div>
+  </div></div></div>
 <div class="toast" id="toast"><div class="t" id="toastTxt"></div></div>
 
 <script>
@@ -603,9 +616,32 @@ vid:'SQkoY3zd7n4',vt:'خلية الزنك والنحاس (الاختزال - ا�
 
 /* ================= حالة الطالب ================= */
 const LS='chemLab_v2';
-let ST={done:{},pts:0,notes:{},ans:{}};
+let ST={done:{},pts:0,notes:{},ans:{},student:null,results:[]};
+const SHEET_URL=''; /* ضع رابط تطبيق الويب الخاص بجدول جوجل هنا لتفعيل الإرسال */
 try{const r=localStorage.getItem(LS); if(r) ST=Object.assign(ST,JSON.parse(r));}catch(e){}
 function save(){try{localStorage.setItem(LS,JSON.stringify(ST));}catch(e){}}
+function logResult(kind,exp,score){
+  ST.results=ST.results||[];
+  ST.results.push({n:(ST.student&&ST.student.name)||'',c:(ST.student&&ST.student.cls)||'',k:kind,e:exp,s:score,t:new Date().toISOString()});
+  if(ST.results.length>300)ST.results=ST.results.slice(-300);
+  save(); if(SHEET_URL)sendSheet(kind,exp,score);
+}
+function sendSheet(kind,exp,score){
+  try{
+    const b=new URLSearchParams({name:(ST.student&&ST.student.name)||'',cls:(ST.student&&ST.student.cls)||'',kind,exp,score:String(score||0),pts:String(ST.pts||0),ts:new Date().toISOString()});
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:b});
+  }catch(e){}
+}
+function askStudent(){
+  if(ST.student&&ST.student.name)return;
+  $('#reg').classList.add('on');
+  $('#regSave').onclick=()=>{
+    const n=$('#regName').value.trim(), c=$('#regClass').value;
+    if(n.length<3||!c){toast('اكتب الاسم الكامل واختر الصف',true);return;}
+    ST.student={name:n,cls:c};save();$('#reg').classList.remove('on');
+    logResult('تسجيل','دخول المنصة',0);
+  };
+}
 function addPts(n){ST.pts=(ST.pts||0)+n;save();paintStats();}
 function paintStats(){
   const n=Object.keys(ST.done||{}).length;
@@ -625,6 +661,7 @@ $$('#topnav .navbtn').forEach(b=>b.onclick=()=>{
   if(b.dataset.view==='lib')renderLib();
   if(b.dataset.view==='nb')renderNb();
   if(b.dataset.view==='prog')renderProg();
+  if(b.dataset.view==='data')renderData();
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
@@ -792,6 +829,7 @@ function openDetail(id){
               <div class="m"><b id="mVol">0</b><span>الحجم mL</span></div>
               <div class="m"><b id="mTmp">25</b><span>الحرارة °C</span></div>
               <div class="m"><b id="mSteps">0</b><span>خطوات</span></div>
+              <div class="m"><b id="mMass">0.0</b><span>الميزان g</span></div>
             </div>
             <div class="shelf" id="shelf">
               ${d.tools.map((t,i)=>`<div class="bottle" data-i="${i}" data-name="${t.n}" title="اسحب للمعمل أو اضغط">
@@ -884,8 +922,9 @@ function setupLab(d){
   const bottles=$$('#shelf .bottle');
   const need={}; d.tools.forEach((t,i)=>{need[i]=t.q||1;});
   const total=d.tools.length;
+  let mass=0;
   function paint(){
-    $('#mVol').textContent=vol; $('#mTmp').textContent=temp; $('#mSteps').textContent=steps;
+    $('#mVol').textContent=vol; $('#mTmp').textContent=temp; $('#mSteps').textContent=steps; $('#mMass').textContent=mass.toFixed(1);
     const h=Math.min(88,8+vol*0.9); liquid.style.height=h+'%';
   }
   function completeCount(){return Object.keys(need).filter(i=>pours[i]>=need[i]).length;}
@@ -898,7 +937,7 @@ function setupLab(d){
       return;
     }
     if(pours[i]>=need[i]){toast('الكمية كافية من '+t.n);return;}
-    pours[i]=(pours[i]||0)+1; vol+=25; steps++;
+    pours[i]=(pours[i]||0)+1; vol+=25; steps++; if(/صلب|مسحوق|قطع|حبيبات|شريط|سلك|مسمار|لوح|قطب|رخام/.test(t.n))mass+=2;
     liquid.style.background=t.c||'#dff1ff'; paint();
     hint.textContent='أضفت '+t.n+' ('+pours[i]+'/'+need[i]+')';
     if(pours[i]>=need[i]){bottles[i].classList.add('done');}
@@ -949,7 +988,7 @@ function setupLab(d){
       $('#eqBox').style.display='block';
       const ul=$('#obs'); ul.innerHTML='';
       d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
-      if(!ST.done[d.id]){ST.done[d.id]=Date.now();addPts(10);toast('أحسنت! التجربة اتحفظت في تقدّمك +10 نقاط');}
+      if(!ST.done[d.id]){ST.done[d.id]=Date.now();addPts(10);logResult('تجربة',d.t,10);toast('أحسنت! التجربة اتحفظت في تقدّمك +10 نقاط');}
       save();
     },1300);
   }
@@ -988,9 +1027,10 @@ function glowFlash(ms){const g=$('#glow');if(!g)return;g.style.opacity=1;setTime
 function addElectrodes(){const b=$('#vessel');if(!b||b.querySelector('.rod'))return;['left','right'].forEach(pos=>{const r=document.createElement('div');r.className='rod';r.style.cssText=`position:absolute;top:6px;${pos}:22px;width:7px;height:120px;border-radius:4px;background:linear-gradient(#94a3b8,#475569)`;b.appendChild(r);});}
 function startParticles(parts,d){
   const c=$('#pcanvas'); if(!c)return; const box=c.parentElement;
+  if(!$('#molCap')){const cap=document.createElement('div');cap.id='molCap';cap.style.cssText='position:absolute;inset-inline:8px;bottom:52px;background:rgba(255,255,255,.92);border:1px solid #d6e8f8;border-radius:10px;padding:6px 9px;font-size:11.5px;color:#274a6d;text-align:center';cap.textContent='تمثيل توضيحي لحركة الجزيئات وتصادمها — '+(d.type||'');box.appendChild(cap);}
   c.width=box.clientWidth; c.height=box.clientHeight;
   const ctx=c.getContext('2d'); const ps=[];
-  for(let i=0;i<26;i++)ps.push({x:Math.random()*c.width,y:c.height-20-Math.random()*c.height*0.5,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6,r:3+Math.random()*3,c:i%2?'#0ea5e9':'#f59e0b'});
+  const cols=(d.tools||[]).map(t=>t.c).filter(Boolean); for(let i=0;i<26;i++)ps.push({x:Math.random()*c.width,y:c.height-20-Math.random()*c.height*0.5,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6,r:3+Math.random()*3,c:cols[i%Math.max(1,cols.length)]||(i%2?'#0ea5e9':'#f59e0b')});
   function loop(){
     if($('#pcanvas')!==c||c.style.display==='none')return;
     ctx.clearRect(0,0,c.width,c.height);
@@ -1042,7 +1082,7 @@ function renderChallenges(d){
     opts.forEach(b=>b.onclick=()=>{
       if(box.dataset.done)return; box.dataset.done='1';
       const i=+b.dataset.i, el=$(fb);
-      if(i===q.a){b.classList.add('good');el.className='qfb ok';el.textContent='صحيح ✔ — '+q.w;addPts(5);}
+      if(i===q.a){b.classList.add('good');el.className='qfb ok';el.textContent='صحيح ✔ — '+q.w;addPts(5);logResult('سؤال',d.t,5);}
       else{b.classList.add('bad');opts[q.a].classList.add('good');el.className='qfb no';el.textContent='الإجابة الصحيحة: '+q.o[q.a]+'. '+q.w;}
     });
   }
@@ -1124,11 +1164,30 @@ function renderNb(){
   $$('#nbList [data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
 }
 
+function renderData(){
+  const rows=(ST.results||[]).slice().reverse();
+  const st=ST.student;
+  $('#dataBox').innerHTML=`<div class="lib-item"><div class="h">${st?st.name+' — '+st.cls:'لم يسجّل بياناته بعد'}</div>
+    <div class="note">النقاط: ${ST.pts||0} · تجارب منجزة: ${Object.keys(ST.done||{}).length}</div>
+    ${SHEET_URL?'<div class="note">الإرسال لجدول جوجل: مفعّل</div>':'<div class="note" style="color:#a02121">الإرسال لجدول جوجل غير مفعّل بعد (محتاج رابط تطبيق الويب).</div>'}
+    <div class="tools" style="margin-top:8px"><button class="tool go" onclick="exportCSV()">⬇️ تنزيل CSV</button>
+    <button class="tool reset" onclick="localStorage.removeItem('chemLab_v2');location.reload()">مسح بيانات هذا الجهاز</button></div></div>`+
+    (rows.length?rows.map(r=>`<div class="nb-entry"><div class="h" style="font-size:13.5px">${r.k} · ${r.e}</div>
+      <div class="d">${new Date(r.t).toLocaleString('ar-EG')} · ${r.n||'—'} · ${r.c||'—'} · درجة ${r.s}</div></div>`).join(''):'<div class="empty">مفيش بيانات بعد</div>');
+}
+function exportCSV(){
+  const head='الاسم,الصف,النوع,التجربة,الدرجة,التاريخ\n';
+  const body=(ST.results||[]).map(r=>[r.n,r.c,r.k,r.e,r.s,new Date(r.t).toLocaleString('ar-EG')].join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(head+body);
+  a.download='chem-lab-results.csv'; a.click();
+}
+
 /* ================= تشغيل ================= */
 const st=document.createElement('style');
 st.textContent='@keyframes wiggle{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 6px)) rotate(-1.6deg)}75%{transform:translateX(calc(-50% + 6px)) rotate(1.6deg)}}.rod{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}';
 document.head.appendChild(st);
-renderSections();renderUnits();renderGrid();paintStats();$('#stExp').textContent=DATA.length+' تجربة';
+renderSections();renderUnits();renderGrid();paintStats();askStudent();$('#stExp').textContent=DATA.length+' تجربة';
 (function(){
   const h=location.hash.replace('#',''); const qs=new URLSearchParams(location.search);
   const t=h||qs.get('lab');
