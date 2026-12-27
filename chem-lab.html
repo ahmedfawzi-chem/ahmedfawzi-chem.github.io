@@ -188,6 +188,21 @@ footer.site b{color:var(--navy)}
 /* hero stack: every element centred on the title axis */
 .hero-in>.logo-pill{display:block;width:max-content;max-width:100%;margin:0 auto 12px}
 .hero-in>.badge{display:flex;width:max-content;max-width:100%;margin:0 auto}
+
+/* ===== معايرة بالسحاحة ===== */
+.titbox{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;background:linear-gradient(#fbfdff,#f2faff);border:1px solid #dbeaf7;border-radius:16px;padding:12px}
+.titsvg{width:min(290px,80vw);height:auto;display:block}
+.titpanel{flex:1;min-width:210px}
+.titread{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.titread div{background:linear-gradient(#fff,#fff);border:1px solid #dbeaf7;border-radius:12px;padding:6px 10px;font-size:11.5px;color:#5b6b7f;text-align:center;min-width:78px}
+.titread b{display:block;font-size:16px;color:#0b2545;direction:ltr;font-weight:900}
+.titbtn{display:block;width:100%;margin-top:8px}
+#dripG{opacity:0}
+.titbox.dripping #dripG{animation:titDrip .55s linear infinite}
+@keyframes titDrip{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+#titHint{background:#eef7ff;border:1px solid #d3e6f7;border-radius:12px;padding:8px 11px;font-size:12.5px;color:#274a6d;margin-top:8px}
+#titHint.ok{background:#e9fbf3;border-color:#bfe8d6;color:#0f766e}
+#titHint.bad{background:#fff1f2;border-color:#f6c9cf;color:#a3223a}
 @media print{.hero,.topnav,.tabs,.tools,.shelf,.x,footer.site,.detail{display:none!important}.detail.on{position:static;background:linear-gradient(#ffffff,#ffffff);padding:0;display:block!important}.sheet{box-shadow:none;margin:0;max-width:none}.pane{display:block!important}}
 </style>
 </head>
@@ -405,7 +420,7 @@ qs:[{q:'أي فلز يتفاعل أسرع مع الحمض؟',o:['المغنيس�
 hints:['قارن سرعة الفقاعات بين الفلزات.','متسلسلة النشاط هي المفتاح.'],
 vid:'t_rus4CUTdA',vt:'تفاعل المغنيسيوم مع حمض الهيدروكلوريك — عصمت شويات',vq:'تفاعل المغنيسيوم مع حمض الهيدروكلوريك'},
 /* ================= كيمياء ٢ث ================= */
-{id:'neut',s:2,ic:'⚗️',t:'تعادل حمض مع قاعدة',sub:'حمض الهيدروكلوريك + هيدروكسيد الصوديوم مع كاشف',type:'تعادل',en:'طارد',u:'الوحدة ٣ · الأحماض والقواعد',tp:'التعادل',glass:'flask',
+{id:'neut',s:2,tit:1,ic:'⚗️',t:'تعادل حمض مع قاعدة',sub:'حمض الهيدروكلوريك + هيدروكسيد الصوديوم مع كاشف',type:'تعادل',en:'طارد',u:'الوحدة ٣ · الأحماض والقواعد',tp:'التعادل',glass:'flask',
 aim:'أن يتعرف الطالب على نقطة التعادل ودور الكاشف في الكشف عن الوسط.',
 safe:'المحاليل مخففة؛ لبس واقي العين مطلوب وعدم تذوق أي محلول.',
 tools:[{n:'هيدروكسيد صوديوم + فينولفثالين',c:'#ff8fbd',q:1},{n:'حمض هيدروكلوريك',c:'#d9ecff',q:2}],
@@ -831,6 +846,44 @@ function openDetail(id){
     <div class="pane on" id="pane-lab">
       <div class="lab-grid">
         <div>
+          <div class="panel" id="titPanel">
+            <h4>المعايرة بالسحاحة 🧪</h4>
+            <div class="titbox" id="titBox">
+              <svg class="titsvg" viewBox="0 0 300 412" role="img" aria-label="سحاحة على حامل ودورق">
+                <defs><clipPath id="flaskClip"><path d="M122 344 L158 344 L188 392 L92 392 Z"/></clipPath></defs>
+                <rect x="20" y="404" width="262" height="4" rx="2" fill="#cbd8e6"/>
+                <rect x="34" y="392" width="122" height="13" rx="6" fill="#64748b"/>
+                <rect x="52" y="64" width="10" height="330" rx="5" fill="#94a3b8"/>
+                <rect x="60" y="126" width="70" height="8" rx="4" fill="#94a3b8"/>
+                <rect x="126" y="40" width="28" height="252" rx="9" fill="#f7fbff" stroke="#a9cbe2" stroke-width="2"/>
+                <rect id="burLiq" x="128.5" y="42" width="23" height="0" fill="#bfe3f7"/>
+                ${[0,5,10,15,20,25,30,35,40,45,50].map(n=>{const y=(290-n*4.92).toFixed(1);const big=n%10===0;return `<line x1="126" y1="${y}" x2="${big?112:118}" y2="${y}" stroke="#9fbdd4" stroke-width="1.1"/><text x="${big?107:113}" y="${(+y+3).toFixed(1)}" font-size="7.5" fill="#6b8299" text-anchor="end">${n}</text>`;}).join('')}
+                <circle cx="140" cy="298" r="10" fill="#0f9d8f"/>
+                <rect id="titHandle" x="140" y="295" width="19" height="6" rx="3" fill="#0b7c73" transform="rotate(0 140 298)"/>
+                <path d="M136 307 L144 307 L141 326 L139 326 Z" fill="#a9cbe2"/>
+                <g id="dripG"><circle cx="140" cy="328" r="2.8" fill="#8fd0ea"/></g>
+                <rect x="131" y="330" width="18" height="14" fill="#f7fbff" stroke="#a9cbe2" stroke-width="2"/>
+                <path d="M122 344 L158 344 L188 392 L92 392 Z" fill="#f7fbff" stroke="#a9cbe2" stroke-width="2"/>
+                <rect id="flaskLiq" x="88" y="392" width="106" height="0" fill="#f58fbd" clip-path="url(#flaskClip)"/>
+                <path d="M122 344 L158 344 L188 392 L92 392 Z" fill="none" stroke="#a9cbe2" stroke-width="2"/>
+              </svg>
+              <div class="titpanel">
+                <div style="font-size:12.5px;color:#274a6d;line-height:1.7">
+                  <b>في السحاحة:</b> حمض الهيدروكلوريك <span dir="ltr">0.1 M</span><br>
+                  <b>في الدورق:</b> هيدروكسيد صوديوم + كاشف الفينولفثالين (وردي)
+                </div>
+                <button class="tool titbtn" id="titFill">١. املأ السحاحة بالحمض</button>
+                <button class="tool titbtn" id="titTap" disabled>٢. افتح الصنبور ونقّط</button>
+                <div class="titread">
+                  <div><b id="titV0">0.00</b>قراءة ابتدائية</div>
+                  <div><b id="titV1">0.00</b>قراءة نهائية</div>
+                  <div><b id="titAdd">0.00</b>الحجم المضاف mL</div>
+                </div>
+                <button class="tool titbtn" id="titCheck" disabled>٣. اقرأ الحجم واحسب</button>
+                <div id="titHint">اضغط «املأ السحاحة» الأول، وبعدها افتح الصنبور ونقّط الحمض نقطة نقطة.</div>
+              </div>
+            </div>
+          </div>
           <div class="panel">
             <h4>نفّذ التجربة</h4>
             <div class="bench" id="bench">
@@ -1003,6 +1056,7 @@ function setupLab(d){
     hb.disabled=true; hb.textContent='جارٍ…';
     const target=d.heat?90:60; const id=setInterval(()=>{temp+=5;paint();if(temp>=target){clearInterval(id);later(run,200);}},90);
   };
+  if(d.tit)initTit(d);
   $('#partBtn').onclick=()=>{particlesOn=!particlesOn; $('#pcanvas').style.display=particlesOn?'block':'none'; if(particlesOn)startParticles(parts,d);};
   function run(){
     if(done)return; done=true;
@@ -1023,6 +1077,82 @@ function setupLab(d){
     },1300);
   }
   paint();
+}
+
+
+/* ================= السحاحة التفاعلية ================= */
+function initTit(d){
+  const S=window.TIT={v:0,filled:false,open:false,timer:null,checked:false};
+  const liq=document.getElementById('burLiq'), fl=document.getElementById('flaskLiq');
+  const box=document.getElementById('titBox'), hint=document.getElementById('titHint');
+  const handle=document.getElementById('titHandle');
+  const fillB=document.getElementById('titFill'), tapB=document.getElementById('titTap'), chkB=document.getElementById('titCheck');
+  if(!liq||!fl)return;
+  const FULL=248;            // ارتفاع عمود ٥٠ mL بالبكسل
+  const END=25.0;            // نقطة التعادل
+  function say(t,cls){hint.textContent=t;hint.className=cls||'';}
+  function draw(){
+    const left=Math.max(0,50-S.v);
+    const h=left/50*FULL;
+    liq.setAttribute('height',h.toFixed(1));
+    liq.setAttribute('y',(290-h).toFixed(1));
+    const fh=Math.min(44,S.v/50*44+6);
+    fl.setAttribute('height',fh.toFixed(1));
+    fl.setAttribute('y',(392-fh).toFixed(1));
+    fl.setAttribute('fill', S.v>=END-0.1 ? '#d8ecfb' : '#f58fbd');
+    document.getElementById('titV1').textContent=S.v.toFixed(2);
+    document.getElementById('titAdd').textContent=S.v.toFixed(2);
+  }
+  function stop(){
+    S.open=false; clearInterval(S.timer); S.timer=null;
+    box.classList.remove('dripping');
+    handle.setAttribute('transform','rotate(0 140 298)');
+    tapB.textContent='٢. افتح الصنبور ونقّط';
+  }
+  fillB.onclick=()=>{
+    S.filled=true; S.v=0; S.checked=false; stop();
+    tapB.disabled=false; chkB.disabled=false;
+    document.getElementById('titV0').textContent='0.00';
+    draw();
+    say('السحاحة اتملت — القراءة الابتدائية 0.00 mL. افتح الصنبور ونقّط ببطء.','ok');
+  };
+  tapB.onclick=()=>{
+    if(!S.filled){say('املأ السحاحة الأول.','bad');return;}
+    if(S.open){stop(); say('قفلت الصنبور. الحجم المضاف '+S.v.toFixed(2)+' mL — اضغط «اقرأ الحجم واحسب».');return;}
+    if(S.v>=49.9){say('السحاحة فضيت — اضغط «املأ السحاحة» من جديد.','bad');return;}
+    S.open=true;
+    box.classList.add('dripping');
+    handle.setAttribute('transform','rotate(90 140 298)');
+    tapB.textContent='⏸ اقفل الصنبور';
+    say('التنقيط شغال… راقب لون الدورق.');
+    let tick=0;
+    S.timer=setInterval(()=>{
+      if(!S.open)return;
+      tick++;
+      const fine=S.v>=23.5;
+      const step=fine?0.1:0.5;
+      const every=fine?3:2;
+      if(tick%every)return;
+      S.v=Math.min(50,Math.round((S.v+step)*100)/100);
+      draw();
+      if(S.v>=END-0.05 && !S.checked){
+        S.checked=true; S.v=END; draw(); stop();
+        say('اللون الوردي اختفى عند نقطة التعادل، والصنبور اتقفل. القراءة النهائية 25.00 mL — اضغط «اقرأ الحجم واحسب».','ok');
+        return;
+      }
+      if(S.v>=50){stop();say('السحاحة فضيت.','bad');}
+    },60);
+  };
+  chkB.onclick=()=>{
+    if(!S.filled){say('املأ السحاحة الأول.','bad');return;}
+    if(S.open)stop();
+    const v=S.v;
+    if(v<END-0.3){say('الحجم المضاف '+v.toFixed(2)+' mL — لسه ناقص، كمّل تنقيط لحد ما اللون يختفي.','bad');return;}
+    if(v>END+0.3){say('الحجم المضاف '+v.toFixed(2)+' mL — تجاوزت نقطة التعادل. اضغط «إعادة» وجرب تاني.','bad');return;}
+    say('ممتاز! الحجم المضاف '+v.toFixed(2)+' mL وهو حجم التعادل تقريبًا. عند نقطة التعادل عدد مولات الحمض = عدد مولات القاعدة، والناتج ملح وماء.','ok');
+    if(!S.scored){S.scored=true; addPts(10); logResult('معايرة','حجم التعادل '+v.toFixed(2)+' mL',10); toast('أحسنت! معايرة صحيحة +10 نقاط'); save();}
+  };
+  draw();
 }
 
 /* ================= المؤثرات ================= */
@@ -1218,7 +1348,8 @@ const st=document.createElement('style');
 st.textContent='@keyframes wiggle{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 6px)) rotate(-1.6deg)}75%{transform:translateX(calc(-50% + 6px)) rotate(1.6deg)}}.rod{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}';
 document.head.appendChild(st);
 function arN(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);}
-renderSections();renderUnits();renderGrid();paintStats();if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();$('#stExp').textContent=arN(DATA.length)+' تجربة';
+renderSections();renderUnits();renderGrid();paintStats();
+{const _e=new URLSearchParams(location.search).get('e'); if(_e) setTimeout(()=>openDetail(_e),150);}if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();$('#stExp').textContent=arN(DATA.length)+' تجربة';
 (function(){
   const h=location.hash.replace('#',''); const qs=new URLSearchParams(location.search);
   const t=h||qs.get('lab');
