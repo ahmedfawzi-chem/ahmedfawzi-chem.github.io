@@ -202,6 +202,29 @@ footer.site b{color:var(--navy)}
  .tb-line{font-size:15px}
 }
 
+
+/* ===== كارت التجربة بصورة وهدف ===== */
+.card .ic{display:none}
+.card .thumb{position:relative;margin:-4px 0 8px;border-radius:12px;overflow:hidden;background:linear-gradient(#eef6ff,#e3eefb);aspect-ratio:16/9}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .thumb .dur{position:absolute;inset-inline-start:6px;bottom:6px;background:rgba(11,37,69,.78);color:#fff;font-size:10.5px;font-weight:800;border-radius:8px;padding:2px 7px}
+.card .thumb .play2{position:absolute;inset-inline-end:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);color:#e11d48;font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(11,37,69,.25)}
+.card .goal{font-size:11.5px;color:#5b6b7f;margin-top:6px;line-height:1.6;background:#f5faff;border:1px dashed #d7e8f7;border-radius:10px;padding:5px 8px}
+/* ===== زجاج أقرب للحقيقة ===== */
+.vessel{box-shadow:inset 0 -20px 30px rgba(120,160,200,.22),inset 0 0 0 1px rgba(255,255,255,.8),inset 8px 0 16px rgba(255,255,255,.65),0 12px 26px rgba(11,37,69,.12)!important}
+.vessel:after{content:"";position:absolute;top:6px;bottom:14px;inset-inline-start:10px;width:10px;border-radius:8px;background:linear-gradient(#ffffff,rgba(255,255,255,.1));opacity:.75;pointer-events:none}
+.bottle .body{background:linear-gradient(100deg,#ffffff 0%,#f2f8ff 42%,#e6f0fb 100%)!important;box-shadow:inset 0 -8px 12px rgba(120,160,200,.18),inset 6px 0 10px rgba(255,255,255,.9),0 4px 10px rgba(11,37,69,.10)!important}
+.bottle .body:after{content:"";position:absolute;top:4px;bottom:6px;inset-inline-start:6px;width:7px;border-radius:6px;background:linear-gradient(#ffffff,rgba(255,255,255,.15));opacity:.8}
+.bench{box-shadow:inset 0 -18px 30px rgba(120,160,200,.16)}
+/* ===== موبايل: مفيش سكرول أفقي ===== */
+@media(max-width:600px){
+ .topnav{flex-wrap:wrap;gap:6px;padding:0 6px}
+ .topnav .navbtn{padding:7px 9px;font-size:11.5px}
+ #tabs{flex-wrap:wrap;overflow:visible}
+ #tabs .tab{padding:7px 8px;font-size:11.5px}
+ .card .thumb{border-radius:10px}
+}
+
 /* ===== حركة الواجهة ===== */
 @keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.9}100%{transform:translateY(-46px);opacity:0}}
 @keyframes hue{0%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(-38deg)}100%{filter:hue-rotate(16deg)}}
@@ -937,9 +960,11 @@ function renderGrid(){
   $('#grid').innerHTML=list.length?list.map(d=>`
     <div class="card" style="--c:${secColor(d.s)}" data-id="${d.id}">
       ${ST.done[d.id]?'<span class="pts">✔ منجزة</span>':''}
+      <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${d.vid}/mqdefault.jpg" alt="${d.t}"><span class="dur">⏱ ~${d.tools.length*2+3} دقائق</span><span class="play2">▶</span></div>
       <div class="ic">${d.ic}</div>
       <h3>${d.t}</h3>
       <div class="sub">${d.sub}</div>
+      <div class="goal">🎯 ${d.aim.split('،')[0].split('.')[0].slice(0,64)}</div>
       <div class="chips">
         <span class="chip">${d.type}</span>
         <span class="chip ${d.en==='طارد'?'exo':(d.en==='ماص'?'endo':'')}">${d.en==='—'?'طاقة متعادلة':d.en+' للحرارة'}</span>
