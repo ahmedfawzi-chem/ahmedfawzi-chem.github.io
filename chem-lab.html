@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#eef8ff">
-<title>معمل الكيمياء الافتراضي — إعداد الأستاذ أحمد فوزي</title>
+<title>معمل الكيمياء الرقمي — مدارس التربية الرقمية — إعداد الأستاذ أحمد فوزي</title>
 <style>
 :root{color-scheme:only light;
 --navy:#0b2545;--navy2:#13345c;--teal:#0f766e;--sky:#0ea5e9;--gold:#d4a017;
@@ -187,9 +187,14 @@ footer.site b{color:var(--navy)}
 <header class="hero">
   <div class="hero-in wrap">
     <div class="badge">⚗️ معمل افتراضي تفاعلي</div>
-    <h1>معمل الكيمياء <span>الافتراضي</span></h1>
+    <h1>معمل الكيمياء <span>الرقمي</span></h1>
     <p>نفّذ التجربة بإيدك: اسحب المواد، صبّها، سخّن، وقِس — وشوف التفاعل بيحصل قدامك، وبعدها اتفرّج على التجربة الحقيقية.</p>
-    <div class="credit"><span>إعداد الأستاذ: <b>أحمد فوزي</b></span><span>كيمياء ١ث • ٢ث • ٣ث</span></div>
+    <div class="school" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #dbeaf7;border-radius:14px;padding:7px 14px;margin-top:14px;box-shadow:0 2px 10px rgba(11,37,69,.06)">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;font-weight:900;font-size:15px">م</span>
+      <span style="font-weight:900;color:#0b2545;font-size:13.5px">مدارس التربية الرقمية</span>
+      <span style="width:8px;height:8px;border-radius:50%;background:#f59e0b"></span>
+    </div>
+    <div class="credit"><span>إعداد الأستاذ: <b>أحمد فوزي</b></span><span>تحت إشراف مدير المدرسة الأستاذ <b>أحمد القرشي</b></span><span>كيمياء ١ث • ٢ث • ٣ث</span></div>
     <div class="stats">
       <span class="stat" id="stExp">27 تجربة</span>
       <span class="stat" id="stDone">0 منجزة</span>
@@ -237,7 +242,7 @@ footer.site b{color:var(--navy)}
   </section>
 </div>
 
-<footer class="site"><div class="wrap">معمل الكيمياء الافتراضي — إعداد <b>الأستاذ أحمد فوزي</b> · المحاكاة تعليمية ولا تُغني عن احتياطات المختبر الحقيقي · التجارب المصوّرة ملك أصحابها على يوتيوب</div></footer>
+<footer class="site"><div class="wrap">معمل الكيمياء الرقمي · مدارس التربية الرقمية · إعداد <b>الأستاذ أحمد فوزي</b> · تحت إشراف مدير المدرسة الأستاذ أحمد القرشي · المحاكاة تعليمية ولا تُغني عن احتياطات المختبر الحقيقي · التجارب المصوّرة ملك أصحابها على يوتيوب</div></footer>
 
 <div class="detail" id="detail"><div class="sheet" id="sheet"></div></div>
 <div class="detail" id="reg" style="z-index:120"><div class="sheet" style="max-width:460px">
@@ -831,6 +836,7 @@ function openDetail(id){
               <div class="m"><b id="mTmp">25</b><span>الحرارة °C</span></div>
               <div class="m"><b id="mSteps">0</b><span>خطوات</span></div>
               <div class="m"><b id="mMass">0.0</b><span>الميزان g</span></div>
+              <div class="m"><b id="mBur">0.0</b><span>السحاحة mL</span></div>
             </div>
             <div class="shelf" id="shelf">
               ${d.tools.map((t,i)=>`<div class="bottle" data-i="${i}" data-name="${t.n}" title="اسحب للمعمل أو اضغط">
@@ -840,6 +846,7 @@ function openDetail(id){
             <div class="tools">
               ${d.heat?'<button class="tool heat" id="heatBtn" disabled>🔥 سخّن</button>':''}
               ${d.elec?'<button class="tool heat" id="heatBtn" disabled>⚡ شغّل التيار</button>':''}
+              <button class="tool" id="burBtn">🧪 أضف 1.0 mL بالسحاحة</button>
               <button class="tool" id="partBtn">⚛️ مستوى الجزيئات</button>
               <button class="tool reset" id="resetBtn">↺ إعادة من البداية</button>
             </div>
@@ -969,6 +976,19 @@ function setupLab(d){
       document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);
     });
   });
+  let bur=0;
+  const burBtn=$('#burBtn');
+  if(burBtn)burBtn.onclick=()=>{
+    if(done){toast('التفاعل انتهى — اعمل إعادة');return;}
+    const li=d.tools.findIndex((t,i)=>(pours[i]||0)<need[i] && /محلول|حمض|ماء|خل|إيثانول|هيدروكسيد/.test(t.n));
+    if(li<0){toast('مفيش محلول محتاج إضافة — استخدم الزجاجات',true);return;}
+    bur=Math.round((bur+1)*10)/10;
+    $('#mBur').textContent=bur.toFixed(1);
+    const before=(pours[li]||0);
+    pour(li);
+    if((pours[li]||0)===before){bur=Math.round((bur-1)*10)/10;$('#mBur').textContent=bur.toFixed(1);}
+    else hint.textContent='السحاحة: صرفت '+bur.toFixed(1)+' mL';
+  };
   const hb=$('#heatBtn');
   if(hb)hb.onclick=()=>{
     hb.disabled=true; hb.textContent='جارٍ…';
@@ -985,7 +1005,7 @@ function setupLab(d){
     paint();
     runFx(d,parts);
     setTimeout(()=>{
-      hint.textContent='تم التفاعل ✔';
+      hint.textContent='تم التفاعل ✔'; d.doneP=true;
       $('#eqBox').style.display='block';
       const ul=$('#obs'); ul.innerHTML='';
       d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
@@ -1028,10 +1048,10 @@ function glowFlash(ms){const g=$('#glow');if(!g)return;g.style.opacity=1;setTime
 function addElectrodes(){const b=$('#vessel');if(!b||b.querySelector('.rod'))return;['left','right'].forEach(pos=>{const r=document.createElement('div');r.className='rod';r.style.cssText=`position:absolute;top:6px;${pos}:22px;width:7px;height:120px;border-radius:4px;background:linear-gradient(#94a3b8,#475569)`;b.appendChild(r);});}
 function startParticles(parts,d){
   const c=$('#pcanvas'); if(!c)return; const box=c.parentElement;
-  if(!$('#molCap')){const cap=document.createElement('div');cap.id='molCap';cap.style.cssText='position:absolute;inset-inline:8px;bottom:52px;background:rgba(255,255,255,.92);border:1px solid #d6e8f8;border-radius:10px;padding:6px 9px;font-size:11.5px;color:#274a6d;text-align:center';cap.textContent='تمثيل توضيحي لحركة الجزيئات وتصادمها — '+(d.type||'');box.appendChild(cap);}
+  if(!$('#molCap')){const cap=document.createElement('div');cap.id='molCap';cap.style.cssText='position:absolute;inset-inline:8px;bottom:52px;background:rgba(255,255,255,.92);border:1px solid #d6e8f8;border-radius:10px;padding:6px 9px;font-size:11.5px;color:#274a6d;text-align:center';cap.innerHTML='تمثيل توضيحي: جزيئات المواد بتتحرك وتتصادم. المعادلة: <b style="direction:ltr;display:inline-block">'+d.eq+'</b>';box.appendChild(cap);}
   c.width=box.clientWidth; c.height=box.clientHeight;
   const ctx=c.getContext('2d'); const ps=[];
-  const cols=(d.tools||[]).map(t=>t.c).filter(Boolean); for(let i=0;i<26;i++)ps.push({x:Math.random()*c.width,y:c.height-20-Math.random()*c.height*0.5,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6,r:3+Math.random()*3,c:cols[i%Math.max(1,cols.length)]||(i%2?'#0ea5e9':'#f59e0b')});
+  const cols=(d.doneP? [d.resColor||'#94a3b8',(d.tools[0]&&d.tools[0].c)||'#0ea5e9'] : (d.tools||[]).map(t=>t.c).filter(Boolean)); for(let i=0;i<26;i++)ps.push({x:Math.random()*c.width,y:c.height-20-Math.random()*c.height*0.5,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6,r:3+Math.random()*3,c:cols[i%Math.max(1,cols.length)]||(i%2?'#0ea5e9':'#f59e0b')});
   function loop(){
     if($('#pcanvas')!==c||c.style.display==='none')return;
     ctx.clearRect(0,0,c.width,c.height);
