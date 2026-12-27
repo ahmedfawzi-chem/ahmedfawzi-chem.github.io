@@ -184,6 +184,10 @@ linear-gradient(135deg,#eef8ff 0%,#e6fbf6 52%,#fdf8ea 100%);border-bottom:1px so
 .cta:hover{filter:brightness(1.05)}
 footer.site{border-top:1px solid var(--line);background:linear-gradient(#ffffff,#ffffff);padding:16px 0;margin-top:8px;text-align:center;color:var(--muted);font-size:12.5px}
 footer.site b{color:var(--navy)}
+
+/* hero stack: every element centred on the title axis */
+.hero-in>.logo-pill{display:block;width:max-content;max-width:100%;margin:0 auto 12px}
+.hero-in>.badge{display:flex;width:max-content;max-width:100%;margin:0 auto}
 @media print{.hero,.topnav,.tabs,.tools,.shelf,.x,footer.site,.detail{display:none!important}.detail.on{position:static;background:linear-gradient(#ffffff,#ffffff);padding:0;display:block!important}.sheet{box-shadow:none;margin:0;max-width:none}.pane{display:block!important}}
 </style>
 </head>
@@ -200,9 +204,9 @@ footer.site b{color:var(--navy)}
       <span>كيمياء ١ث • ٢ث • ٣ث</span>
     </div>
     <div class="stats">
-      <span class="stat" id="stExp">27 تجربة</span>
-      <span class="stat" id="stDone">0 منجزة</span>
-      <span class="stat" id="stPts">0 نقطة</span>
+      <span class="stat" id="stExp">٢٧ تجربة</span>
+      <span class="stat" id="stDone">٠ منجزة</span>
+      <span class="stat" id="stPts">٠ نقطة</span>
     </div>
     <div><a class="cta" href="#sections" onclick="document.getElementById('sections').scrollIntoView({behavior:'smooth'});return false;">ابدأ التجربة</a></div>
   </div>
@@ -656,7 +660,7 @@ function askStudent(){
 function addPts(n){ST.pts=(ST.pts||0)+n;save();paintStats();}
 function paintStats(){
   const n=Object.keys(ST.done||{}).length;
-  const a=$('#stDone'),b=$('#stPts'); if(a)a.textContent=n+' منجزة'; if(b)b.textContent=(ST.pts||0)+' نقطة';
+  const a=$('#stDone'),b=$('#stPts'); if(a)a.textContent=arN(n)+' منجزة'; if(b)b.textContent=arN(ST.pts||0)+' نقطة';
 }
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
@@ -1213,7 +1217,8 @@ function exportCSV(){
 const st=document.createElement('style');
 st.textContent='@keyframes wiggle{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 6px)) rotate(-1.6deg)}75%{transform:translateX(calc(-50% + 6px)) rotate(1.6deg)}}.rod{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}';
 document.head.appendChild(st);
-renderSections();renderUnits();renderGrid();paintStats();if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();$('#stExp').textContent=DATA.length+' تجربة';
+function arN(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);}
+renderSections();renderUnits();renderGrid();paintStats();if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();$('#stExp').textContent=arN(DATA.length)+' تجربة';
 (function(){
   const h=location.hash.replace('#',''); const qs=new URLSearchParams(location.search);
   const t=h||qs.get('lab');
