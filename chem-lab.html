@@ -92,7 +92,7 @@ body.in-view .wrap{padding-top:4px}
 .bench .table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#c9a273,#a9825a)}
 .bench.cell-on .vessel{display:none!important}
 .bench.cell-on .burner,.bench.cell-on .tripod,.bench.cell-on .flame-bar,.bench.cell-on .b-hint,
-.bench.cell-on .stand,.bench.cell-on .thermo{display:none!important}
+.bench.cell-on .stand,.bench.cell-on .thermo,.bench.cell-on .props{display:none!important}
 .bench .galv{position:absolute;inset-inline:0;bottom:48px;height:172px;z-index:5;pointer-events:none}
 .bench .galv .gv-bk{position:absolute;bottom:0;width:86px;height:92px;border:3px solid #a9c0d6;border-radius:0 0 12px 12px;overflow:hidden;
  background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(226,239,250,.55))}
@@ -3464,7 +3464,11 @@ function setupLab(d){
     prod.style.background='linear-gradient(180deg,'+shade(base,30)+','+base+')';
     const pb=document.createElement('b');
     const _ps=eqProducts().map(function(x){return x.replace(/\((aq|s|g|l)\)/g,'').replace(/[↓↑]/g,'').trim();}).filter(Boolean);
-    const _pl=_ps.length? _ps.join(' + ') : productLabel();
+    let _pl=_ps.length? _ps.join(' + ') : productLabel();
+    if(d.id==='cond'){
+      const _names=stackItems.map(function(x){return x.n;}).join(' ');
+      _pl = /ملح/.test(_names) ? 'Na⁺ + Cl⁻ (أيونات)' : (/سكر/.test(_names) ? 'جزيئات متعادلة — لا أيونات' : 'ماء مقطر — لا أيونات');
+    }
     pb.textContent='الناتج: '+(_pl||'—');
     prod.appendChild(pb); stackEl.appendChild(prod);
     if(liqVol){
