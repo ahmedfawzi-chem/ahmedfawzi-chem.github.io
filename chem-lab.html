@@ -2531,7 +2531,9 @@ function sceneSVG(d){
   // غاز/فقاعات
   if(gas && kind!=='tongs'){ o+='<g fill="#ffffff" opacity=".9"><circle cx="150" cy="112" r="3.4"/><circle cx="166" cy="104" r="2.6"/><circle cx="172" cy="116" r="3"/><circle cx="156" cy="98" r="2.2"/></g>'; }
   // راسب
-  if(prec){ o+='<g fill="'+c+'" stroke="#c9d6e2" stroke-width="1"><circle cx="146" cy="132" r="4"/><circle cx="157" cy="134" r="3"/><circle cx="168" cy="132" r="3.6"/><circle cx="176" cy="134" r="2.6"/></g>'; }
+  if(prec){ const _pc=(/pbi2/.test(id)?'#f5c211':/rust/.test(id)?'#b06a2c':'#ffffff');
+    o+='<path d="M136 128 h48 v10 q0 4 -6 4 h-36 q-6 0 -6 -4z" fill="'+_pc+'" stroke="#c9d6e2" stroke-width="1"/>'
+      +'<g fill="'+_pc+'" stroke="#c9d6e2" stroke-width="1"><circle cx="146" cy="124" r="4"/><circle cx="157" cy="126" r="3"/><circle cx="168" cy="124" r="3.6"/><circle cx="176" cy="126" r="2.6"/></g>'; }
   // دخان
   if(smoke){ o+='<g fill="#9aa7b4" opacity=".45"><circle cx="160" cy="40" r="7"/><circle cx="150" cy="30" r="5"/><circle cx="170" cy="26" r="4"/></g>'; }
   // أقطاب كهربائية
@@ -3580,6 +3582,12 @@ function setupLab(d){
       sol.style.background='linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14))';
       const sb=document.createElement('b'); sb.textContent=_liqNames.length? _liqNames.join(' + ') : 'المحلول';
       sol.appendChild(sb); stackEl.appendChild(sol);
+    }
+    const _ppcMap={pbi2:'#f5c211',baso4:'#ffffff',lime:'#ffffff',agcl:'#f7f9fb',caco3:'#ffffff',rust:'#b06a2c'};
+    if(/precip|milky/.test(String((d.fx||[]).join(' ')))){
+      const ppt=document.createElement('div'); ppt.className='lay ppt';
+      ppt.style.cssText='flex:0 0 18%;background:'+(_ppcMap[d.id]||d.pc||'#ffffff')+';border-top:2px solid rgba(255,255,255,.85);box-shadow:inset 0 6px 10px rgba(0,0,0,.05)';
+      stackEl.appendChild(ppt);
     }
     if((splitProducts().gas||[]).length){ try{ foamFX(); }catch(e){} }
     const _gl2=((splitProducts().gas||[]).join(' + ')||gasProductLabel()).replace(/[↑↓\u200b-\u200f\u061c]/g,'').trim();
