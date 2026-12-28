@@ -762,6 +762,36 @@ footer.site b{color:var(--navy)}
 .sec .sec-go{margin-top:8px;font-size:12.5px;font-weight:900;color:var(--c,#0f766e)}
 .ub-tit{border:2px solid #14b8a6;background:linear-gradient(135deg,#f0fdfa,#eff8ff)}
 .ub-tit .ub-n{background:#0f766e;color:#fff}
+
+/* ===== الواجهة الرئيسية: مسرح مختبر ===== */
+.hero-card.stage{padding:0;height:clamp(400px,58vh,520px);background:#04101c;text-align:center}
+.stage-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage-copy{position:absolute;inset:0 0 auto 0;z-index:2;padding:22px 16px 0;text-align:center}
+.stage-copy h1{color:#fff;font-size:clamp(27px,6.4vw,46px);margin:10px 0 6px;font-weight:900;letter-spacing:-.3px;text-shadow:0 3px 24px rgba(2,10,20,.75)}
+.stage-copy p{color:#cfe4f6;font-size:clamp(13px,2.7vw,16.5px);margin:0 auto;max-width:520px;line-height:1.65;text-shadow:0 2px 14px rgba(2,10,20,.7)}
+.btn-start{margin-top:16px;font-family:inherit;cursor:pointer;border:0;border-radius:999px;padding:14px 40px;
+ font-size:clamp(15px,3.4vw,17.5px);font-weight:900;color:#04222b;
+ background:linear-gradient(180deg,#7ff0e0,#22d3c4 58%,#0fb3b0);
+ box-shadow:0 14px 34px rgba(20,210,200,.42),inset 0 1px 0 rgba(255,255,255,.65);
+ transition:transform .15s,box-shadow .15s}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(20,210,200,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn-start:active{transform:translateY(0) scale(.985)}
+.stage-foot{text-align:center;margin-top:8px}
+.stage-replay{background:none;border:0;font-family:inherit;cursor:pointer;color:#6d8aa3;font-size:11.5px;font-weight:700;
+ text-decoration:underline;text-underline-offset:3px;opacity:.9}
+.stage-replay:hover{color:#0f6f8c;opacity:1}
+
+@media(min-width:761px){
+ .hero-card.stage{height:auto;padding:0 0 4px;display:flex;flex-direction:column}
+ .stage-copy{position:static;order:1;padding:26px 22px 0}
+ .stage-bg{position:relative;inset:auto;order:2;width:100%;height:clamp(320px,44vh,440px);margin-top:4px}
+ .stage-copy p{max-width:640px}
+}
+@media(max-width:560px){
+ .hero-card.stage{height:clamp(380px,56vh,450px);border-radius:20px}
+ .stage-copy{padding:18px 12px 0}
+ .btn-start{padding:13px 34px;margin-top:13px}
+}
 </style>
 </head>
 <body>
@@ -794,113 +824,128 @@ footer.site b{color:var(--navy)}
         <div class="tb-line2">إعداد الأستاذ: <b>أحمد فوزي</b> · معمل الكيمياء الرقمي</div>
       </div>
     </div>
-    <div class="hero-card">
-      <div class="chip2">DIGITAL CHEMISTRY LAB</div>
-      <h1>اكتشف الكيمياء بالتجربة!</h1>
-      <p>من النظرية إلى التطبيق... اصنع تجربتك بنفسك داخل مختبرك الرقمي.</p>
-      <div class="hero-btns">
-        <button class="btn2 primary" id="heroStart"><b>ابدأ تجربة الآن</b><small>استكشف المختبر</small></button>
-        <button class="btn2 ghost" id="heroExplore"><b>اكتشف المختبر</b><small>تعرّف على الأدوات</small></button>
-      </div>
-      <button class="hero-tapnote" id="heroTapNote" type="button">🚰 دوس على الصنبور الأخضر في الصورة</button>
-      <div class="hero-art">
-<svg viewBox="0 22 900 300" role="img" aria-label="أدوات مختبر زجاجية ملونة متحركة">
+    <div class="hero-card stage" id="heroStage">
+<svg class="stage-bg" viewBox="0 0 900 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="مختبر كيمياء: دورق مخروطي بمحلول وردي على منضدة داكنة، سحاحة على حامل معدني، وأنابيب اختبار ملوّنة">
 <defs>
-<linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fc7"/><stop offset="1" stop-color="#e0399b"/></linearGradient>
-<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
-<linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
-<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
-<linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
-<radialGradient id="glow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#38bdf8" stop-opacity=".28"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-<clipPath id="cFlask"><path d="M400 186 L464 186 L500 276 L364 276 Z"/></clipPath>
-<clipPath id="cRound"><circle cx="648" cy="228" r="44"/></clipPath>
-<clipPath id="cBeak"><rect x="286" y="196" width="76" height="82" rx="8"/></clipPath>
-<clipPath id="cCyl"><rect x="766" y="150" width="26" height="128" rx="6"/></clipPath>
+<linearGradient id="sBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04121f"/><stop offset=".52" stop-color="#0d3451"/><stop offset="1" stop-color="#030e18"/></linearGradient>
+<radialGradient id="sGlow" cx="50%" cy="50%" r="56%"><stop offset="0" stop-color="#4cc4e4" stop-opacity=".24"/><stop offset=".62" stop-color="#2b8fb5" stop-opacity=".07"/><stop offset="1" stop-color="#2b8fb5" stop-opacity="0"/></radialGradient>
+<radialGradient id="sVig" cx="50%" cy="44%" r="72%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+<linearGradient id="sScrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04101c" stop-opacity=".94"/><stop offset=".5" stop-color="#04101c" stop-opacity=".5"/><stop offset="1" stop-color="#04101c" stop-opacity="0"/></linearGradient>
+<linearGradient id="sBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5674"/><stop offset=".1" stop-color="#173c56"/><stop offset=".45" stop-color="#0b2334"/><stop offset="1" stop-color="#050f18"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".26"/><stop offset=".14" stop-color="#ffffff" stop-opacity=".06"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".02"/><stop offset=".86" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/></linearGradient>
+<linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3dd"/><stop offset=".45" stop-color="#f261ae"/><stop offset="1" stop-color="#a80f56"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e6ff"/><stop offset="1" stop-color="#1a4fc4"/></linearGradient>
+<linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4f5be"/><stop offset="1" stop-color="#0f8f45"/></linearGradient>
+<linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdfae"/><stop offset="1" stop-color="#cf6a12"/></linearGradient>
+<linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0c4ff"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f8598"/><stop offset=".4" stop-color="#e6f0f8"/><stop offset=".72" stop-color="#93a8b8"/><stop offset="1" stop-color="#54697b"/></linearGradient>
+<linearGradient id="rflPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6cb4" stop-opacity=".55"/><stop offset="1" stop-color="#ff6cb4" stop-opacity="0"/></linearGradient>
+<linearGradient id="rflMix" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3a6" stop-opacity=".4"/><stop offset="1" stop-color="#7fe3a6" stop-opacity="0"/></linearGradient>
+<filter id="b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<clipPath id="cFlask"><path d="M468 268 L468 318 L418 392 Q412 402 424 402 L536 402 Q548 402 542 392 L492 318 L492 268 Z"/></clipPath>
+<clipPath id="cBurette"><rect x="587" y="198" width="14" height="186" rx="3"/></clipPath>
+<clipPath id="cT1"><rect x="264" y="282" width="24" height="118" rx="12"/></clipPath>
+<clipPath id="cT2"><rect x="302" y="282" width="24" height="118" rx="12"/></clipPath>
+<clipPath id="cT3"><rect x="340" y="282" width="24" height="118" rx="12"/></clipPath>
+<clipPath id="cT4"><rect x="378" y="282" width="24" height="118" rx="12"/></clipPath>
+<clipPath id="cRound"><circle cx="352" cy="342" r="30"/></clipPath>
 </defs>
-<ellipse cx="450" cy="230" rx="330" ry="90" fill="url(#glow)"/>
-<g opacity=".9">
-<circle cx="180" cy="120" r="3" fill="#7dd3fc" opacity=".5"/><circle cx="330" cy="96" r="2" fill="#a7f3d0" opacity=".45"/>
-<circle cx="560" cy="88" r="2.5" fill="#fbcfe8" opacity=".5"/><circle cx="720" cy="112" r="2" fill="#fde68a" opacity=".45"/>
-<circle cx="820" cy="92" r="3" fill="#93c5fd" opacity=".4"/>
+<rect x="0" y="0" width="900" height="620" fill="url(#sBg)"/>
+<ellipse cx="450" cy="300" rx="420" ry="290" fill="url(#sGlow)"/>
+<g opacity=".045" stroke="#bfe6ff" stroke-width="1">
+<line x1="140" y1="0" x2="140" y2="400"/><line x1="320" y1="0" x2="320" y2="400"/><line x1="500" y1="0" x2="500" y2="400"/><line x1="680" y1="0" x2="680" y2="400"/>
 </g>
-<g class="mol" opacity=".55">
-<circle cx="176" cy="52" r="4" fill="#5eead4"/><circle cx="176" cy="52" r="12" fill="none" stroke="#5eead4" stroke-opacity=".35" stroke-width="1"/>
+<g filter="url(#b6)" opacity=".13" fill="#8fdcff">
+<circle cx="190" cy="150" r="16"/><circle cx="262" cy="106" r="9"/><circle cx="336" cy="176" r="12"/><circle cx="706" cy="132" r="14"/><circle cx="764" cy="196" r="9"/><circle cx="612" cy="108" r="11"/><circle cx="132" cy="252" r="12"/><circle cx="812" cy="286" r="10"/>
 </g>
-<g class="mol b" opacity=".45">
-<circle cx="724" cy="48" r="3.5" fill="#93c5fd"/><circle cx="724" cy="48" r="10" fill="none" stroke="#93c5fd" stroke-opacity=".3" stroke-width="1"/>
+<path d="M300 -20 L470 -20 L560 300 L360 300 Z" fill="#bff0ff" opacity=".05" filter="url(#b6)"/>
+<g transform="translate(0,64)">
+<g filter="url(#b3)" opacity=".5">
+<rect x="446" y="470" width="70" height="86" fill="url(#rflPink)"/>
+<rect x="262" y="470" width="66" height="70" fill="url(#rflMix)"/>
 </g>
-<rect x="40" y="276" width="820" height="9" rx="4" fill="#1c3f66"/>
-<rect x="40" y="276" width="820" height="3" rx="1.5" fill="#2f5d8d" opacity=".8"/>
-<!-- حامل أنابيب -->
-<rect x="92" y="252" width="152" height="9" rx="4" fill="#1c3f66"/>
-<g stroke="#9fd8f6" stroke-opacity=".65" stroke-width="2" fill="rgba(255,255,255,.07)">
-<rect x="102" y="164" width="16" height="92" rx="8"/><rect x="136" y="164" width="16" height="92" rx="8"/>
-<rect x="170" y="164" width="16" height="92" rx="8"/><rect x="204" y="164" width="16" height="92" rx="8"/>
+<rect x="0" y="400" width="900" height="12" fill="#20465f"/>
+<rect x="0" y="400" width="900" height="2.5" fill="#5a9cc4" opacity=".55"/>
+<rect x="0" y="412" width="900" height="208" fill="url(#sBench)"/>
+<rect x="0" y="412" width="900" height="26" fill="#123145" opacity=".85"/>
+<ellipse cx="460" cy="418" rx="340" ry="16" fill="#9adcff" opacity=".06" filter="url(#b3)"/>
+<g filter="url(#b3)" opacity=".5">
+<ellipse cx="480" cy="406" rx="74" ry="10" fill="#000"/>
+<ellipse cx="333" cy="406" rx="66" ry="8" fill="#000"/>
+<ellipse cx="600" cy="406" rx="30" ry="6" fill="#000"/>
 </g>
-<rect x="105" y="204" width="10" height="49" rx="5" fill="url(#gPink)"/>
-<rect x="139" y="214" width="10" height="39" rx="5" fill="url(#gYellow)"/>
-<rect x="173" y="196" width="10" height="57" rx="5" fill="url(#gGreen)"/>
-<rect x="207" y="222" width="10" height="31" rx="5" fill="url(#gBlue)"/>
-<!-- كأس -->
-<rect x="286" y="196" width="76" height="82" rx="8" fill="rgba(255,255,255,.06)" stroke="#9fd8f6" stroke-opacity=".65" stroke-width="2"/>
-<g clip-path="url(#cBeak)"><rect x="286" y="232" width="76" height="50" fill="url(#gGreen)"/></g>
-<rect x="294" y="206" width="6" height="60" rx="3" fill="#fff" opacity=".18"/>
-<!-- دورق مخروطي -->
-<rect x="418" y="150" width="28" height="44" fill="rgba(255,255,255,.06)" stroke="#9fd8f6" stroke-opacity=".65" stroke-width="2"/>
-<path d="M400 186 L464 186 L500 276 L364 276 Z" fill="rgba(255,255,255,.06)" stroke="#9fd8f6" stroke-opacity=".7" stroke-width="2"/>
-<g clip-path="url(#cFlask)">
-<rect class="liq-shift" x="360" y="222" width="146" height="60" fill="url(#gPink)"/>
-<circle class="bub2" cx="404" cy="268" r="3.4" fill="#fff" opacity=".8"/>
-<circle class="bub2" cx="432" cy="272" r="2.6" fill="#fff" opacity=".7" style="animation-delay:.9s"/>
-<circle class="bub2" cx="456" cy="266" r="3" fill="#fff" opacity=".75" style="animation-delay:1.7s"/>
-<circle class="bub2" cx="478" cy="270" r="2.2" fill="#fff" opacity=".65" style="animation-delay:2.4s"/>
+<g filter="url(#b3)" opacity=".42">
+<ellipse cx="480" cy="412" rx="62" ry="12" fill="#ff4fa3"/>
+<ellipse cx="333" cy="407" rx="48" ry="6" fill="#3fd08a"/>
 </g>
-<circle cx="430" cy="252" r="4" fill="#fff" opacity=".45"/><circle cx="452" cy="264" r="3" fill="#fff" opacity=".35"/>
-<circle cx="470" cy="246" r="2.5" fill="#fff" opacity=".4"/>
-<rect x="408" y="196" width="6" height="52" rx="3" fill="#fff" opacity=".18"/>
+<g opacity=".45" filter="url(#b1)">
+<circle cx="352" cy="342" r="30" fill="url(#gGlass)" stroke="#cfe9fb" stroke-opacity=".4" stroke-width="2"/>
+<g clip-path="url(#cRound)"><rect x="322" y="356" width="60" height="18" fill="url(#gAmber)" opacity=".85"/></g>
+<rect x="346" y="308" width="6" height="26" rx="3" fill="#fff" opacity=".22"/>
+</g>
+<g fill="#ffffff" fill-opacity=".05" stroke="#dff2ff" stroke-opacity=".42" stroke-width="1.7">
+<rect x="264" y="282" width="24" height="118" rx="12"/>
+<rect x="302" y="282" width="24" height="118" rx="12"/>
+<rect x="340" y="282" width="24" height="118" rx="12"/>
+<rect x="378" y="282" width="24" height="118" rx="12"/>
+</g>
+<g clip-path="url(#cT1)"><rect x="264" y="312" width="24" height="88" fill="url(#gGreen)"/><ellipse cx="276" cy="312" rx="12" ry="3" fill="#d9ffe4" opacity=".6"/></g>
+<g clip-path="url(#cT2)"><rect x="302" y="326" width="24" height="74" fill="url(#gAmber)"/><ellipse cx="314" cy="326" rx="12" ry="3" fill="#fff0d4" opacity=".6"/></g>
+<g clip-path="url(#cT3)"><rect x="340" y="318" width="24" height="82" fill="url(#gViolet)"/><ellipse cx="352" cy="318" rx="12" ry="3" fill="#efe0ff" opacity=".6"/></g>
+<g clip-path="url(#cT4)"><rect x="378" y="332" width="24" height="68" fill="url(#gBlue)"/><ellipse cx="390" cy="332" rx="12" ry="3" fill="#d7f2ff" opacity=".6"/></g>
+<g fill="#fff" opacity=".18">
+<rect x="270" y="290" width="3" height="60" rx="1.5"/><rect x="308" y="290" width="3" height="60" rx="1.5"/>
+<rect x="346" y="290" width="3" height="60" rx="1.5"/><rect x="384" y="290" width="3" height="60" rx="1.5"/>
+</g>
+<rect x="256" y="342" width="154" height="9" rx="4" fill="#1b3c54"/>
+<rect x="256" y="342" width="154" height="2" rx="1" fill="#4a83a5" opacity=".65"/>
+<rect x="252" y="394" width="162" height="12" rx="5" fill="#22475f"/>
+<rect x="252" y="394" width="162" height="2.5" rx="1" fill="#5a9cc4" opacity=".6"/>
 <g>
-<ellipse class="smoke2" cx="428" cy="176" rx="12" ry="8" fill="#e9d5ff" opacity=".35"/>
-<ellipse class="smoke2" cx="444" cy="180" rx="9" ry="6" fill="#fbcfe8" opacity=".3" style="animation-delay:1.5s"/>
-<ellipse class="smoke2" cx="412" cy="182" rx="8" ry="6" fill="#c7f9ff" opacity=".3" style="animation-delay:2.8s"/>
+<path d="M468 268 L468 318 L418 392 Q412 402 424 402 L536 402 Q548 402 542 392 L492 318 L492 268 Z" fill="url(#gGlass)" stroke="#dff2ff" stroke-opacity=".55" stroke-width="2.6"/>
+<g clip-path="url(#cFlask)">
+<rect x="412" y="336" width="136" height="68" fill="url(#gPink)"/>
+<ellipse cx="480" cy="336" rx="27" ry="4.5" fill="#ffd3ea" opacity=".6"/>
+<circle cx="464" cy="376" r="3" fill="#fff" opacity=".62"/>
+<circle cx="486" cy="388" r="2.4" fill="#fff" opacity=".5"/>
+<circle cx="502" cy="372" r="2.6" fill="#fff" opacity=".55"/>
+<circle cx="474" cy="392" r="1.8" fill="#fff" opacity=".45"/>
 </g>
-<g id="heroTap" role="button" tabindex="0" aria-label="افتح الصنبور">
-<rect x="492" y="160" width="104" height="122" fill="transparent"/>
-<circle class="tapPulse" cx="554" cy="178" r="23" fill="none" stroke="#5eead4" stroke-width="2.6" opacity=".75"/>
-<path d="M554 200 H524 a12 12 0 0 0 -12 12 v6" fill="none" stroke="#0b2a4a" stroke-width="19" stroke-linecap="round"/>
-<path d="M554 200 H524 a12 12 0 0 0 -12 12 v6" fill="none" stroke="#cfe9fb" stroke-width="15" stroke-linecap="round"/>
-<rect x="546" y="186" width="16" height="90" rx="7" fill="#cfe9fb" stroke="#0b2a4a" stroke-width="2"/>
-<rect x="549" y="190" width="4" height="80" rx="2" fill="#ffffff" opacity=".55"/>
-<rect x="503" y="216" width="19" height="13" rx="5" fill="#0f766e" stroke="#0b2a4a" stroke-width="2"/>
-<rect x="530" y="166" width="48" height="16" rx="8" fill="#14b8a6" stroke="#0b2a4a" stroke-width="2"/>
-<circle cx="554" cy="174" r="13" fill="#14b8a6" stroke="#0b2a4a" stroke-width="2.5"/>
-<path d="M554 167.5 v13 M547.5 174 h13" stroke="#eafff9" stroke-width="2.8" stroke-linecap="round"/>
-<rect x="534" y="268" width="40" height="10" rx="5" fill="#0f766e" stroke="#0b2a4a" stroke-width="2"/>
-<circle class="drop2" cx="513" cy="236" r="3.8" fill="#7dd3fc"/>
-<circle class="drop2" cx="513" cy="236" r="3" fill="#a5f3fc" style="animation-delay:.55s"/>
+<rect x="426" y="330" width="6" height="64" rx="3" fill="#fff" opacity=".26" filter="url(#b1)"/>
+<rect x="524" y="336" width="4" height="56" rx="2" fill="#fff" opacity=".18" filter="url(#b1)"/>
+<ellipse cx="480" cy="268" rx="12" ry="4" fill="none" stroke="#dff2ff" stroke-opacity=".75" stroke-width="2.4"/>
+<path d="M470 272 L470 312" stroke="#fff" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
 </g>
-<!-- دورق دائري -->
-<rect x="640" y="146" width="18" height="44" fill="rgba(255,255,255,.06)" stroke="#9fd8f6" stroke-opacity=".65" stroke-width="2"/>
-<circle cx="648" cy="228" r="44" fill="rgba(255,255,255,.06)" stroke="#9fd8f6" stroke-opacity=".7" stroke-width="2"/>
-<g clip-path="url(#cRound)"><rect x="600" y="230" width="96" height="48" fill="url(#gBlue)"/></g>
-<circle cx="636" cy="250" r="3.5" fill="#fff" opacity=".45"/><circle cx="660" cy="258" r="2.5" fill="#fff" opacity=".35"/>
-<rect x="616" y="200" width="6" height="34" rx="3" fill="#fff" opacity=".16"/>
-<!-- مخبار مدرج -->
-<rect x="766" y="150" width="26" height="128" rx="6" fill="rgba(255,255,255,.06)" stroke="#9fd8f6" stroke-opacity=".65" stroke-width="2"/>
-<g clip-path="url(#cCyl)"><rect x="766" y="196" width="26" height="82" fill="url(#gOrange)"/></g>
-<g stroke="#cfe9fb" stroke-opacity=".5" stroke-width="1.5">
-<line x1="792" y1="168" x2="782" y2="168"/><line x1="792" y1="186" x2="786" y2="186"/><line x1="792" y1="204" x2="782" y2="204"/>
-<line x1="792" y1="222" x2="786" y2="222"/><line x1="792" y1="240" x2="782" y2="240"/>
+<g>
+<rect x="566" y="390" width="82" height="12" rx="3" fill="#274a62"/>
+<rect x="566" y="390" width="82" height="2.5" rx="1" fill="#5f9dc2" opacity=".6"/>
+<rect x="628" y="198" width="9" height="192" fill="url(#gSteel)"/>
+<rect x="588" y="244" width="44" height="8" rx="3" fill="url(#gSteel)"/>
+<circle cx="610" cy="248" r="5.5" fill="#a8bccb" stroke="#63798b" stroke-width="1"/>
+<rect x="586" y="196" width="16" height="190" rx="4" fill="url(#gGlass)" stroke="#dff2ff" stroke-opacity=".55" stroke-width="2.2"/>
+<g clip-path="url(#cBurette)"><rect x="588" y="212" width="12" height="158" fill="#bfe6ff" opacity=".42"/></g>
+<g stroke="#e6f7ff" stroke-opacity=".5" stroke-width="1.4">
+<line x1="600" y1="224" x2="594" y2="224"/><line x1="600" y1="248" x2="591" y2="248"/><line x1="600" y1="272" x2="594" y2="272"/><line x1="600" y1="296" x2="591" y2="296"/><line x1="600" y1="320" x2="594" y2="320"/><line x1="600" y1="344" x2="591" y2="344"/>
 </g>
-</svg></div>
+<path d="M589 382 L599 382 L596 394 L592 394 Z" fill="url(#gGlass)" stroke="#dff2ff" stroke-opacity=".55" stroke-width="1.5"/>
+<ellipse cx="594" cy="399" rx="3.2" ry="4.2" fill="#d7f0ff" opacity=".92"/>
+<circle cx="593" cy="397.6" r="1.1" fill="#fff" opacity=".9"/>
+<rect x="591" y="204" width="3.2" height="108" rx="1.6" fill="#fff" opacity=".38"/>
+</g>
+</g>
+<rect x="0" y="0" width="900" height="300" fill="url(#sScrim)"/>
+<rect x="0" y="0" width="900" height="620" fill="url(#sVig)"/>
+</svg>
+      <div class="stage-copy">
+        <div class="chip2">DIGITAL CHEMISTRY LAB</div>
+        <h1>معمل الكيمياء الرقمي</h1>
+        <p>تجارب المنهج كاملة، تنفّذها بنفسك خطوة بخطوة، وتشوف النتيجة قدامك.</p>
+        <button class="btn-start" id="heroStart" type="button">ابدأ التجربة</button>
+      </div>
     </div>
-    <div class="stats" style="justify-content:center;margin-top:12px">
-      <span class="stat" id="stExp">٣٥ تجربة</span>
-      <span class="stat" id="stDone">٠ منجزة</span>
-      <span class="stat" id="stPts">٠ نقطة</span>
-    </div>
-    <div style="text-align:center;margin-top:10px">
-      <button class="replayIntro" id="replayIntro" type="button">🎬 شاهد افتتاح المنصة</button>
-    </div>
+    <div class="stage-foot"><button class="stage-replay" id="replayIntro" type="button">🎬 شاهد افتتاح المنصة</button></div>
   </div>
 </section>
 
@@ -1068,7 +1113,12 @@ footer.site b{color:var(--navy)}
     <div id="dataBox"></div></section>
   <section class="view" id="view-prog">
     <div class="view-head"><h2>تقدّمي وشاراتي</h2>
-      <p>التجارب اللي خلّصتها، نقاطك، والشارات اللي جمعتها.</p></div>
+      <p>التجارب اللي خلّصتها، نقاطك، والشارات اللي جمعتها.</p>
+      <div class="stats" style="justify-content:center;margin-top:10px">
+        <span class="stat" id="stExp">٣٥ تجربة</span>
+        <span class="stat" id="stDone">٠ منجزة</span>
+        <span class="stat" id="stPts">٠ نقطة</span>
+      </div></div>
     <div id="progBox"></div>
   </section>
 </div>
@@ -2842,15 +2892,7 @@ const st=document.createElement('style');
 st.textContent='@keyframes wiggle{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 6px)) rotate(-1.6deg)}75%{transform:translateX(calc(-50% + 6px)) rotate(1.6deg)}}.rod{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}';
 document.head.appendChild(st);
 function arN(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);}
-(function(){const art=document.querySelector('.hero-art');const tap=document.getElementById('heroTap');const note=document.getElementById('heroTapNote');
-function openTap(){if(!art)return;art.classList.toggle('tapped');const on=art.classList.contains('tapped');
- if(note){note.classList.toggle('on',on);note.textContent=on?'✅ الصنبور مفتوح — شوف اللون بيتغيّر':'🚰 دوس على الصنبور الأخضر في الصورة';}
- if(on&&window.toast)toast('فتحت الصنبور — شوف اللون بيتغيّر والفقاعات بتطلع!');}
-if(tap){tap.addEventListener('click',openTap);tap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTap();}});}
-if(note)note.addEventListener('click',openTap);
-})();
 document.getElementById('heroStart').onclick=()=>{goBrowse(0,'');const b=document.getElementById('browseBar');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});};
-document.getElementById('heroExplore').onclick=()=>{showView('lib');document.getElementById('topnav').scrollIntoView({behavior:'smooth',block:'start'});};
 (function(){const sp=new URLSearchParams(location.search);const s=+sp.get('sec');if(s>=1&&s<=3){browse={g:s,u:''};}
   try{const l=localStorage.getItem('chem-lang'); if(l==='en'||l==='ar')LANG=l;}catch(e){}
   const lb=document.getElementById('langBtn'); if(lb) lb.onclick=()=>{LANG=LANG==='en'?'ar':'en';applyLang();};
