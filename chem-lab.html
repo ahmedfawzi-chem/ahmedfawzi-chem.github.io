@@ -1652,7 +1652,7 @@ function textMatch(d){
   return hay.includes(t);
 }
 function cardHTML(d){
-  return `<div class="card" style="--c:${secColor(d.s)}" data-id="${d.id}">
+  return `<div class="card" role="button" tabindex="0" aria-label="افتح تجربة ${d.t}" style="--c:${secColor(d.s)}" data-id="${d.id}">
       ${ST.done[d.id]?'<span class="pts">✔ منجزة</span>':''}
       <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${d.vid}/mqdefault.jpg" alt="${d.t}"><span class="dur">⏱ ~${d.tools.length*2+3} دقائق</span><span class="play2">▶</span></div>
       <div class="ic">${d.ic}</div>
@@ -1669,6 +1669,12 @@ function cardHTML(d){
 }
 function goBrowse(g,u){browse={g:g,u:u||''};term='';renderBrowse();window.scrollTo({top:0,behavior:'smooth'});}
 
+function bindCards(){
+  $$('#browseBody .card').forEach(el=>{
+    el.onclick=()=>openDetail(el.dataset.id);
+    el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDetail(el.dataset.id); } };
+  });
+}
 function renderBrowse(){
   const bar=$('#browseBar'), body=$('#browseBody'); if(!bar||!body)return;
   let bc='<button class="bc" data-g="0">كل الصفوف</button>';
@@ -1718,14 +1724,14 @@ function renderBrowse(){
     const q=$('#q'); if(q){q.value=term; q.oninput=e=>{term=e.target.value;renderBrowse();const qq=$('#q');if(qq){qq.focus();qq.setSelectionRange(qq.value.length,qq.value.length);}};}
     $$('#browseBody .ub[data-u]').forEach(el=>el.onclick=()=>goBrowse(k,el.dataset.u));
     const tb=$('#browseBody .ub-tit'); if(tb) tb.onclick=()=>showView('tit');
-    $$('#browseBody .card').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+    bindCards();
     return;
   }
 
   const list=DATA.filter(d=>d.s===browse.g&&d.u===browse.u).sort((a,b)=>a.tm-b.tm);
   body.innerHTML='<div class="browse-h">'+browse.u+'</div><div class="grid">'+
     (list.length? list.map(cardHTML).join('') : '<div class="empty">لا توجد تجارب في الوحدة دي</div>')+'</div>';
-  $$('#browseBody .card').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+  bindCards();
 }
 
 
