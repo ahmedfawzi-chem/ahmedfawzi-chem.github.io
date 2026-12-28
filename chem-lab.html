@@ -954,6 +954,34 @@ footer.site .wrap > img{display:none}
 .praise span{display:block;font-size:12.8px;color:#5a3d00;margin-top:6px;line-height:1.6}
 .praise button{margin-top:11px;font-family:inherit;font-size:12px;font-weight:900;color:#04202f;background:#7fe3d0;border:0;border-radius:12px;padding:9px 15px;cursor:pointer;box-shadow:0 6px 14px rgba(4,32,47,.2)}
 @media (prefers-reduced-motion:reduce){.praise .st{animation:none}}
+/* ===== تهنئة كاملة بنفس شكل شاشة الافتتاح ===== */
+.pfull{display:none;z-index:9600}
+.pfull .intro-title{animation:introUp .8s .15s both}
+.pfull-sub{font-size:12px;font-weight:800;color:#8fb9d6;margin-top:6px;animation:introUp .8s .28s both}
+.pfull-msg{font-size:13.5px;line-height:1.9;color:#d7ecfb;font-weight:800;max-width:440px;margin:8px auto 0;animation:introUp .8s .35s both}
+.pfull .intro-line{animation:introWide .9s .45s both}
+.pfull .intro-by{animation:introUp .8s .55s both}
+.pfull .intro-btn{animation:introUp .8s .7s both}
+/* ===== طبقات المواد داخل الإناء: كل مادة بلونها واسمها ===== */
+.vessel .vstack{position:absolute;inset-inline:7%;bottom:0;height:0;z-index:2;display:flex;flex-direction:column-reverse;
+ justify-content:flex-start;pointer-events:none;overflow:visible;transition:height .45s ease}
+.vessel .vstack .lay{position:relative;flex:0 0 auto;min-height:16px;display:flex;align-items:center;justify-content:center;
+ overflow:hidden;transition:height .45s ease,background .5s ease,opacity .35s ease}
+.vessel .vstack .lay:first-child{border-radius:0 0 9px 9px}
+.vessel.tube .vstack .lay:first-child{border-radius:0 0 46% 46%/0 0 22% 22%}
+.vessel .vstack .lay+.lay{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.vessel .vstack .lay b{position:relative;z-index:2;font-size:9px;line-height:1.05;font-weight:900;color:#fff;
+ background:rgba(6,24,42,.58);border-radius:5px;padding:1px 3px;max-width:100%;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.75);direction:rtl}
+.vessel .vstack .lay.solid:after{content:"";position:absolute;inset:0;opacity:.5;
+ background-image:radial-gradient(rgba(0,0,0,.4) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.55) 1px,transparent 1px);
+ background-size:5px 5px,8px 8px;background-position:0 0,2px 3px}
+.vessel .vstack .lay.prod b{font-size:7.4px;white-space:normal;text-align:center;line-height:1.18;padding:1px 2px;max-width:97%}
+.vessel .vstack.mixed .lay{opacity:.58}
+.vessel .vstack .gasrow{position:absolute;inset-inline:0;top:0;transform:translateY(-102%);display:flex;flex-direction:column;gap:1px}
+.vessel .vstack .gasrow b{font-size:7.4px;font-weight:900;color:#eaf6ff;background:rgba(6,24,42,.62);border-radius:5px;padding:1px 3px;
+ text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.vessel .vstack,.vessel .vstack .lay{transition:none}}
 </style>
 </head>
 <body>
@@ -1303,6 +1331,21 @@ footer.site .wrap > img{display:none}
   </div></div></div>
 <canvas id="praiseFx" aria-hidden="true"></canvas>
 <div class="praise" id="praise" role="status" aria-live="polite"><div class="st">🌹</div><b id="praiseT">أحسنت!</b><span id="praiseS"></span><button type="button" id="praiseGo">شوف لوحة التميّز ⭐</button></div>
+<div id="pfull" class="intro pfull" role="dialog" aria-label="تهنئة">
+  <button class="intro-skip" id="pfullSkip" type="button">إغلاق</button>
+  <div class="intro-inner">
+    <img class="intro-logo" id="pfullLogo" alt="شعار مدارس التربية الرقمية">
+    <div class="intro-school">مدارس التربية الرقمية</div>
+    <div class="intro-princ">تحت إشراف مدير المدرسة الأستاذ أحمد القرشي</div>
+    <div class="intro-title" id="pfullT">أحسنت! 🌹</div>
+    <div class="pfull-sub">المعمل الافتراضي للكيمياء الرقمية</div>
+    <div class="pfull-msg" id="pfullS"></div>
+    <div class="intro-line"></div>
+    <div class="intro-by">إعداد الأستاذ: أحمد فوزي</div>
+    <button class="intro-btn" id="pfullGo" type="button">شوف لوحة التميّز ⭐</button>
+  </div>
+  <div class="confetti" id="pfullConf" aria-hidden="true"></div>
+</div>
 <div class="toast" id="toast"><div class="t" id="toastTxt"></div></div>
 
 <script>
@@ -1916,18 +1959,53 @@ function flowerShower(dur,scale){
 }
 function celebrate(o){
   o=o||{};
-  const p=$('#praise'); if(!p)return;
   const nm=studentName();
-  $('#praiseT').textContent = nm?('أحسنت يا '+nm+'! 🌹'):'أحسنت! 🌹';
-  $('#praiseS').textContent = o.msg||'';
-  const go=$('#praiseGo'); if(go) go.style.display = o.board?'inline-block':'none';
-  p.classList.add('on');
-  clearTimeout(p._h); p._h=setTimeout(function(){p.classList.remove('on');},o.ms||9000);
+  const title = nm?('أحسنت يا '+nm+'! 🌹'):'أحسنت! 🌹';
+  const full=document.getElementById('pfull');
+  if(o.full && full){
+    const srcImg=document.querySelector('.topbrand img'), il=document.getElementById('pfullLogo');
+    if(srcImg&&il&&!il.src) il.src=srcImg.src;
+    const t=document.getElementById('pfullT'), sEl=document.getElementById('pfullS');
+    if(t) t.textContent=title;
+    if(sEl) sEl.textContent=o.msg||'';
+    const go=document.getElementById('pfullGo'); if(go) go.style.display=o.board?'inline-block':'none';
+    if(!full.querySelector('.intro-bub')){
+      for(var i=0;i<16;i++){ var b=document.createElement('span'); b.className='intro-bub';
+        var sz=6+Math.random()*20; b.style.width=b.style.height=sz+'px';
+        b.style.left=(Math.random()*100)+'%'; b.style.bottom=(-6-Math.random()*20)+'%';
+        b.style.opacity='.5'; b.style.animationDuration=(8+Math.random()*8)+'s';
+        b.style.animationDelay=(Math.random()*7)+'s'; full.appendChild(b); }
+    }
+    full.classList.remove('hide'); full.style.display='flex';
+    confettiIn(document.getElementById('pfullConf'));
+    clearTimeout(full._h); full._h=setTimeout(closePraiseFull, o.ms||9000);
+  } else {
+    const p=$('#praise'); if(!p)return;
+    $('#praiseT').textContent=title;
+    $('#praiseS').textContent=o.msg||'';
+    const go=$('#praiseGo'); if(go) go.style.display=o.board?'inline-block':'none';
+    p.classList.add('on');
+    clearTimeout(p._h); p._h=setTimeout(function(){p.classList.remove('on');},o.ms||9000);
+  }
   flowerShower(o.ms? Math.min(o.ms,5200):5200, o.scale||1);
   if(window.SFX&&SFX.applause) SFX.applause(!!o.short);
 }
+function closePraiseFull(){
+  const f=document.getElementById('pfull'); if(!f) return;
+  clearTimeout(f._h); f.classList.add('hide');
+  setTimeout(function(){ f.style.display='none'; f.classList.remove('hide'); },620);
+}
+function confettiIn(box){
+  if(!box) return;
+  const cols=['#f87171','#fbbf24','#34d399','#38bdf8','#a78bfa','#f472b6','#facc15'];
+  for(var i=0;i<60;i++){ var c=document.createElement('i');
+    c.style.left=(Math.random()*100)+'%'; c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(1.9+Math.random()*1.8)+'s'; c.style.animationDelay=(Math.random()*.4)+'s';
+    c.style.transform='rotate('+(Math.random()*180)+'deg)';
+    box.appendChild(c); setTimeout((function(el){return function(){el.remove();};})(c),4200); }
+}
 function showPraise(d){
-  celebrate({msg:'أحسنت على إنهاء التجربة بشكل صحيح — «'+d.t+'» اتسجلت في تقدّمك، وخدت نجمة في لوحة التميّز.',board:true,ms:9000,scale:1});
+  celebrate({msg:'أحسنت على إنهاء التجربة بشكل صحيح — «'+d.t+'» اتسجلت في تقدّمك، وخدت نجمة في لوحة التميّز.',board:true,full:true,ms:9000,scale:1});
 }
 function honorHTML(){
   const stars=ST.stars||{};
@@ -2526,7 +2604,7 @@ function openDetail(id){
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
-              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><span class="gloss"></span><div class="parts" id="parts"></div></div>
+              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
               <div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
               <div class="table"></div>
@@ -2965,6 +3043,114 @@ function setupLab(d){
   let pours={},done=false,temp=25,vol=0,steps=0,particlesOn=false,lastReagent=null,gearUsed={},stirred=false;
   let liqVol=0,powderAmt=0;
   const vessel=$('#vessel'),liquid=$('#liquid'),parts=$('#parts'),hint=$('#hint');
+
+  /* ===== كل مادة اتضافت تفضل باينة جوه الإناء: طبقة بلونها واسمها ===== */
+  const stackEl=$('#vstack');
+  let stackItems=[], stackMerged=false, stackOn=false;
+  function matKind(n){
+    n=String(n||'');
+    if(/بالون|بطارية|مصباح|دورق|كأس|ميزان|طبق|محقنة|قطبا/.test(n)) return 'tool';
+    if(/غاز|أكسجين|نشادر|هواء/.test(n)) return 'gas';
+    if(/^محلول|^حمض|^ماء|^خل$|^إثا?نول|^سائل|فينولفثالين/.test(n)) return 'liq';
+    return 'solid';
+  }
+  function shortMat(n){
+    let t=String(n||'')
+      .replace(/^محلول\s+/,'').replace(/^مسحوق\s+/,'').replace(/^قطع\s+/,'').replace(/^قطعة\s+/,'')
+      .replace(/^شريط\s+/,'').replace(/^سلك\s+/,'').replace(/^حبيبات\s+/,'').replace(/^بلورات\s+/,'')
+      .replace(/^لوح\s+/,'').replace(/^ملح\s+/,'ملح ').replace(/\s+/g,' ').trim();
+    return t.length>15? t.slice(0,14)+'…' : t;
+  }
+  function shade(hex,amt){
+    try{ let n=String(hex||'#dfe7f1').replace('#','');
+      if(n.length===3) n=n.split('').map(c=>c+c).join('');
+      const num=parseInt(n,16);
+      let r=(num>>16)+amt,g=((num>>8)&255)+amt,b=(num&255)+amt;
+      r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b));
+      return '#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');
+    }catch(e){ return hex||'#dfe7f1'; }
+  }
+  function eqProducts(){
+    const q=String(d.eq||'').split('→');
+    if(q.length<2) return [];
+    return q[1].split('+').map(x=>x.trim()).filter(Boolean);
+  }
+  function productLabel(){
+    const ps=eqProducts();
+    const pick=ps.find(x=>/\(s\)|↓/.test(x))||ps[0]||'';
+    return pick? pick.replace(/\((aq|s|g|l)\)/g,'').replace(/↓/g,'').trim() : 'الناتج';
+  }
+  function gasProductLabel(){
+    const ps=eqProducts();
+    const pick=ps.find(x=>/\(g\)/.test(x))||'';
+    return pick? pick.replace(/\((aq|s|g|l)\)/g,'').replace(/↑/g,'').trim() : '';
+  }
+  function mkLayer(it,cls,pct){
+    const el=document.createElement('div'); el.className='lay '+cls;
+    el.style.flex='0 0 '+pct+'%';
+    el.style.background = cls==='solid'
+      ? 'linear-gradient(180deg,'+shade(it.color,26)+','+it.color+')'
+      : 'linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.10) 34%,'+it.color+')';
+    const b=document.createElement('b');
+    b.textContent=shortMat(it.n)+(it.k>1? ' ×'+it.k : '');
+    el.appendChild(b); return el;
+  }
+  function renderStack(){
+    if(!stackEl) return;
+    stackEl.innerHTML='';
+    const items=stackItems.filter(x=>x.kind!=='tool');
+    stackOn = items.length>0 || stackMerged;
+    if(!stackOn){ stackEl.style.height='0px'; return; }
+    if(stackMerged) return;
+    const liqs=items.filter(x=>x.kind==='liq'), sols=items.filter(x=>x.kind==='solid'), gas=items.filter(x=>x.kind==='gas');
+    const liqPct = liqVol? Math.min(86,8+liqVol*0.9) : 0;
+    const solPct = sols.length? Math.min(40,16+(sols.length-1)*9) : 0;
+    const total  = Math.min(94, liqPct+solPct);
+    stackEl.style.height=total+'%';
+    sols.forEach(function(it){ stackEl.appendChild(mkLayer(it,'solid', sols.length? solPct/sols.length : 0)); });
+    liqs.forEach(function(it){ stackEl.appendChild(mkLayer(it,'liq', liqs.length? Math.max(12,total-solPct)/liqs.length : 0)); });
+    if(gas.length){
+      const gr=document.createElement('div'); gr.className='gasrow';
+      gas.forEach(function(it){ const b=document.createElement('b');
+        b.textContent='↑ '+shortMat(it.n)+(it.k>1? ' ×'+it.k : ''); gr.appendChild(b); });
+      stackEl.appendChild(gr);
+    }
+  }
+  function addMat(t){
+    const kind=matKind(t.n);
+    if(kind==='tool') return;
+    const ex=stackItems.find(x=>x.n===t.n);
+    if(ex){ ex.k=(ex.k||1)+1; } else { stackItems.push({n:t.n,color:vividCol(t.n,t.c),kind:kind,k:1}); }
+    stackMerged=false; if(stackEl) stackEl.classList.remove('mixed');
+    renderStack();
+  }
+  function mergeStack(){
+    if(!stackEl) return;
+    stackItems=[]; stackMerged=true; stackOn=true;
+    stackEl.innerHTML=''; stackEl.classList.remove('mixed');
+    const pwEl=$('#powder');
+    const liqH=parseFloat(liquid.style.height)||0;
+    const pwH=pwEl? (parseFloat(pwEl.style.height)||0) : 0;
+    const h=Math.max(liqH,pwH);
+    if(!h){ stackEl.style.height='0px'; stackOn=false; return; }
+    stackEl.style.height=Math.min(94,h)+'%';
+    const base=d.resColor||'#cfd8e3';
+    const prod=document.createElement('div'); prod.className='lay prod';
+    prod.style.flex = liqVol? '0 0 46%' : '1 1 auto';
+    prod.style.background='linear-gradient(180deg,'+shade(base,30)+','+base+')';
+    const pb=document.createElement('b'); pb.textContent='الناتج: '+productLabel();
+    prod.appendChild(pb); stackEl.appendChild(prod);
+    if(liqVol){
+      const sol=document.createElement('div'); sol.className='lay sol';
+      sol.style.flex='1 1 auto';
+      sol.style.background='linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14))';
+      const sb=document.createElement('b'); sb.textContent='المحلول';
+      sol.appendChild(sb); stackEl.appendChild(sol);
+    }
+    const gl=gasProductLabel();
+    if(gl){ const gr=document.createElement('div'); gr.className='gasrow';
+      const b=document.createElement('b'); b.textContent='↑ '+gl; gr.appendChild(b); stackEl.appendChild(gr); }
+  }
   /* ===== الموقد: تشغيل/إطفاء بلهب حقيقي ===== */
   if(window.__labStop){try{window.__labStop();}catch(e){}}
   let burnerOn=false,burnT=null,boilT=null,coolT=null;
@@ -3075,7 +3261,7 @@ function setupLab(d){
     if(thW) thW.classList.toggle('hot',temp>=150);
     const h=liqVol?Math.min(88,8+liqVol*0.9):0; liquid.style.height=h+'%';
     const pw=$('#powder');
-    if(pw){ const ph=powderAmt?Math.min(26,10+powderAmt*6):0; pw.style.height=ph+'%'; pw.style.opacity=ph?'1':'0'; }
+    if(pw){ const ph=powderAmt?Math.min(26,10+powderAmt*6):0; pw.style.height=ph+'%'; pw.style.opacity=(ph&&!stackOn)?'1':'0'; }
   }
   /* ===== المحاكاة: كل قراءة محسوبة من الأيونات والكميات ===== */
   function updateSim(){
@@ -3116,6 +3302,7 @@ function setupLab(d){
     }
     if(g==='stirrer'){
       stirred=true; steps++; paint();
+      if(stackEl) stackEl.classList.add('mixed');
       const st=updateSim();
       liquid.style.filter='blur(.2px)';
       toast(st.precip? 'التقليب جعل الراسب معلّقًا في المحلول' : 'تم التقليب — المحلول متجانس الآن');
@@ -3173,6 +3360,7 @@ function setupLab(d){
     const _gas=/أكسجين|غاز|هواء|نشادر|بخار/.test(t.n);
     if(_solid){ mass+=2; powderAmt+=1; const pw=$('#powder'); if(pw) pw.style.setProperty('--pwc',vividCol(t.n,t.c)); }
     else if(!_gas){ vol+=25; liqVol+=25; }
+    addMat(t);
     paint(); const simNow=updateSim(); streamFX(vividCol(t.n,t.c), simNow);
     if(window.SFX)SFX.play(/صلب|مسحوق|قطع|حبيبات|شريط|سلك|مسمار|لوح|قطب|رخام/.test(t.n)?'granule':'pour');
     markStep('add'+i);
@@ -3249,6 +3437,7 @@ function setupLab(d){
     if(d.en==='طارد'){temp=Math.min(600,temp+22);}
     if(d.en==='ماص'&&!burnerOn){temp=Math.max(5,temp-14);}
     paint();
+    mergeStack();
     runFx(d,parts);
     setTimeout(()=>{
       hint.textContent='تم التفاعل ✔'; d.doneP=true; markStep('obs');
@@ -3695,6 +3884,9 @@ document.getElementById('heroStart').onclick=()=>{goBrowse(0,'');const b=documen
 })();
 renderBrowse();paintStats();
 {const _e=new URLSearchParams(location.search).get('e'); if(_e) setTimeout(()=>openDetail(_e),150);}if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();
+{const pf=$('#pfull'); if(pf){ pf.onclick=function(ev){ if(ev.target&&(ev.target.id==='pfullGo'||ev.target.id==='pfullSkip')) return; closePraiseFull(); };
+ const pfGo=$('#pfullGo'); if(pfGo) pfGo.onclick=function(){ closePraiseFull(); closeSheet(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},320); };
+ const pfSk=$('#pfullSkip'); if(pfSk) pfSk.onclick=function(){ closePraiseFull(); };}}
 {const pr=$('#praise'); if(pr) pr.onclick=function(ev){ if(ev.target&&ev.target.id==='praiseGo') return; pr.classList.remove('on'); }; const pg=$('#praiseGo'); if(pg) pg.onclick=function(){ $('#praise').classList.remove('on'); closeSheet(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},260); };}$('#stExp').textContent=arN(DATA.length)+' تجربة';
 (function(){
   const q0=new URLSearchParams(location.search);
