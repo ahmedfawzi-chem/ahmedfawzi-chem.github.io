@@ -4234,7 +4234,8 @@ function initTit(d){
     if(v>END+0.3){say('الحجم المضاف '+v.toFixed(2)+' mL — تجاوزت نقطة التعادل. اضغط «إعادة» وجرب تاني.','bad');return;}
     if(window.SFX)SFX.play('chime');
     say('ممتاز! الحجم المضاف '+v.toFixed(2)+' mL وهو حجم التعادل تقريبًا. عند نقطة التعادل عدد مولات الحمض = عدد مولات القاعدة، والناتج ملح وماء.','ok');
-    if(!S.scored){S.scored=true; addPts(10); logResult('معايرة','حجم التعادل '+v.toFixed(2)+' mL',10); toast('أحسنت! معايرة صحيحة +10 نقاط'); save();}
+    if(!S.scored){S.scored=true; addPts(10); logResult('معايرة','حجم التعادل '+v.toFixed(2)+' mL',10); toast('أحسنت! معايرة صحيحة +10 نقاط'); save();
+      try{ showRealVideo(d); }catch(e){} }
   };
   draw();
 }
