@@ -516,7 +516,7 @@ footer.site b{color:var(--navy)}
 .ribbon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:4}
 .ribbon.show{animation:ribIn .25s ease forwards}
 @keyframes ribIn{to{opacity:1}}
-.ribbon .rb-l,.ribbon .rb-r{position:absolute;top:50%;width:50%;height:16px;margin-top:-8px;
+.ribbon .rb-l,.ribbon .rb-r{position:absolute;top:56%;width:50%;height:16px;margin-top:-8px;
  background:linear-gradient(180deg,#f87171,#b91c1c 55%,#7f1d1d);box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .ribbon .rb-l{right:50%;transform-origin:right center}
 .ribbon .rb-r{left:50%;transform-origin:left center}
@@ -524,10 +524,10 @@ footer.site b{color:var(--navy)}
 .ribbon.cut .rb-r{animation:cutR .85s ease-in forwards}
 @keyframes cutL{to{transform:translateY(96px) rotate(-15deg);opacity:0}}
 @keyframes cutR{to{transform:translateY(96px) rotate(15deg);opacity:0}}
-.ribbon .rb-bow{position:absolute;top:50%;transform:translateY(-50%);font-size:44px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.ribbon .rb-bow{position:absolute;top:56%;transform:translateY(-50%);font-size:44px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
 .ribbon.cut .rb-bow{animation:bowPop .6s ease-in forwards}
 @keyframes bowPop{to{transform:translateY(-50%) scale(.35) rotate(38deg);opacity:0}}
-.ribbon .rb-cut{position:absolute;top:50%;left:-12%;font-size:38px;line-height:1;transform:translateY(-50%);opacity:0}
+.ribbon .rb-cut{position:absolute;top:56%;left:-12%;font-size:38px;line-height:1;transform:translateY(-50%);opacity:0}
 .ribbon.cutting .rb-cut{animation:scissor 1.05s ease-in-out forwards}
 @keyframes scissor{0%{left:-12%;opacity:0}15%{opacity:1}80%{left:54%;opacity:1}100%{left:62%;opacity:0}}
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
