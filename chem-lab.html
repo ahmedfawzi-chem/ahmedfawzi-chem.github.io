@@ -1057,6 +1057,73 @@ footer.site .wrap > img{display:none}
 .vessel.tube .sed{border-radius:0 0 26px 26px}
 .vessel.tube .vstack .lay b{font-size:8px;line-height:1.12;white-space:normal;text-align:center;padding:0 1px;overflow-wrap:anywhere}
 .vessel.tube .vstack{inset-inline:6%}
+
+/* ===== v79: أجهزة زي المعمل الحقيقي ===== */
+.bench .app{position:absolute;inset:0;pointer-events:none}
+/* ١) شريط مغنيسيوم في ملقاط فوق اللهب */
+.vessel.tongs{width:18px;height:118px;border-width:2px;border-radius:4px;bottom:152px;
+ background:linear-gradient(90deg,rgba(226,232,240,.85),rgba(148,163,184,.9) 45%,rgba(203,213,225,.85));
+ box-shadow:0 0 0 1px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.35)}
+.vessel.tongs .rim,.vessel.tongs .gloss,.vessel.tongs .vstack{display:none}
+.vessel.tongs .pw{inset-inline:0;border-radius:3px}
+.bench .app-tongs{position:absolute;left:calc(50% + 8px);bottom:262px;width:118px;height:13px;z-index:6;
+ border-radius:6px;background:linear-gradient(#dfe7ef,#71808f);transform:rotate(-12deg);transform-origin:0 50%;
+ box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.bench .app-tongs:after{content:"";position:absolute;left:0;top:0;width:118px;height:13px;border-radius:6px;
+ background:linear-gradient(#dfe7ef,#71808f);transform:rotate(26deg);transform-origin:0 50%}
+.bench .app-tongs:before{content:"";position:absolute;left:-9px;top:-6px;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#f2f7fc,#8294a4);box-shadow:0 2px 5px rgba(0,0,0,.4);z-index:2}
+/* ٢) ملعقة احتراق داخل برطمان غاز */
+.vessel.jar{width:152px;height:152px;border-width:5px;border-radius:10px 10px 8px 8px;bottom:138px}
+.vessel.jar .rim{top:-9px;height:11px;border-radius:4px}
+.bench .app-spoon{position:absolute;left:50%;bottom:138px;width:0;height:0;z-index:6;transform:translateX(-50%)}
+.bench .app-spoon:before{content:"";position:absolute;left:-4px;bottom:104px;width:8px;height:112px;border-radius:4px;
+ background:linear-gradient(90deg,#7f93a6,#eef6fd 45%,#7f93a6)}
+.bench .app-spoon:after{content:"";position:absolute;left:-17px;bottom:78px;width:34px;height:22px;border-radius:0 0 15px 15px;
+ background:linear-gradient(#cfd8e2,#8794a3);border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+/* ٣) الغاز بيحترق عند فوهة الموقد */
+.vessel.jet{width:52px;height:16px;border-width:3px;border-radius:9px;bottom:150px}
+.vessel.jet .rim,.vessel.jet .gloss,.vessel.jet .vstack{display:none}
+.bench .app-jet{position:absolute;left:50%;bottom:146px;transform:translateX(-50%);width:12px;height:6px;border-radius:3px;
+ background:linear-gradient(#c9d6e2,#71808f);z-index:6}
+/* ٤) قانون شارل: دورق وبالون في حمام مائي */
+.bench.balloon-on{height:452px}
+.bench .app-bath{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);width:196px;height:126px;z-index:6;
+ border:5px solid rgba(200,232,255,.85);border-top:5px solid rgba(200,232,255,.95);border-radius:6px 6px 16px 16px;
+ background:linear-gradient(180deg,rgba(140,205,255,.10),rgba(96,175,235,.30));box-shadow:inset 0 0 24px rgba(90,160,220,.35)}
+.bench .app-bath:after{content:"";position:absolute;inset-inline:0;top:22%;height:3px;background:rgba(255,255,255,.55)}
+.bench .app-balloon{position:absolute;left:50%;bottom:calc(138px + 182px);transform:translateX(-50%);width:66px;height:82px;z-index:6;
+ border-radius:50% 50% 46% 46%/46% 46% 54% 54%;background:radial-gradient(circle at 34% 28%,#ffffff,#ffd0e4 42%,#f79ec4);
+ box-shadow:inset -6px -8px 14px rgba(200,60,130,.25),0 6px 14px rgba(0,0,0,.3);transition:transform .6s ease,box-shadow .6s ease}
+.bench .app-balloon:after{content:"";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:16px;height:14px;
+ background:linear-gradient(#f79ec4,#e2739f);clip-path:polygon(0 0,100% 0,50% 100%)}
+@media(max-width:600px){
+ .vessel.tongs{bottom:146px;height:108px}
+ .bench .app-tongs{bottom:246px;width:104px;height:12px;left:calc(50% + 7px)}
+ .bench .app-tongs:after{width:104px;height:12px}
+ .vessel.jar{width:146px;height:144px;bottom:132px}
+ .bench .app-spoon{bottom:132px}
+ .vessel.jet{bottom:146px;width:48px}
+ .bench.balloon-on{height:444px}
+ .bench .app-bath{width:182px;height:118px;bottom:116px}
+ .bench .app-balloon{bottom:calc(128px + 190px);width:60px;height:74px}
+}
+
+/* ===== v79: تهنئة صغيرة أعلى الشاشة، مايغطيش التجربة، ٣ ثواني ===== */
+#pfull{position:fixed;top:8px;left:0;right:0;bottom:auto;inset-block-start:8px;inset-block-end:auto;margin:0 auto;
+ width:min(330px,90vw);height:auto;min-height:0;max-height:32vh;z-index:9600;border-radius:18px;padding:9px 14px 11px;
+ background:radial-gradient(120% 140% at 50% 0%,#17456b,#0b2545 72%);pointer-events:none;overflow:hidden;
+ box-shadow:0 14px 34px rgba(8,26,48,.5),0 0 0 2px rgba(94,234,212,.35);
+ align-items:center;justify-content:flex-start;flex-direction:column;transition:opacity .3s ease}
+#pfull.hide{opacity:0}
+#pfull .intro-inner{padding:0;gap:0;display:flex;flex-direction:column;align-items:center;width:100%}
+#pfull .intro-logo{width:26px;height:26px;margin:0 0 2px}
+#pfull .intro-school{font-size:9.5px;letter-spacing:.2px;color:#8fb9d6}
+#pfull .intro-princ,#pfull .intro-by,#pfull .intro-line,#pfull .pfull-sub,#pfull .intro-btn,
+#pfull .intro-skip,#pfull .confetti,#pfull .intro-bub{display:none!important}
+#pfull .intro-title{font-size:15.5px;line-height:1.25;margin:2px 0 0;animation:none}
+#pfull .pfull-msg{font-size:10.8px;line-height:1.55;margin-top:3px;color:#d7ecfb;max-height:3.2em;overflow:hidden;animation:none}
+@media(max-width:600px){#pfull{width:min(300px,92vw);padding:8px 12px 10px}#pfull .intro-title{font-size:14.5px}#pfull .pfull-msg{font-size:10.2px}}
 </style>
 </head>
 <body>
@@ -1432,7 +1499,7 @@ function gradeName(k){const x=SEC.find(function(s){return s.k===k;});return x?x.
 const LIFE={"mg": "المغنيسيوم يحترق بلهب أبيض ساطع ويترك مسحوقًا أبيض هو أكسيد المغنيسيوم. الضوء الشديد الناتج هو سبب استخدامه في الألعاب النارية والمشاعل.", "na": "الصوديوم فلز نشط جدًا يتفاعل مع الماء بسرعة ويكوّن هيدروجينًا وقاعدة قوية. لذلك يُحفظ تحت الكيروسين، ونشاطه يفسّر موقعه في الجدول الدوري.", "zn": "الخارصين مع الحمض يعطي غاز الهيدروجين وملحًا. مقارنة شدة الفقاعات بين الفلزات تعطي متسلسلة النشاط، وهي أساس البطاريات.", "agcl": "الفضة مع الكلوريد تعطي راسبًا أبيض لا يذوب في الماء. هذا الاختبار يُستخدم في المعامل للكشف عن أيون الكلوريد.", "cuco3": "كربونات النحاس الخضراء تتفكك بالحرارة إلى أكسيد نحاس أسود وثاني أكسيد كربون. تفكك حراري: مركب واحد يعطي مركبين، وهذا فرق جوهري عن الذوبان.", "ch4": "الميثان يحترق بلهب أزرق وينتج ماء وثاني أكسيد كربون. هذا هو احتراق الغاز الطبيعي في البوتاجاز، واللهب الأزرق يعني احتراقًا تامًا.", "ca": "الكالسيوم يتفاعل مع الماء بهدوء أكثر من الصوديوم ويكوّن ماء الجير. لذلك يُستخدم في إزالة عسر الماء.", "sulfur": "الكبريت يحترق بلهب أزرق ويعطي ثاني أكسيد الكبريت، وهو أكسيد حمضي يعكّر ماء الجير ويكوّن حمضًا في الماء. هذا أصل المطر الحمضي.", "fes": "الحديد والكبريت خليط قبل التسخين (الحديد ينجذب للمغناطيس)، وبعد التسخين يتكوّن مركب أسود لا ينجذب. التفاعل الكيميائي ينتج مادة جديدة.", "mghcl": "المغنيسيوم يتفاعل مع الحمض بسرعة كبيرة وينتج هيدروجينًا يشتعل بفرقعة. ترتيب شدة الفقاعات يعطي متسلسلة النشاط، وهي التي تفسّر عمل الخلايا الجلفانية.", "neut": "الحمض والقاعدة يتعادلان فيختفي لون الكاشف عند نقطة التعادل. هذه فكرة معايرة الأدوية وتحليل عيّنات التربة.", "vinegar": "البيكربونات مع الخل تنتج ثاني أكسيد كربون يعكّر ماء الجير. هذه فكرة مسحوق الخبيز الذي يرفع الكعك.", "rust": "الحديد يصدأ بوجود الماء والأكسجين معًا، ولا يصدأ في الهواء الجاف. لذلك نحميه بالطلاء أو بالجلفنة.", "cuag": "النحاس يطرد الفضة من محلولها فتترسب بلورات فضية ويصبح المحلول أزرق. هذا تطبيق مباشر لمتسلسلة النشاط.", "caco3": "الحمض يذيب الرخام وينتج ثاني أكسيد كربون. هذه نفس العملية التي تكوّن الكهوف في الصخور الجيرية.", "baso4": "الباريوم مع الكبريتات يعطي راسبًا أبيض لا يذوب، ويُستخدم للكشف عن أيون الكبريتات.", "pbi2": "الرصاص مع اليوديد يعطي راسبًا أصفر ذهبيًا مميزًا. اللون الواضح يجعله وسيلة للكشف عن الرصاص.", "zncuso4": "الخارصين يطرد النحاس من محلوله فيزول اللون الأزرق ويظهر نحاس بني محمر. اختفاء اللون دليل على اختفاء أيونات النحاس.", "nh4cl": "ذوبان كلوريد الأمونيوم يبرّد المحلول: تغير ماص للحرارة. لذلك تُستخدم أكياسه في كمادات الإسعاف.", "lime": "ماء الجير يتعكر بثاني أكسيد الكربون لتكوّن كربونات كالسيوم بيضاء. لذلك يُستخدم كاشفًا للغاز في المختبر.", "water": "التيار الكهربائي يفكك الماء إلى هيدروجين (ضعف الحجم) وأكسجين. هذه إحدى طرق الحصول على الهيدروجين كوقود نظيف.", "nh3": "الأمونيا وحمض الهيدروكلوريك يتفاعلان وهما غازان وينتجان دخانًا أبيض من كلوريد الأمونيوم. التفاعل لا يحتاج محلولًا.", "ester": "الكحول مع الحمض العضوي يعطي إسترًا برائحة فواكه، بمساعدة حمض الكبريتيك والتسخين. هذه فكرة نكهات الأطعمة والعطور.", "ethox": "لون البرمنجنات البنفسجي يزول عند أكسدة الكحول إلى حمض. تغيّر اللون دليل على حدوث الأكسدة.", "naetoh": "الصوديوم مع الكحول يعطي هيدروجينًا بهدوء أكثر من الماء، لأن الكحول أضعف في إعطاء البروتون.", "etohburn": "الإيثانول يحترق بلهب أزرق نظيف وينتج ماء وثاني أكسيد كربون. لذلك يُستخدم وقودًا في المواقد والمختبرات.", "galvanic": "في خلية الزنك والنحاس يتأكسد الزنك ويتختزل النحاس، فيسري تيار يضيء المصباح. هذه فكرة البطارية.", "diff": "الغازات تنتشر وتلتقي في الوسط فتكوّن حلقة بيضاء. الغاز الأخف ينتشر أسرع، لذلك تكون الحلقة أقرب إلى طرف الغاز الأثقل.", "boyle": "عند ثبات الحرارة يتناسب الضغط والحجم عكسيًا، وحاصل P×V ثابت. هذه فكرة ضغط الهواء في منفاخ الدراجة.", "stens": "التوتر السطحي يجعل الفلفل يستقر على سطح الماء، والصابون يقلله فينتشر الفلفل. لذلك الصابون ينظف الدهون.", "cond": "محلول الملح يوصل الكهرباء لأنه يحتوي أيونات، والسكر لا يوصل لأنه جزيئات. لذلك لا نستخدم ماءً مالحًا قرب الكهرباء.", "charles": "حجم الغاز يزيد بزيادة الحرارة عند ثبات الضغط، لذلك يكبر البالون في الماء الساخن. هذا سبب انتفاخ الإطارات في الصيف.", "sublim": "اليود يتحول من صلب إلى بخار بنفسجي دون أن يمر بالحالة السائلة؛ هذا هو التسامي. يُستخدم في تنقية المواد.", "flame": "كل فلز يعطي لون لهب مختلفًا: صوديوم أصفر، بوتاسيوم بنفسجي. هذا أساس تحليل ألوان اللهب للكشف عن الفلزات.", "rate": "كلما زادت الحرارة زادت سرعة التفاعل بسبب تصادمات أكثر وأكثر فعالية. لذلك نحفظ الطعام في الثلاجة.", "mole": "المول هو كمية المادة التي تحتوي عدد أفوجادرو من الجسيمات، ونحسبه بقسمة الكتلة على الكتلة المولية.", "solub": "السكر يذوب أسرع في الماء الساخن ومع التحريك، لأن الجزيئات تتحرك أسرع وتتلامس أكثر."};
 const DATA=[
 /* ================= كيمياء ١ث ================= */
-{id:'mg',s:1,tm:1,why:'المغنيسيوم فلز نشط جدًا، فيأخذ الأكسجين من الهواء ويكوّن أكسيد المغنيسيوم الأبيض. المركب الجديد مختلف تمامًا في الخواص عن الفلز اللامع الأصلي، وده دليل على حدوث تفاعل كيميائي.',ion:'',ic:'🔥',t:'احتراق شريط المغنيسيوم',sub:'فلز لامع يحترق في الأكسجين ويكوّن مسحوقًا أبيض',type:'اتحاد',en:'طارد',u:'الوحدة ٤ · التفاعلات الكيميائية',tp:'تفاعلات الاتحاد',glass:'beaker',
+{id:'mg',s:1,tm:1,why:'المغنيسيوم فلز نشط جدًا، فيأخذ الأكسجين من الهواء ويكوّن أكسيد المغنيسيوم الأبيض. المركب الجديد مختلف تمامًا في الخواص عن الفلز اللامع الأصلي، وده دليل على حدوث تفاعل كيميائي.',ion:'',ic:'🔥',t:'احتراق شريط المغنيسيوم',sub:'فلز لامع يحترق في الأكسجين ويكوّن مسحوقًا أبيض',type:'اتحاد',en:'طارد',u:'الوحدة ٤ · التفاعلات الكيميائية',tp:'تفاعلات الاتحاد',glass:'tongs',
 aim:'أن يلاحظ الطالب تغير لون الفلز وتكوّن مركب جديد، ويستنتج أن التفاعل الكيميائي ينتج مواد جديدة.',
 safe:'يُجرى بإشراف المعلم وبعيدًا عن المواد القابلة للاشتعال؛ لهب المغنيسيوم ساطع جدًا ولا يُنظر إليه مباشرة.',
 tools:[{n:'شريط مغنيسيوم',c:'#b9c0c9',q:1},{n:'أكسجين + لهب',c:'#ffd23f',q:1}],
@@ -1497,7 +1564,7 @@ qs:[{q:'ما نوع التفاعل؟',o:['اتحاد','تحلل','احتراق']
 {q:'كيف نثبت أن الغاز هو CO₂؟',o:['بتعكيره لماء الجير','بإشعاله','بقياس حجمه فقط'],a:0,w:'تعكر ماء الجير اختبار قياسي لثاني أكسيد الكربون.'}],
 hints:['لاحظ تغير اللون من الأخضر للأسود.','المركب الواحد بقى مركبين — ده تحلل.'],
 vid:'DtDuMDOcoX0',vt:'انحلال كربونات النحاس الخضراء CuCO₃',vq:'التحلل الحراري لكربونات النحاس'},
-{id:'ch4',s:2,tm:2,why:'الميثان وقود هيدروكربوني، ويحترق في أكسجين الهواء فيكوّن ثاني أكسيد الكربون وبخار ماء ويطلق طاقة كبيرة، وده سبب استخدامه في المواقد.',ion:'',ic:'🕯️',t:'احتراق الميثان',sub:'وقود + أكسجين ← ثاني أكسيد كربون + بخار ماء + طاقة',type:'احتراق',en:'طارد',u:'الهيدروكربونات',tp:'تفاعلات الاحتراق',glass:'beaker',
+{id:'ch4',s:2,tm:2,why:'الميثان وقود هيدروكربوني، ويحترق في أكسجين الهواء فيكوّن ثاني أكسيد الكربون وبخار ماء ويطلق طاقة كبيرة، وده سبب استخدامه في المواقد.',ion:'',ic:'🕯️',t:'احتراق الميثان',sub:'وقود + أكسجين ← ثاني أكسيد كربون + بخار ماء + طاقة',type:'احتراق',en:'طارد',u:'الهيدروكربونات',tp:'تفاعلات الاحتراق',glass:'jet',
 aim:'أن يكتب الطالب نواتج الاحتراق التام لوقود هيدروكربوني ويختبرها عمليًا.',
 safe:'اللهب بعيد عن المواد القابلة للاشتعال، والتجربة في مكان جيد التهوية.',
 tools:[{n:'غاز ميثان',c:'#e6eff8',q:1},{n:'أكسجين + لهب',c:'#ffd23f',q:1}],
@@ -1523,7 +1590,7 @@ qs:[{q:'أيهما أكثر نشاطًا مع الماء؟',o:['الكالسيو
 {q:'ما المحلول الناتج؟',o:['هيدروكسيد الكالسيوم','كلوريد الكالسيوم','كبريتات الكالسيوم'],a:0,w:'الماء يمد الفلز بالهيدروكسيد فيتكون Ca(OH)₂.'}],
 hints:['قارن شدة التفاعل بين الصوديوم والكالسيوم.','الماء بيدّي الهيدروكسيد مش الكلوريد.'],
 vid:'sFFl4qCyKjU',vt:'تفاعل الكالسيوم مع الماء — سراديب العلوم',vq:'تفاعل الكالسيوم مع الماء'},
-{id:'sulfur',s:1,tm:1,why:'الكبريت لا فلز يحترق بأكسجين الهواء بلهب أزرق ويكوّن ثاني أكسيد الكبريت، غاز نفّاذ الرائحة، وهو السبب الرئيسي في الأمطار الحمضية.',ion:'',ic:'💙',t:'احتراق الكبريت في الأكسجين',sub:'لافلز يحترق بلهب أزرق وينتج غازًا نفّاذًا',type:'اتحاد',en:'طارد',u:'الوحدة ٢ · الجدول الدوري ونشاط اللافلزات',tp:'تفاعلات الاتحاد',glass:'beaker',
+{id:'sulfur',s:1,tm:1,why:'الكبريت لا فلز يحترق بأكسجين الهواء بلهب أزرق ويكوّن ثاني أكسيد الكبريت، غاز نفّاذ الرائحة، وهو السبب الرئيسي في الأمطار الحمضية.',ion:'',ic:'💙',t:'احتراق الكبريت في الأكسجين',sub:'لافلز يحترق بلهب أزرق وينتج غازًا نفّاذًا',type:'اتحاد',en:'طارد',u:'الوحدة ٢ · الجدول الدوري ونشاط اللافلزات',tp:'تفاعلات الاتحاد',glass:'jar',
 aim:'أن يتعرف الطالب على تفاعل لافلز مع الأكسجين وخصائص الأكاسيد الحمضية.',
 safe:'غاز SO₂ خانق ويسبب تهيج الجهاز التنفسي؛ تُجرى بكمية صغيرة وفي تهوية جيدة.',
 tools:[{n:'مسحوق كبريت',c:'#f7e07a',q:1},{n:'أكسجين + لهب',c:'#ffd23f',q:1}],
@@ -1759,7 +1826,7 @@ qs:[{q:'أي تفاعل أهدأ؟',o:['الصوديوم مع الإيثانول
 {q:'ما الناتج غير الغازي؟',o:['إيثوكسيد الصوديوم','هيدروكسيد الصوديوم','كلوريد الصوديوم'],a:0,w:'الكحول يعطي إيثوكسيدًا لا هيدروكسيدًا.'}],
 hints:['قارن مع تفاعل الصوديوم مع الماء.','الكحول بيدي إيثوكسيد.'],
 vid:'rjDV51CsocY',vt:'تفاعل الصوديوم مع الإيثانول لتحضير إيثوكسيد الصوديوم',vq:'تفاعل الصوديوم مع الإيثانول'},
-{id:'etohburn',s:2,tm:2,why:'الإيثانول وقود نظيف نسبيًا، يحترق بلهب أزرق فيكوّن ثاني أكسيد الكربون وبخار الماء ويطلق طاقة. لذلك يُستخدم في مواقد المخابر.',ion:'',ic:'🔥',t:'احتراق الإيثانول',sub:'وقود كحولي يحترق بلهب أزرق وينتج CO₂ وماء',type:'احتراق',en:'طارد',u:'الكيمياء العضوية',tp:'تفاعلات الاحتراق',glass:'beaker',
+{id:'etohburn',s:2,tm:2,why:'الإيثانول وقود نظيف نسبيًا، يحترق بلهب أزرق فيكوّن ثاني أكسيد الكربون وبخار الماء ويطلق طاقة. لذلك يُستخدم في مواقد المخابر.',ion:'',ic:'🔥',t:'احتراق الإيثانول',sub:'وقود كحولي يحترق بلهب أزرق وينتج CO₂ وماء',type:'احتراق',en:'طارد',u:'الكيمياء العضوية',tp:'تفاعلات الاحتراق',glass:'jet',
 aim:'أن يوازن الطالب معادلة احتراق كحول ويتحقق من النواتج.',
 safe:'الكحول سريع الاشتعال؛ يُستخدم لهب صغير في مكان آمن وبعيد عن أي مصدر آخر.',
 tools:[{n:'إيثانول',c:'#f4f7fb',q:1},{n:'أكسجين + لهب',c:'#ffd23f',q:1}],
@@ -1976,9 +2043,9 @@ function flowerShower(dur,scale){
   cv.width=Math.floor(innerWidth*dpr); cv.height=Math.floor(innerHeight*dpr);
   cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; cv.style.display='block';
   const pal=[['#ff5d8f','#ffd3de'],['#ff8fa3','#ffe6ec'],['#e63950','#ffc6cf'],['#ff9f43','#ffe7c8'],['#ffd166','#fff4d2'],['#c084fc','#efdcff'],['#f06292','#ffdbe6']];
-  const N=Math.round((scale>=1?86:54)*(innerWidth<420?1:1.2));
+  const N=Math.round((scale>=1?86:34)*(innerWidth<420?0.85:1.2));
   function mk(first){
-    const c=pal[Math.floor(Math.random()*pal.length)], r=7+Math.random()*15;
+    const c=pal[Math.floor(Math.random()*pal.length)], r=(scale>=1?7:5)+Math.random()*(scale>=1?15:9);
     return {x:Math.random()*W(), y:first? (Math.random()*H()*1.12-H()*0.12) : -30-Math.random()*70,
       r:r, vy:1.1+Math.random()*2.4, vx:(Math.random()-.5)*0.7, rot:Math.random()*6.283, vr:(Math.random()-.5)*0.07,
       sw:Math.random()*6.283, swa:0.35+Math.random()*0.85, c1:c[0], c2:c[1], si:pal.indexOf(c),
@@ -2062,7 +2129,7 @@ function celebrate(o){
     p.classList.add('on');
     clearTimeout(p._h); p._h=setTimeout(function(){p.classList.remove('on');},o.ms||9000);
   }
-  flowerShower(o.ms? Math.min(o.ms,5200):5200, o.scale||1);
+  flowerShower(o.ms? Math.min(o.ms,2600):2600, o.scale||1);
   if(window.SFX&&SFX.applause) SFX.applause(!!o.short);
 }
 function closePraiseFull(){
@@ -2080,7 +2147,7 @@ function confettiIn(box){
     box.appendChild(c); setTimeout((function(el){return function(){el.remove();};})(c),4200); }
 }
 function showPraise(d){
-  celebrate({msg:'أحسنت على إنهاء التجربة بشكل صحيح — «'+d.t+'» اتسجلت في تقدّمك، وخدت نجمة في لوحة التميّز.',board:true,full:true,ms:9000,scale:1});
+  celebrate({msg:'أحسنت على إنهاء التجربة بشكل صحيح — «'+d.t+'» اتسجلت في تقدّمك، وخدت نجمة في لوحة التميّز.',board:false,full:true,ms:3000,scale:0.7});
 }
 function honorHTML(){
   const stars=ST.stars||{};
@@ -2674,12 +2741,12 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench has-burner${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}" id="bench">
+            <div class="bench has-burner${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
-              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div>
+              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div><div class="app" aria-hidden="true">${(d.glass||'')==='tongs'?'<span class="app-tongs"></span>':''}${(d.glass||'')==='jar'?'<span class="app-spoon"></span>':''}${(d.glass||'')==='jet'?'<span class="app-jet"></span>':''}${d.id==='charles'?'<span class="app-bath"></span><span class="app-balloon"></span>':''}</div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
               <div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
               <div class="table"></div>
@@ -3146,7 +3213,7 @@ function setupLab(d){
     }catch(e){ return hex||'#dfe7f1'; }
   }
   function eqProducts(){
-    const q=String(d.eq||'').split('→');
+    const q=String(d.eq||'').replace(/⇌/g,'→').split('→');
     if(q.length<2) return [];
     return q[1].split('+').map(x=>x.trim()).filter(Boolean);
   }
@@ -3221,7 +3288,9 @@ function setupLab(d){
     const prod=document.createElement('div'); prod.className='lay prod'+(solidProd?' solid':'');
     prod.style.flex = liqVol? '0 0 46%' : '1 1 auto';
     prod.style.background='linear-gradient(180deg,'+shade(base,30)+','+base+')';
-    const pb=document.createElement('b'); pb.textContent='الناتج: '+productLabel();
+    const pb=document.createElement('b');
+    const _pl=productLabel();
+    pb.textContent=(_pl && _pl!=='الناتج')? ('الناتج: '+_pl) : '';
     prod.appendChild(pb); stackEl.appendChild(prod);
     if(liqVol){
       const sol=document.createElement('div'); sol.className='lay sol';
