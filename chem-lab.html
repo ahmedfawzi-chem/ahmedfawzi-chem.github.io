@@ -928,6 +928,24 @@ body{background:
 }
 /* اللوجو مرة واحدة في أعلى الصفحة فقط؛ التذييل يبقى بالنص */
 footer.site .wrap > img{display:none}
+
+/* ===== بطاقة الترحيب + لوحة التميّز + رسالة التهنئة ===== */
+.welcome-ic{font-size:36px;text-align:center;display:block;margin:0 0 8px}
+.honor{background:linear-gradient(160deg,#fffaf0,#fff3d1);border:1px solid #e8c96a;border-radius:18px;padding:14px;margin-bottom:12px}
+.honor-h{display:flex;align-items:center;gap:8px;font-weight:900;color:#6b4300;font-size:15px}
+.honor-name{font-size:13px;color:#4a3500;margin-top:6px;font-weight:800}
+.honor-count{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e6c46a;border-radius:999px;padding:5px 12px;font-weight:900;color:#8a5a00;font-size:13px;margin-top:8px}
+.honor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:10px}
+.hstar{background:#fff;border:1px solid #ecd8a3;border-radius:12px;padding:8px 6px;text-align:center;font-size:11px;color:#6b5a2a;line-height:1.35}
+.hstar.on{background:linear-gradient(#fff7df,#ffe9ad);border-color:#e6b91e;color:#5b3d00;font-weight:800}
+.hstar i{display:block;font-size:17px;font-style:normal}
+.honor-note{font-size:11.5px;color:#7a6a3a;margin-top:10px;line-height:1.5}
+.praise{position:fixed;inset-inline:0;top:14px;margin:auto;max-width:420px;z-index:9500;background:linear-gradient(160deg,#fffdf5,#ffeeb8);border:1.5px solid #e6b91e;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px rgba(11,37,69,.28);transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);text-align:center}
+.praise.on{transform:translateY(0)}
+.praise .st{font-size:28px;line-height:1;margin-bottom:4px}
+.praise b{display:block;font-size:16px;color:#6b4300}
+.praise span{display:block;font-size:12.5px;color:#4a3500;margin-top:4px;line-height:1.5}
+.praise button{margin-top:10px;font-family:inherit;font-size:12.5px;font-weight:900;color:#04202f;background:#7fe3d0;border:0;border-radius:12px;padding:9px 15px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1264,16 +1282,18 @@ footer.site .wrap > img{display:none}
 
 <div class="detail" id="detail"><div class="sheet" id="sheet"></div></div>
 <div class="detail" id="reg" style="z-index:120"><div class="sheet" style="max-width:460px">
-  <div class="sheet-head"><div><h2>👋 عرّفنا بنفسك</h2><div class="meta">الاسم والصف مطلوبين عشان تقدّمك ودرجاتك تتسجل</div></div></div>
+  <div class="sheet-head"><div><h2>👋 أهلًا بيك في المعمل</h2><div class="meta">اكتب اسمك مرة واحدة بس، وبعد كده كل تجربة تنجحها بتضيف لك نجمة في لوحة التميّز</div></div></div>
   <div class="sheet-body">
-    <label class="note">الاسم الكامل</label><input class="nb-input" style="min-height:0" id="regName" placeholder="اكتب اسمك">
+    <span class="welcome-ic">🧪</span>
+    <label class="note">اسمك الكامل</label><input class="nb-input" style="min-height:0" id="regName" placeholder="اكتب اسمك هنا">
     <label class="note" style="display:block;margin-top:10px">الصف</label>
     <select class="nb-input" style="min-height:0" id="regClass">
       <option value="">اختر الصف</option><option>أول ثانوي</option><option>ثاني ثانوي</option><option>ثالث ثانوي</option>
     </select>
-    <div class="note" style="margin-top:10px">بياناتك بتتحفظ على جهازك، وبتُرسل لمعلمك لو التتبّع مفعّل.</div>
-    <div class="tools" style="margin-top:10px"><button class="tool go" id="regSave">ابدأ التجارب</button></div>
+    <div class="note" style="margin-top:10px">اسمك ونجومك بيتحفظوا على جهازك أنت بس، ومش بيتبعتوا لأي حد.</div>
+    <div class="tools" style="margin-top:10px"><button class="tool go" id="regSave">يلا نبدأ 🚀</button></div>
   </div></div></div>
+<div class="praise" id="praise"><div class="st">⭐</div><b id="praiseT">أحسنت!</b><span id="praiseS"></span><button type="button" id="praiseGo">شوف لوحة التميّز ⭐</button></div>
 <div class="toast" id="toast"><div class="t" id="toastTxt"></div></div>
 
 <script>
@@ -1774,7 +1794,7 @@ vid:'',vt:'',vq:'العوامل المؤثرة في الذوبان تجربة'}
 
 /* ================= حالة الطالب ================= */
 const LS='chemLab_v2';
-let ST={done:{},pts:0,notes:{},ans:{},student:null,results:[]};
+let ST={done:{},pts:0,notes:{},ans:{},student:null,results:[],stars:{}};
 const SHEET_URL=''; /* ضع رابط تطبيق الويب الخاص بجدول جوجل هنا لتفعيل الإرسال */
 try{const r=localStorage.getItem(LS); if(r) ST=Object.assign(ST,JSON.parse(r));}catch(e){}
 function save(){try{localStorage.setItem(LS,JSON.stringify(ST));}catch(e){}}
@@ -1798,12 +1818,50 @@ function askStudent(){
     if(n.length<3||!c){toast('اكتب الاسم الكامل واختر الصف',true);return;}
     ST.student={name:n,cls:c};save();$('#reg').classList.remove('on');
     logResult('تسجيل','دخول المنصة',0);
+    toast('أهلًا '+n+' 👋 نجاحك في كل تجربة بيضيف نجمة في لوحة التميّز');
   };
 }
 function addPts(n){ST.pts=(ST.pts||0)+n;save();paintStats();}
 function paintStats(){
   const n=Object.keys(ST.done||{}).length;
   const a=$('#stDone'),b=$('#stPts'); if(a)a.textContent=arN(n)+' منجزة'; if(b)b.textContent=arN(ST.pts||0)+' نقطة';
+}
+/* ===== النجوم ولوحة التميّز ===== */
+function studentName(){return (ST.student&&ST.student.name)||'';}
+function stepsAllOk(){
+  const li=$$('#stepList li').filter(x=>!x.classList.contains('eq'));
+  return li.length>0 && li.every(x=>x.classList.contains('ok'));
+}
+function awardStar(d){
+  ST.stars=ST.stars||{};
+  if(ST.stars[d.id])return false;
+  ST.stars[d.id]=Date.now();
+  ST.pts=(ST.pts||0)+5; save(); paintStats();
+  showPraise(d);
+  return true;
+}
+function showPraise(d){
+  const p=$('#praise'); if(!p)return;
+  const nm=studentName();
+  $('#praiseT').textContent=nm?('أحسنت يا '+nm+'! 🎉'):'أحسنت! 🎉';
+  $('#praiseS').textContent='نجحت في تجربة «'+d.t+'» وخدت نجمة في لوحة التميّز. كل تجربة تعملها صح = نجمة.';
+  p.classList.add('on');
+  clearTimeout(p._h); p._h=setTimeout(function(){p.classList.remove('on');},10000);
+}
+function honorHTML(){
+  const stars=ST.stars||{};
+  const nm=studentName();
+  const earned=DATA.filter(function(d){return stars[d.id];});
+  const chips=earned.length
+    ? earned.map(function(d){return '<div class="hstar on"><i>⭐</i>'+d.t+'</div>';}).join('')
+    : '<div class="hstar" style="grid-column:1/-1;color:#8a7a4a">لسه مفيش نجوم — نفّذ تجربة صح ونجمتك الأولى هتظهر هنا.</div>';
+  return '<div class="honor" id="honorBoard">'
+    +'<div class="honor-h">⭐ لوحة التميّز</div>'
+    +'<div class="honor-name">'+(nm?('الطالب: '+nm):'اكتب اسمك في بطاقة الترحيب عشان يظهر هنا')+'</div>'
+    +'<div class="honor-count">⭐ '+arN(earned.length)+' نجمة <span style="opacity:.65;font-weight:700">من '+arN(DATA.length)+' تجربة</span></div>'
+    +'<div class="honor-grid">'+chips+'</div>'
+    +'<div class="honor-note">النجمة تُحسب لما تنفّذ التجربة صح، بكل خطواتها. نجومك محفوظة على جهازك أنت بس.</div>'
+    +'</div>';
 }
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
@@ -2298,7 +2356,7 @@ function renderProg(){
     return `<div class="lib-item"><div class="h">${s.name}<span style="margin-inline-start:auto;font-size:12px;color:#5b6b7f">${dn} من ${tot}</span></div>
       <div class="progress"><i style="width:${pct}%"></i></div></div>`;}).join('');
   const bg=BADGES.map(b=>`<span class="chip ${done>=b.c?'done':''}" style="${done>=b.c?'':'opacity:.5'}">${done>=b.c?'🏅':'🔒'} ${b.n} (${b.c})</span>`).join(' ');
-  $('#progBox').innerHTML=`<div class="lib-item"><div class="h">النقاط: ${ST.pts||0}</div><div class="note">+10 عند إتمام تجربة، +5 لكل إجابة صحيحة.</div>
+  $('#progBox').innerHTML=honorHTML()+`<div class="lib-item"><div class="h">النقاط: ${ST.pts||0}</div><div class="note">+10 عند إتمام تجربة، +5 لكل إجابة صحيحة.</div>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${bg}</div></div>${rows}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
       <button class="tool go" onclick="window.print()">🖨️ طباعة شهادة التقدّم</button>
@@ -3080,7 +3138,9 @@ function setupLab(d){
       $('#eqBox').style.display='block';
       const ul=$('#obs'); ul.innerHTML='';
       d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
-      if(!ST.done[d.id]){ST.done[d.id]=Date.now();addPts(10);logResult('تجربة',d.t,10);toast('أحسنت! التجربة اتحفظت في تقدّمك +10 نقاط');}
+      if(!ST.done[d.id]){ST.done[d.id]=Date.now();addPts(10);logResult('تجربة',d.t,10);}
+      if(stepsAllOk()){ if(!awardStar(d)) toast('التجربة اتحفظت في تقدّمك ✔'); }
+      else { toast('أحسنت! التجربة اتحفظت في تقدّمك +10 نقاط'); }
       save();
     },1300);
   }
@@ -3509,7 +3569,8 @@ document.getElementById('heroStart').onclick=()=>{goBrowse(0,'');const b=documen
   applyLang();
 })();
 renderBrowse();paintStats();
-{const _e=new URLSearchParams(location.search).get('e'); if(_e) setTimeout(()=>openDetail(_e),150);}if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();$('#stExp').textContent=arN(DATA.length)+' تجربة';
+{const _e=new URLSearchParams(location.search).get('e'); if(_e) setTimeout(()=>openDetail(_e),150);}if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();
+{const pg=$('#praiseGo'); if(pg) pg.onclick=function(){ $('#praise').classList.remove('on'); closeSheet(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},260); };}$('#stExp').textContent=arN(DATA.length)+' تجربة';
 (function(){
   const q0=new URLSearchParams(location.search);
   if(q0.get('lab')==='tit'){ setTimeout(()=>showView('tit'),150); return; }
