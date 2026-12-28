@@ -63,6 +63,9 @@ linear-gradient(135deg,#eef8ff 0%,#e6fbf6 52%,#fdf8ea 100%);border-bottom:1px so
 .view{display:none}.view.on{display:block;animation:fade .28s ease both}
 @keyframes fade{from{opacity:1;transform:none}to{opacity:1;transform:none}}
 .topnav{display:flex;gap:8px;justify-content:center;margin:16px 0 0;flex-wrap:wrap}
+body.in-view .hero2{display:none}
+body.in-view #topnav{position:sticky;top:0;z-index:30;background:linear-gradient(#ffffff,#ffffff);border:1px solid #e3eef8;border-radius:14px;padding:8px;margin:8px 0 4px;box-shadow:0 6px 18px rgba(11,37,69,.08)}
+body.in-view .wrap{padding-top:4px}
 .navbtn{background:linear-gradient(#ffffff,#ffffff);border:1px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:800;font-size:13.5px;cursor:pointer;color:#1c3f66;box-shadow:var(--shadow2)}
 .navbtn.on{background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;border-color:transparent}
 /* experiment sheet */
@@ -75,11 +78,11 @@ linear-gradient(135deg,#eef8ff 0%,#e6fbf6 52%,#fdf8ea 100%);border-bottom:1px so
 .sheet-head .meta{font-size:12.5px;color:#4a6480;margin-top:3px}
 .x{margin-inline-start:auto;background:linear-gradient(#ffffff,#ffffff);border:1px solid #cfe3f5;color:#0b2545;width:36px;height:36px;border-radius:11px;font-size:18px;cursor:pointer;flex:0 0 auto}
 @media(max-width:520px){.tab{padding:8px 10px;font-size:11.5px}.sheet-body{padding:12px 12px 22px}.sheet-head{padding:13px 14px}}
-.tabs{display:flex;gap:6px;padding:10px 14px 0;background:#f7fafd;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{background:linear-gradient(#ffffff,#ffffff);border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#2a4a70;white-space:nowrap}
+.tabs{display:flex;gap:6px;padding:10px 14px 8px;background:#f7fafd;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:6}
+.tab{background:linear-gradient(#ffffff,#ffffff);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:800;font-size:12.5px;cursor:pointer;color:#2a4a70;white-space:nowrap}
 .tab.on{background:linear-gradient(#ffffff,#ffffff);color:#0b766e;box-shadow:0 -2px 0 #14b8a6 inset}
 .sheet-body{padding:16px 18px 26px}
-.pane{display:none}.pane.on{display:block}
+.pane{display:block;margin-bottom:16px}.pane:last-child{margin-bottom:0}
 .lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:860px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
 .panel{border:1px solid var(--line);border-radius:16px;padding:13px;background:linear-gradient(#fbfdff,#f7fbff)}
@@ -114,7 +117,10 @@ linear-gradient(135deg,#eef8ff 0%,#e6fbf6 52%,#fdf8ea 100%);border-bottom:1px so
 .bottle .cap{height:9px;width:22px;margin:0 auto;background:#94a3b8;border-radius:4px 4px 0 0}
 .bottle .lb{font-size:10px;font-weight:800;color:#1c3f66;margin-top:4px;line-height:1.25}
 .bottle.drag{opacity:.35}
-.bottle.done{opacity:.45;pointer-events:none}
+.bottle.done .body{border-color:#bfe9d2}
+.bottle.done .cap{background:#0b9a63}
+.bottle.done .lb{color:#0f5c42}
+.bottle.done .body:before{content:"✓";position:absolute;inset-inline-end:5px;top:4px;z-index:2;width:16px;height:16px;border-radius:50%;background:#0b9a63;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .meter{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .meter .m{flex:1 1 90px;background:linear-gradient(#ffffff,#ffffff);border:1px solid var(--line);border-radius:12px;padding:7px 10px;text-align:center;box-shadow:var(--shadow2)}
 .meter .m b{display:block;font-size:15px;color:var(--navy)}
@@ -698,11 +704,12 @@ footer.site b{color:var(--navy)}
 .tl-tray{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tl-tool{font-family:inherit;font-size:12.5px;font-weight:800;color:#12406b;background:linear-gradient(#fff,#f6fbff);border:1px solid #cfe3f5;border-radius:12px;padding:9px 12px;cursor:grab;box-shadow:0 3px 10px rgba(11,37,69,.07)}
 .tl-tool:active{transform:scale(.97)}
-.tl-tool.done{opacity:.45;pointer-events:none;text-decoration:line-through}
+.tl-tool.done{background:#eefbf4;border-color:#bfe9d2;color:#0f5c42;box-shadow:inset 0 0 0 1px #d7f2e3}
+.tl-tool.done:after{content:" ✓";color:#0b9a63;font-weight:900}
 .tl-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tl-actions button{font-family:inherit;font-size:13px;font-weight:900;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;color:#04202f;background:linear-gradient(135deg,#5eead4,#38bdf8);box-shadow:0 10px 24px rgba(56,189,248,.28)}
 .tl-actions button.ghost{background:#fff;border:1px solid #cfe3f5;color:#12406b;box-shadow:none}
-.tl-actions button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.tl-actions button.ready{box-shadow:0 0 0 3px rgba(20,184,166,.25)}
 .tl-reads{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
 .tl-reads div{background:#f8fbff;border:1px solid #e4eef8;border-radius:12px;padding:6px 4px;text-align:center}
 .tl-reads b{display:block;font-size:14px;color:#0b2545;font-variant-numeric:tabular-nums}
@@ -732,6 +739,29 @@ footer.site b{color:var(--navy)}
  .tl-tool{font-size:12px;padding:8px 10px}
 }
 
+
+
+/* ===== رأس موحّد لكل صفحة داخلية ===== */
+.view-head{margin:16px 0 10px}
+.view-head h2{margin:0 0 4px;font-size:20px;color:var(--navy);font-weight:900}
+.view-head p{margin:0;font-size:13px;color:#5b6b7f;line-height:1.7}
+/* ===== مسار التصفّح: صف ← وحدة ← تجربة ===== */
+.browsebar{margin:6px 0 10px}
+.bc-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bc{font-family:inherit;font-size:12.5px;font-weight:800;color:#12406b;background:linear-gradient(#fff,#f6fbff);border:1px solid #cfe3f5;border-radius:999px;padding:7px 13px;cursor:pointer}
+.bc.on{background:#0b2545;color:#fff;border-color:#0b2545;cursor:default}
+.bc-sep{color:#9fb3c8;font-weight:900}
+.browse-h{font-size:17px;font-weight:900;color:var(--navy);margin:2px 0 10px}
+.browse-grades{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.browse-grades .sec{font-family:inherit;text-align:start;width:100%;display:flex;flex-direction:column;gap:3px;padding:14px}
+.browse-grades .sec .t{font-size:16px}
+.meta-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.meta-row i{font-style:normal;font-size:11.5px;font-weight:800;color:#3c5a78;background:#f1f6fb;border:1px solid #e0ecf6;border-radius:999px;padding:3px 9px}
+.meta-row i.ok{color:#0f766e;background:#eefbf4;border-color:#cfeede}
+.browse-grades .g-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:var(--c,#0f766e);color:#fff;font-weight:900;font-size:14px;margin-bottom:4px}
+.sec .sec-go{margin-top:8px;font-size:12.5px;font-weight:900;color:var(--c,#0f766e)}
+.ub-tit{border:2px solid #14b8a6;background:linear-gradient(135deg,#f0fdfa,#eff8ff)}
+.ub-tit .ub-n{background:#0f766e;color:#fff}
 </style>
 </head>
 <body>
@@ -863,11 +893,6 @@ footer.site b{color:var(--navy)}
 </g>
 </svg></div>
     </div>
-    <div class="gates">
-      <button class="gate g1" data-sec="1"><b>كيمياء ١ث</b><small>١١ تجربة · الفلزات والتفاعلات</small></button>
-      <button class="gate g2" data-sec="2"><b>كيمياء ٢ث</b><small>١٣ تجربة · حالات المادة والغازات</small></button>
-      <button class="gate g3" data-sec="3"><b>كيمياء ٣ث</b><small>١١ تجربة · الأحماض والمحاليل</small></button>
-    </div>
     <div class="stats" style="justify-content:center;margin-top:12px">
       <span class="stat" id="stExp">٣٥ تجربة</span>
       <span class="stat" id="stDone">٠ منجزة</span>
@@ -880,13 +905,8 @@ footer.site b{color:var(--navy)}
 </section>
 
 <div class="wrap">
-  <div class="toolbar"><div class="searchbar">
-    <input id="q" type="search" placeholder="ابحث باسم التجربة أو الموضوع أو الصف.." autocomplete="off"><span class="ic">🔍</span>
-  </div></div>
-
   <div class="topnav" id="topnav">
     <button class="navbtn on" data-view="home"><span data-i18n="nav.exp">🧪 التجارب</span></button>
-    <button class="navbtn" data-view="tit"><span>⚗️ مختبر المعايرة</span></button>
     <button class="navbtn" data-view="lib"><span data-i18n="nav.lib">📚 مكتبة المواد</span></button>
     <button class="navbtn" data-view="nb"><span data-i18n="nav.nb">📓 دفتر المختبر</span></button>
     <button class="navbtn" data-view="prog"><span data-i18n="nav.prog">🏅 تقدّمي</span></button>
@@ -895,18 +915,8 @@ footer.site b{color:var(--navy)}
   </div>
 
   <section class="view on" id="view-home">
-    <div class="sections" id="sections"></div>
-    <div class="titpromo" id="titPromo">
-      <div class="tp-txt">
-        <span class="tp-new">جديد</span>
-        <b>مختبر المعايرة الكامل</b>
-        <span>معايرة حمض بقاعدة خطوة بخطوة: ركّب الأدوات بنفسك، عاير نقطة نقطة، شوف الأيونات وهي بتتفاعل، واقرأ منحنى المعايرة.</span>
-      </div>
-      <button class="tp-btn" id="titPromoBtn">ادخل المختبر ⚗️</button>
-    </div>
-    <div class="units" id="terms" style="margin-top:8px"></div>
-    <div class="units" id="units" style="margin-top:6px"></div>
-    <div class="grid" id="grid"></div>
+    <div class="browsebar" id="browseBar"></div>
+    <div id="browseBody"></div>
   </section>
 
   <section class="view" id="view-tit">
@@ -1040,21 +1050,25 @@ footer.site b{color:var(--navy)}
   </section>
 
   <section class="view" id="view-lib">
-    <h2 style="font-size:20px;margin:18px 0 6px">مكتبة المواد الكيميائية</h2>
-    <p class="note" style="margin-top:0">اضغط على أي مادة تشوف صيغتها وخواصها واستخداماتها واحتياطات التعامل، والتجارب اللي بتدخل فيها.</p>
+    <div class="view-head"><h2>مكتبة المواد الكيميائية</h2>
+      <p>اضغط على أي مادة تشوف صيغتها وخواصها واستخداماتها واحتياطات التعامل، والتجارب اللي بتدخل فيها.</p></div>
     <div class="searchbar" style="margin:10px 0"><input id="libq" type="search" placeholder="ابحث عن مادة.."><span class="ic">🔍</span></div>
     <div id="libList"></div>
   </section>
 
   <section class="view" id="view-nb">
-    <h2 style="font-size:20px;margin:18px 0 6px">دفتر المختبر</h2>
-    <p class="note" style="margin-top:0">كل اللي تكتبه محفوظ على جهازك. وتقدر تصدّر تقرير التجربة PDF من جوه صفحة التجربة.</p>
+    <div class="view-head"><h2>دفتر المختبر</h2>
+      <p>كل اللي تكتبه محفوظ على جهازك. وتقدر تصدّر تقرير التجربة PDF من جوه صفحة التجربة.</p></div>
     <div id="nbList"></div>
   </section>
 
-  <section class="view" id="view-data"><h2 style="font-size:20px;margin:18px 0 6px">بيانات الطلاب على هذا الجهاز</h2><div id="dataBox"></div></section>
+  <section class="view" id="view-data">
+    <div class="view-head"><h2>بيانات الطلاب على هذا الجهاز</h2>
+      <p>نتائج الطلاب المحفوظة على هذا الجهاز. لو التتبّع مفعّل، بتوصل لمعلمك كمان.</p></div>
+    <div id="dataBox"></div></section>
   <section class="view" id="view-prog">
-    <h2 style="font-size:20px;margin:18px 0 6px">تقدّمي وشاراتي</h2>
+    <div class="view-head"><h2>تقدّمي وشاراتي</h2>
+      <p>التجارب اللي خلّصتها، نقاطك، والشارات اللي جمعتها.</p></div>
     <div id="progBox"></div>
   </section>
 </div>
@@ -1600,65 +1614,38 @@ const UNITS=[
 function unitInfo(n){return UNITS.filter(function(u){return u.n===n;})[0]||{n:n,d:'',ids:[],s:0};}
 function unitNum(n){const u=unitInfo(n);if(!u.s)return '';const same=UNITS.filter(function(x){return x.s===u.s;});
   return arN(same.indexOf(u)+1);}
-let secFilter=0,unitFilter='',term='',termFilter=0;
-document.addEventListener('click',function(e){
-  if(e.target&&e.target.id==='titPromoBtn'){ var nb=document.querySelector('#topnav .navbtn[data-view="tit"]'); if(nb) nb.click(); }
-});
+
 
 /* ================= التنقل ================= */
-$$('#topnav .navbtn').forEach(b=>b.onclick=()=>{
-  $$('#topnav .navbtn').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+function showView(name){
+  $$('#topnav .navbtn').forEach(x=>x.classList.toggle('on', x.dataset.view===name));
   $$('.view').forEach(v=>v.classList.remove('on'));
-  const v=$('#view-'+b.dataset.view); v.classList.add('on');
-  if(b.dataset.view==='lib')renderLib();
-  if(b.dataset.view==='nb')renderNb();
-  if(b.dataset.view==='prog')renderProg();
-  if(b.dataset.view==='data')renderData();
-  if(b.dataset.view==='tit')TITLAB.init();
-  window.scrollTo({top:0,behavior:'smooth'});
-});
+  const v=$('#view-'+name); if(v) v.classList.add('on');
+  document.body.classList.toggle('in-view', name!=='home');
+  if(name==='lib')renderLib();
+  if(name==='nb')renderNb();
+  if(name==='prog')renderProg();
+  if(name==='data')renderData();
+  if(name==='tit')TITLAB.init();
+  const nav=document.getElementById('topnav');
+  if(name!=='home'&&nav) nav.scrollIntoView({block:'start'});
+  else window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('#topnav .navbtn').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 
-/* ================= الرئيسية ================= */
-function renderSections(){
-  const items=[{k:0,name:'كل التجارب',desc:'١ث + ٢ث + ٣ث',c:'var(--navy)'}].concat(SEC);
-  $('#sections').innerHTML=items.map(s=>{
-    const n=s.k?DATA.filter(d=>d.s===s.k).length:DATA.length;
-    return `<div class="sec ${secFilter===s.k?'on':''}" style="--c:${s.c}" data-k="${s.k}">
-      <div class="t">${s.name}</div><div class="n">${n} تجربة · ${s.desc}</div></div>`;}).join('');
-  $$('#sections .sec').forEach(el=>el.onclick=()=>{secFilter=+el.dataset.k;unitFilter='';termFilter=0;renderSections();renderUnits();renderTerms();renderGrid();});
-}
-function renderUnits(){
-  const box=$('#units'); if(!box)return;
-  const list=DATA.filter(d=>!secFilter||d.s===secFilter);
-  const names=[...new Set(list.map(d=>d.u))];
-  const ord=UNITS.filter(u=>!secFilter||u.s===secFilter).map(u=>u.n);
+/* ================= الرئيسية: صف ← وحدة ← تجربة ================= */
+let browse={g:0,u:''};
+let term='';
+const TIT_ID='__tit';
+
+function gradeExperiments(k){return DATA.filter(d=>d.s===k);}
+function unitNames(k){
+  const names=[...new Set(gradeExperiments(k).map(d=>d.u))];
+  const ord=UNITS.filter(u=>u.s===k).map(u=>u.n);
   names.sort((a,b)=>{const i=ord.indexOf(a),j=ord.indexOf(b);return (i<0?99:i)-(j<0?99:j);});
-  if(names.length<2){box.innerHTML='';return;}
-  box.innerHTML=names.map(n=>{
-    const u=unitInfo(n), all=DATA.filter(d=>d.u===n), dn=all.filter(d=>ST.done[d.id]).length;
-    const pct=all.length?Math.round(dn/all.length*100):0;
-    return `<button class="ub ${unitFilter===n?'on':''}" data-u="${n}">
-      <span class="ub-n">${unitNum(n)}</span>
-      <span class="ub-body"><span class="ub-t">${n}</span>
-      <span class="ub-d">${u.d||'تجارب المنهج في هذه الوحدة'}</span>
-      <span class="ub-bar"><i style="width:${pct}%"></i></span>
-      <span class="ub-c">${arN(all.length)} تجربة · ${arN(dn)} منجزة</span></span></button>`;}).join('')
-    + (unitFilter?'<button class="ub ub-all" data-u="">↩ رجوع لكل وحدات الصف</button>':'');
-  $$('#units .ub').forEach(el=>el.onclick=()=>{unitFilter=el.dataset.u;renderUnits();renderGrid();});
+  return names;
 }
-function renderTerms(){
-  const list=DATA.filter(d=>!secFilter||d.s===secFilter);
-  const n1=list.filter(d=>d.tm===1).length, n2=list.filter(d=>d.tm===2).length;
-  const box=$('#terms'); if(!box)return;
-  if(!n1||!n2){box.innerHTML='';return;}
-  box.innerHTML=`<span class="t-chip ${termFilter?'':'on'}" data-t="0">كل الترمين</span>`+
-    `<span class="t-chip ${termFilter===1?'on':''}" data-t="1">تفاعلات الترم الأول (${arN(n1)})</span>`+
-    `<span class="t-chip ${termFilter===2?'on':''}" data-t="2">تفاعلات الترم الثاني (${arN(n2)})</span>`;
-  $$('#terms .t-chip').forEach(el=>el.onclick=()=>{termFilter=+el.dataset.t;renderTerms();renderGrid();});
-}
-function match(d){
-  if(secFilter&&d.s!==secFilter)return false;
-  if(unitFilter&&d.u!==unitFilter)return false;
+function textMatch(d){
   if(!term)return true;
   const t=term.trim();
   const hay=[d.t,d.sub,d.type,d.tp,d.u,d.aim,(d.obs||[]).join(' '),'كيمياء '+d.s+'ث'].join(' ');
@@ -1680,30 +1667,67 @@ function cardHTML(d){
       </div>
     </div>`;
 }
-function renderGrid(){
-  let list=DATA.filter(match);
-  if(termFilter)list=list.filter(d=>d.tm===termFilter);
-  list=list.slice().sort((a,b)=>a.s-b.s||a.tm-b.tm);
-  let html='',last=null;
-  if(!list.length){html='<div class="empty">لا يوجد تفاعل بهذا الاسم — جرّب كلمة تانية</div>';}
-  else if(secFilter&&!unitFilter&&!termFilter){
-    const order=UNITS.filter(u=>u.s===secFilter).map(u=>u.n);
-    order.forEach(n=>{
-      const arr=list.filter(d=>d.u===n); if(!arr.length)return;
-      const u=unitInfo(n);
-      html+=`<div class="grp unit-grp"><span>الوحدة ${unitNum(n)} · ${n}</span><em>${u.d||''}</em></div>`;
-      arr.forEach(d=>{html+=cardHTML(d);});
-    });
-    list.filter(d=>order.indexOf(d.u)<0).forEach(d=>{html+=cardHTML(d);});
+function goBrowse(g,u){browse={g:g,u:u||''};term='';renderBrowse();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderBrowse(){
+  const bar=$('#browseBar'), body=$('#browseBody'); if(!bar||!body)return;
+  let bc='<button class="bc" data-g="0">كل الصفوف</button>';
+  if(browse.g) bc+='<span class="bc-sep">‹</span><button class="bc" data-g="'+browse.g+'">كيمياء '+arN(browse.g)+'ث</button>';
+  if(browse.u) bc+='<span class="bc-sep">‹</span><span class="bc on">'+browse.u+'</span>';
+  bar.innerHTML='<div class="bc-row">'+bc+'</div>';
+  $$('#browseBar .bc[data-g]').forEach(el=>el.onclick=()=>goBrowse(+el.dataset.g,''));
+
+  if(!browse.g){
+    body.innerHTML='<div class="browse-h">اختر صفّك</div><div class="browse-grades">'+SEC.map(sg=>{
+      const n=gradeExperiments(sg.k).length, un=unitNames(sg.k).length,
+            dn=gradeExperiments(sg.k).filter(d=>ST.done[d.id]).length;
+      return '<button class="sec" style="--c:'+sg.c+'" data-g="'+sg.k+'">'+
+        '<span class="g-badge">'+arN(sg.k)+'</span>'+
+        '<div class="t">'+sg.name+'</div>'+
+        '<div class="meta-row"><i>'+arN(un)+' وحدات</i><i>'+arN(n)+' تجربة</i><i class="ok">'+arN(dn)+' منجزة</i></div>'+
+        '<div class="sec-go">ادخل الصف ›</div></button>';
+    }).join('')+'</div>';
+    $$('#browseBody .sec').forEach(el=>el.onclick=()=>goBrowse(+el.dataset.g,''));
+    return;
   }
-  else list.forEach(d=>{
-    if(!termFilter&&!unitFilter&&d.tm!==last){html+=`<div class="grp"><span>${secFilter?'':'كيمياء '+arN(d.s)+'ث · '}${d.tm===2?'تفاعلات الترم الثاني':'تفاعلات الترم الأول'}</span></div>`;last=d.tm;}
-    html+=cardHTML(d);
-  });
-  $('#grid').innerHTML=html;
-  $$('#grid .card').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+
+  if(!browse.u){
+    const k=browse.g, names=unitNames(k);
+    let html='<div class="browse-h">وحدات كيمياء '+arN(k)+'ث</div>';
+    html+='<div class="searchbar" style="margin:0 0 10px"><input id="q" type="search" placeholder="ابحث في تجارب هذا الصف.." autocomplete="off"><span class="ic">🔍</span></div>';
+    if(term){
+      const hits=gradeExperiments(k).filter(textMatch);
+      html+=hits.length? '<div class="grid">'+hits.map(cardHTML).join('')+'</div>'
+                       : '<div class="empty">لا يوجد تجربة بالاسم ده — جرّب كلمة تانية</div>';
+    } else {
+      html+='<div class="units">'+names.map(n=>{
+        const u=unitInfo(n), all=DATA.filter(d=>d.u===n), dn=all.filter(d=>ST.done[d.id]).length;
+        const pct=all.length?Math.round(dn/all.length*100):0;
+        return '<button class="ub" data-u="'+n+'"><span class="ub-n">'+unitNum(n)+'</span>'+
+          '<span class="ub-body"><span class="ub-t">'+n+'</span>'+
+          '<span class="ub-d">'+(u.d||'تجارب المنهج في هذه الوحدة')+'</span>'+
+          '<span class="ub-bar"><i style="width:'+pct+'%"></i></span>'+
+          '<span class="ub-c">'+arN(all.length)+' تجربة · '+arN(dn)+' منجزة</span></span></button>';
+      }).join('')+'</div>';
+      if(k===3) html+='<div style="margin-top:10px"><button class="ub ub-tit" data-tit="1"><span class="ub-n">⚗️</span>'+
+        '<span class="ub-body"><span class="ub-t">مختبر المعايرة الكامل</span>'+
+        '<span class="ub-d">تجربة نموذجية كاملة: خطوات، متغيرات، أدوات بتركّبها بنفسك، منحنى pH، رؤية جزيئية، وتقييم للحل.</span>'+
+        '<span class="ub-c">محاكاة كاملة · ١٥ دقيقة</span></span></button></div>';
+    }
+    body.innerHTML=html;
+    const q=$('#q'); if(q){q.value=term; q.oninput=e=>{term=e.target.value;renderBrowse();const qq=$('#q');if(qq){qq.focus();qq.setSelectionRange(qq.value.length,qq.value.length);}};}
+    $$('#browseBody .ub[data-u]').forEach(el=>el.onclick=()=>goBrowse(k,el.dataset.u));
+    const tb=$('#browseBody .ub-tit'); if(tb) tb.onclick=()=>showView('tit');
+    $$('#browseBody .card').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+    return;
+  }
+
+  const list=DATA.filter(d=>d.s===browse.g&&d.u===browse.u).sort((a,b)=>a.tm-b.tm);
+  body.innerHTML='<div class="browse-h">'+browse.u+'</div><div class="grid">'+
+    (list.length? list.map(cardHTML).join('') : '<div class="empty">لا توجد تجارب في الوحدة دي</div>')+'</div>';
+  $$('#browseBody .card').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
 }
-$('#q').addEventListener('input',e=>{term=e.target.value;renderGrid();});
+
 
 /* ================= مكتبة المواد ================= */
 const LIB={
@@ -1807,11 +1831,11 @@ function openDetail(id){
     <button class="x" id="closeSheet" aria-label="إغلاق">✕</button>
   </div>
   <div class="tabs" id="tabs">
-    <button class="tab on" data-p="lab">🧪 المعمل</button>
-    <button class="tab" data-p="info">📖 الشرح والخطوات</button>
-    <button class="tab" data-p="mol">🧬 الجزيء 3D</button>
-    <button class="tab" data-p="ch">🎯 التحديات</button>
-    <button class="tab" data-p="nb">📓 دفتر المختبر</button>
+    <button class="tab on" data-p="lab">١. الخطوات والمعمل</button>
+    <button class="tab" data-p="info">٢. الشرح والنتائج</button>
+    <button class="tab" data-p="mol">٣. الجزيء 3D</button>
+    <button class="tab" data-p="ch">٤. التحديات</button>
+    <button class="tab" data-p="nb">٥. دفتر المختبر</button>
   </div>
   <div class="sheet-body">
     <div class="pane on" id="pane-lab">
@@ -1951,13 +1975,7 @@ function openDetail(id){
           </div>
         </div>
         <div>
-          <div class="panel"><h4>خطوات التنفيذ</h4>
-            <div class="order">${d.tools.map((t,i)=>`<div class="ord"><span class="n">${i+1}</span>${t.q>1?'أضف':'ضع'} ${t.n}${t.q>1?' ('+t.q+' مرات)':''}</div>`).join('')}
-              ${d.heat?'<div class="ord"><span class="n">'+(d.tools.length+1)+'</span>سخّن بلطف ولاحظ التغير</div>':''}
-              ${d.elec?'<div class="ord"><span class="n">'+(d.tools.length+1)+'</span>وصّل التيار الكهربائي</div>':''}
-            </div>
-          </div>
-          <div class="panel" style="margin-top:12px"><h4>النتائج والاستنتاج</h4>
+          <div class="panel"><h4>النتائج والاستنتاج</h4>
             <div class="note" style="margin:0 0 6px"><b>الملاحظة:</b> ${d.obs.join(' — ')}</div>
             <div class="note" style="margin:0 0 6px"><b>التفسير العلمي:</b> ${d.eqn}</div>
             <div class="note" style="margin:0"><b>الاستنتاج:</b> ${d.conc}</div>
@@ -1992,15 +2010,15 @@ function openDetail(id){
   $('#detail').classList.add('on'); document.body.style.overflow='hidden';
   $('#poster').onclick=()=>{$('#vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;};
   $$('#tabs .tab').forEach(t=>t.onclick=()=>{
-    $$('#tabs .tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
-    $$('.pane').forEach(p=>p.classList.remove('on')); $('#pane-'+t.dataset.p).classList.add('on');
-    if(t.dataset.p==='ch')renderChallenges(d);
-    if(t.dataset.p==='nb')renderNotebook(d);
-    if(t.dataset.p==='mol')initMol(d);
+    const pane=$('#pane-'+t.dataset.p);
+    if(pane) pane.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  try{ renderChallenges(d); }catch(e){}
+  try{ renderNotebook(d); }catch(e){}
+  try{ initMol(d); }catch(e){}
   setupLab(d);
-  (function(){const a=document.querySelector('#tabs .tab.on'); if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
-  (function(){const tb=new URLSearchParams(location.search).get('tab'); if(tb){const b=document.querySelector('#tabs .tab[data-p="'+tb+'"]'); if(b)b.click();}})();
+
+  (function(){const tb=new URLSearchParams(location.search).get('tab'); if(tb){const p=$('#pane-'+tb); if(p) setTimeout(()=>p.scrollIntoView({block:'start'}),260);}})();
   $('#resetBtn').onclick=()=>{clearTimers();setupLab(d);};
 }
 
@@ -2825,17 +2843,18 @@ function openTap(){if(!art)return;art.classList.toggle('tapped');const on=art.cl
 if(tap){tap.addEventListener('click',openTap);tap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTap();}});}
 if(note)note.addEventListener('click',openTap);
 })();
-document.getElementById('heroStart').onclick=()=>{document.getElementById('sections').scrollIntoView({behavior:'smooth',block:'start'});};
-document.getElementById('heroExplore').onclick=()=>{const b=document.querySelector('[data-view=\"lib\"]'); if(b)b.click(); document.getElementById('topnav').scrollIntoView({behavior:'smooth',block:'start'});};
-$$('.gates .gate').forEach(g=>g.onclick=()=>{secFilter=+g.dataset.sec;unitFilter='';termFilter=0;renderSections();renderUnits();renderTerms();renderGrid();document.getElementById('sections').scrollIntoView({behavior:'smooth',block:'start'});});
-(function(){const sp=new URLSearchParams(location.search);const s=+sp.get('sec');if(s>=1&&s<=3){secFilter=s;}
+document.getElementById('heroStart').onclick=()=>{goBrowse(0,'');const b=document.getElementById('browseBar');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('heroExplore').onclick=()=>{showView('lib');document.getElementById('topnav').scrollIntoView({behavior:'smooth',block:'start'});};
+(function(){const sp=new URLSearchParams(location.search);const s=+sp.get('sec');if(s>=1&&s<=3){browse={g:s,u:''};}
   try{const l=localStorage.getItem('chem-lang'); if(l==='en'||l==='ar')LANG=l;}catch(e){}
   const lb=document.getElementById('langBtn'); if(lb) lb.onclick=()=>{LANG=LANG==='en'?'ar':'en';applyLang();};
   applyLang();
 })();
-renderSections();renderUnits();renderTerms();renderGrid();paintStats();
+renderBrowse();paintStats();
 {const _e=new URLSearchParams(location.search).get('e'); if(_e) setTimeout(()=>openDetail(_e),150);}if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();$('#stExp').textContent=arN(DATA.length)+' تجربة';
 (function(){
+  const q0=new URLSearchParams(location.search);
+  if(q0.get('lab')==='tit'){ setTimeout(()=>showView('tit'),150); return; }
   const h=location.hash.replace('#',''); const qs=new URLSearchParams(location.search);
   const t=h||qs.get('lab');
   if(!(t&&DATA.some(d=>d.id===t)))return;
@@ -2934,9 +2953,9 @@ const TITLAB=(function(){
     const t=$s('#tlT'); if(t) t.value=S.T;
     const indSel=$s('#tlInd'); if(indSel) indSel.value=S.ind;
     const bOpen=$s('#tlOpen'), bFast=$s('#tlFast'), bClose=$s('#tlClose');
-    if(bOpen) bOpen.disabled = !(S.filled&&S.acid&&S.indAdded) || S.closed;
-    if(bFast) bFast.disabled = !(S.filled&&S.acid&&S.indAdded) || S.closed;
-    if(bClose) bClose.disabled = !(S.started) || S.closed;
+    [bOpen,bFast,bClose].forEach(b=>{ if(b) b.disabled=false; });
+    if(bOpen) bOpen.classList.toggle('ready', !S.closed && S.filled&&S.acid&&S.indAdded);
+    if(bFast) bFast.classList.toggle('ready', !S.closed && S.filled&&S.acid&&S.indAdded);
     $$s('#tlTray .tl-tool').forEach(b=>{
       const t2=b.dataset.tool;
       if(t2==='burette'&&S.mount.burette) b.classList.add('done');
@@ -2966,7 +2985,7 @@ const TITLAB=(function(){
   }
 
   function drop(vol){
-    if(S.closed) return;
+    if(S.closed){ toastMsg('التجربة مسجّلة خلاص — اضغط «إعادة» لو عايز تعيد المعايرة.',true); return; }
     if(!(S.filled&&S.acid&&S.indAdded)){ toastMsg('كمّل تجهيز الأجهزة الأول (السحاحة، الحمض، الدليل).',true); return; }
     if(S.vb>=2*veq()+5){ toastMsg('تجاوزت نقطة التعادل بكتير — اضغط «إعادة».',true); return; }
     const before=phNow();
