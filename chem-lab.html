@@ -96,7 +96,7 @@ body.in-view .wrap{padding-top:4px}
 .bench.no-heat .burner,.bench.no-heat .flame-bar,.bench.no-heat .b-hint{display:none!important}
 .bench.no-heat:not(.tube-hold):not(.syr-on):not(.balloon-on):not(.cell-on):not(.cond-on):not(.solub-on) .vessel{bottom:136px}
 .bench.cell-on .burner,.bench.cell-on .tripod,.bench.cell-on .flame-bar,.bench.cell-on .b-hint,
-.bench.cell-on .stand,.bench.cell-on .thermo,.bench.cell-on .props,.bench.cell-on .rgt{display:none!important}
+.bench.cell-on .thermo,.bench.cell-on .props,.bench.cell-on .rgt{display:none!important}
 .bench .cnd{position:absolute;inset:0;z-index:5;pointer-events:none}
 .bench .cnd svg{position:absolute;inset:0;width:100%;height:100%}
 .bench .cnd .cn-glow{opacity:0;transition:opacity .35s}
@@ -108,7 +108,7 @@ body.in-view .wrap{padding-top:4px}
 .bench.sug-gone .sug-cube{animation:none !important;opacity:0 !important;transform:scale(.04) !important;}
 .bench.solub-on .stream,.bench.solub-on .ripple{display:none !important;}
 .bench.solub-on .tripod{display:none !important}
-.bench.cond-on .vessel,.bench.cond-on .stand,.bench.cond-on .thermo,.bench.cond-on .rgt,.bench.cond-on .props,
+.bench.cond-on .vessel,.bench.cond-on .thermo,.bench.cond-on .rgt,.bench.cond-on .props,
 .bench.cond-on .burner,.bench.cond-on .tripod,.bench.cond-on .flame-bar,.bench.cond-on .b-hint{display:none!important}
 .bench .galv{position:absolute;inset-inline:0;bottom:44px;height:176px;z-index:5;pointer-events:none}
 .bench .galv svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1021,12 +1021,19 @@ footer.site .wrap > img{display:none}
 .bench.ft #flame{background:radial-gradient(circle at 50% 78%,#f2fff7 0%,#8ef2b6 30%,#17b45c 58%,rgba(23,180,92,.12) 76%,transparent 80%)!important;filter:drop-shadow(0 0 18px rgba(23,180,92,.85)) saturate(1.2)!important}
 .bench.ft .ft-loop{position:absolute;left:calc(50% - 2px);bottom:150px;width:3px;height:104px;background:linear-gradient(#8e9aa6,#c8ced6);transform:rotate(16deg);transform-origin:bottom center;z-index:6;border-radius:2px}
 .bench.ft .ft-loop:after{content:'';position:absolute;left:-8px;bottom:-13px;width:19px;height:15px;border:2px solid #8e9aa6;border-radius:50%;background:rgba(255,255,255,.25)}
+.bench .mole-bal{position:absolute;left:calc(50% - 108px);bottom:86px;width:52px;height:28px;z-index:6}
+.bench .sugarbed2{position:absolute;left:calc(50% - 62px);bottom:96px;width:76px;height:22px;z-index:9;border-radius:0 0 42% 42%/0 0 10px 10px;background:#ffffff;border-top:2px solid rgba(205,224,240,.95);box-shadow:inset 0 3px 6px rgba(140,175,205,.4)}
+.bench .mole-bal:before{content:'';position:absolute;left:6px;right:6px;bottom:0;height:6px;border-radius:4px;background:linear-gradient(#cfd8e3,#9aa6b2)}
+.bench .mole-bal:after{content:'';position:absolute;left:22px;bottom:5px;width:10px;height:14px;border-radius:3px;background:#b9c4d0}
+.bench .mole-pan{position:absolute;left:0;right:0;top:0;height:8px;border-radius:50%;background:linear-gradient(#f4f8fc,#c9d6e2);border:1px solid #b6c6d4}
+.bench .mole-read{position:absolute;left:0;right:0;top:-14px;text-align:center;font:700 10px system-ui;color:#0b2545;direction:ltr}
 .bench .mg-ash{position:absolute;left:calc(50% + 26px);bottom:116px;width:46px;height:15px;border-radius:50% 50% 9px 9px;background:#ffffff;border:1px solid #dbe7f1;box-shadow:0 2px 7px rgba(0,0,0,.14);z-index:6}
 .bench.ft .ft-base{position:absolute;left:calc(50% - 34px);bottom:96px;width:68px;height:12px;border-radius:6px;background:linear-gradient(#8e9aa6,#5f6b78);z-index:5}
 .bench.ft .ft-barrel{position:absolute;left:calc(50% - 8px);bottom:104px;width:16px;height:42px;border-radius:4px;background:linear-gradient(90deg,#9aa6b2,#dbe3ea,#9aa6b2);z-index:5}
 .bench.ft .ft-flame{position:absolute;left:calc(50% - 13px);bottom:146px;width:26px;height:54px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 78%,#f4fff8 0%,#8ef2b6 30%,#17b45c 58%,rgba(23,180,92,.12) 76%,transparent 80%);filter:drop-shadow(0 0 16px rgba(23,180,92,.8));z-index:6;animation:flick .35s infinite alternate}
 .bench.ft .ft-salt{position:absolute;left:calc(50% + 4px);bottom:138px;width:15px;height:8px;border-radius:50%;background:#e6f7ec;border:1px solid #9fd4b0;z-index:7}
 .vessel .fx-cuwire{bottom:2%;height:52%;left:26%!important;right:auto!important;width:7px;background:linear-gradient(90deg,#b45309,#f0a05a,#b45309);border-radius:3px;box-shadow:0 0 6px rgba(180,83,9,.5)}
+.vessel .fx-sugar{bottom:2%;height:18%;z-index:15!important;left:6%!important;right:6%!important;background-image:radial-gradient(circle at 16% 60%,#ffffff 0 2.6px,transparent 3.4px),radial-gradient(circle at 38% 78%,#f7fbff 0 2px,transparent 2.8px),radial-gradient(circle at 56% 52%,#ffffff 0 2.4px,transparent 3.2px),radial-gradient(circle at 74% 72%,#f2f8ff 0 1.8px,transparent 2.6px),radial-gradient(circle at 88% 58%,#ffffff 0 2.2px,transparent 3px);background-size:auto!important;background-repeat:no-repeat!important;filter:drop-shadow(0 1px 1px rgba(90,130,170,.55))}
 .vessel .fx-salt{bottom:0;height:20%;background:#ffffff;border-top:2px solid rgba(255,255,255,.9);border-radius:0 0 40% 40%/0 0 12px 12px}
 .vessel .fx-ring{top:40%;height:16%}
 .fx-vapour{top:0;bottom:0;background:linear-gradient(180deg,rgba(139,92,246,.55),rgba(167,139,250,.28));mix-blend-mode:multiply}
@@ -3623,7 +3630,7 @@ function setupLab(d){
       sol.appendChild(sb); stackEl.appendChild(sol);
     }
     if(d.id==='rust'){ const _pw=document.getElementById('powder'); if(_pw){ _pw.style.setProperty('--pwc','#b45309'); } }
-    const _ppcMap={pbi2:'#f5c211',baso4:'#ffffff',lime:'#ffffff',agcl:'#f7f9fb',caco3:'#ffffff',rust:'#b06a2c',cuag:'#cfd4da',zncuso4:'#b45309',nh4cl:'#ffffff',zn:'#8a939c'};
+    const _ppcMap={pbi2:'#f5c211',baso4:'#ffffff',lime:'#ffffff',agcl:'#f7f9fb',caco3:'#ffffff',rust:'#b06a2c',cuag:'#cfd4da',zncuso4:'#b45309',nh4cl:'#ffffff',zn:'#8a939c',solub:'#ffffff'};
     if(_ppcMap[d.id] || /precip|milky/.test(String((d.fx||[]).join(' ')))){
       const ppt=document.createElement('div'); ppt.className='lay ppt';
       ppt.style.cssText='position:absolute;left:0;right:0;bottom:0;height:26%;background:'+(_ppcMap[d.id]||d.pc||'#ffffff')+';border-top:2px solid rgba(255,255,255,.9);box-shadow:inset 0 6px 10px rgba(0,0,0,.06);border-radius:0 0 46% 46%/0 0 14px 14px';
@@ -3642,10 +3649,12 @@ function setupLab(d){
   function benchFX(){
     try{
       if(!stackEl) return;
-      const OV={sublim:['fx-vapour','fx-cryst','fx-lid','fx-lidcryst'],diff:['fx-ring'],nh3:['fx-ring'],stens:['fx-pepper','fx-clip'],rate:['fx-bub','fx-tablet'],mole:['fx-salt'],cuag:['fx-cuwire']};
+      const OV={sublim:['fx-vapour','fx-cryst','fx-lid','fx-lidcryst'],diff:['fx-ring'],nh3:['fx-ring'],stens:['fx-pepper','fx-clip'],rate:['fx-bub','fx-tablet'],mole:['fx-salt'],cuag:['fx-cuwire'],solub:['fx-sugar']};
+      if(false&&d.id==='mole'){ const bn1=document.getElementById('bench'); if(bn1&&!bn1.querySelector('.mole-bal')){ const w=document.createElement('span'); w.className='mole-bal'; const p=document.createElement('span'); p.className='mole-pan'; w.appendChild(p); const t=document.createElement('span'); t.className='mole-read'; t.textContent='58.5 g'; w.appendChild(t); bn1.appendChild(w); } }
       if(d.id==='mg'){ const bn0=document.getElementById('bench'); if(bn0&&!bn0.querySelector('.mg-ash')){ const a=document.createElement('span'); a.className='mg-ash'; bn0.appendChild(a); } }
       if(d.id==='flame'){ const bn=document.getElementById('bench'); if(bn){ bn.classList.add('ft'); const br=document.getElementById('burner'); if(br){ br.classList.add('on'); const fl=document.getElementById('flame'); if(fl) fl.style.opacity='1'; }
         if(!bn.querySelector('.ft-loop')){ const r=document.createElement('span'); r.className='ft-loop'; bn.appendChild(r); const sa=document.createElement('span'); sa.className='ft-salt'; bn.appendChild(sa); const f2=document.createElement('span'); f2.className='ft-flame'; bn.appendChild(f2); const bb=document.createElement('span'); bb.className='ft-barrel'; bn.appendChild(bb); const bs2=document.createElement('span'); bs2.className='ft-base'; bn.appendChild(bs2); } } }
+      if(d.id==='solub' && bEl){ bEl.querySelectorAll('.sugarbed2').forEach(function(x){x.remove();}); const sb2=document.createElement('span'); sb2.className='sugarbed2'; bEl.appendChild(sb2); }
       const cl=OV[d.id]; if(!cl) return;
       const host=document.getElementById('vessel')||stackEl;
       host.querySelectorAll('.fx').forEach(function(x){x.remove();});
