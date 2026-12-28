@@ -1005,6 +1005,58 @@ footer.site .wrap > img{display:none}
 .bench.tube-hold .stand .arm:before{content:"";position:absolute;left:-15px;top:-11px;width:20px;height:30px;border-radius:6px;
  border:2px solid rgba(219,228,238,.85);background:rgba(255,255,255,.10)}
 
+
+/* ===== v78: أنبوبة التسخين في الماسك فوق اللهب مباشرة (بدون حامل ثلاثي) ===== */
+.bench.tube-hold .tripod{display:none}
+.bench.tube-hold .stand .arm{top:26px;left:-52px;width:64px}
+/* ===== v78: محقنة غاز حقيقية لقانون بويل ===== */
+.bench.syr-on{height:458px}
+.bench.syr-on .tripod{display:none}
+.bench.syr-on .vessel{bottom:172px;width:96px;height:150px;border-radius:12px 12px 8px 8px;border-top:4px solid #a9c0d6}
+.vessel.syringe .rim{display:none}
+.vessel.syringe .vstack{inset-inline:14%}
+.bench.syr-on .stand .arm{display:block;top:44px;left:-50px;width:62px}
+.bench.syr-on .stand .arm:after{content:"";position:absolute;left:-9px;top:-9px;width:14px;height:26px;border-radius:5px;
+ background:linear-gradient(90deg,#5b6b7c,#dbe4ee 45%,#6b7b8c);box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.bench.syr-on .stand .arm:before{content:"";position:absolute;left:-15px;top:-11px;width:20px;height:30px;border-radius:6px;
+ border:2px solid rgba(219,228,238,.85);background:rgba(255,255,255,.10)}
+.bench .syr{display:none}
+.bench.syr-on .syr{display:block;position:absolute;left:50%;bottom:172px;transform:translateX(-50%);width:96px;height:150px;z-index:6;pointer-events:none}
+.syr .syr-nozzle{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:16px;height:16px;
+ background:linear-gradient(90deg,#8ea6bb,#eef6fd 45%,#8ea6bb);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.syr .syr-tip{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);width:22px;height:7px;border-radius:3px;
+ background:linear-gradient(#cfdcea,#7f95aa)}
+.syr .syr-rod{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translateX(-50%);width:15px;height:84px;border-radius:3px;
+ background:linear-gradient(90deg,#6d8195,#eaf2fa 40%,#7f95aa);transition:transform .5s ease}
+.syr .syr-pad{position:absolute;left:50%;bottom:calc(100% + 74px);transform:translateX(-50%);width:64px;height:12px;border-radius:7px;
+ background:linear-gradient(#eef5fb,#9aafc2);box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .5s ease}
+.syr .syr-w{display:none;position:absolute;left:50%;bottom:calc(100% + 84px);transform:translateX(-50%);width:48px;height:28px;border-radius:5px;
+ background:linear-gradient(#5b6673,#242d38);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .5s ease}
+.syr .syr-w:after{content:"ثقل";position:absolute;inset:0;display:grid;place-items:center;font:900 11px/1 system-ui;color:#e8eef6}
+.syr.on-w .syr-w{display:block}
+.syr.on-w .syr-rod,.syr.on-w .syr-pad,.syr.on-w .syr-w{transform:translateX(-50%) translateY(16px)}
+.syr .syr-gas{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);font:900 9.5px/1.3 system-ui,'Segoe UI',sans-serif;
+ color:#d8f0ff;background:rgba(6,24,42,.5);border:1px solid rgba(120,200,255,.3);border-radius:8px;padding:3px 7px;white-space:nowrap}
+@media(max-width:600px){
+ .bench.syr-on{height:452px}
+ .bench.syr-on .vessel{bottom:168px;width:88px;height:142px}
+ .bench.syr-on .syr{bottom:168px;width:88px;height:142px}
+ .syr .syr-rod{height:76px}
+ .syr .syr-pad{bottom:calc(100% + 66px);width:58px}
+ .syr .syr-w{bottom:calc(100% + 76px)}
+}
+/* ===== v78: تفاعل حقيقي جوه الإناء ===== */
+.spread{position:absolute;inset-inline:0;z-index:1;pointer-events:none;border-radius:inherit}
+.spread.down{top:0;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 16px),transparent 100%)}
+.spread.up{bottom:0;-webkit-mask-image:linear-gradient(0deg,#000 0,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(0deg,#000 0,#000 calc(100% - 16px),transparent 100%)}
+.vessel .cloud{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity .55s ease;filter:blur(1px)}
+.vessel .cloud.on{opacity:.95}
+.vessel .sed{position:absolute;inset-inline:4%;bottom:0;height:0;z-index:1;pointer-events:none;border-radius:0 0 16px 16px;
+ transition:height 2.4s cubic-bezier(.3,0,.4,1);
+ box-shadow:inset 0 3px 4px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,0,0,.28)}
+.vessel.tube .sed{border-radius:0 0 26px 26px}
+.vessel.tube .vstack .lay b{font-size:8px;line-height:1.12;white-space:normal;text-align:center;padding:0 1px;overflow-wrap:anywhere}
+.vessel.tube .vstack{inset-inline:6%}
 </style>
 </head>
 <body>
@@ -1747,7 +1799,7 @@ qs:[{q:'لماذا تتكوّن الحلقة أقرب إلى طرف الحمض؟
 {q:'ما نوع هذا التفاعل؟',o:['تحلل','اتحاد','استبدال أحادي'],a:1,w:'غازان اتحدا لتكوين مركب واحد صلب.'}],
 hints:['قارن كتلة الغازين: الأمونيا أخف.','الحلقة تظهر لحظة التقاء الغازين في الأنبوب.'],
 vid:'hpTnwNAVIVw',vt:'تجربة تفاعل الأمونيا مع حمض الهيدروكلوريك — Dr Karrar Lab',vq:'تفاعل الأمونيا مع حمض الهيدروكلوريك'},
-{id:'boyle',s:2,tm:1,why:'الغاز المحبوس في المحقنة له حجم معروف؛ عند الضغط على المكبس يقل الحجم فيزداد الضغط، وعند سحبه يزيد الحجم فيقل الضغط. حاصل ضرب الضغط في الحجم يبقى ثابتًا ما دامت درجة الحرارة ثابتة.',ion:'',ic:'🎈',t:'قانون بويل — ضغط الغاز وحجمه',sub:'كل ما زاد الضغط قل الحجم عند ثبات درجة الحرارة',type:'قانون الغاز',en:'—',u:'قوانين الغازات',tp:'قوانين الغازات',glass:'flask',
+{id:'boyle',s:2,tm:1,why:'الغاز المحبوس في المحقنة له حجم معروف؛ عند الضغط على المكبس يقل الحجم فيزداد الضغط، وعند سحبه يزيد الحجم فيقل الضغط. حاصل ضرب الضغط في الحجم يبقى ثابتًا ما دامت درجة الحرارة ثابتة.',ion:'',ic:'🎈',t:'قانون بويل — ضغط الغاز وحجمه',sub:'كل ما زاد الضغط قل الحجم عند ثبات درجة الحرارة',type:'قانون الغاز',en:'—',u:'قوانين الغازات',tp:'قوانين الغازات',glass:'syringe',
 aim:'أن يستنتج الطالب العلاقة العكسية بين ضغط الغاز وحجمه، ويتحقق من ثبات حاصل الضرب P×V.',
 safe:'لا تُضغط المحقنة بقوة زائدة ولا تُسخَّن — الغاز المضغوط قد يدفع المكبس فجأة.',
 tools:[{n:'محقنة هواء محكمة',c:'#eaf6ff',q:1},{n:'ثقل صغير',c:'#cfd8e3',q:1}],
@@ -2622,12 +2674,12 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench has-burner${(d.glass||'')==='tube'?' tube-hold':''}" id="bench">
+            <div class="bench has-burner${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}" id="bench">
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
-              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div>
+              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
               <div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
               <div class="table"></div>
@@ -3120,8 +3172,10 @@ function setupLab(d){
   }
   function renderStack(){
     if(!stackEl) return;
+    syncSyr();
     stackEl.innerHTML='';
-    const items=stackItems.filter(x=>x.kind!=='tool');
+    const syrOn=!!document.querySelector('.bench.syr-on');
+    const items=stackItems.filter(x=>x.kind!=='tool' && !(syrOn && /ثقل/.test(x.n)));
     stackOn = items.length>0 || stackMerged;
     if(!stackOn){ stackEl.style.height='0px'; return; }
     if(stackMerged) return;
@@ -3138,6 +3192,11 @@ function setupLab(d){
         b.textContent='↑ '+shortMat(it.n)+(it.k>1? ' ×'+it.k : ''); gr.appendChild(b); });
       stackEl.appendChild(gr);
     }
+  }
+  function syncSyr(){
+    const syr=document.querySelector('.syr'); if(!syr) return;
+    const w=stackItems.some(function(x){return /ثقل/.test(x.n);});
+    syr.classList.toggle('on-w',w);
   }
   function addMat(t){
     const kind=matKind(t.n);
@@ -3455,8 +3514,8 @@ function setupLab(d){
     hint.textContent='التفاعل جارٍ…';
     if(d.heat||d.elec) markStep('heat');
     const pwEl=$('#powder');
-    if(liqVol){ liquid.style.background=d.resColor||'#eaf2fb'; }
-    else if(pwEl){ pwEl.style.background=d.resColor||'#2b2b2b'; pwEl.style.boxShadow='inset 0 -8px 14px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,255,255,.18)'; }
+    if(liqVol){ diffuseLiquid(d.resColor||'#eaf2fb', !!(d.heat||d.elec)); }
+    else if(pwEl){ spreadFx(pwEl, d.resColor||'#2b2b2b', 100, 2000, 'up'); pwEl.style.boxShadow='inset 0 -8px 14px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,255,255,.18)'; }
     if(d.rise){ if(liqVol) liquid.style.height=Math.min(92,d.rise)+'%'; else if(powderAmt&&pwEl) pwEl.style.height=Math.min(34,d.rise*0.4)+'%'; }
     if(d.en==='طارد'){temp=Math.min(600,temp+22);}
     if(d.en==='ماص'&&!burnerOn){temp=Math.max(5,temp-14);}
@@ -3653,26 +3712,75 @@ window.SFX=(function(){
 /* ================= المؤثرات ================= */
 function runFx(d,parts){
   if(window.SFX)SFX.fx(d.fx||[]);
-  const H=190,pc=d.pc||'#f2f4f7';
+  const pc=d.pc||'#f2f4f7';
   (d.fx||[]).forEach(fx=>{
-    if(fx==='bubbles')for(let i=0;i<24;i++)bubble(parts,i*70);
-    if(fx==='fizz')for(let i=0;i<55;i++)bubble(parts,i*28);
-    if(fx==='precip')for(let i=0;i<60;i++)grain(parts,pc,i*22);
-    if(fx==='milky')for(let i=0;i<40;i++)grain(parts,'#f6f7f9',i*30);
-    if(fx==='rust')for(let i=0;i<34;i++)grain(parts,'#8b5a2b',i*45);
-    if(fx==='crystals')for(let i=0;i<24;i++)spark(parts,'#d8dde6');
+    if(fx==='bubbles'){ for(let i=0;i<12;i++)bubble(parts,i*90); effervesce(parts,2000,150); }
+    if(fx==='fizz'){ for(let i=0;i<16;i++)bubble(parts,i*45); effervesce(parts,2800,80); }
+    if(fx==='precip'){ for(let i=0;i<26;i++)grain(parts,pc,i*30); precipFx(pc,1500); }
+    if(fx==='milky'){ for(let i=0;i<22;i++)grain(parts,'#f6f7f9',i*40); precipFx('#f2f5f8',1800); }
+    if(fx==='rust'){ for(let i=0;i<20;i++)grain(parts,'#8b5a2b',i*55); depositFx('#8b5a2b',11); }
+    if(fx==='crystals'){ for(let i=0;i<16;i++)spark(parts,'#d8dde6'); depositFx(pc,12); }
     if(fx==='flame')flameOn(2600);
     if(fx==='glow')glowFlash(700);
-    if(fx==='sparks')for(let i=0;i<22;i++)spark(parts,'#ffd85e');
-    if(fx==='smoke')for(let i=0;i<9;i++)smoke(parts,'rgba(200,205,215,.8)',i*260);
-    if(fx==='whitesmoke')for(let i=0;i<14;i++)smoke(parts,'rgba(255,255,255,.95)',i*180);
+    if(fx==='sparks')for(let i=0;i<20;i++)spark(parts,'#ffd85e');
+    if(fx==='smoke')for(let i=0;i<8;i++)smoke(parts,'rgba(200,205,215,.8)',i*260);
+    if(fx==='whitesmoke')for(let i=0;i<12;i++)smoke(parts,'rgba(255,255,255,.95)',i*180);
     if(fx==='move'){const v=$('#vessel');v.style.animation='wiggle 1.2s ease-in-out 3';}
     if(fx==='overflow'){const l=$('#liquid');later(()=>{l.style.height='95%';later(()=>{l.style.height='70%';},1400);},200);}
     if(fx==='waterdrop')for(let i=0;i<7;i++)drop(parts,i*220);
     if(fx==='electrode')addElectrodes();
-    if(fx==='dissolve')for(let i=0;i<12;i++)spark(parts,'#cfe6ff');
+    if(fx==='dissolve')dissolveFx(parts);
   });
 }
+function effervesce(parts,ms,gap){
+  if(!parts) return;
+  const t0=Date.now();
+  (function step(){
+    if(Date.now()-t0>ms) return;
+    bubble(parts,0);
+    setTimeout(step,gap);
+  })();
+}
+function precipFx(color,ms){
+  const v=document.querySelector('#vessel'); if(!v) return;
+  let c=v.querySelector('.cloud');
+  if(!c){ c=document.createElement('span'); c.className='cloud'; v.appendChild(c); }
+  c.style.background='radial-gradient(circle at 50% 62%,'+color+'e6,'+color+'66 58%,transparent 80%)';
+  requestAnimationFrame(function(){ c.classList.add('on'); });
+  setTimeout(function(){ c.classList.remove('on'); setTimeout(function(){ if(c&&c.parentNode) c.remove(); },900); }, ms||1500);
+  setTimeout(function(){ depositFx(color,13); }, Math.max(600,(ms||1500)*0.55));
+}
+function depositFx(color,pct){
+  const v=document.querySelector('#vessel'); if(!v) return;
+  let s=v.querySelector('.sed');
+  if(!s){ s=document.createElement('span'); s.className='sed'; v.appendChild(s); }
+  s.style.background='linear-gradient(180deg,'+color+','+color+')';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ s.style.height=(pct||13)+'%'; }); });
+}
+function spreadFx(host,color,toPct,ms,dir){
+  if(!host) return null;
+  const s=document.createElement('span');
+  s.className='spread '+(dir==='up'?'up':'down');
+  s.style.background=color;
+  if(dir==='up'){ s.style.bottom='0'; } else { s.style.top='0'; }
+  s.style.height='0%';
+  host.appendChild(s);
+  requestAnimationFrame(function(){ s.style.transition='height '+ms+'ms ease-out'; s.style.height=toPct+'%'; });
+  return s;
+}
+function diffuseLiquid(color,fromBottom){
+  const L=document.querySelector('#liquid'); if(!L) return;
+  const s=spreadFx(L,color,100,1600,fromBottom?'up':'down');
+  setTimeout(function(){ L.style.background=color; if(s&&s.parentNode) s.remove(); },1720);
+}
+function dissolveFx(parts){
+  const pw=document.querySelector('#powder');
+  if(pw){ pw.style.transition='height 1.8s ease-out,opacity 1.6s ease-in'; pw.style.height='0%'; pw.style.opacity='0'; }
+  const st=document.querySelector('#vstack');
+  if(st){ st.style.transition='opacity 1.6s ease-in,height 1.8s ease-out'; st.style.opacity='0'; st.style.height='0px'; }
+  for(let i=0;i<8;i++)spark(parts||document.querySelector('#parts'),'#cfe6ff');
+}
+
 function bubble(parts,delay){const s=document.createElement('span');s.className='bub';s.style.left=(8+Math.random()*84)+'%';s.style.width=s.style.height=(6+Math.random()*8)+'px';s.style.setProperty('--up',-(90+Math.random()*90)+'px');s.style.animationDuration=(1.2+Math.random()*1.6)+'s';s.style.animationDelay=(delay/1000)+'s';parts.appendChild(s);setTimeout(()=>s.remove(),4200+delay);}
 function grain(parts,color,delay){const s=document.createElement('span');s.className='grain';s.style.left=(10+Math.random()*80)+'%';s.style.background=color;s.style.setProperty('--dn',(150+Math.random()*40)+'px');s.style.animationDuration=(1.1+Math.random()*1.4)+'s';s.style.animationDelay=(delay/1000)+'s';parts.appendChild(s);setTimeout(()=>s.remove(),4200+delay);}
 function spark(parts,color){const s=document.createElement('span');s.className='spark';s.style.left=(15+Math.random()*70)+'%';s.style.top=(40+Math.random()*50)+'%';s.style.background=color;s.style.setProperty('--sx',(Math.random()*40-20)+'px');s.style.setProperty('--sy',(-20-Math.random()*40)+'px');parts.appendChild(s);setTimeout(()=>s.remove(),1000);}
