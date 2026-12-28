@@ -595,10 +595,10 @@ footer.site b{color:var(--navy)}
  border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.35),transparent 70%)}
 /* سيل الصبّ */
 .stream{position:absolute;left:50%;top:22%;width:7px;height:0;transform:translateX(-50%);border-radius:4px;z-index:6;
- animation:pourIn 1s ease-in forwards;box-shadow:0 0 10px rgba(255,255,255,.45)}
-@keyframes pourIn{0%{height:0;opacity:0}20%{opacity:1}65%{height:58%;opacity:1}100%{height:60%;opacity:0}}
+ animation:pourIn .42s cubic-bezier(.45,.05,.55,.95) forwards;box-shadow:0 0 10px rgba(255,255,255,.45)}
+@keyframes pourIn{0%{height:3%;opacity:1}12%{opacity:1}84%{height:56%;opacity:1}100%{height:58%;opacity:0}}
 .ripple{position:absolute;left:50%;bottom:70px;width:44px;height:14px;margin-left:-22px;border-radius:50%;z-index:6;
- border:2px solid rgba(255,255,255,.8);animation:rip .95s ease-out forwards}
+ border:2px solid rgba(255,255,255,.8);animation:rip .52s ease-out .34s forwards}
 @keyframes rip{0%{transform:scale(.25);opacity:.95}100%{transform:scale(1.7);opacity:0}}
 
 .bench .stand{height:172px;left:calc(50% + 92px)}
@@ -982,6 +982,8 @@ footer.site .wrap > img{display:none}
  background-size:5px 5px,8px 8px;background-position:0 0,2px 3px}
 .vessel .vstack .lay.prod b{font-size:7.4px;white-space:normal;text-align:center;line-height:1.18;padding:1px 2px;max-width:97%}
 .vessel .vstack.mixed .lay{opacity:.58}
+.vessel .vstack .lay.fresh{animation:layIn .42s cubic-bezier(.34,1.28,.64,1) both}
+@keyframes layIn{0%{transform:translateY(-42px);opacity:0}55%{opacity:1}100%{transform:translateY(0);opacity:1}}
 .vessel .vstack .gasrow{position:absolute;inset-inline:0;top:0;transform:translateY(-102%);display:flex;flex-direction:column;gap:1px}
 .vessel .vstack .gasrow b{font-size:7.4px;font-weight:900;color:#eaf6ff;background:rgba(6,24,42,.62);border-radius:5px;padding:1px 3px;
  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3313,7 +3315,8 @@ function setupLab(d){
     return pick? pick.replace(/\((aq|s|g|l)\)/g,'').replace(/↑/g,'').trim() : '';
   }
   function mkLayer(it,cls,pct){
-    const el=document.createElement('div'); el.className='lay '+cls;
+    const el=document.createElement('div'); el.className='lay '+cls+(it.fresh?' fresh':'');
+    it.fresh=false;
     el.style.flex='0 0 '+pct+'%';
     el.style.background = cls==='solid'
       ? 'linear-gradient(180deg,'+shade(it.color,26)+','+it.color+')'
@@ -3356,6 +3359,9 @@ function setupLab(d){
     const ex=stackItems.find(x=>x.n===t.n);
     if(ex){ ex.k=(ex.k||1)+1; } else { stackItems.push({n:t.n,color:vividCol(t.n,t.c),kind:kind,k:1}); }
     stackMerged=false; if(stackEl) stackEl.classList.remove('mixed');
+    stackItems.forEach(x=>{x.fresh=false;});
+    const _fresh = ex || stackItems[stackItems.length-1];
+    if(_fresh) _fresh.fresh=true;
     renderStack();
   }
   function mergeStack(){
