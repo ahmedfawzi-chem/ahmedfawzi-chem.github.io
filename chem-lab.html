@@ -959,7 +959,6 @@ footer.site b{color:var(--navy)}
     <button class="navbtn" data-view="prog"><span data-i18n="nav.prog">🏅 تقدّمي</span></button>
     <button class="navbtn" data-view="data"><span data-i18n="nav.data">📋 بيانات الطلاب</span></button>
     <button class="navbtn langbtn" id="langBtn" title="العربية / English">EN</button>
-    <button class="navbtn sfxbtn sfx-toggle" id="sfxBtn" type="button" aria-pressed="true" title="إيقاف صوت التفاعلات">🔊</button>
   </div>
 
   <section class="view on" id="view-home">
@@ -2993,7 +2992,7 @@ document.getElementById('heroStart').onclick=()=>{goBrowse(0,'');const b=documen
 (function(){const sp=new URLSearchParams(location.search);const s=+sp.get('sec');if(s>=1&&s<=3){browse={g:s,u:''};}
   try{const l=localStorage.getItem('chem-lang'); if(l==='en'||l==='ar')LANG=l;}catch(e){}
   const lb=document.getElementById('langBtn'); if(lb) lb.onclick=()=>{LANG=LANG==='en'?'ar':'en';applyLang();};
-  const sb=document.getElementById('sfxBtn'); if(sb&&window.SFX){ sb.onclick=()=>SFX.setOn(!SFX.isOn()); SFX.setOn(SFX.isOn()); }
+  if(window.SFX){ const sb=document.getElementById('sfxBtn'); if(sb) sb.onclick=()=>SFX.setOn(!SFX.isOn()); SFX.setOn(SFX.isOn()); }
   applyLang();
 })();
 renderBrowse();paintStats();
