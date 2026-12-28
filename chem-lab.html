@@ -464,13 +464,19 @@ footer.site b{color:var(--navy)}
 /* ===== هتتعلم إيه؟ / استفدت إيه؟ ===== */
 .learn,.gain{display:flex;gap:9px;align-items:flex-start;border-radius:14px;padding:10px 12px;margin:8px 0 10px;text-align:start}
 .learn{background:linear-gradient(135deg,#eef7ff,#e6f3ff);border:1px solid #c9e4f8}
-.gain{background:linear-gradient(135deg,#effcf3,#e6faf0);border:1px solid #bfe8d3;display:none}
+.gain{background:linear-gradient(135deg,#fff8e1 0%,#ffeaa9 55%,#ffe08a 100%);border:1px solid #e6b91e;display:none;
+ box-shadow:0 10px 24px -14px rgba(160,110,0,.75);position:relative;overflow:hidden}
+.gain:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:linear-gradient(#ffd75e,#c98a00)}
+.gain:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:110px;height:110px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}
+.gain .ln-ic{background:#fffdf5;border:1px solid #eecb5c;box-shadow:0 3px 10px rgba(160,110,0,.28)}
 .gain.on{display:flex;animation:gainIn .45s ease-out}
 @keyframes gainIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .learn .ln-ic,.gain .ln-ic{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:#fff;box-shadow:0 2px 6px rgba(11,37,69,.12)}
 .learn b,.gain b{display:block;font-size:12.5px;font-weight:900;color:#0b2545;margin-bottom:2px}
-.gain b{color:#0f5c3a}
-.learn p,.gain p{margin:0;font-size:12.3px;line-height:1.65;color:#42566b}
+.gain b{color:#6b4300;font-size:13px}
+.learn p{margin:0;font-size:12.3px;line-height:1.65;color:#42566b}
+.gain p{margin:0;font-size:12.6px;line-height:1.75;color:#3f2c00;font-weight:700}
 /* ===== مادة صلبة (مسحوق/شريط) في قاع الأنبوبة ===== */
 .vessel .pw{position:absolute;inset-inline:9%;bottom:0;height:0;z-index:1;opacity:0;transition:height .4s ease,background .6s ease,opacity .3s;
  border-radius:46% 46% 0 0/22% 22% 0 0;background:var(--pwc,#8a6b3a);
@@ -890,6 +896,35 @@ footer.site b{color:var(--navy)}
 }
 .sfxbtn{min-width:44px;padding:8px 10px;font-size:15px}
 .sfxbtn.off{opacity:.55}
+
+/* ===== تشكيلة موحّدة: كحلي + ذهبي + تركوازي (النسخة النهائية) ===== */
+body{background:
+ radial-gradient(1100px 560px at 100% -12%,#fff7e2 0%,rgba(255,247,226,0) 58%),
+ radial-gradient(900px 520px at 0% -4%,#e9f6ff 0%,rgba(233,246,255,0) 55%),
+ #f3f7fc}
+.panel h4{position:relative;padding-inline-start:12px;letter-spacing:-.1px}
+.panel h4:before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:4px;height:1.15em;border-radius:3px;
+ background:linear-gradient(#ffd75e,#c98a00)}
+.steps-h{color:#0b2545}
+.steps-h em{color:#8a6a12!important}
+.steps-l li.ok{background:#fffbe9;border-color:#f0dca0}
+.steps-l li.ok>b{color:#8a6a12}
+.steps-l li.ok>i.ok-mark{color:#b8860b}
+.steps-l li.ok>span{color:#4a3a12}
+.tool.heat{background:linear-gradient(135deg,#ffd75e,#f0b429 60%,#e0a100);color:#3a2600;border:1px solid #d99b00;
+ font-weight:900;box-shadow:0 10px 20px -12px rgba(170,120,0,.9)}
+.tool.heat:disabled{filter:saturate(.45) brightness(1.06);opacity:.75}
+.badgeT{background:linear-gradient(#0b2545,#173d68);border:1px solid #2f5d8c;box-shadow:0 4px 12px rgba(11,37,69,.35)}
+.sheet-title h2{background:linear-gradient(90deg,#0b2545,#13345c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.learn{box-shadow:0 8px 20px -16px rgba(11,37,69,.8)}
+.browse-h{position:relative;padding-inline-start:11px}
+.browse-h:before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:4px;height:1.05em;border-radius:3px;
+ background:linear-gradient(#ffd75e,#c98a00)}
+.hero{box-shadow:inset 0 -1px 0 rgba(11,37,69,.06)}
+@media(prefers-reduced-motion:no-preference){
+ .gain.on .ln-ic{animation:goldPop .5s ease-out}
+ @keyframes goldPop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+}
 </style>
 </head>
 <body>
