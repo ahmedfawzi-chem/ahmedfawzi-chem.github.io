@@ -3135,7 +3135,8 @@ function setupLab(d){
     if(!h){ stackEl.style.height='0px'; stackOn=false; return; }
     stackEl.style.height=Math.min(94,h)+'%';
     const base=d.resColor||'#cfd8e3';
-    const prod=document.createElement('div'); prod.className='lay prod';
+    const solidProd=eqProducts().some(x=>/\(s\)|↓/.test(x));
+    const prod=document.createElement('div'); prod.className='lay prod'+(solidProd?' solid':'');
     prod.style.flex = liqVol? '0 0 46%' : '1 1 auto';
     prod.style.background='linear-gradient(180deg,'+shade(base,30)+','+base+')';
     const pb=document.createElement('b'); pb.textContent='الناتج: '+productLabel();
