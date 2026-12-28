@@ -630,6 +630,108 @@ footer.site b{color:var(--navy)}
  .gtool{flex:0 0 auto}
  .dock{margin-bottom:6px}
 }
+/* بانر مختبر المعايرة */
+.titpromo{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ background:linear-gradient(135deg,#0b2545,#123a5c 55%,#0e4a63);color:#eaf6ff;border-radius:18px;padding:14px 16px;margin-top:10px;
+ box-shadow:0 14px 30px rgba(11,37,69,.22)}
+.titpromo .tp-txt{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cfe6f7;line-height:1.65;max-width:64ch}
+.titpromo .tp-txt b{font-size:15.5px;color:#fff}
+.titpromo .tp-new{align-self:flex-start;font-size:10.5px;font-weight:900;background:linear-gradient(135deg,#5eead4,#38bdf8);color:#04202f;border-radius:999px;padding:2px 10px}
+.tp-btn{font-family:inherit;font-size:13px;font-weight:900;color:#04202f;background:linear-gradient(135deg,#5eead4,#38bdf8);border:0;border-radius:999px;padding:11px 18px;cursor:pointer;box-shadow:0 10px 24px rgba(56,189,248,.3);white-space:nowrap}
+@media(max-width:600px){
+ .topnav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:4px}
+ .topnav::-webkit-scrollbar{display:none}
+ .topnav .navbtn{flex:0 0 auto}
+ .titpromo{padding:12px 13px;gap:10px}
+ .tp-btn{width:100%}
+}
+/* ================= مختبر المعايرة (النموذج المتكامل) ================= */
+.titlab{max-width:1000px;margin:0 auto}
+.tl-head{background:linear-gradient(135deg,#0b2545,#123a5c 60%,#0e4a63);color:#eaf6ff;border-radius:20px;padding:18px 18px 16px;box-shadow:0 18px 40px rgba(11,37,69,.25);position:relative;overflow:hidden}
+.tl-head:after{content:"";position:absolute;inset:0;background:radial-gradient(520px 220px at 85% -10%,rgba(56,189,248,.35),transparent 70%);pointer-events:none}
+.tl-id{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:#bfe6ff;margin-bottom:8px}
+.tl-id img{height:22px;width:auto;background:#fff;border-radius:6px;padding:2px 4px}
+.tl-head h2{margin:0;font-size:clamp(19px,3.4vw,27px);font-weight:900;line-height:1.35}
+.tl-sub{margin:8px 0 0;font-size:13px;color:#cfe6f7;line-height:1.7;max-width:60ch}
+.tl-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tl-badges span{font-size:11px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 10px;color:#e8f7ff}
+.tl-card{background:#fff;border:1px solid #e0ecf7;border-radius:18px;padding:14px 15px;margin-top:14px;box-shadow:0 8px 22px rgba(11,37,69,.06)}
+.tl-card h3{margin:0 0 10px;font-size:15px;font-weight:900;color:#0b2545;display:flex;align-items:center;gap:8px}
+.tl-card h3 i{font-style:normal;font-size:12px;font-weight:800;color:#0f766e;background:#e6f7f4;border:1px solid #c9ece4;border-radius:999px;padding:2px 9px}
+.tl-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tl-steps li{display:flex;gap:8px;align-items:flex-start;background:#f7fbff;border:1px solid #e4eef8;border-radius:12px;padding:7px 10px;font-size:12.5px;color:#254a6d;line-height:1.6}
+.tl-steps li b{color:#0b6ea8;flex:0 0 auto}
+.tl-steps li i{margin-inline-start:auto;font-style:normal;color:#a7bccf;font-size:13px}
+.tl-steps li.ok{background:#eefbf4;border-color:#c6ecd8;color:#0f5c42}
+.tl-steps li.ok b{color:#0b9a63}
+.tl-steps li.ok i{color:#0b9a63;font-weight:900}
+.tl-vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tl-vars label{display:block;font-size:12px;font-weight:800;color:#37567a;background:#f8fbff;border:1px solid #e4eef8;border-radius:12px;padding:8px 10px}
+.tl-vars label b{display:block;margin-top:4px;font-size:13px;color:#0b2545}
+.tl-vars input[type=range]{width:100%;accent-color:#0ea5e9;margin-top:6px}
+.tl-vars select{width:100%;margin-top:6px;font-family:inherit;font-size:12.5px;font-weight:800;color:#12406b;border:1px solid #cfe3f5;border-radius:10px;padding:6px 8px;background:#fff}
+/* المنضدة */
+.tl-bench{position:relative;height:360px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 95% at 50% 0%,#1c4f79 0%,#123a5c 46%,#0a2440 100%);border:1px solid #08203a;perspective:900px}
+.tl-bench .tl-table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#8a5a33,#5a3719);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 -8px 20px rgba(0,0,0,.4)}
+.tl-bench.drop-ok{outline:3px dashed #14b8a6;outline-offset:-6px}
+.tl-stand{position:absolute;bottom:46px;left:50%;transform:translateX(-52%);width:34px;height:250px;z-index:1;opacity:.35;transition:opacity .3s}
+.tl-stand.on{opacity:1}
+.tl-stand .tl-rod{position:absolute;left:12px;top:0;width:10px;height:230px;border-radius:5px;background:linear-gradient(90deg,#64748b,#cbd5e1 45%,#475569)}
+.tl-stand .tl-base{position:absolute;left:-18px;bottom:0;width:70px;height:14px;border-radius:8px;background:linear-gradient(#475569,#1e293b)}
+.tl-stand .tl-clamp{position:absolute;left:-16px;top:52px;width:56px;height:9px;border-radius:5px;background:linear-gradient(#94a3b8,#475569)}
+.tl-bur{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);width:26px;height:190px;z-index:3;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.tl-bur.on{opacity:1}
+.tl-bur .tl-bur-tube{position:absolute;inset:0 4px 22px 4px;border:2px solid rgba(216,240,255,.85);border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 45%,rgba(255,255,255,.25));overflow:hidden}
+.tl-bur .tl-bur-tube i{position:absolute;inset-inline:0;bottom:0;height:0%;background:linear-gradient(180deg,#8ecdf7,#3b9fe0);transition:height .35s}
+.tl-bur .tl-tap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2e8f0,#64748b);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.tl-bur .tl-tap.open{background:radial-gradient(circle at 35% 30%,#5eead4,#0f766e)}
+.tl-bur .tl-grad{position:absolute;inset-inline-start:-16px;top:6px;width:12px;height:150px;background:repeating-linear-gradient(rgba(226,244,255,.85) 0 1px,transparent 1px 12px);opacity:.6}
+.tl-flask{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:104px;height:96px;z-index:2;opacity:0;transition:opacity .3s}
+.tl-flask.on{opacity:1}
+.tl-flask:before{content:"";position:absolute;left:34px;top:0;width:36px;height:34px;border:3px solid rgba(216,240,255,.8);border-bottom:none;background:rgba(255,255,255,.14)}
+.tl-flask:after{content:"";position:absolute;left:0;bottom:0;width:104px;height:64px;border:3px solid rgba(216,240,255,.8);border-radius:6px 6px 52px 52px;background:rgba(255,255,255,.1);box-shadow:inset 0 -14px 22px rgba(0,0,0,.22)}
+.tl-flask .tl-liq{position:absolute;left:6px;right:6px;bottom:4px;height:0%;border-radius:4px 4px 46px 46px;transition:height .4s,background .5s;z-index:1;box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.tl-flask .tl-liq.wave:after{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.tl-drop{position:absolute;left:50%;top:0;width:7px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8ecdf7;opacity:0;z-index:4}
+.tl-drop.fall{animation:tldrop .55s linear forwards}
+@keyframes tldrop{0%{opacity:1;transform:translate(-50%,150px) scale(.9)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,300px) scale(.7)}}
+.tl-tray{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tl-tool{font-family:inherit;font-size:12.5px;font-weight:800;color:#12406b;background:linear-gradient(#fff,#f6fbff);border:1px solid #cfe3f5;border-radius:12px;padding:9px 12px;cursor:grab;box-shadow:0 3px 10px rgba(11,37,69,.07)}
+.tl-tool:active{transform:scale(.97)}
+.tl-tool.done{opacity:.45;pointer-events:none;text-decoration:line-through}
+.tl-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tl-actions button{font-family:inherit;font-size:13px;font-weight:900;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;color:#04202f;background:linear-gradient(135deg,#5eead4,#38bdf8);box-shadow:0 10px 24px rgba(56,189,248,.28)}
+.tl-actions button.ghost{background:#fff;border:1px solid #cfe3f5;color:#12406b;box-shadow:none}
+.tl-actions button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.tl-reads{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.tl-reads div{background:#f8fbff;border:1px solid #e4eef8;border-radius:12px;padding:6px 4px;text-align:center}
+.tl-reads b{display:block;font-size:14px;color:#0b2545;font-variant-numeric:tabular-nums}
+.tl-reads span{font-size:9.5px;color:#5b7f9f;font-weight:800}
+.tl-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.tl-grid2{grid-template-columns:1fr}}
+#tlCurve,#tlParticles{display:block;width:100%;height:220px;border-radius:12px;background:linear-gradient(#0b2545,#071a30);border:1px solid #12395e}
+.tl-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11.5px;color:#37567a;font-weight:800}
+.tl-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;font-style:normal;margin-inline-end:4px}
+.tl-calc{font-size:13px;color:#254a6d;line-height:1.8}
+.tl-calc .formula{direction:ltr;display:inline-block;background:#eef8ff;border:1px solid #cfe6f7;border-radius:10px;padding:6px 10px;font-weight:900;color:#0b4a6f}
+.tl-calc label{display:block;margin-top:10px;font-weight:800;color:#37567a;font-size:12.5px}
+.tl-calc input{font-family:inherit;font-size:15px;font-weight:900;color:#0b2545;border:1px solid #cfe3f5;border-radius:10px;padding:9px 12px;margin-top:6px;width:150px;direction:ltr;text-align:center}
+#tlCheck{font-family:inherit;font-size:13px;font-weight:900;color:#04202f;background:linear-gradient(135deg,#5eead4,#38bdf8);border:0;border-radius:12px;padding:10px 16px;margin-inline-start:8px;cursor:pointer}
+.tl-fb{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.75;display:none}
+.tl-fb.on{display:block}
+.tl-fb.ok{background:#eefbf4;border:1px solid #c6ecd8;color:#0f5c42}
+.tl-fb.no{background:#fff5f5;border:1px solid #f6c9cf;color:#a3223a}
+.tl-fb.warn{background:#fffaf0;border:1px solid #f6e0b8;color:#8a5b00}
+.tl-note{font-size:11.5px;color:#6b7f93;margin-top:8px;line-height:1.7}
+.tl-tag{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 9px;background:#e6f7f4;color:#0f766e;border:1px solid #c9ece4}
+.tl-tag.vid{background:#fff1f2;color:#a3223a;border-color:#f6c9cf}
+@media(max-width:600px){
+ .tl-bench{height:320px}
+ .tl-reads{grid-template-columns:repeat(3,1fr)}
+ .tl-head{padding:15px 14px}
+ .tl-tool{font-size:12px;padding:8px 10px}
+}
+
 </style>
 </head>
 <body>
@@ -784,6 +886,7 @@ footer.site b{color:var(--navy)}
 
   <div class="topnav" id="topnav">
     <button class="navbtn on" data-view="home"><span data-i18n="nav.exp">🧪 التجارب</span></button>
+    <button class="navbtn" data-view="tit"><span>⚗️ مختبر المعايرة</span></button>
     <button class="navbtn" data-view="lib"><span data-i18n="nav.lib">📚 مكتبة المواد</span></button>
     <button class="navbtn" data-view="nb"><span data-i18n="nav.nb">📓 دفتر المختبر</span></button>
     <button class="navbtn" data-view="prog"><span data-i18n="nav.prog">🏅 تقدّمي</span></button>
@@ -793,9 +896,147 @@ footer.site b{color:var(--navy)}
 
   <section class="view on" id="view-home">
     <div class="sections" id="sections"></div>
+    <div class="titpromo" id="titPromo">
+      <div class="tp-txt">
+        <span class="tp-new">جديد</span>
+        <b>مختبر المعايرة الكامل</b>
+        <span>معايرة حمض بقاعدة خطوة بخطوة: ركّب الأدوات بنفسك، عاير نقطة نقطة، شوف الأيونات وهي بتتفاعل، واقرأ منحنى المعايرة.</span>
+      </div>
+      <button class="tp-btn" id="titPromoBtn">ادخل المختبر ⚗️</button>
+    </div>
     <div class="units" id="terms" style="margin-top:8px"></div>
     <div class="units" id="units" style="margin-top:6px"></div>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="view" id="view-tit">
+    <div class="titlab">
+      <div class="tl-head">
+        <div class="tl-id"><img id="tlLogo" alt="شعار مدارس التربية الرقمية"><span>مدارس التربية الرقمية · معمل الكيمياء الرقمي</span></div>
+        <h2>مختبر المعايرة — معايرة حمض قوي بقاعدة قوية</h2>
+        <p class="tl-sub">تجربة واحدة كاملة نموذجًا لباقي المنصة: جهّز الأجهزة بنفسك، عاير نقطة نقطة، شوف الأيونات وهي بتتفاعل، اقرأ المنحنى، احسب التركيز، وتحقّق من إجابتك.</p>
+        <div class="tl-badges">
+          <span>محاكاة علمية محسوبة</span><span>سحب وإفلات للأدوات</span><span>رؤية جزيئية حيّة</span><span>منحنى معايرة</span><span>تقييم ذكي</span>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <h3>١. خطوات التجربة <i>اقرأها أولًا</i></h3>
+        <ol class="tl-steps" id="tlSteps">
+          <li data-k="burette"><b>١.</b><span>ثبّت السحاحة (٥٠ mL) على الحامل.</span><i>○</i></li>
+          <li data-k="flask"><b>٢.</b><span>ضع الدورق المخروطي تحت السحاحة على المنضدة.</span><i>○</i></li>
+          <li data-k="acid"><b>٣.</b><span>أضف حجمًا معلومًا من حمض الهيدروكلوريك بالماصة.</span><i>○</i></li>
+          <li data-k="ind"><b>٤.</b><span>أضف ٢–٣ قطرات من الدليل المناسب.</span><i>○</i></li>
+          <li data-k="fill"><b>٥.</b><span>املأ السحاحة بمحلول هيدروكسيد الصوديوم القياسي.</span><i>○</i></li>
+          <li data-k="open"><b>٦.</b><span>افتح الصنبور نقطة نقطة مع الرجّ، وراقب اللون والرقم الهيدروجيني.</span><i>○</i></li>
+          <li data-k="endpoint"><b>٧.</b><span>عند أول تغيّر دائم في لون الدليل تكون نقطة النهاية.</span><i>○</i></li>
+          <li data-k="close"><b>٨.</b><span>اقفل الصنبور، سجّل القراءة النهائية، واحسب تركيز الحمض.</span><i>○</i></li>
+        </ol>
+        <div class="tl-note">المعادلة: <span class="formula" style="direction:ltr;display:inline-block">HCl + NaOH → NaCl + H₂O</span> — النسبة 1:1، فعدد مولات القاعدة عند التعادل = عدد مولات الحمض.</div>
+      </div>
+
+      <div class="tl-card">
+        <h3>٢. المتغيرات <i>جرّب وغيّر</i></h3>
+        <div class="tl-vars">
+          <label>تركيز الحمض <b id="tlCaV">0.10 M</b><input type="range" id="tlCa" min="0.05" max="0.20" step="0.01" value="0.10"></label>
+          <label>حجم الحمض <b id="tlVaV">25 mL</b><input type="range" id="tlVa" min="10" max="25" step="1" value="25"></label>
+          <label>تركيز القاعدة <b id="tlCbV">0.10 M</b><input type="range" id="tlCb" min="0.05" max="0.20" step="0.01" value="0.10"></label>
+          <label>درجة الحرارة <b id="tlTV">25 °C</b><input type="range" id="tlT" min="10" max="60" step="1" value="25"></label>
+          <label>الدليل
+            <select id="tlInd">
+              <option value="ph">فينولفثالين (٨.٢–١٠)</option>
+              <option value="mo">ميثيل برتقالي (٣.١–٤.٤)</option>
+              <option value="btb">بروموثيمول أزرق (٦.٠–٧.٦)</option>
+            </select>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px">وضع التحدي
+            <input type="checkbox" id="tlChallenge" style="accent-color:#0ea5e9;width:18px;height:18px">
+          </label>
+        </div>
+        <div class="tl-note">الحرارة تغيّر قيمة Kw وبالتالي pH عند التعادل؛ التركيز والحجم يغيّران حجم القاعدة اللازم للتعادل.</div>
+      </div>
+
+      <div class="tl-card">
+        <h3>٣. المعمل <i>سحب وإفلات أو اضغط</i></h3>
+        <div class="tl-bench" id="tlBench">
+          <div class="tl-stand" id="tlStand" aria-hidden="true"><span class="tl-rod"></span><span class="tl-base"></span><span class="tl-clamp"></span></div>
+          <div class="tl-bur" id="tlBur" aria-hidden="true">
+            <span class="tl-bur-tube"><i id="tlBurFill"></i></span>
+            <span class="tl-grad"></span>
+            <span class="tl-tap" id="tlTap"></span>
+          </div>
+          <div class="tl-flask" id="tlFlask" aria-hidden="true"><span class="tl-liq" id="tlFlaskLiq"></span></div>
+          <div class="tl-drop" id="tlDrop"></div>
+          <div class="tl-table"></div>
+        </div>
+        <div class="tl-tray" id="tlTray">
+          <button class="tl-tool" data-tool="burette" draggable="true">🧪 سحاحة 50 mL</button>
+          <button class="tl-tool" data-tool="flask" draggable="true">⚗️ دورق مخروطي</button>
+          <button class="tl-tool" data-tool="pipette" draggable="true">💧 ماصة الحمض</button>
+          <button class="tl-tool" data-tool="indicator" draggable="true">🧫 الدليل</button>
+          <button class="tl-tool" data-tool="burettefill" draggable="true">⤓ املأ السحاحة</button>
+        </div>
+        <div class="tl-actions">
+          <button id="tlOpen">افتح الصنبور — نقطة</button>
+          <button id="tlFast" class="ghost">أضف 1.0 mL</button>
+          <button id="tlClose" class="ghost">أغلق وسجّل القراءة</button>
+          <button id="tlReset" class="ghost">إعادة</button>
+        </div>
+        <div class="tl-reads">
+          <div><b id="tlV0">0.00</b><span>قراءة ابتدائية</span></div>
+          <div><b id="tlV1">—</b><span>قراءة نهائية</span></div>
+          <div><b id="tlVadd">0.00</b><span>الحجم المضاف mL</span></div>
+          <div><b id="tlPH">—</b><span>pH</span></div>
+          <div><b id="tlCol">—</b><span>لون الدليل</span></div>
+        </div>
+        <div class="tl-fb" id="tlMsg"></div>
+      </div>
+
+      <div class="tl-card">
+        <h3>٤. مساعد التجربة <i>شرح آلي من حالة المحاكاة</i></h3>
+        <div id="tlCoach" style="font-size:13px;line-height:1.8;color:#254a6d;background:#f7fbff;border:1px solid #e4eef8;border-radius:12px;padding:10px 12px">…</div>
+        <div class="tl-note">ده شرح مبني على قواعد وحسابات المحاكاة نفسها (مش نموذج ذكاء اصطناعي خارجي) — بيوصف حالتك الحالية ويسألك سؤال استكشافي.</div>
+      </div>
+
+      <div class="tl-grid2">
+        <div class="tl-card">
+          <h3>٥. منحنى المعايرة <i>يتكوّن أثناء العمل</i></h3>
+          <canvas id="tlCurve"></canvas>
+          <div class="tl-note">الخط المتقطع = حجم التعادل النظري. لاحظ القفزة المفاجئة في pH عند نقطة التعادل.</div>
+        </div>
+        <div class="tl-card">
+          <h3>٦. الرؤية الجزيئية <i>قبل / أثناء / بعد</i></h3>
+          <canvas id="tlParticles"></canvas>
+          <div class="tl-legend">
+            <span><i style="background:#f87171"></i>H⁺</span>
+            <span><i style="background:#38bdf8"></i>OH⁻</span>
+            <span><i style="background:#a78bfa"></i>Na⁺</span>
+            <span><i style="background:#34d399"></i>Cl⁻</span>
+            <span><i style="background:#fbbf24"></i>الدليل</span>
+          </div>
+          <div class="tl-note">قبل التعادل: H⁺ زائدة. عند التعادل: H⁺ و OH⁻ يتلاشيان. بعد التعادل: OH⁻ زائدة.</div>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <h3>٧. احسب وتحقّق <i>تقييم ذكي</i></h3>
+        <div class="tl-calc">
+          <div>من نتائج المعايرة: <span class="formula">c(حمض) = c(قاعدة) × V(قاعدة) ÷ V(حمض)</span></div>
+          <label>اكتب تركيز الحمض المحسوب (M)
+            <input id="tlAns" inputmode="decimal" placeholder="0.00">
+            <button id="tlCheck">تحقّق من إجابتي</button>
+          </label>
+          <div class="tl-fb" id="tlFeedback"></div>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <h3>٨. سجّل النتيجة</h3>
+        <button id="tlSaveNb" style="font-family:inherit;font-size:13px;font-weight:900;color:#04202f;background:linear-gradient(135deg,#5eead4,#38bdf8);border:0;border-radius:12px;padding:11px 16px;cursor:pointer">حفظ التجربة في دفتر المختبر</button>
+        <div class="tl-fb" id="tlNbMsg"></div>
+        <div class="tl-note"><span class="tl-tag">محاكاة علمية</span> كل الأرقام هنا محسوبة من معادلات الاتزان الحمضي–القاعدي داخل المتصفح. <span class="tl-tag vid">فيديو</span> مقاطع يوتيوب في صفحات التجارب الأخرى توضيحية ولا تُغني عن المحاكاة.</div>
+      </div>
+    </div>
   </section>
 
   <section class="view" id="view-lib">
@@ -1360,6 +1601,9 @@ function unitInfo(n){return UNITS.filter(function(u){return u.n===n;})[0]||{n:n,
 function unitNum(n){const u=unitInfo(n);if(!u.s)return '';const same=UNITS.filter(function(x){return x.s===u.s;});
   return arN(same.indexOf(u)+1);}
 let secFilter=0,unitFilter='',term='',termFilter=0;
+document.addEventListener('click',function(e){
+  if(e.target&&e.target.id==='titPromoBtn'){ var nb=document.querySelector('#topnav .navbtn[data-view="tit"]'); if(nb) nb.click(); }
+});
 
 /* ================= التنقل ================= */
 $$('#topnav .navbtn').forEach(b=>b.onclick=()=>{
@@ -1370,6 +1614,7 @@ $$('#topnav .navbtn').forEach(b=>b.onclick=()=>{
   if(b.dataset.view==='nb')renderNb();
   if(b.dataset.view==='prog')renderProg();
   if(b.dataset.view==='data')renderData();
+  if(b.dataset.view==='tit')TITLAB.init();
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
@@ -2481,7 +2726,7 @@ function renderNb(){
   const ids=Object.keys(notes).filter(id=>notes[id]&&notes[id].ts).sort((a,b)=>notes[b].ts-notes[a].ts);
   if(!ids.length){box.innerHTML='<div class="empty">الدفتر فاضي — نفّذ تجربة واكتب ملاحظاتك واضغط حفظ.</div>';return;}
   box.innerHTML=ids.map(id=>{
-    const d=DATA.find(x=>x.id===id)||{t:id}; const n=notes[id];
+    const d=DATA.find(x=>x.id===id)||{t:(id==='titration'?'معايرة حمض بقاعدة (مختبر المعايرة)':id)}; const n=notes[id];
     return `<div class="nb-entry">
       <h5>${d.ic||''} ${d.t}</h5><div class="d">${new Date(n.ts).toLocaleString('ar-EG')}</div>
       ${n.note?`<div class="note"><b>ملاحظات:</b> ${n.note}</div>`:''}
@@ -2606,6 +2851,304 @@ renderSections();renderUnits();renderTerms();renderGrid();paintStats();
     }
   },80);
 })();
+
+/* ================= مختبر المعايرة: محاكاة علمية كاملة ================= */
+const TITLAB=(function(){
+  const $s=(s,r)=>(r||document).querySelector(s);
+  const $$s=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+  let S=null, built=false, raf=null, parts=[], curvePts=[], lastCounts='';
+
+  function pKw(T){ return 14-0.0296*(T-25); }
+  function veq(){ return S.ca*S.va/S.cb; }             // حجم القاعدة عند نقطة التعادل (mL)
+  function phNow(){
+    const na=S.ca*S.va/1000, nb=S.cb*S.vb/1000, vt=(S.va+S.vb)/1000;
+    if(!S.acid) return null;
+    if(na>nb+1e-12) return -Math.log10((na-nb)/vt);
+    if(Math.abs(na-nb)<=1e-12) return pKw(S.T)/2;
+    const pOH=-Math.log10((nb-na)/vt);
+    return pKw(S.T)-pOH;
+  }
+  const IND={
+    ph:{n:'فينولفثالين', lo:8.2, hi:10.0, col:p=>p<8.2?'عديم اللون':(p<10?'وردي فاتح':'وردي قوي'),
+        hex:p=>p<8.2?'#e8f2fb':(p<10?'#f7b3cd':'#e04b8a')},
+    mo:{n:'ميثيل برتقالي', lo:3.1, hi:4.4, col:p=>p<3.1?'أحمر':(p<4.4?'برتقالي':'أصفر'),
+        hex:p=>p<3.1?'#df4b3a':(p<4.4?'#ef8a2b':'#f0cf46')},
+    btb:{n:'بروموثيمول أزرق', lo:6.0, hi:7.6, col:p=>p<6?'أصفر':(p<7.6?'أخضر':'أزرق'),
+        hex:p=>p<6?'#e6cf46':(p<7.6?'#46b07a':'#2f6fd0')}
+  };
+  function ind(){ return IND[S.ind]; }
+
+  function steps(){ return $$s('#tlSteps li'); }
+  function tick(k){ const li=$s('#tlSteps li[data-k="'+k+'"]'); if(li&&!li.classList.contains('ok')){ li.classList.add('ok'); const i=li.querySelector('i'); if(i) i.textContent='✓'; } }
+
+  function toastMsg(t,bad){
+    const el=$s('#tlMsg'); if(!el) return;
+    el.textContent=t; el.className='tl-fb on '+(bad?'no':'ok');
+    clearTimeout(el._t); el._t=setTimeout(()=>{el.className='tl-fb';},4200);
+  }
+
+  function reset(keepVars){
+    const old=S||{};
+    S={
+      mount:{}, va:keepVars?old.va:25, ca:keepVars?old.ca:0.10, cb:keepVars?old.cb:0.10,
+      T:keepVars?old.T:25, ind:keepVars?old.ind:'ph',
+      vb:0, filled:false, acid:false, indAdded:false, started:false, endpoint:false, closed:false,
+      v0:0, v1:null, challenge:false
+    };
+    curvePts=[]; parts=[]; lastCounts='';
+    steps().forEach(li=>{ li.classList.remove('ok'); const i=li.querySelector('i'); if(i) i.textContent='○'; });
+    $$s('#tlTray .tl-tool').forEach(b=>b.classList.remove('done'));
+    const fb=$s('#tlFeedback'); if(fb) fb.className='tl-fb';
+    const ans=$s('#tlAns'); if(ans) ans.value='';
+    render();
+  }
+
+  function render(){
+    const st=$s('#tlStand'), bur=$s('#tlBur'), fl=$s('#tlFlask');
+    if(st) st.classList.toggle('on', !!S.mount.burette);
+    if(bur) bur.classList.toggle('on', !!S.mount.burette);
+    if(fl) fl.classList.toggle('on', !!S.mount.flask);
+    const fill=$s('#tlBurFill');
+    if(fill) fill.style.height = S.filled? '100%' : '0%';
+    const liq=$s('#tlFlaskLiq');
+    const ph=phNow();
+    if(liq){
+      const h = S.acid ? Math.min(78, 34 + S.vb*0.55) : 0;
+      liq.style.height=h+'%';
+      if(S.acid){
+        const base = S.indAdded&&ph!=null ? ind().hex(ph) : '#cfe9ff';
+        liq.style.background = 'linear-gradient(180deg,rgba(255,255,255,.55),'+base+')';
+      } else { liq.style.background='transparent'; }
+    }
+    const set=(id,v)=>{ const e=$s(id); if(e) e.textContent=v; };
+    set('#tlV0', S.v0.toFixed(2));
+    set('#tlV1', S.closed? S.vb.toFixed(2) : (S.vb>0? S.vb.toFixed(2) : '—'));
+    set('#tlVadd', S.vb.toFixed(2));
+    set('#tlPH', ph==null? '—' : ph.toFixed(2));
+    set('#tlCol', (S.indAdded&&ph!=null)? ind().col(ph) : '—');
+    set('#tlCaV', S.challenge? '؟ (تحدَّ)' : S.ca.toFixed(2)+' M');
+    set('#tlVaV', S.va+' mL'); set('#tlCbV', S.cb.toFixed(2)+' M'); set('#tlTV', S.T+' °C');
+    const ca=$s('#tlCa'); if(ca) ca.value=S.ca;
+    const va=$s('#tlVa'); if(va) va.value=S.va;
+    const cb=$s('#tlCb'); if(cb) cb.value=S.cb;
+    const t=$s('#tlT'); if(t) t.value=S.T;
+    const indSel=$s('#tlInd'); if(indSel) indSel.value=S.ind;
+    const bOpen=$s('#tlOpen'), bFast=$s('#tlFast'), bClose=$s('#tlClose');
+    if(bOpen) bOpen.disabled = !(S.filled&&S.acid&&S.indAdded) || S.closed;
+    if(bFast) bFast.disabled = !(S.filled&&S.acid&&S.indAdded) || S.closed;
+    if(bClose) bClose.disabled = !(S.started) || S.closed;
+    $$s('#tlTray .tl-tool').forEach(b=>{
+      const t2=b.dataset.tool;
+      if(t2==='burette'&&S.mount.burette) b.classList.add('done');
+      if(t2==='flask'&&S.mount.flask) b.classList.add('done');
+      if(t2==='pipette'&&S.acid) b.classList.add('done');
+      if(t2==='indicator'&&S.indAdded) b.classList.add('done');
+      if(t2==='burettefill'&&S.filled) b.classList.add('done');
+    });
+    drawCurve();
+    coach();
+    syncParticles();
+  }
+
+  function coach(){
+    const el=$s('#tlCoach'); if(!el) return;
+    let t='';
+    if(!S.mount.burette) t='ابدأ بتثبيت السحاحة على الحامل — اضغط «سحاحة 50 mL».';
+    else if(!S.mount.flask) t='حط الدورق المخروطي تحت السحاحة على المنضدة.';
+    else if(!S.acid) t='اسحب الماصة لتضيف '+S.va+' mL من حمض الهيدروكلوريك إلى الدورق.';
+    else if(!S.indAdded) t='أضف ٢–٣ قطرات من الدليل. لاحظ لونه في الوسط الحمضي: '+ind().col(1.5)+'.';
+    else if(!S.filled) t='املأ السحاحة بمحلول هيدروكسيد الصوديوم القياسي ('+S.cb.toFixed(2)+' M).';
+    else if(!S.started) t='افتح الصنبور نقطة نقطة. راقب الرقم الهيدروجيني واللون. متى تتوقع تغيّر اللون؟';
+    else if(!S.endpoint) t='الحجم المضاف '+S.vb.toFixed(2)+' mL من أصل '+veq().toFixed(2)+' mL تقريبًا للتعادل. كم نقطة باقية؟';
+    else if(!S.closed) t='تغيّر لون الدليل — هذه نقطة النهاية. اقفل الصنبور وسجّل القراءة.';
+    else t='سجّلت '+S.vb.toFixed(2)+' mL. احسب تركيز الحمض في الخطوة ٦ وقارن إجابتك.';
+    el.textContent=t;
+  }
+
+  function drop(vol){
+    if(S.closed) return;
+    if(!(S.filled&&S.acid&&S.indAdded)){ toastMsg('كمّل تجهيز الأجهزة الأول (السحاحة، الحمض، الدليل).',true); return; }
+    if(S.vb>=2*veq()+5){ toastMsg('تجاوزت نقطة التعادل بكتير — اضغط «إعادة».',true); return; }
+    const before=phNow();
+    S.vb=Math.round((S.vb+vol)*100)/100;
+    S.started=true; tick('open');
+    const d=$s('#tlDrop');
+    if(d){ d.classList.remove('fall'); void d.offsetWidth; d.classList.add('fall'); }
+    const ph=phNow();
+    curvePts.push({v:S.vb,p:ph});
+    if(S.indAdded&&ph!=null){
+      const was=ind().hex(before), now=ind().hex(ph);
+      if(was!==now&&!S.endpoint){ S.endpoint=true; tick('endpoint'); toastMsg('تغيّر لون الدليل عند '+S.vb.toFixed(2)+' mL — اقفل الصنبور الآن.'); }
+    }
+    render();
+  }
+
+  function closeTap(){
+    if(!S.started){ toastMsg('افتح الصنبور أولًا لتضيف قطرات.',true); return; }
+    S.closed=true; S.v1=S.vb; tick('close');
+    toastMsg('سُجّلت القراءة النهائية: '+S.vb.toFixed(2)+' mL. الحجم المضاف = '+S.vb.toFixed(2)+' mL.');
+    render();
+  }
+
+  /* ---------- منحنى المعايرة ---------- */
+  function drawCurve(){
+    const c=$s('#tlCurve'); if(!c) return;
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    const W=c.clientWidth||320, H=c.clientHeight||220;
+    if(c.width!==W*dpr){ c.width=W*dpr; c.height=H*dpr; }
+    const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+    g.clearRect(0,0,W,H);
+    const pad={l:34,r:10,t:12,b:22};
+    const vmax=Math.max(2*veq(), 10);
+    const X=v=>pad.l+(v/vmax)*(W-pad.l-pad.r);
+    const Y=p=>pad.t+(1-p/14)*(H-pad.t-pad.b);
+    g.strokeStyle='rgba(255,255,255,.14)'; g.lineWidth=1;
+    for(let p=0;p<=14;p+=2){ g.beginPath(); g.moveTo(pad.l,Y(p)); g.lineTo(W-pad.r,Y(p)); g.stroke(); }
+    g.fillStyle='#9fc4dd'; g.font='9px system-ui';
+    for(let p=0;p<=14;p+=7){ g.fillText(String(p), 10, Y(p)+3); }
+    g.fillText('pH', 10, 10);
+    // equivalence line
+    g.strokeStyle='rgba(94,234,212,.5)'; g.setLineDash([4,4]);
+    g.beginPath(); g.moveTo(X(veq()),pad.t); g.lineTo(X(veq()),H-pad.b); g.stroke(); g.setLineDash([]);
+    if(curvePts.length){
+      g.strokeStyle='#5eead4'; g.lineWidth=2.4; g.beginPath();
+      curvePts.forEach((pt,i)=>{ const x=X(pt.v), y=Y(pt.p); i? g.lineTo(x,y): g.moveTo(x,y); });
+      g.stroke();
+      const last=curvePts[curvePts.length-1];
+      g.fillStyle='#38bdf8'; g.beginPath(); g.arc(X(last.v),Y(last.p),4,0,7); g.fill();
+    }
+    g.fillStyle='#9fc4dd'; g.fillText('mL', W-pad.r-14, H-6);
+  }
+
+  /* ---------- الرؤية الجزيئية ---------- */
+  function counts(){
+    const na=S.ca*S.va, nb=S.cb*S.vb;         // مليمول
+    const scale=Math.min(26, 700/Math.max(1,(na+nb)));
+    const H=Math.max(0,Math.round((na-nb)*scale));
+    const OH=Math.max(0,Math.round((nb-na)*scale));
+    const Na=Math.max(0,Math.round(nb*scale));
+    const Cl=Math.max(0,Math.round(na*scale));
+    return {H,OH,Na,Cl,key:H+'/'+OH+'/'+Na+'/'+Cl};
+  }
+  function syncParticles(){
+    const c=$s('#tlParticles'); if(!c) return;
+    const k=counts();
+    if(k.key===lastCounts) return;
+    lastCounts=k.key;
+    const W=c.clientWidth||320,H=c.clientHeight||220;
+    const list=[];
+    const add=(n,type)=>{ for(let i=0;i<n;i++) list.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,t:type}); };
+    add(k.H,'H'); add(k.OH,'OH'); add(k.Na,'Na'); add(k.Cl,'Cl');
+    if(S.indAdded) add(3,'ind');
+    parts=list;
+  }
+  const PCOL={H:'#f87171',OH:'#38bdf8',Na:'#a78bfa',Cl:'#34d399',ind:'#fbbf24'};
+  const PLBL={H:'H⁺',OH:'OH⁻',Na:'Na⁺',Cl:'Cl⁻',ind:'In'};
+  function loop(){
+    const c=$s('#tlParticles');
+    if(c){
+      const dpr=Math.min(2,window.devicePixelRatio||1);
+      const W=c.clientWidth||320,H=c.clientHeight||220;
+      if(c.width!==W*dpr){ c.width=W*dpr; c.height=H*dpr; }
+      const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+      g.clearRect(0,0,W,H);
+      g.fillStyle='rgba(255,255,255,.05)';
+      g.beginPath(); g.roundRect? g.roundRect(8,8,W-16,H-16,12): g.rect(8,8,W-16,H-16); g.fill();
+      parts.forEach(p=>{
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<16||p.x>W-16) p.vx*=-1;
+        if(p.y<16||p.y>H-16) p.vy*=-1;
+        g.beginPath(); g.arc(p.x,p.y,7,0,7);
+        g.fillStyle=PCOL[p.t]; g.globalAlpha=.9; g.fill(); g.globalAlpha=1;
+        g.fillStyle='#04202f'; g.font='700 8px system-ui'; g.textAlign='center'; g.textBaseline='middle';
+        g.fillText(PLBL[p.t], p.x, p.y);
+      });
+      g.textAlign='start'; g.textBaseline='alphabetic';
+    }
+    raf=requestAnimationFrame(loop);
+  }
+
+  /* ---------- التقييم ---------- */
+  function check(){
+    const fb=$s('#tlFeedback'); if(!fb) return;
+    const raw=($s('#tlAns')||{}).value||'';
+    const ans=parseFloat(String(raw).replace(/[^\d.]/g,''));
+    const show=(cls,html)=>{ fb.className='tl-fb on '+cls; fb.innerHTML=html; };
+    if(!S.closed){ show('warn','لسه ما سجّلتش قراءة نهائية. عاير لحد ما لون الدليل يتغيّر، وبعدها اضغط «أغلق وسجّل القراءة».'); return; }
+    if(!isFinite(ans)){ show('warn','اكتب رقم تركيز الحمض بالمولارية (مثال: 0.10).'); return; }
+    const trueC=S.ca, err=Math.abs(ans-trueC)/trueC*100;
+    const calc='<div class="formula">c(حمض) = c(قاعدة) × V(قاعدة) ÷ V(حمض) = '+S.cb.toFixed(2)+' × '+S.vb.toFixed(2)+' ÷ '+S.va+' = '+(S.cb*S.vb/S.va).toFixed(3)+' M</div>';
+    if(!S.endpoint){ show('warn','قفلت الصنبور قبل ما لون الدليل يتغيّر — القراءة دي مش عند نقطة النهاية. كمّل قطرات لحد أول تغيّر واضح في اللون.'); return; }
+    if(err<=4){ show('ok','✅ إجابة صحيحة (خطأ '+err.toFixed(1)+'%). '+calc+'<br>المولارية الحقيقية في المحاكاة: '+trueC.toFixed(2)+' M. النسبة بين الحمض والقاعدة 1:1، فعدد مولات القاعدة عند التعادل = عدد مولات الحمض.'); return; }
+    let hint='';
+    if(Math.abs(ans-S.cb)<0.01) hint='يبدو إنك كتبت تركيز القاعدة نفسه. لازم تحسب تركيز الحمض من الحجمين.';
+    else if(Math.abs(ans-S.cb*S.vb/1000)<0.02) hint='حاسب المولات بس نسيت تقسم على حجم الحمض باللتر.';
+    else if(Math.abs(ans-S.cb*S.vb/S.va*10)<0.05) hint='راجع تحويل mL إلى L (اقسم على 1000).';
+    show('no','❌ مش دقيق (خطأ '+err.toFixed(1)+'%). '+(hint?'<br>'+hint:'')+'<br>الطريقة الصحيحة: '+calc);
+  }
+
+  /* ---------- الأدوات ---------- */
+  function useTool(t){
+    if(t==='burette'){ S.mount.burette=true; tick('burette'); toastMsg('السحاحة اتثبّتت على الحامل.'); }
+    else if(t==='flask'){ if(!S.mount.burette){ toastMsg('ثبّت السحاحة الأول.',true); return; } S.mount.flask=true; tick('flask'); toastMsg('الدورق تحت السحاحة.'); }
+    else if(t==='pipette'){ if(!S.mount.flask){ toastMsg('حط الدورق الأول.',true); return; } S.acid=true; tick('acid'); toastMsg('أضفت '+S.va+' mL حمض هيدروكلوريك '+S.ca.toFixed(2)+' M.'); }
+    else if(t==='indicator'){ if(!S.acid){ toastMsg('أضف الحمض الأول.',true); return; } S.indAdded=true; tick('ind'); toastMsg('أضفت ٣ قطرات من '+ind().n+'.'); }
+    else if(t==='burettefill'){ if(!S.mount.burette){ toastMsg('ثبّت السحاحة الأول.',true); return; } S.filled=true; tick('fill'); toastMsg('السحاحة اتملّت بمحلول NaOH '+S.cb.toFixed(2)+' M.'); }
+    render();
+  }
+
+  function saveNb(){
+    try{
+      ST.notes=ST.notes||{};
+      ST.notes['titration']={ts:Date.now(),
+        note:'معايرة '+S.va+' mL حمض HCl تركيزه '+S.ca.toFixed(2)+' M بمحلول NaOH '+S.cb.toFixed(2)+' M باستخدام '+ind().n+'.',
+        read:'الحجم المضاف عند نقطة النهاية: '+S.vb.toFixed(2)+' mL — pH = '+(phNow()||0).toFixed(2),
+        conc:'c(HCl) = '+S.cb.toFixed(2)+' × '+S.vb.toFixed(2)+' ÷ '+S.va+' = '+(S.cb*S.vb/S.va).toFixed(3)+' M',
+        eq:'HCl + NaOH → NaCl + H₂O'};
+      if(typeof save==='function') save();
+      const m=$s('#tlNbMsg'); if(m){ m.className='tl-fb on ok'; m.textContent='✅ اتسجّلت في دفتر المختبر — هتلاقيها في تبويب «دفتر المختبر».'; }
+    }catch(e){ const m=$s('#tlNbMsg'); if(m){ m.className='tl-fb on no'; m.textContent='مش قادر أحفظ على المتصفح ده.'; } }
+  }
+
+  function bind(){
+    $$s('#tlTray .tl-tool').forEach(b=>{
+      b.onclick=()=>useTool(b.dataset.tool);
+      b.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/plain','tool:'+b.dataset.tool); e.dataTransfer.effectAllowed='copy'; });
+    });
+    const bench=$s('#tlBench');
+    if(bench){
+      bench.addEventListener('dragover',e=>{e.preventDefault();bench.classList.add('drop-ok');});
+      bench.addEventListener('dragleave',()=>bench.classList.remove('drop-ok'));
+      bench.addEventListener('drop',e=>{e.preventDefault();bench.classList.remove('drop-ok');
+        const d=e.dataTransfer.getData('text/plain')||''; if(d.indexOf('tool:')===0) useTool(d.slice(5));});
+    }
+    const bindRange=(id,key,fmt)=>{
+      const el=$s(id); if(!el) return;
+      el.oninput=()=>{ const v=parseFloat(el.value); if(S.started&&!S.closed){ toastMsg('غيّرت متغير أثناء المعايرة — هبدأ من جديد بنفس الأجهزة.',true); } S[key]=v; reset(true); };
+    };
+    bindRange('#tlCa','ca'); bindRange('#tlVa','va'); bindRange('#tlCb','cb'); bindRange('#tlT','T');
+    const indSel=$s('#tlInd'); if(indSel) indSel.onchange=()=>{ S.ind=indSel.value; if(S.started) reset(true); else render(); };
+    const o=$s('#tlOpen'); if(o) o.onclick=()=>drop(0.05);
+    const f=$s('#tlFast'); if(f) f.onclick=()=>drop(1);
+    const c=$s('#tlClose'); if(c) c.onclick=closeTap;
+    const r=$s('#tlReset'); if(r) r.onclick=()=>{ reset(true); toastMsg('تمت الإعادة — الأجهزة زي ما هي.'); };
+    const ck=$s('#tlCheck'); if(ck) ck.onclick=check;
+    const sv=$s('#tlSaveNb'); if(sv) sv.onclick=saveNb;
+    const ch=$s('#tlChallenge'); if(ch) ch.onchange=()=>{ S.challenge=ch.checked; render(); };
+    window.addEventListener('resize',()=>{ drawCurve(); syncParticles(); });
+  }
+
+  function init(){
+    if(!$s('#tlBench')) return;
+    const lg=$s('#tlLogo'); if(lg&&!lg.getAttribute('src')&&typeof SCHOOL_LOGO!=='undefined'&&SCHOOL_LOGO) lg.src=SCHOOL_LOGO;
+    if(!built){ built=true; bind(); }
+    if(!S){ reset(false); }
+    if(!raf) raf=requestAnimationFrame(loop);
+    render();
+  }
+  return {init, reset:()=>reset(true)};
+})();
+
 </script>
 </body>
 </html>
