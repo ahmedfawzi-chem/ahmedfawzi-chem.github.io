@@ -3800,9 +3800,11 @@ function setupLab(d){
       let cap=document.getElementById('vcap');
       if(!cap){ cap=document.createElement('div'); cap.id='vcap'; cap.className='vcap'; bench.parentElement.insertBefore(cap, bench.nextSibling); }
       cap.innerHTML='';
-      if(prod){ const a=document.createElement('span'); a.textContent='الناتج: '+prod; cap.appendChild(a); }
       gas=String(gas||'').replace(/\(g\)/g,'').replace(/[↑↓\u200b-\u200f\u061c]/g,'').replace(/\s+/g,' ').trim();
-      if(gas){ const sep=document.createElement('span'); sep.textContent='·'; sep.style.opacity='.45'; cap.appendChild(sep); const b=document.createElement('span'); b.className='vcap-g'; b.textContent='↑ '+gas; cap.appendChild(b); }
+      const _pre=document.createElement('span'); _pre.textContent='الناتج: ';
+      if(prod){ const a=document.createElement('span'); a.textContent=prod; cap.appendChild(_pre); cap.appendChild(a); }
+      else if(gas){ cap.appendChild(_pre); }
+      if(gas){ if(prod){ const sep=document.createElement('span'); sep.textContent='·'; sep.style.opacity='.45'; cap.appendChild(sep); } const b=document.createElement('span'); b.className='vcap-g'; b.textContent='↑ '+gas; cap.appendChild(b); }
       if(!prod && !gas){ cap.style.display='none'; } else { cap.style.display='flex'; }
     }catch(e){}
   }
