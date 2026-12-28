@@ -105,6 +105,7 @@ body.in-view .wrap{padding-top:4px}
 .bench.mixing .sug-cube{animation-play-state:running}
 .bench.sug-gone .sug-cube{animation:none !important;opacity:0 !important;transform:scale(.04) !important;}
 .bench.solub-on .stream,.bench.solub-on .ripple{display:none !important;}
+.bench.solub-on .tripod{display:none !important}
 .bench.cond-on .vessel,.bench.cond-on .stand,.bench.cond-on .thermo,.bench.cond-on .rgt,.bench.cond-on .props,
 .bench.cond-on .burner,.bench.cond-on .tripod,.bench.cond-on .flame-bar,.bench.cond-on .b-hint{display:none!important}
 .bench .galv{position:absolute;inset-inline:0;bottom:44px;height:176px;z-index:5;pointer-events:none}
@@ -114,7 +115,7 @@ body.in-view .wrap{padding-top:4px}
 .applabels b{font-size:11.5px;font-weight:900;color:#33557d;margin-inline-end:2px}
 .applabels span{background:#eef6ff;border:1px solid #cfe3f5;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;color:#12406b;white-space:nowrap}
 @media(max-width:520px){.applabels span{font-size:10.5px;padding:3px 8px}.applabels b{font-size:11px}}
-.vessel{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:136px;height:190px;border:4px solid #a9c0d6;border-top:none;border-radius:0 0 16px 16px;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(226,239,250,.6));overflow:hidden;box-shadow:inset 0 -16px 26px rgba(120,160,200,.2),inset 0 0 0 1px rgba(255,255,255,.7);transition:box-shadow .2s}
+.vessel{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:136px;height:190px;border:4px solid #a9c0d6;border-top:none;border-radius:0 0 16px 16px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(226,239,250,.28));overflow:hidden;box-shadow:inset 0 -16px 26px rgba(120,160,200,.2),inset 0 0 0 1px rgba(255,255,255,.7);transition:box-shadow .2s}
 .vessel.tube{width:64px;height:200px;border-radius:0 0 30px 30px}
 .vessel.flask{width:152px;height:182px;border-radius:6px 6px 30px 30px;border-top:4px solid #a9c0d6}.vessel.flask:before{display:none}.vessel.flask:after{height:120px;top:26px}
 .vessel.drop{border-color:#14b8a6;box-shadow:0 0 0 4px rgba(20,184,166,.35),inset 0 -16px 26px rgba(120,160,200,.2)}
@@ -744,7 +745,7 @@ footer.site b{color:var(--navy)}
  .instr{padding:7px 8px 8px;margin-top:10px}
  .instr-t{font-size:10px;margin-bottom:4px}
  /* المعمل: أقل فراغ وكأس أكبر */
- .bench{height:262px}
+ .bench{height:344px}
  .vessel{width:152px;height:196px}
  .vessel.tube{width:80px;height:206px}
  .vessel.flask{width:164px;height:190px}
@@ -2900,9 +2901,10 @@ function openDetail(id){
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
-              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div>${d.id==='galvanic'?`<div class="galv" aria-hidden="true"><svg viewBox="0 0 300 176" preserveAspectRatio="xMidYMax meet">
+              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div>${d.id==='galvanic'?`<div class="galv" aria-hidden="true"><svg viewBox="0 0 300 202" preserveAspectRatio="xMidYMax meet">
 <defs><linearGradient id="gcu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d4a1e"/><stop offset=".45" stop-color="#d29a5b"/><stop offset="1" stop-color="#8a5526"/></linearGradient>
 <linearGradient id="gzn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8b98"/><stop offset=".45" stop-color="#eef4fa"/><stop offset="1" stop-color="#8894a2"/></linearGradient></defs>
+<g transform="translate(0,-26)">
 <rect x="16" y="80" width="84" height="92" rx="7" fill="rgba(226,241,255,.10)" stroke="#a9c0d6" stroke-width="3"/>
 <rect x="16" y="128" width="84" height="44" fill="rgba(226,240,252,.62)"/>
 <rect x="200" y="80" width="84" height="92" rx="7" fill="rgba(226,241,255,.10)" stroke="#a9c0d6" stroke-width="3"/>
@@ -2918,8 +2920,11 @@ function openDetail(id){
 <text x="150" y="140" text-anchor="middle" font-size="11" font-weight="900" fill="#dff0ff">قنطرة ملحية</text>
 <text x="150" y="38" text-anchor="middle" font-size="9" font-weight="900" fill="#bfe6ff">فولتميتر</text>
 <rect x="26" y="66" width="30" height="17" rx="5" fill="rgba(6,26,46,.8)"/><text x="41" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#ffd9a8">Zn</text>
-<rect x="244" y="66" width="30" height="17" rx="5" fill="rgba(6,26,46,.8)"/><text x="259" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#ffd9a8">Cu</text>
+<rect x="244" y="66" width="30" height="17" rx="5" fill="rgba(6,26,46,.8)"/><text x="259" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#ffd9a8">Cu</text><rect x="12" y="144" width="92" height="6" rx="3" fill="#9fb3c6"/><rect x="18" y="148" width="6" height="26" rx="3" fill="#8fa6bd"/><rect x="92" y="148" width="6" height="26" rx="3" fill="#8fa6bd"/>
+<rect x="196" y="144" width="92" height="6" rx="3" fill="#9fb3c6"/><rect x="202" y="148" width="6" height="26" rx="3" fill="#8fa6bd"/><rect x="276" y="148" width="6" height="26" rx="3" fill="#8fa6bd"/>
+</g>
 </svg><span class="gv-cap">خلية جلفانية: Zn في ZnSO₄ + Cu في CuSO₄ + قنطرة ملحية + فولتميتر</span></div>`:''}${d.id==='cond'?`<div class="cnd" aria-hidden="true"><svg viewBox="0 0 302 262" preserveAspectRatio="xMidYMax meet">
+<rect x="96" y="212" width="110" height="6" rx="3" fill="#9fb3c6"/><rect x="102" y="216" width="6" height="28" rx="3" fill="#8fa6bd"/><rect x="194" y="216" width="6" height="28" rx="3" fill="#8fa6bd"/>
 <rect x="100" y="104" width="102" height="112" rx="8" fill="rgba(226,241,255,.10)" stroke="#a9c0d6" stroke-width="3"/>
 <rect id="cnLiq" x="100" y="150" width="102" height="66" fill="rgba(226,240,252,.55)"/>
 <rect x="24" y="96" width="52" height="32" rx="6" fill="#0b2545" stroke="#3b6f96" stroke-width="2"/>
@@ -3538,7 +3543,9 @@ function setupLab(d){
     }
     stackEl.style.height=Math.min(94,h)+'%';
     const isDissolve=(d.fx||[]).indexOf('dissolve')>=0;
-    const base=d.resColor||'#cfd8e3';
+    let base=d.resColor||'#cfd8e3';
+    const _rgb=String(base).replace('#','').match(/../g)||[];
+    if(_rgb.length===3){ const _l=(parseInt(_rgb[0],16)*.299+parseInt(_rgb[1],16)*.587+parseInt(_rgb[2],16)*.114); if(_l>232) base='#cfe6f7'; }
     const _noEq=!String(d.eq||'').split('→')[1];
     const solidProd=eqProducts().some(x=>/\(s\)|↓/.test(x));
     const prod=document.createElement('div'); prod.className='lay prod'+(solidProd?' solid':''); if(_noEq) prod.style.display='none';
