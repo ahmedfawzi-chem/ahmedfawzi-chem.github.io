@@ -999,7 +999,7 @@ footer.site .wrap > img{display:none}
 .pfull .intro-by{animation:introUp .8s .55s both}
 .pfull .intro-btn{animation:introUp .8s .7s both}
 /* ===== طبقات المواد داخل الإناء: كل مادة بلونها واسمها ===== */
-.vessel .vstack{position:absolute;inset-inline:7%;bottom:0;height:0;z-index:2;display:flex;flex-direction:column-reverse;
+.vessel .vstack{position:relative;position:absolute;inset-inline:7%;bottom:0;height:0;z-index:2;display:flex;flex-direction:column-reverse;
  justify-content:flex-start;pointer-events:none;overflow:visible;transition:height .45s ease}
 .vessel .vstack .lay{position:relative;flex:0 0 auto;min-height:23px;display:flex;align-items:center;justify-content:center;
  overflow:hidden;transition:height .45s ease,background .5s ease,opacity .35s ease}
@@ -3583,10 +3583,11 @@ function setupLab(d){
       const sb=document.createElement('b'); sb.textContent=_liqNames.length? _liqNames.join(' + ') : 'المحلول';
       sol.appendChild(sb); stackEl.appendChild(sol);
     }
-    const _ppcMap={pbi2:'#f5c211',baso4:'#ffffff',lime:'#ffffff',agcl:'#f7f9fb',caco3:'#ffffff',rust:'#b06a2c'};
-    if(/precip|milky/.test(String((d.fx||[]).join(' ')))){
+    if(d.id==='rust'){ const _pw=document.getElementById('powder'); if(_pw){ _pw.style.setProperty('--pwc','#b45309'); } }
+    const _ppcMap={pbi2:'#f5c211',baso4:'#ffffff',lime:'#ffffff',agcl:'#f7f9fb',caco3:'#ffffff',rust:'#b06a2c',cuag:'#cfd4da',zncuso4:'#b45309',nh4cl:'#ffffff',zn:'#8a939c'};
+    if(_ppcMap[d.id] || /precip|milky/.test(String((d.fx||[]).join(' ')))){
       const ppt=document.createElement('div'); ppt.className='lay ppt';
-      ppt.style.cssText='flex:0 0 18%;background:'+(_ppcMap[d.id]||d.pc||'#ffffff')+';border-top:2px solid rgba(255,255,255,.85);box-shadow:inset 0 6px 10px rgba(0,0,0,.05)';
+      ppt.style.cssText='position:absolute;left:0;right:0;bottom:0;height:26%;background:'+(_ppcMap[d.id]||d.pc||'#ffffff')+';border-top:2px solid rgba(255,255,255,.9);box-shadow:inset 0 6px 10px rgba(0,0,0,.06);border-radius:0 0 46% 46%/0 0 14px 14px';
       stackEl.appendChild(ppt);
     }
     if((splitProducts().gas||[]).length){ try{ foamFX(); }catch(e){} }
