@@ -491,7 +491,8 @@ footer.site b{color:var(--navy)}
 .liquid:after{content:"";position:absolute;inset-inline-start:9%;top:5%;width:15%;height:90%;border-radius:45%;
  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(1px);pointer-events:none}
 .bub{background:radial-gradient(circle at 32% 28%,#fff 0%,rgba(255,255,255,.8) 42%,rgba(198,232,255,.35) 72%);border:1px solid rgba(255,255,255,.9)}
-.flame{filter:drop-shadow(0 0 20px rgba(255,150,40,.9)) saturate(1.3)}
+.flame{filter:drop-shadow(0 0 22px rgba(255,140,20,.95)) saturate(1.35);z-index:7}
+.bench .flame{width:60px;height:86px}
 .smoke{filter:blur(.4px)}
 
 /* ===== هتتعلم إيه؟ / استفدت إيه؟ ===== */
@@ -1010,7 +1011,19 @@ footer.site .wrap > img{display:none}
 .vessel .fx-cryst{bottom:0;height:18%}
 .vessel .fx-flame{bottom:2%;height:30%}
 .vessel .fx-pepper{top:0;height:12%}
-.vessel .fx-bub{bottom:2%;height:55%;opacity:.5}
+.vessel .fx-bub{bottom:6%;height:58%;opacity:.85;background-image:radial-gradient(circle at 18% 82%,rgba(255,255,255,.95) 0 3px,transparent 4px),radial-gradient(circle at 62% 74%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 38% 58%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 78% 44%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 24% 30%,rgba(255,255,255,.85) 0 2.5px,transparent 3.5px),radial-gradient(circle at 56% 18%,rgba(255,255,255,.85) 0 3.5px,transparent 4.5px);background-repeat:no-repeat;animation:bubUp 2.4s linear infinite}
+@keyframes bubUp{from{background-position:0 10px,0 8px,0 6px,0 4px,0 2px,0 0}to{background-position:0 -30px,0 -34px,0 -28px,0 -32px,0 -26px,0 -30px}}
+.vessel .fx-tablet{bottom:2%;height:9%;left:34%!important;right:34%!important;background:radial-gradient(ellipse at 50% 40%,#ffffff 0 60%,#dbe7f1 100%);border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:10}
+.vessel .fx-clip{bottom:-4%;left:44%!important;right:44%!important;height:10%;background:#9fb4c6;border-radius:3px 3px 40% 40%;opacity:.9;z-index:10}
+.vessel .fx-lid{top:-6%;height:16%;left:-6%!important;right:-6%!important;background:linear-gradient(180deg,#ffffff,#dbe7f1);border:1px solid #c3d5e4;border-radius:50%/60%;box-shadow:0 3px 8px rgba(0,0,0,.15);z-index:11}
+.vessel .fx-lidcryst{top:2%;height:8%;left:20%!important;right:20%!important;background-image:radial-gradient(circle at 20% 50%,#2b2140 0 2.4px,transparent 3.4px),radial-gradient(circle at 52% 40%,#3b2a63 0 2px,transparent 3px),radial-gradient(circle at 80% 62%,#2b2140 0 2.2px,transparent 3.2px);background-repeat:no-repeat;z-index:12}
+.bench.ft .vessel,.bench.ft .tripod{display:none!important}
+.bench.ft #flame{background:radial-gradient(circle at 50% 78%,#f2fff7 0%,#8ef2b6 30%,#17b45c 58%,rgba(23,180,92,.12) 76%,transparent 80%)!important;filter:drop-shadow(0 0 18px rgba(23,180,92,.85)) saturate(1.2)!important}
+.bench.ft .ft-loop{position:absolute;left:calc(50% - 2px);bottom:150px;width:3px;height:104px;background:linear-gradient(#8e9aa6,#c8ced6);transform:rotate(16deg);transform-origin:bottom center;z-index:6;border-radius:2px}
+.bench.ft .ft-loop:after{content:'';position:absolute;left:-8px;bottom:-13px;width:19px;height:15px;border:2px solid #8e9aa6;border-radius:50%;background:rgba(255,255,255,.25)}
+.bench.ft .ft-flame{position:absolute;left:calc(50% - 13px);bottom:146px;width:26px;height:54px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 78%,#f4fff8 0%,#8ef2b6 30%,#17b45c 58%,rgba(23,180,92,.12) 76%,transparent 80%);filter:drop-shadow(0 0 16px rgba(23,180,92,.8));z-index:6;animation:flick .35s infinite alternate}
+.bench.ft .ft-salt{position:absolute;left:calc(50% + 4px);bottom:138px;width:15px;height:8px;border-radius:50%;background:#e6f7ec;border:1px solid #9fd4b0;z-index:7}
+.vessel .fx-cuwire{bottom:2%;height:52%;left:26%!important;right:auto!important;width:7px;background:linear-gradient(90deg,#b45309,#f0a05a,#b45309);border-radius:3px;box-shadow:0 0 6px rgba(180,83,9,.5)}
 .vessel .fx-salt{bottom:0;height:20%;background:#ffffff;border-top:2px solid rgba(255,255,255,.9);border-radius:0 0 40% 40%/0 0 12px 12px}
 .vessel .fx-ring{top:40%;height:16%}
 .fx-vapour{top:0;bottom:0;background:linear-gradient(180deg,rgba(139,92,246,.55),rgba(167,139,250,.28));mix-blend-mode:multiply}
@@ -3616,7 +3629,9 @@ function setupLab(d){
   function benchFX(){
     try{
       if(!stackEl) return;
-      const OV={sublim:['fx-vapour','fx-cryst'],flame:['fx-flame'],diff:['fx-ring'],nh3:['fx-ring'],stens:['fx-pepper'],rate:['fx-bub'],mole:['fx-salt']};
+      const OV={sublim:['fx-vapour','fx-cryst','fx-lid','fx-lidcryst'],diff:['fx-ring'],nh3:['fx-ring'],stens:['fx-pepper','fx-clip'],rate:['fx-bub','fx-tablet'],mole:['fx-salt'],cuag:['fx-cuwire']};
+      if(d.id==='flame'){ const bn=document.getElementById('bench'); if(bn){ bn.classList.add('ft'); const br=document.getElementById('burner'); if(br){ br.classList.add('on'); const fl=document.getElementById('flame'); if(fl) fl.style.opacity='1'; }
+        if(!bn.querySelector('.ft-loop')){ const r=document.createElement('span'); r.className='ft-loop'; bn.appendChild(r); const sa=document.createElement('span'); sa.className='ft-salt'; bn.appendChild(sa); const f2=document.createElement('span'); f2.className='ft-flame'; bn.appendChild(f2); } } }
       const cl=OV[d.id]; if(!cl) return;
       const host=document.getElementById('vessel')||stackEl;
       host.querySelectorAll('.fx').forEach(function(x){x.remove();});
