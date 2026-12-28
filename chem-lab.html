@@ -1166,6 +1166,17 @@ footer.site .wrap > img{display:none}
 .vessel.tube .vstack .lay b{font-size:7.2px;line-height:1.06;white-space:normal;text-align:center;padding:0 1px;overflow-wrap:anywhere}
 .vessel.tube .vstack .lay{min-height:26px}
 .vessel.tube .vstack{inset-inline:2%}
+/* ===== v122: اسم المادة في أنبوبة الاختبار يظهر فوق المنضدة مش فوق المحتوى ===== */
+.bench .tlegend{position:absolute;top:5px;inset-inline:5px;display:none;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start;z-index:7;pointer-events:none}
+.bench .tlegend.on{display:flex}
+.bench .tlegend .tl{display:inline-flex;align-items:center;gap:4px;max-width:48%;background:rgba(6,26,46,.78);color:#eaf6ff;border-radius:8px;padding:2px 6px;
+ font:900 8.8px/1.25 system-ui,'Segoe UI',sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.28);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bench .tlegend .tl i{width:8px;height:8px;border-radius:2px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.bench .tlegend .tl.gas{background:rgba(4,44,64,.82);color:#cdf3ff}
+.bench .tlegend .tl.gas i{border-radius:50%}
+.vessel.tube .vstack .gasrow{display:none!important}
+.vessel.tube .vstack .lay.gas:not(.prod){display:none!important}
+.vessel.tube .mix-lbl{display:none!important}
 
 /* ===== v79: أجهزة زي المعمل الحقيقي ===== */
 .bench .app{position:absolute;inset:0;pointer-events:none}
@@ -2984,6 +2995,7 @@ function openDetail(id){
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
             <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
+              <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
@@ -3563,6 +3575,7 @@ function setupLab(d){
     const syrOn=!!document.querySelector('.bench.syr-on');
     const items=stackItems.filter(x=>x.kind!=='tool' && !(syrOn && /ثقل/.test(x.n)));
     stackOn = items.length>0 || stackMerged;
+    renderLegend();
     if(!stackOn){ stackEl.style.height='0px'; return; }
     if(stackMerged) return;
     const liqs=items.filter(x=>x.kind==='liq'), sols=items.filter(x=>x.kind==='solid'), gas=items.filter(x=>x.kind==='gas');
@@ -3574,6 +3587,31 @@ function setupLab(d){
     sols.forEach(function(it){ stackEl.appendChild(mkLayer(it,'solid', sols.length? solPct/sols.length : 0)); });
     liqs.forEach(function(it){ stackEl.appendChild(mkLayer(it,'liq', liqs.length? Math.max(12,total-solPct-gasPct)/liqs.length : 0)); });
     gas.forEach(function(it){ stackEl.appendChild(mkLayer(it,'gas', gasPct/gas.length)); });
+  }
+  function renderLegend(){
+    try{
+      const lg=document.getElementById('tlegend'); if(!lg) return;
+      if(!vessel || !vessel.classList.contains('tube')){ lg.classList.remove('on'); lg.innerHTML=''; return; }
+      const rows=[];
+      if(stackMerged){
+        const sp=splitProducts();
+        sp.cond.forEach(function(x){ rows.push({n:x.replace(/\((aq|s|l)\)/g,'').replace(/[↓]/g,'').trim(),c:(d.resColor||'#cfd8e3')}); });
+        sp.gas.forEach(function(x){ rows.push({n:'↑ '+x.replace(/\(g\)/g,'').replace(/[↑↓]/g,'').trim(),c:gasTint(x),gas:true}); });
+      }else{
+        stackItems.filter(function(x){return x.kind!=='tool';}).forEach(function(x){
+          rows.push({n:(x.kind==='gas'?'↑ ':'')+shortMat(x.n)+(x.k>1?' ×'+x.k:''),c:x.color,gas:x.kind==='gas'});
+        });
+      }
+      const seen={}, out=[];
+      rows.forEach(function(r){ const k=r.n; if(!k||seen[k])return; seen[k]=1; out.push(r); });
+      lg.innerHTML='';
+      out.slice(0,6).forEach(function(r){
+        const sp=document.createElement('span'); sp.className='tl'+(r.gas?' gas':'');
+        const ic=document.createElement('i'); ic.style.background=r.c; sp.appendChild(ic);
+        sp.appendChild(document.createTextNode(r.n)); lg.appendChild(sp);
+      });
+      lg.classList.toggle('on', out.length>0);
+    }catch(e){}
   }
   function syncSyr(){
     const syr=document.querySelector('.syr'); if(!syr) return;
@@ -3628,6 +3666,7 @@ function setupLab(d){
       const gi=document.createElement('i'); gi.textContent='الغازات عديمة اللون في الحقيقة'; gb.appendChild(gi);
       gp.appendChild(gb); stackEl.appendChild(gp);
       setCap('', ps.join(' + '));
+      renderLegend();
       return;
     }
     stackEl.style.height=Math.min(94,h)+'%';
@@ -3674,6 +3713,7 @@ function setupLab(d){
     setCap(_noEq? '' : _plab, gl||'');
     if(gl && /\S/.test(gl.replace(/\(g\)/g,''))){ const gr=document.createElement('div'); gr.className='gasrow';
       const b=document.createElement('b'); b.textContent='↑ '+gl; gr.appendChild(b); stackEl.appendChild(gr); }
+    renderLegend();
     benchFX(); sceneFX();
   }
   /* ===== v112: طبقة SVG واحدة فوق كل شيء داخل المنضدة ===== */
@@ -4156,6 +4196,7 @@ function setupLab(d){
     const bEl1=document.querySelector('#bench'); if(bEl1) bEl1.classList.remove('mixing');
     const lb=document.querySelector('#vessel .mix-lbl'); if(lb) lb.remove();
     const cr=document.querySelector('#vessel .crystals'); if(cr) cr.remove();
+    try{renderLegend();}catch(e){}
   }
   function showRealVideo(dd){
     try{
