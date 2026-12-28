@@ -504,6 +504,7 @@ footer.site b{color:var(--navy)}
 /* ===== الموقد الحقيقي: قاعدة + أنبوب + لهب أزرق تحت الكأس ===== */
 .bench.has-burner{height:372px}
 .bench.has-burner .vessel{bottom:136px;z-index:5}
+.bench .burner.parked{left:auto;inset-inline-end:8px;transform:none;bottom:44px;opacity:.97}
 .bench .burner{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);width:100px;height:98px;z-index:3;cursor:pointer;
  -webkit-tap-highlight-color:transparent;outline:none;border-radius:10px}
 .bench .burner:focus-visible{box-shadow:0 0 0 3px rgba(56,189,248,.45)}
@@ -2528,7 +2529,7 @@ function openDetail(id){
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
               <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><span class="gloss"></span><div class="parts" id="parts"></div></div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
-              ${d.heat?`<div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>`:""}
+              ${d.heat?`<div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div>`:''}<div class="burner${d.heat?'':' parked'}" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
               <div class="table"></div>
               <div class="props" aria-hidden="true"><span class="p-rod"></span></div>
             </div>
@@ -2544,7 +2545,7 @@ function openDetail(id){
                 <div class="lb">${t.n}</div></div>`;}).join('')}
             </div>
             <div class="gear" id="gearShelf">
-              ${d.heat?'<div class="gtool" data-gear="burner" title="اضغط لتشغيل الموقد أو إطفائه"><i>🔥</i><span data-i18n="gear.burner">موقد بنزن</span></div>':''}
+              <div class="gtool" data-gear="burner" title="اضغط لتشغيل الموقد أو إطفائه"><i>🔥</i><span data-i18n="gear.burner">موقد بنزن</span></div>
               <div class="gtool" data-gear="thermo" title="اسحب للمنضدة أو اضغط"><i>🌡️</i><span data-i18n="gear.thermo">مقياس حرارة</span></div>
               ${hasSolid?'<div class="gtool" data-gear="balance" title="اسحب للمنضدة أو اضغط"><i>⚖️</i><span data-i18n="gear.balance">ميزان رقمي</span></div>':''}
               <div class="gtool" data-gear="stirrer" title="اسحب للمنضدة أو اضغط"><i>🌀</i><span data-i18n="gear.stirrer">قضيب تحريك</span></div>
@@ -2996,6 +2997,13 @@ function setupLab(d){
     if(burnerEl){ burnerEl.classList.toggle('on',burnerOn); burnerEl.setAttribute('aria-pressed',burnerOn?'true':'false'); }
     if(burnT){clearInterval(burnT);burnT=null;}
     if(coolT){clearInterval(coolT);coolT=null;}
+    if(!d.heat){
+      if(burnerOn){
+        if(window.SFX)SFX.play('burner');
+        hint.textContent='الموقد شغال — بس التجربة دي مش فيها تسخين، فالحرارة والنتيجة مش بيتأثروا.';
+      } else if(!done){ hint.textContent='الموقد مطفأ — التجربة دي بتتم في درجة حرارة الغرفة.'; }
+      return;
+    }
     if(burnerOn){
       if(window.SFX)SFX.play('burner');
       if(d.heat) markStep('heat');
