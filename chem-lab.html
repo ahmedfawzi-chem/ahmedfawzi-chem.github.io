@@ -3584,7 +3584,9 @@ function setupLab(d){
     if((splitProducts().gas||[]).length){ try{ foamFX(); }catch(e){} }
     const _gl2=((splitProducts().gas||[]).join(' + ')||gasProductLabel()).replace(/[↑↓\u200b-\u200f\u061c]/g,'').trim();
     const gl=_gl2;
-    setCap(_noEq? '' : (_ps.join(' + ')||''), gl||'');
+    let _plab=_ps.join(' + ')||'';
+    if(d.id==='nh4cl') _plab='NH₄⁺ + Cl⁻';
+    setCap(_noEq? '' : _plab, gl||'');
     if(gl && /\S/.test(gl.replace(/\(g\)/g,''))){ const gr=document.createElement('div'); gr.className='gasrow';
       const b=document.createElement('b'); b.textContent='↑ '+gl; gr.appendChild(b); stackEl.appendChild(gr); }
   }
