@@ -755,14 +755,13 @@ footer.site b{color:var(--navy)}
 /* ===== مسار التصفّح: صف ← وحدة ← تجربة ===== */
 .browsebar{margin:6px 0 10px}
 .bc-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#browseBar{position:sticky;top:0;z-index:26;background:#fff;padding:6px 0 6px;border-radius:0 0 12px 12px;box-shadow:0 6px 14px -10px rgba(11,37,69,.35)}
-.selstrip{display:flex;align-items:center;gap:10px;margin-top:7px;padding:7px;border:1px solid #dbeaf7;border-radius:14px;background:linear-gradient(90deg,#f7fbff,#eef7ff)}
-.selstrip-art{flex:0 0 44%;max-width:190px;height:82px;border-radius:10px;overflow:hidden;background:#eaf4fb;border:1px solid #d3e6f7}
-.selstrip-art svg{width:100%;height:100%;display:block}
-.selstrip-cap{display:flex;flex-direction:column;gap:3px;min-width:0}
-.selstrip-cap b{font-size:13.5px;color:#0b2545;line-height:1.35}
-.selstrip-cap span{font-size:11.5px;color:#3c5a78;line-height:1.45;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.selstrip-cap i{font-size:10.5px;color:#7b93a8;font-style:normal}
+#browseBar{position:sticky;top:0;z-index:26;background:#fff;padding:7px 0 7px;border-radius:0 0 12px 12px;box-shadow:0 6px 14px -12px rgba(11,37,69,.45)}
+.selhero{position:relative;border-radius:18px;overflow:hidden;margin:4px 0 12px;border:1px solid #cfe2f2;box-shadow:0 16px 32px -22px rgba(11,37,69,.8);background:#eaf4fb}
+.selhero-top{background:linear-gradient(135deg,#0b2545,#123c63);color:#fff;padding:11px 14px 12px;text-align:center}
+.selhero-top b{display:block;font-size:clamp(15px,4.3vw,18.5px);font-weight:900;line-height:1.35;letter-spacing:-.2px}
+.selhero-top span{display:block;font-size:11.5px;color:#a9cbe2;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selhero-art{aspect-ratio:16/9;height:auto;background:#f3f9ff;line-height:0}
+.selhero-art svg{width:100%;height:100%;display:block}
 .bc{font-family:inherit;font-size:12.5px;font-weight:800;color:#12406b;background:linear-gradient(#fff,#f6fbff);border:1px solid #cfe3f5;border-radius:999px;padding:7px 13px;cursor:pointer}
 .bc.on{background:#0b2545;color:#fff;border-color:#0b2545;cursor:default}
 .bc-sep{color:#9fb3c8;font-weight:900}
@@ -1161,9 +1160,10 @@ footer.site b{color:var(--navy)}
 <div class="toast" id="toast"><div class="t" id="toastTxt"></div></div>
 
 <script>
-const SEC=[{k:1,name:'كيمياء ١ث',desc:'كيمياء ١ · الفصلان الأول والثاني · ٥ وحدات',c:'var(--s1)'},
-{k:2,name:'كيمياء ٢ث',desc:'كيمياء ٢ · الفصلان الأول والثاني · ٦ وحدات',c:'var(--s2)'},
-{k:3,name:'كيمياء ٣ث',desc:'كيمياء ٣ · الفصلان الأول والثاني · ٤ وحدات',c:'var(--s3)'}];
+const SEC=[{k:1,name:'كيمياء الصف الأول الثانوي',desc:'كيمياء ١ · الفصلان الأول والثاني · ٥ وحدات',c:'var(--s1)'},
+{k:2,name:'كيمياء الصف الثاني الثانوي',desc:'كيمياء ٢ · الفصلان الأول والثاني · ٦ وحدات',c:'var(--s2)'},
+{k:3,name:'كيمياء الصف الثالث الثانوي',desc:'كيمياء ٣ · الفصلان الأول والثاني · ٤ وحدات',c:'var(--s3)'}];
+function gradeName(k){const x=SEC.find(function(s){return s.k===k;});return x?x.name:'كيمياء';}
 
 const DATA=[
 /* ================= كيمياء ١ث ================= */
@@ -1759,7 +1759,7 @@ function unitNames(k,t){
 function textMatch(d){
   if(!term)return true;
   const t=term.trim();
-  const hay=[d.t,d.sub,d.type,d.tp,d.u,d.aim,(d.obs||[]).join(' '),'كيمياء '+d.s+'ث'].join(' ');
+  const hay=[d.t,d.sub,d.type,d.tp,d.u,d.aim,(d.obs||[]).join(' '),gradeName(d.s)].join(' ');
   return hay.includes(t);
 }
 
@@ -1953,6 +1953,8 @@ function goBrowse(g,t,u){
   const sel=selUnit();
   renderBrowse();
   try{const hl=document.getElementById('heroUnitLayer'); if(hl) hl.innerHTML=heroUnitLayer(g,sel);}catch(e){}
+  const b=document.getElementById('browseBar');
+  if(b){const r=b.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.6) b.scrollIntoView({block:'start'});}
 }
 
 function bindCards(){
@@ -1961,7 +1963,7 @@ function bindCards(){
     el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDetail(el.dataset.id); } };
   });
 }
-const SELPICK={0:{0:'mg'},1:{0:'flame',1:'mg',2:'agcl'},2:{0:'boyle',1:'diff',2:'ch4'},3:{0:'neut',1:'neut',2:'galvanic'}};
+const SELPICK={0:{0:'mg'},1:{0:'mg',1:'mg',2:'pbi2'},2:{0:'boyle',1:'diff',2:'ch4'},3:{0:'neut',1:'neut',2:'galvanic'}};
 function selExperiment(){
   if(browse.u){const pool=DATA.filter(d=>d.s===browse.g&&d.u===browse.u); if(pool[0])return pool[0];}
   const row=SELPICK[browse.g]||SELPICK[0];
@@ -1974,30 +1976,36 @@ function selUnit(){
 }
 function selTitle(){
   if(browse.u) return browse.u;
-  if(browse.t) return 'كيمياء '+arN(browse.g)+'ث · '+TERMS[browse.g][browse.t].n;
-  if(browse.g) return 'كيمياء '+arN(browse.g)+'ث';
-  return 'كل الصفوف';
+  if(browse.t) return gradeName(browse.g)+' · '+TERMS[browse.g][browse.t].n;
+  if(browse.g) return gradeName(browse.g);
+  return 'معمل الكيمياء الرقمي';
+}
+function selSceneSVG(){
+  const d=selExperiment(); if(!d) return '';
+  const g=browse.g||d.s;
+  const inner=heroUnitLayer(g,selUnit())||heroUnitLayer(g,d.u)||'';
+  return '<svg viewBox="0 0 900 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="'+d.t+'" style="width:100%;height:100%;display:block">'
+   +'<rect width="900" height="620" fill="#04101c"/>'+inner+'</svg>';
 }
 function selStrip(){
   const d=selExperiment(); if(!d) return '';
-  return '<div class="selstrip"><div class="selstrip-art">'+sceneSVG(d)+'</div>'
-   +'<div class="selstrip-cap"><b>'+selTitle()+'</b>'
-   +'<span>'+(d.ic||'')+' '+d.t+'</span>'
-   +'<i>الصورة بتتغير مع كل اختيار</i></div></div>';
+  return '<div class="selhero">'
+   +'<div class="selhero-top"><b>'+selTitle()+'</b>'+(browse.g?'<span>'+d.t+'</span>':'')+'</div>'
+   +'<div class="selhero-art">'+sceneSVG(d).replace('xMidYMid slice','xMidYMid meet').replace('viewBox="0 0 320 180"','viewBox="40 6 240 135"')+'</div></div>';
 }
 function renderBrowse(){
   const bar=$('#browseBar'), body=$('#browseBody'); if(!bar||!body)return;
   let bc='<button class="bc" data-g="0">كل الصفوف</button>';
-  if(browse.g) bc+='<span class="bc-sep">‹</span><button class="bc" data-g="'+browse.g+'">كيمياء '+arN(browse.g)+'ث</button>';
+  if(browse.g) bc+='<span class="bc-sep">‹</span><button class="bc" data-g="'+browse.g+'">'+gradeName(browse.g)+'</button>';
   if(browse.g&&browse.t){const T=TERMS[browse.g][browse.t];
     bc+='<span class="bc-sep">‹</span>'+(browse.u?'<button class="bc" data-t="'+browse.t+'">'+T.n+'</button>':'<span class="bc on">'+T.n+'</span>');}
   if(browse.u) bc+='<span class="bc-sep">‹</span><span class="bc on">'+browse.u+'</span>';
-  bar.innerHTML='<div class="bc-row">'+bc+'</div>'+selStrip();
+  bar.innerHTML='<div class="bc-row">'+bc+'</div>';
   $$('#browseBar .bc[data-g]').forEach(el=>el.onclick=()=>goBrowse(+el.dataset.g,0,''));
   $$('#browseBar .bc[data-t]').forEach(el=>el.onclick=()=>goBrowse(browse.g,+el.dataset.t,''));
 
   if(!browse.g){
-    body.innerHTML='<div class="browse-h">اختر صفّك</div><div class="browse-grades">'+SEC.map(sg=>{
+    body.innerHTML=selStrip()+'<div class="browse-h">اختر صفّك</div><div class="browse-grades">'+SEC.map(sg=>{
       const n=gradeExperiments(sg.k).length, un=unitNames(sg.k).length,
             dn=gradeExperiments(sg.k).filter(d=>ST.done[d.id]).length;
       return '<button class="sec" style="--c:'+sg.c+'" data-g="'+sg.k+'">'+
@@ -2014,7 +2022,7 @@ function renderBrowse(){
   /* ---- مستوى الفصل الدراسي ---- */
   if(!browse.t){
     const k=browse.g, c=secColor(k);
-    let html='<div class="browse-h">كيمياء '+arN(k)+'ث · اختر الفصل الدراسي</div><div class="browse-grades">';
+    let html=selStrip()+'<div class="browse-h">'+gradeName(k)+' · اختر الفصل الدراسي</div><div class="browse-grades">';
     [1,2].forEach(t=>{
       const T=TERMS[k][t], n=termExperiments(k,t).length, un=unitNames(k,t).length;
       if(T.none){
@@ -2044,7 +2052,7 @@ function renderBrowse(){
   /* ---- مستوى الوحدات ---- */
   if(!browse.u){
     const k=browse.g, tv=browse.t, names=unitNames(k,tv);
-    let html='<div class="browse-h">'+TERMS[k][tv].n+' · وحدات كيمياء '+arN(k)+'ث</div>';
+    let html=selStrip()+'<div class="browse-h">'+TERMS[k][tv].n+' · وحدات '+gradeName(k)+'</div>';
     html+='<div class="searchbar" style="margin:0 0 10px"><input id="q" type="search" placeholder="ابحث في تجارب هذا الفصل.." autocomplete="off"><span class="ic">🔍</span></div>';
     if(term){
       const hits=termExperiments(k,tv).filter(textMatch);
@@ -2075,7 +2083,7 @@ function renderBrowse(){
 
   /* ---- مستوى التجارب ---- */
   const list=termExperiments(browse.g,browse.t).filter(d=>d.u===browse.u);
-  body.innerHTML='<div class="browse-h">'+browse.u+'</div><div class="grid">'+
+  body.innerHTML=selStrip()+'<div class="browse-h">'+browse.u+'</div><div class="grid">'+
     (list.length? list.map(cardHTML).join('') : '<div class="empty">لا توجد تجارب في الوحدة دي</div>')+'</div>';
   bindCards();
 }
