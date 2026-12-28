@@ -3102,17 +3102,14 @@ function openDetail(id){
         </div>
         <div>
           <div class="panel">
-            <h4>${d.vid?'فيديو التجربة الحقيقية':'محاكاة التجربة'}</h4>
+            <h4>محاكاة التجربة</h4>
             <div class="vidwrap" id="vid">
               <div class="vidposter" id="poster" style="background:#eaf4fb">
                 ${sceneSVG(d)}
-                ${d.vid?`<button class="vidbtn" id="vidBtn" type="button" style="position:absolute;inset-inline-start:50%;transform:translateX(50%);bottom:14px;padding:10px 16px;border:0;border-radius:12px;background:#0b2545;color:#fff;font:800 13px/1 system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(11,37,69,.28)">▶ شاهد الفيديو</button>`:`<span class="vidbtn" style="position:absolute;inset-inline-start:50%;transform:translateX(50%);bottom:14px;padding:9px 15px;border-radius:12px;background:#0f766e;color:#fff;font:800 12.5px/1 system-ui">🧪 محاكاة تفاعلية</span>`}
+                <span class="vidbtn" style="position:absolute;inset-inline-start:50%;transform:translateX(50%);bottom:14px;padding:9px 15px;border-radius:12px;background:#0f766e;color:#fff;font:800 12.5px/1 system-ui">🧪 محاكاة تفاعلية</span>
               </div>
             </div>
-            ${d.vid?`<div class="vidcap">${d.vt}<br>
-              <a href="https://www.youtube.com/watch?v=${d.vid}" target="_blank" rel="noopener">فتح على يوتيوب</a> ·
-              <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(d.vq)}" target="_blank" rel="noopener">فيديوهات أكتر</a>
-            </div>`:`<div class="vidcap">محاكاة من بيانات التجربة، مفيش فيديو لهذه التجربة بعد.</div>`}
+            <div class="vidcap">${d.vid?'الفيديو الحقيقي بيظهر بعد ما تنفّذ خطوات التجربة — من زر «شوفها على الحقيقة» في الآخر.':'محاكاة من بيانات التجربة.'}</div>
             <div class="note" style="margin-top:8px">هتشوف تنفيذ التجربة خطوة بخطوة، ولاحظ التغيرات اللي هتظهر: ${d.obs[0]}</div>
           </div>
           <div class="panel" style="margin-top:12px">
