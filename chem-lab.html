@@ -358,6 +358,9 @@ footer.site b{color:var(--navy)}
 .titbox{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;background:linear-gradient(#fbfdff,#f2faff);border:1px solid #dbeaf7;border-radius:16px;padding:12px}
 .titsvg{width:min(290px,80vw);height:auto;display:block}
 .titpanel{flex:1;min-width:210px}
+.tit-open{background:linear-gradient(180deg,#e8f7ff,#d3ecff)!important;border-color:#9fd0ef!important;color:#0b4f74!important;font-weight:900}
+.tl-back{float:left;margin:0 0 6px 8px;background:#fff;border:1px solid #cfe3f3;border-radius:12px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:800;color:#0b6b8f;cursor:pointer;box-shadow:0 2px 6px rgba(11,37,69,.08)}
+.tl-back:hover{background:#f2fbff}
 .titread{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .titread div{background:linear-gradient(#fff,#fff);border:1px solid #dbeaf7;border-radius:12px;padding:6px 10px;font-size:11.5px;color:#5b6b7f;text-align:center;min-width:78px}
 .titread b{display:block;font-size:16px;color:#0b2545;direction:ltr;font-weight:900}
@@ -1302,6 +1305,7 @@ footer.site .wrap > img{display:none}
     <div class="titlab">
       <div class="tl-head">
         <div class="tl-id"><img id="tlLogo" alt="شعار مدارس التربية الرقمية"><span>مدارس التربية الرقمية · المعمل الافتراضي للكيمياء الرقمية</span></div>
+        <button class="tl-back" id="tlBack" type="button">↩ رجوع للتجارب</button>
         <h2>مختبر المعايرة — معايرة حمض قوي بقاعدة قوية</h2>
         <p class="tl-sub">تجربة واحدة كاملة نموذجًا لباقي المنصة: جهّز الأجهزة بنفسك، عاير نقطة نقطة، شوف الأيونات وهي بتتفاعل، اقرأ المنحنى، احسب التركيز، وتحقّق من إجابتك.</p>
         <div class="tl-badges">
@@ -2776,6 +2780,7 @@ function openDetail(id){
               ${d.heat?'<button class="tool heat" id="heatBtn" disabled>🔥 <span data-i18n="lab.heat">سخّن</span></button>':''}
               ${d.elec?'<button class="tool heat" id="heatBtn" disabled>⚡ شغّل التيار</button>':''}
               ${hasLiquid?'<button class="tool" id="burBtn">🧪 <span data-i18n="lab.bur">أضف 1.0 mL بالسحاحة</span></button>':''}
+              ${d.id==='neut'?'<button class="tool tit-open" id="titBtn">📈 مختبر المعايرة والمنحنى</button>':''}
               <button class="tool" id="partBtn">⚛️ <span data-i18n="lab.part">مستوى الجزيئات</span></button>
               <button class="tool sfx-toggle" type="button" id="labSfx" aria-pressed="true" title="إيقاف صوت التفاعلات">🔊 الصوت</button>
               <button class="tool reset" id="resetBtn">↺ <span data-i18n="lab.reset">إعادة من البداية</span></button>
@@ -3569,6 +3574,8 @@ function setupLab(d){
     if((pours[li]||0)===before){bur=Math.round((bur-1)*10)/10;$('#mBur').textContent=bur.toFixed(1);}
     else hint.textContent='السحاحة: صرفت '+bur.toFixed(1)+' mL';
   };
+  const titB=$('#titBtn');
+  if(titB)titB.onclick=()=>{ try{ showView('tit'); }catch(e){} };
   const hb=$('#heatBtn');
   if(hb)hb.onclick=()=>{
     if(d.heat){ setBurner(true); return; }
@@ -4388,6 +4395,7 @@ const TITLAB=(function(){
     };
     bindRange('#tlCa','ca'); bindRange('#tlVa','va'); bindRange('#tlCb','cb'); bindRange('#tlT','T');
     const indSel=$s('#tlInd'); if(indSel) indSel.onchange=()=>{ S.ind=indSel.value; if(S.started) reset(true); else render(); };
+    const bk=$s('#tlBack'); if(bk) bk.onclick=()=>{ try{ showView('home'); }catch(e){} };
     const o=$s('#tlOpen'); if(o) o.onclick=()=>drop(0.05);
     const f=$s('#tlFast'); if(f) f.onclick=()=>drop(1);
     const c=$s('#tlClose'); if(c) c.onclick=closeTap;
