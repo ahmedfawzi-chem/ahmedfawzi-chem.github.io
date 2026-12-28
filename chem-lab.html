@@ -461,6 +461,85 @@ footer.site b{color:var(--navy)}
 .flame{filter:drop-shadow(0 0 20px rgba(255,150,40,.9)) saturate(1.3)}
 .smoke{filter:blur(.4px)}
 
+/* ===== هتتعلم إيه؟ / استفدت إيه؟ ===== */
+.learn,.gain{display:flex;gap:9px;align-items:flex-start;border-radius:14px;padding:10px 12px;margin:8px 0 10px;text-align:start}
+.learn{background:linear-gradient(135deg,#eef7ff,#e6f3ff);border:1px solid #c9e4f8}
+.gain{background:linear-gradient(135deg,#effcf3,#e6faf0);border:1px solid #bfe8d3;display:none}
+.gain.on{display:flex;animation:gainIn .45s ease-out}
+@keyframes gainIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.learn .ln-ic,.gain .ln-ic{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:#fff;box-shadow:0 2px 6px rgba(11,37,69,.12)}
+.learn b,.gain b{display:block;font-size:12.5px;font-weight:900;color:#0b2545;margin-bottom:2px}
+.gain b{color:#0f5c3a}
+.learn p,.gain p{margin:0;font-size:12.3px;line-height:1.65;color:#42566b}
+/* ===== مادة صلبة (مسحوق/شريط) في قاع الأنبوبة ===== */
+.vessel .pw{position:absolute;inset-inline:9%;bottom:0;height:0;z-index:1;opacity:0;transition:height .4s ease,background .6s ease,opacity .3s;
+ border-radius:46% 46% 0 0/22% 22% 0 0;background:var(--pwc,#8a6b3a);
+ box-shadow:inset 0 -8px 14px rgba(0,0,0,.28),inset 0 4px 6px rgba(255,255,255,.25)}
+.vessel .pw:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.45;
+ background-image:radial-gradient(rgba(0,0,0,.35) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);
+ background-size:6px 6px,9px 9px;background-position:0 0,3px 4px}
+.vessel.tube .pw{inset-inline:12%;border-radius:50% 50% 0 0/26% 26% 0 0}
+/* ===== مقياس الحرارة الظاهر في المنضدة ===== */
+.bench .thermo{position:absolute;right:12px;bottom:46px;width:34px;z-index:5;text-align:center;pointer-events:none;
+ filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.bench .thermo b{display:block;font:900 11px/1 system-ui,'Segoe UI',sans-serif;color:#eaf6ff;background:#0b2545;
+ border-radius:6px;padding:3px 0;margin-bottom:4px;letter-spacing:-.2px}
+.bench .thermo .th-tube{position:relative;display:block;width:11px;height:104px;margin:0 auto;border-radius:6px 6px 4px 4px;
+ background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.9) 45%,rgba(255,255,255,.3));
+ border:1px solid rgba(255,255,255,.75);overflow:hidden}
+.bench .thermo .th-tube i{position:absolute;left:0;right:0;bottom:0;height:25%;border-radius:3px;
+ background:linear-gradient(180deg,#ff8a4c,#e11d48);transition:height .35s ease,background .5s}
+.bench .thermo .th-tube:after{content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;
+ background:radial-gradient(circle at 40% 35%,#ff9a6a,#e11d48);box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.bench .thermo .th-lbl{display:block;font:800 9px/1 system-ui;color:#dbeafe;margin-top:6px;letter-spacing:.5px}
+.bench .thermo.hot b{background:#b91c1c}
+.bench .thermo.hot .th-tube i{background:linear-gradient(180deg,#fbbf24,#dc2626)}
+@media(max-width:600px){.bench .thermo{right:6px;width:30px}.bench .thermo .th-tube{height:88px}.bench .thermo b{font-size:10px}}
+/* ===== الموقد الحقيقي: قاعدة + أنبوب + لهب أزرق تحت الكأس ===== */
+.bench.has-burner{height:372px}
+.bench.has-burner .vessel{bottom:136px;z-index:5}
+.bench .burner{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);width:100px;height:98px;z-index:3;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;outline:none;border-radius:10px}
+.bench .burner:focus-visible{box-shadow:0 0 0 3px rgba(56,189,248,.45)}
+.bench .burner .b-flame{position:absolute;left:50%;bottom:42px;width:36px;height:54px;opacity:0;
+ transform:translateX(-50%) scaleY(.12);transform-origin:50% 100%;transition:opacity .18s,transform .22s;border-radius:50% 50% 46% 46%/64% 64% 36% 36%;
+ background:radial-gradient(ellipse at 50% 84%,#f2fbff 0 14%,#a8dcff 26%,#4aa6f0 46%,#1f6fc4 70%,rgba(31,111,196,0) 84%);
+ filter:drop-shadow(0 0 14px rgba(96,180,255,.9))}
+.bench .burner .b-flame:after{content:"";position:absolute;left:50%;bottom:6px;width:12px;height:26px;transform:translateX(-50%);
+ border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at 50% 80%,#ffffff 0 30%,rgba(190,235,255,.9) 55%,rgba(140,210,255,0) 80%)}
+.bench .burner.on .b-flame{opacity:1;transform:translateX(-50%) scaleY(1);animation:bflame .42s infinite alternate}
+@keyframes bflame{from{transform:translateX(-50%) scaleY(1) scaleX(1)}to{transform:translateX(-50%) scaleY(1.12) scaleX(.93)}}
+.bench .burner .b-barrel{position:absolute;left:50%;bottom:5px;width:15px;height:38px;transform:translateX(-50%);border-radius:3px;
+ background:linear-gradient(90deg,#26333f,#8fa3b4 32%,#eaf2f9 50%,#7c8ea0 68%,#2a3743)}
+.bench .burner .b-collar{position:absolute;left:50%;bottom:37px;width:24px;height:8px;transform:translateX(-50%);border-radius:3px;
+ background:linear-gradient(90deg,#4a5a6b,#d3dce5 45%,#54646f)}
+.bench .burner .b-hole{position:absolute;left:50%;bottom:22px;width:10px;height:6px;transform:translateX(-50%);border-radius:50%;
+ background:#0a1826;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.bench .burner .b-base{position:absolute;left:50%;bottom:0;width:64px;height:9px;transform:translateX(-50%);border-radius:5px;
+ background:linear-gradient(#9aa9b7,#43536a);box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.bench .burner .b-hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) translateY(100%);white-space:nowrap;
+ font:800 10px/1 system-ui,'Segoe UI',sans-serif;color:#08304d;background:#e9f6ff;border:1px solid #9ed0f0;border-radius:999px;
+ padding:3px 9px;box-shadow:0 5px 12px rgba(11,37,69,.22);animation:hintPulse 1.9s infinite;pointer-events:none}
+@keyframes hintPulse{0%,100%{opacity:.7;transform:translateX(-50%) translateY(100%) scale(.99)}50%{opacity:1;transform:translateX(-50%) translateY(100%) scale(1.02)}}
+.bench .burner.on .b-hint{display:none}
+.bench .tripod{position:absolute;left:50%;bottom:136px;transform:translateX(-50%);width:172px;height:96px;z-index:2;pointer-events:none}
+.bench .tripod .tp-g{position:absolute;left:0;top:0;width:172px;height:7px;border-radius:3px;
+ background:repeating-linear-gradient(90deg,#93a3b2 0 3px,#d7e0e9 3px 6px);box-shadow:0 2px 5px rgba(0,0,0,.32)}
+.bench .tripod .tp-l,.bench .tripod .tp-r{position:absolute;top:5px;width:6px;height:92px;border-radius:3px;
+ background:linear-gradient(90deg,#4f5f6f,#cfd8e2 50%,#4f5f6f)}
+.bench .tripod .tp-l{left:9px}.bench .tripod .tp-r{right:9px}
+.vessel.boil .liquid{animation:boilWob .5s infinite alternate}
+@keyframes boilWob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+@media(max-width:600px){
+ .bench.has-burner{height:346px}
+ .bench.has-burner .vessel{bottom:128px}
+ .bench.has-burner .vessel.tube{height:186px}
+ .bench .tripod{bottom:128px;width:150px;height:88px}
+ .bench .tripod .tp-g{width:150px}
+ .bench .tripod .tp-l,.bench .tripod .tp-r{height:84px}
+ .bench .burner{width:92px;height:92px}
+ .bench .burner .b-flame{bottom:40px;width:32px;height:48px}
+}
 /* ===== تنظيم الوحدات ===== */
 #units.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
 .ub{display:flex;gap:11px;text-align:start;align-items:flex-start;font-family:inherit;cursor:pointer;
@@ -1165,6 +1244,7 @@ const SEC=[{k:1,name:'كيمياء الصف الأول الثانوي',desc:'ك�
 {k:3,name:'كيمياء الصف الثالث الثانوي',desc:'كيمياء ٣ · الفصلان الأول والثاني',c:'var(--s3)'}];
 function gradeName(k){const x=SEC.find(function(s){return s.k===k;});return x?x.name:'كيمياء';}
 
+const LIFE={"mg": "المغنيسيوم يحترق بلهب أبيض ساطع ويترك مسحوقًا أبيض هو أكسيد المغنيسيوم. الضوء الشديد الناتج هو سبب استخدامه في الألعاب النارية والمشاعل.", "na": "الصوديوم فلز نشط جدًا يتفاعل مع الماء بسرعة ويكوّن هيدروجينًا وقاعدة قوية. لذلك يُحفظ تحت الكيروسين، ونشاطه يفسّر موقعه في الجدول الدوري.", "zn": "الخارصين مع الحمض يعطي غاز الهيدروجين وملحًا. مقارنة شدة الفقاعات بين الفلزات تعطي متسلسلة النشاط، وهي أساس البطاريات.", "agcl": "الفضة مع الكلوريد تعطي راسبًا أبيض لا يذوب في الماء. هذا الاختبار يُستخدم في المعامل للكشف عن أيون الكلوريد.", "cuco3": "كربونات النحاس الخضراء تتفكك بالحرارة إلى أكسيد نحاس أسود وثاني أكسيد كربون. تفكك حراري: مركب واحد يعطي مركبين، وهذا فرق جوهري عن الذوبان.", "ch4": "الميثان يحترق بلهب أزرق وينتج ماء وثاني أكسيد كربون. هذا هو احتراق الغاز الطبيعي في البوتاجاز، واللهب الأزرق يعني احتراقًا تامًا.", "ca": "الكالسيوم يتفاعل مع الماء بهدوء أكثر من الصوديوم ويكوّن ماء الجير. لذلك يُستخدم في إزالة عسر الماء.", "sulfur": "الكبريت يحترق بلهب أزرق ويعطي ثاني أكسيد الكبريت، وهو أكسيد حمضي يعكّر ماء الجير ويكوّن حمضًا في الماء. هذا أصل المطر الحمضي.", "fes": "الحديد والكبريت خليط قبل التسخين (الحديد ينجذب للمغناطيس)، وبعد التسخين يتكوّن مركب أسود لا ينجذب. التفاعل الكيميائي ينتج مادة جديدة.", "mghcl": "المغنيسيوم يتفاعل مع الحمض بسرعة كبيرة وينتج هيدروجينًا يشتعل بفرقعة. ترتيب شدة الفقاعات هو متسلسلة النشاط.", "neut": "الحمض والقاعدة يتعادلان فيختفي لون الكاشف عند نقطة التعادل. هذه فكرة معايرة الأدوية وتحليل عيّنات التربة.", "vinegar": "البيكربونات مع الخل تنتج ثاني أكسيد كربون يعكّر ماء الجير. هذه فكرة مسحوق الخبيز الذي يرفع الكعك.", "rust": "الحديد يصدأ بوجود الماء والأكسجين معًا، ولا يصدأ في الهواء الجاف. لذلك نحميه بالطلاء أو بالجلفنة.", "cuag": "النحاس يطرد الفضة من محلولها فتترسب بلورات فضية ويصبح المحلول أزرق. هذا تطبيق مباشر لمتسلسلة النشاط.", "caco3": "الحمض يذيب الرخام وينتج ثاني أكسيد كربون. هذه نفس العملية التي تكوّن الكهوف في الصخور الجيرية.", "baso4": "الباريوم مع الكبريتات يعطي راسبًا أبيض لا يذوب، ويُستخدم للكشف عن أيون الكبريتات.", "pbi2": "الرصاص مع اليوديد يعطي راسبًا أصفر ذهبيًا مميزًا. اللون الواضح يجعله وسيلة للكشف عن الرصاص.", "zncuso4": "الخارصين يطرد النحاس من محلوله فيزول اللون الأزرق ويظهر نحاس بني محمر. اختفاء اللون دليل على اختفاء أيونات النحاس.", "nh4cl": "ذوبان كلوريد الأمونيوم يبرّد المحلول: تغير ماص للحرارة. لذلك تُستخدم أكياسه في كمادات الإسعاف.", "lime": "ماء الجير يتعكر بثاني أكسيد الكربون لتكوّن كربونات كالسيوم بيضاء. لذلك يُستخدم كاشفًا للغاز في المختبر.", "water": "التيار الكهربائي يفكك الماء إلى هيدروجين (ضعف الحجم) وأكسجين. هذه إحدى طرق الحصول على الهيدروجين كوقود نظيف.", "nh3": "الأمونيا وحمض الهيدروكلوريك يتفاعلان وهما غازان وينتجان دخانًا أبيض من كلوريد الأمونيوم. التفاعل لا يحتاج محلولًا.", "ester": "الكحول مع الحمض العضوي يعطي إسترًا برائحة فواكه، بمساعدة حمض الكبريتيك والتسخين. هذه فكرة نكهات الأطعمة والعطور.", "ethox": "لون البرمنجنات البنفسجي يزول عند أكسدة الكحول إلى حمض. تغيّر اللون دليل على حدوث الأكسدة.", "naetoh": "الصوديوم مع الكحول يعطي هيدروجينًا بهدوء أكثر من الماء، لأن الكحول أضعف في إعطاء البروتون.", "etohburn": "الإيثانول يحترق بلهب أزرق نظيف وينتج ماء وثاني أكسيد كربون. لذلك يُستخدم وقودًا في المواقد والمختبرات.", "galvanic": "في خلية الزنك والنحاس يتأكسد الزنك ويتختزل النحاس، فيسري تيار يضيء المصباح. هذه فكرة البطارية.", "diff": "الغازات تنتشر وتلتقي في الوسط فتكوّن حلقة بيضاء. الغاز الأخف ينتشر أسرع، لذلك تكون الحلقة أقرب إلى طرف الغاز الأثقل.", "boyle": "عند ثبات الحرارة يتناسب الضغط والحجم عكسيًا، وحاصل P×V ثابت. هذه فكرة ضغط الهواء في إطار السيارة.", "stens": "التوتر السطحي يجعل الفلفل يستقر على سطح الماء، والصابون يقلله فينتشر الفلفل. لذلك الصابون ينظف الدهون.", "cond": "محلول الملح يوصل الكهرباء لأنه يحتوي أيونات، والسكر لا يوصل لأنه جزيئات. لذلك لا نستخدم ماءً مالحًا قرب الكهرباء.", "charles": "حجم الغاز يزيد بزيادة الحرارة عند ثبات الضغط، لذلك يكبر البالون في الماء الساخن. هذا سبب انتفاخ الإطارات في الصيف.", "sublim": "اليود يتحول من صلب إلى بخار بنفسجي دون أن يمر بالحالة السائلة؛ هذا هو التسامي. يُستخدم في تنقية المواد.", "flame": "كل فلز يعطي لون لهب مختلفًا: صوديوم أصفر، بوتاسيوم بنفسجي. هذا أساس تحليل ألوان اللهب للكشف عن الفلزات.", "rate": "كلما زادت الحرارة زادت سرعة التفاعل بسبب تصادمات أكثر وأكثر فعالية. لذلك نحفظ الطعام في الثلاجة.", "mole": "المول هو كمية المادة التي تحتوي عدد أفوجادرو من الجسيمات، ونحسبه بقسمة الكتلة على الكتلة المولية.", "solub": "السكر يذوب أسرع في الماء الساخن ومع التحريك، لأن الجزيئات تتحرك أسرع وتتلامس أكثر."};
 const DATA=[
 /* ================= كيمياء ١ث ================= */
 {id:'mg',s:1,tm:1,why:'المغنيسيوم فلز نشط جدًا، فيأخذ الأكسجين من الهواء ويكوّن أكسيد المغنيسيوم الأبيض. المركب الجديد مختلف تمامًا في الخواص عن الفلز اللامع الأصلي، وده دليل على حدوث تفاعل كيميائي.',ion:'',ic:'🔥',t:'احتراق شريط المغنيسيوم',sub:'فلز لامع يحترق في الأكسجين ويكوّن مسحوقًا أبيض',type:'اتحاد',en:'طارد',u:'الوحدة ٤ · التفاعلات الكيميائية',tp:'تفاعلات الاتحاد',glass:'beaker',
@@ -2185,6 +2265,8 @@ function openDetail(id){
   const d=DATA.find(x=>x.id===id); if(!d)return;
   clearTimers();
   const sec=SEC.find(s=>s.k===d.s);
+  const hasSolid=d.tools.some(t=>/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|فلفل|أمونيوم|نيكروم|حديد|يود/.test(t.n));
+  const hasLiquid=d.tools.some(t=>/محلول|حمض|ماء|خل|إيثانول|هيدروكسيد/.test(t.n));
   $('#sheet').innerHTML=`
   <div class="sheet-head">
     <div class="sheet-id"><img src="${SCHOOL_LOGO}" alt="مدارس التربية الرقمية"><b>مدارس التربية الرقمية</b><i class="plat">معمل الكيمياء الرقمي</i></div>
@@ -2247,17 +2329,19 @@ function openDetail(id){
               <div class="steps-h">📋 <span data-i18n="steps.t">خطوات التجربة</span> <em data-i18n="steps.h">اقرأها أولًا ثم نفّذها</em></div>
               <ol class="steps-l" id="stepList"></ol>
             </div>
-            <div class="bench" id="bench">
+            <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
+            <div class="bench${d.heat?' has-burner':''}" id="bench">
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
-              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="gloss"></span><div class="parts" id="parts"></div></div>
-              <div class="badgeT" id="tBadge">25 °C</div>
-              <div class="flame" id="flame"></div>
+              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><span class="gloss"></span><div class="parts" id="parts"></div></div>
+              <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
+              ${d.heat?`<div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div>`:""}
               <div class="table"></div>
               <div class="props" aria-hidden="true"><span class="p-rod"></span></div>
             </div>
+            <div class="gain" id="gainBox"><span class="ln-ic">💡</span><div><b>استفدت إيه؟</b><p>${LIFE[d.id]||d.why||''}</p></div></div>
             <div class="shelf" id="shelf">
               ${d.tools.map((t,i)=>{
                 const isGas=/أكسجين|غاز|ثاني أكسيد الكربون|نشادر|هواء|بخار/.test(t.n);
@@ -2269,17 +2353,17 @@ function openDetail(id){
                 <div class="lb">${t.n}</div></div>`;}).join('')}
             </div>
             <div class="gear" id="gearShelf">
-              <div class="gtool" data-gear="burner" title="اسحب للمنضدة أو اضغط"><i>🔥</i><span data-i18n="gear.burner">موقد بنزن</span></div>
+              ${d.heat?'<div class="gtool" data-gear="burner" title="اضغط لتشغيل الموقد أو إطفائه"><i>🔥</i><span data-i18n="gear.burner">موقد بنزن</span></div>':''}
               <div class="gtool" data-gear="thermo" title="اسحب للمنضدة أو اضغط"><i>🌡️</i><span data-i18n="gear.thermo">مقياس حرارة</span></div>
-              <div class="gtool" data-gear="balance" title="اسحب للمنضدة أو اضغط"><i>⚖️</i><span data-i18n="gear.balance">ميزان رقمي</span></div>
+              ${hasSolid?'<div class="gtool" data-gear="balance" title="اسحب للمنضدة أو اضغط"><i>⚖️</i><span data-i18n="gear.balance">ميزان رقمي</span></div>':''}
               <div class="gtool" data-gear="stirrer" title="اسحب للمنضدة أو اضغط"><i>🌀</i><span data-i18n="gear.stirrer">قضيب تحريك</span></div>
-              <div class="gtool" data-gear="pipette" title="اسحب للمنضدة أو اضغط"><i>💧</i><span data-i18n="gear.pipette">ماصة ٥ mL</span></div>
+              ${hasLiquid?'<div class="gtool" data-gear="pipette" title="اسحب للمنضدة أو اضغط"><i>💧</i><span data-i18n="gear.pipette">ماصة ٥ mL</span></div>':''}
             </div>
             <div class="dock" id="dock"><span class="ph" data-i18n="lab.dock">اسحب أداة من فوق إلى المنضدة (أو اضغط عليها) لتستخدمها في التجربة</span></div>
             <div class="tools">
               ${d.heat?'<button class="tool heat" id="heatBtn" disabled>🔥 <span data-i18n="lab.heat">سخّن</span></button>':''}
               ${d.elec?'<button class="tool heat" id="heatBtn" disabled>⚡ شغّل التيار</button>':''}
-              <button class="tool" id="burBtn">🧪 <span data-i18n="lab.bur">أضف 1.0 mL بالسحاحة</span></button>
+              ${hasLiquid?'<button class="tool" id="burBtn">🧪 <span data-i18n="lab.bur">أضف 1.0 mL بالسحاحة</span></button>':''}
               <button class="tool" id="partBtn">⚛️ <span data-i18n="lab.part">مستوى الجزيئات</span></button>
               <button class="tool sfx-toggle" type="button" id="labSfx" aria-pressed="true" title="إيقاف صوت التفاعلات">🔊 الصوت</button>
               <button class="tool reset" id="resetBtn">↺ <span data-i18n="lab.reset">إعادة من البداية</span></button>
@@ -2388,7 +2472,7 @@ function openDetail(id){
   setupLab(d);
 
   (function(){const tb=new URLSearchParams(location.search).get('tab'); if(tb){const p=$('#pane-'+tb); if(p) setTimeout(()=>p.scrollIntoView({block:'start'}),260);}})();
-  $('#resetBtn').onclick=()=>{clearTimers();setupLab(d);};
+  $('#resetBtn').onclick=()=>{ try{if(window.__labStop)window.__labStop();}catch(e){} clearTimers();setupLab(d); };
 }
 
 
@@ -2688,7 +2772,58 @@ function hex2rgb(hx){
 /* ================= المعمل ================= */
 function setupLab(d){
   let pours={},done=false,temp=25,vol=0,steps=0,particlesOn=false,lastReagent=null,gearUsed={},stirred=false;
+  let liqVol=0,powderAmt=0;
   const vessel=$('#vessel'),liquid=$('#liquid'),parts=$('#parts'),hint=$('#hint');
+  /* ===== الموقد: تشغيل/إطفاء بلهب حقيقي ===== */
+  if(window.__labStop){try{window.__labStop();}catch(e){}}
+  let burnerOn=false,burnT=null,boilT=null,coolT=null;
+  window.__labStop=function(){ if(burnT)clearInterval(burnT); if(boilT)clearInterval(boilT); if(coolT)clearInterval(coolT); burnT=boilT=coolT=null; burnerOn=false; };
+  const burnerEl=$('#burner');
+  function setBoil(on){
+    vessel.classList.toggle('boil',on);
+    if(boilT){clearInterval(boilT);boilT=null;}
+    if(on&&parts){ boilT=setInterval(function(){
+      if(!vessel.classList.contains('boil')){clearInterval(boilT);boilT=null;return;}
+      const b=document.createElement('span'); b.className='bub';
+      const sz=5+Math.random()*6;
+      b.style.cssText='left:'+(32+Math.random()*36)+'%;width:'+sz+'px;height:'+sz+'px;--up:-'+Math.round(90+Math.random()*70)+'px';
+      parts.appendChild(b); setTimeout(function(){b.remove();},1500);
+    },360); }
+  }
+  function setBurner(on){
+    burnerOn=!!on;
+    if(burnerEl){ burnerEl.classList.toggle('on',burnerOn); burnerEl.setAttribute('aria-pressed',burnerOn?'true':'false'); }
+    if(burnT){clearInterval(burnT);burnT=null;}
+    if(coolT){clearInterval(coolT);coolT=null;}
+    if(burnerOn){
+      if(window.SFX)SFX.play('burner');
+      if(d.heat) markStep('heat');
+      if(!done) hint.textContent='الموقد شغال — اللهب تحت الكأس، والحرارة بتزيد.';
+      burnT=setInterval(function(){
+        if(!burnerOn){clearInterval(burnT);burnT=null;return;}
+        if(temp<100){ temp=Math.min(100,temp+3); paint(); if(temp>=100) setBoil(true); }
+        if(d.heat&&!done&&temp>=90&&completeCount()===total){ clearInterval(burnT);burnT=null; later(run,340); }
+      },220);
+    }else{
+      setBoil(false);
+      if(window.SFX)SFX.play('drip');
+      if(!done) hint.textContent='الموقد اتطفي.';
+      coolT=setInterval(function(){
+        if(burnerOn){clearInterval(coolT);coolT=null;return;}
+        if(temp<=25){clearInterval(coolT);coolT=null;return;}
+        temp=Math.max(25,temp-1); paint(); if(temp<100) setBoil(false);
+      },900);
+    }
+  }
+  if(burnerEl){
+    burnerEl.addEventListener('click',function(){
+      if(done){ toast('التفاعل انتهى — اضغط «إعادة من البداية»'); return; }
+      setBurner(!burnerOn);
+    });
+    burnerEl.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setBurner(!burnerOn); }
+    });
+  }
   const bottles=$$('#shelf .bottle');
   const stepList=$('#stepList');
   const plan=[];
@@ -2713,7 +2848,13 @@ function setupLab(d){
   let mass=0;
   function paint(){
     $('#mVol').textContent=vol; $('#mTmp').textContent=temp; $('#mSteps').textContent=steps; $('#mMass').textContent=mass.toFixed(1);
-    const h=Math.min(88,8+vol*0.9); liquid.style.height=h+'%';
+    const thF=$('#thFill'),thV=$('#thermoV'),thW=$('#thermo');
+    if(thF) thF.style.height=Math.max(4,Math.min(100,temp))+'%';
+    if(thV) thV.textContent=temp+'°';
+    if(thW) thW.classList.toggle('hot',temp>=60);
+    const h=liqVol?Math.min(88,8+liqVol*0.9):0; liquid.style.height=h+'%';
+    const pw=$('#powder');
+    if(pw){ const ph=powderAmt?Math.min(26,10+powderAmt*6):0; pw.style.height=ph+'%'; pw.style.opacity=ph?'1':'0'; }
   }
   /* ===== المحاكاة: كل قراءة محسوبة من الأيونات والكميات ===== */
   function updateSim(){
@@ -2740,10 +2881,7 @@ function setupLab(d){
   function installGear(g){
     if(!g) return;
     if(g==='burner'){
-      toast('الموقد اشتغل — المنضدة بتسخن'); markStep('heat');
-      $('#flame')&&$('#flame').classList.add('on');
-      const id=setInterval(()=>{temp=Math.min(100,temp+6);paint();if(temp>=100)clearInterval(id);},420);
-      if(d.heat&&completeCount()===total&&!done) later(run,900);
+      if(!burnerOn) setBurner(true); else toast('الموقد شغال بالفعل — اضغط عليه لإطفائه');
     }
     if(g==='thermo'){
       const b=$('#tBadge'); if(b){b.textContent=temp+' °C'; b.classList.add('on'); setTimeout(()=>b.classList.remove('on'),3200);}
@@ -2807,7 +2945,11 @@ function setupLab(d){
       return;
     }
     if(pours[i]>=need[i]){toast('الكمية كافية من '+t.n);return;}
-    pours[i]=(pours[i]||0)+1; vol+=25; steps++; lastReagent=t.n; if(/صلب|مسحوق|قطع|حبيبات|شريط|سلك|مسمار|لوح|قطب|رخام/.test(t.n))mass+=2;
+    pours[i]=(pours[i]||0)+1; steps++; lastReagent=t.n;
+    const _solid=/صلب|مسحوق|قطع|حبيبات|شريط|سلك|مسمار|لوح|قطب|رخام|بلورات|ملح|سكر|بيكربونات|كربونات|قرص|يود|أمونيوم|نيكروم|ثقل/.test(t.n);
+    const _gas=/أكسجين|غاز|هواء|نشادر|بخار/.test(t.n);
+    if(_solid){ mass+=2; powderAmt+=1; const pw=$('#powder'); if(pw) pw.style.setProperty('--pwc',vividCol(t.n,t.c)); }
+    else if(!_gas){ vol+=25; liqVol+=25; }
     paint(); const simNow=updateSim(); streamFX(vividCol(t.n,t.c), simNow);
     if(window.SFX)SFX.play(/صلب|مسحوق|قطع|حبيبات|شريط|سلك|مسمار|لوح|قطب|رخام/.test(t.n)?'granule':'pour');
     markStep('add'+i);
@@ -2859,9 +3001,10 @@ function setupLab(d){
   };
   const hb=$('#heatBtn');
   if(hb)hb.onclick=()=>{
+    if(d.heat){ setBurner(true); return; }
     hb.disabled=true; hb.textContent='جارٍ…';
-    if(window.SFX)SFX.play('burner');
-    const target=d.heat?90:60; const id=setInterval(()=>{temp+=5;paint();if(temp>=target){clearInterval(id);later(run,200);}},90);
+    if(window.SFX)SFX.play('electrode');
+    const target=60; const id=setInterval(()=>{temp+=5;paint();if(temp>=target){clearInterval(id);later(run,200);}},90);
   };
   if(d.tit)initTit(d);
   $('#partBtn').onclick=()=>{particlesOn=!particlesOn; $('#pcanvas').style.display=particlesOn?'block':'none'; if(particlesOn)startParticles(parts,d);};
@@ -2870,14 +3013,17 @@ function setupLab(d){
     if(done)return; done=true;
     hint.textContent='التفاعل جارٍ…';
     if(d.heat||d.elec) markStep('heat');
-    liquid.style.background=d.resColor||'#eaf2fb';
-    if(d.rise)liquid.style.height=Math.min(92,d.rise)+'%';
+    const pwEl=$('#powder');
+    if(liqVol){ liquid.style.background=d.resColor||'#eaf2fb'; }
+    else if(pwEl){ pwEl.style.background=d.resColor||'#2b2b2b'; pwEl.style.boxShadow='inset 0 -8px 14px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,255,255,.18)'; }
+    if(d.rise){ if(liqVol) liquid.style.height=Math.min(92,d.rise)+'%'; else if(powderAmt&&pwEl) pwEl.style.height=Math.min(34,d.rise*0.4)+'%'; }
     if(d.en==='طارد'){temp=Math.min(95,temp+22);}
     if(d.en==='ماص'){temp=Math.max(5,temp-14);}
     paint();
     runFx(d,parts);
     setTimeout(()=>{
       hint.textContent='تم التفاعل ✔'; d.doneP=true; markStep('obs');
+      const gb=$('#gainBox'); if(gb){ gb.classList.add('on'); }
       $('#eqBox').style.display='block';
       const ul=$('#obs'); ul.innerHTML='';
       d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
@@ -3081,7 +3227,7 @@ function grain(parts,color,delay){const s=document.createElement('span');s.class
 function spark(parts,color){const s=document.createElement('span');s.className='spark';s.style.left=(15+Math.random()*70)+'%';s.style.top=(40+Math.random()*50)+'%';s.style.background=color;s.style.setProperty('--sx',(Math.random()*40-20)+'px');s.style.setProperty('--sy',(-20-Math.random()*40)+'px');parts.appendChild(s);setTimeout(()=>s.remove(),1000);}
 function smoke(parts,color,delay){const s=document.createElement('span');s.className='smoke';s.style.background=`radial-gradient(circle,${color},transparent 70%)`;s.style.setProperty('--dx',(Math.random()*60-30)+'px');s.style.animationDelay=(delay/1000)+'s';parts.appendChild(s);setTimeout(()=>s.remove(),3200+delay);}
 function drop(parts,delay){const s=document.createElement('span');s.className='bub';s.style.left=(15+Math.random()*70)+'%';s.style.top='6%';s.style.bottom='auto';s.style.width=s.style.height='7px';s.style.background='rgba(180,215,245,.9)';s.style.animation='fall 1.6s ease-in forwards';s.style.animationDelay=(delay/1000)+'s';parts.appendChild(s);setTimeout(()=>s.remove(),2600+delay);}
-function flameOn(ms){const f=$('#flame');if(!f)return;f.style.opacity=1;setTimeout(()=>{f.style.opacity=0;},ms);}
+function flameOn(ms){const f=$('#flame');if(!f)return;const b=f.closest('.burner');if(b&&b.classList.contains('on'))return;f.style.opacity=1;setTimeout(()=>{f.style.opacity=0;},ms);}
 function glowFlash(ms){const g=$('#glow');if(!g)return;g.style.opacity=1;setTimeout(()=>{g.style.opacity=0;},ms);}
 function addElectrodes(){const b=$('#vessel');if(!b||b.querySelector('.rod'))return;['left','right'].forEach(pos=>{const r=document.createElement('div');r.className='rod';r.style.cssText=`position:absolute;top:6px;${pos}:22px;width:7px;height:120px;border-radius:4px;background:linear-gradient(#94a3b8,#475569)`;b.appendChild(r);});}
 function startParticles(parts,d){
