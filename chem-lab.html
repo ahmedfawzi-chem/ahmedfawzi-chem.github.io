@@ -504,7 +504,8 @@ footer.site b{color:var(--navy)}
 /* ===== الموقد الحقيقي: قاعدة + أنبوب + لهب أزرق تحت الكأس ===== */
 .bench.has-burner{height:372px}
 .bench.has-burner .vessel{bottom:136px;z-index:5}
-.bench .burner.parked{left:auto;inset-inline-end:8px;transform:none;bottom:44px;opacity:.97}
+.bench .burner.parked{left:4px !important;right:auto !important;top:6px;bottom:auto;transform:scale(.68);transform-origin:top left;opacity:.97}
+.bench .burner.parked .b-hint{display:none}
 .bench .burner{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);width:100px;height:98px;z-index:3;cursor:pointer;
  -webkit-tap-highlight-color:transparent;outline:none;border-radius:10px}
 .bench .burner:focus-visible{box-shadow:0 0 0 3px rgba(56,189,248,.45)}
