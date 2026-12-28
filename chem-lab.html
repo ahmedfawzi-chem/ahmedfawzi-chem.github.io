@@ -88,6 +88,8 @@ body.in-view .wrap{padding-top:4px}
 .panel{border:1px solid var(--line);border-radius:16px;padding:13px;background:linear-gradient(#fbfdff,#f7fbff)}
 .panel h4{margin:0 0 9px;font-size:14.5px;color:var(--navy);font-weight:900}
 /* bench */
+.vcap{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;margin:6px auto 2px;max-width:96%;font-size:11px;font-weight:900;color:#0b2545;background:linear-gradient(180deg,#eaf4ff,#dcecfb);border:1px solid #bcd6ee;border-radius:10px;padding:5px 9px;line-height:1.35;text-align:center;box-shadow:0 2px 6px rgba(11,37,69,.08)}
+.vcap .vcap-g{color:#0e7490}
 .bench{position:relative;height:330px;border-radius:14px;overflow:hidden;background:linear-gradient(#f7fbff,#e9f1fb);border:1px solid #e2ecf7}
 .bench .table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#c9a273,#a9825a)}
 .bench.cell-on .vessel{display:none!important}
@@ -1004,7 +1006,8 @@ footer.site .wrap > img{display:none}
 .vessel .vstack .lay:first-child{border-radius:0 0 9px 9px}
 .vessel.tube .vstack .lay:first-child{border-radius:0 0 46% 46%/0 0 22% 22%}
 .vessel .vstack .lay+.lay{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-.vessel .vstack .lay b{position:relative;z-index:2;font-size:9px;line-height:1.08;font-weight:900;color:#fff;
+.vessel .vstack:after{content:'';position:absolute;left:2px;right:2px;top:0;height:3px;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.95),rgba(255,255,255,.35));box-shadow:0 1px 4px rgba(120,190,240,.55);z-index:8;pointer-events:none}
+.vessel .vstack .lay b{display:none!important;position:relative;z-index:2;font-size:9px;line-height:1.08;font-weight:900;color:#fff;
  background:rgba(6,24,42,.42);border-radius:5px;padding:1px 3px;max-width:100%;white-space:normal;overflow:hidden;
  overflow-wrap:anywhere;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.75);direction:rtl}
 .vessel .vstack .lay.solid{box-shadow:inset 0 0 0 1px rgba(6,24,42,.28)}
@@ -3394,6 +3397,7 @@ function setupLab(d){
   /* ===== كل مادة اتضافت تفضل باينة جوه الإناء: طبقة بلونها واسمها ===== */
   const stackEl=$('#vstack');
   let stackItems=[], stackMerged=false, stackOn=false;
+  try{ const _c=document.getElementById('vcap'); if(_c){ _c.remove(); } }catch(e){}
   function matKind(n){
     n=String(n||'');
     if(/بالون|بطارية|مصباح|دورق|كأس|ميزان|طبق|محقنة|قطبا/.test(n)) return 'tool';
@@ -3542,6 +3546,7 @@ function setupLab(d){
       const gb=document.createElement('b'); gb.textContent='الناتج: '+(ps.join(' + ')||'—');
       const gi=document.createElement('i'); gi.textContent='الغازات عديمة اللون في الحقيقة'; gb.appendChild(gi);
       gp.appendChild(gb); stackEl.appendChild(gp);
+      setCap('', ps.join(' + '));
       return;
     }
     stackEl.style.height=Math.min(94,h)+'%';
@@ -3555,7 +3560,7 @@ function setupLab(d){
     prod.style.flex = liqVol? '0 0 46%' : '1 1 auto';
     const _rgba=function(hex,a){ const h=String(hex).replace('#',''); const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16); return 'rgba('+r+','+g+','+b+','+a+')'; };
     prod.style.background = isDissolve ? 'linear-gradient(180deg,rgba(255,255,255,.16),rgba(226,241,252,.30))'
-      : 'linear-gradient(180deg,'+_rgba(shade(base,30),.52)+','+_rgba(base,.70)+')';
+      : 'linear-gradient(180deg,'+_rgba(shade(base,30),.38)+','+_rgba(base,.55)+')';
     const pb=document.createElement('b');
     const _sp=splitProducts();
     const _ps=_sp.cond;
@@ -3576,6 +3581,7 @@ function setupLab(d){
     if((splitProducts().gas||[]).length){ try{ foamFX(); }catch(e){} }
     const _gl2=(splitProducts().gas||[]).join(' + ')||gasProductLabel();
     const gl=_gl2;
+    setCap(_noEq? '' : (_ps.join(' + ')||''), gl||'');
     if(gl){ const gr=document.createElement('div'); gr.className='gasrow';
       const b=document.createElement('b'); b.textContent='↑ '+gl; gr.appendChild(b); stackEl.appendChild(gr); }
   }
@@ -3774,6 +3780,17 @@ function setupLab(d){
     const rp=document.createElement('span'); rp.className='ripple';
     rp.style.borderColor='rgba(255,255,255,.85)';
     bench.appendChild(rp); setTimeout(function(){rp.remove();},1000);
+  }
+  function setCap(prod, gas){
+    try{
+      const bench=document.getElementById('bench'); if(!bench) return;
+      let cap=document.getElementById('vcap');
+      if(!cap){ cap=document.createElement('div'); cap.id='vcap'; cap.className='vcap'; bench.parentElement.insertBefore(cap, bench.nextSibling); }
+      cap.innerHTML='';
+      if(prod){ const a=document.createElement('span'); a.textContent='الناتج: '+prod; cap.appendChild(a); }
+      if(gas){ const sep=document.createElement('span'); sep.textContent='·'; sep.style.opacity='.45'; cap.appendChild(sep); const b=document.createElement('span'); b.className='vcap-g'; b.textContent='↑ '+gas; cap.appendChild(b); }
+      if(!prod && !gas){ cap.style.display='none'; } else { cap.style.display='flex'; }
+    }catch(e){}
   }
   function foamFX(){
     const v=document.querySelector('#vessel'); if(!v) return;
