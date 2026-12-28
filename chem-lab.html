@@ -792,6 +792,8 @@ footer.site b{color:var(--navy)}
  .stage-copy{padding:18px 12px 0}
  .btn-start{padding:13px 34px;margin-top:13px}
 }
+.sfxbtn{min-width:44px;padding:8px 10px;font-size:15px}
+.sfxbtn.off{opacity:.55}
 </style>
 </head>
 <body>
@@ -957,6 +959,7 @@ footer.site b{color:var(--navy)}
     <button class="navbtn" data-view="prog"><span data-i18n="nav.prog">🏅 تقدّمي</span></button>
     <button class="navbtn" data-view="data"><span data-i18n="nav.data">📋 بيانات الطلاب</span></button>
     <button class="navbtn langbtn" id="langBtn" title="العربية / English">EN</button>
+    <button class="navbtn sfxbtn sfx-toggle" id="sfxBtn" type="button" aria-pressed="true" title="إيقاف صوت التفاعلات">🔊</button>
   </div>
 
   <section class="view on" id="view-home">
@@ -1970,6 +1973,7 @@ function openDetail(id){
               ${d.elec?'<button class="tool heat" id="heatBtn" disabled>⚡ شغّل التيار</button>':''}
               <button class="tool" id="burBtn">🧪 <span data-i18n="lab.bur">أضف 1.0 mL بالسحاحة</span></button>
               <button class="tool" id="partBtn">⚛️ <span data-i18n="lab.part">مستوى الجزيئات</span></button>
+              <button class="tool sfx-toggle" type="button" id="labSfx" aria-pressed="true" title="إيقاف صوت التفاعلات">🔊 الصوت</button>
               <button class="tool reset" id="resetBtn">↺ <span data-i18n="lab.reset">إعادة من البداية</span></button>
             </div>
             <div class="instr" id="instr">
@@ -2492,6 +2496,7 @@ function setupLab(d){
     if(pours[i]>=need[i]){toast('الكمية كافية من '+t.n);return;}
     pours[i]=(pours[i]||0)+1; vol+=25; steps++; lastReagent=t.n; if(/صلب|مسحوق|قطع|حبيبات|شريط|سلك|مسمار|لوح|قطب|رخام/.test(t.n))mass+=2;
     paint(); const simNow=updateSim(); streamFX(vividCol(t.n,t.c), simNow);
+    if(window.SFX)SFX.play(/صلب|مسحوق|قطع|حبيبات|شريط|سلك|مسمار|لوح|قطب|رخام/.test(t.n)?'granule':'pour');
     markStep('add'+i);
     const rf=$('#rgtFill'), rl=$('#rgtLbl');
     if(rf) rf.style.background=vividCol(t.n,t.c);
@@ -2542,10 +2547,12 @@ function setupLab(d){
   const hb=$('#heatBtn');
   if(hb)hb.onclick=()=>{
     hb.disabled=true; hb.textContent='جارٍ…';
+    if(window.SFX)SFX.play('burner');
     const target=d.heat?90:60; const id=setInterval(()=>{temp+=5;paint();if(temp>=target){clearInterval(id);later(run,200);}},90);
   };
   if(d.tit)initTit(d);
   $('#partBtn').onclick=()=>{particlesOn=!particlesOn; $('#pcanvas').style.display=particlesOn?'block':'none'; if(particlesOn)startParticles(parts,d);};
+  const ls=$('#labSfx'); if(ls&&window.SFX){ ls.onclick=()=>SFX.setOn(!SFX.isOn()); SFX.setOn(SFX.isOn()); }
   function run(){
     if(done)return; done=true;
     hint.textContent='التفاعل جارٍ…';
@@ -2600,6 +2607,7 @@ function initTit(d){
   }
   fillB.onclick=()=>{
     S.filled=true; S.v=0; S.checked=false; stop();
+    if(window.SFX)SFX.play('fill');
     tapB.disabled=false; chkB.disabled=false;
     document.getElementById('titV0').textContent='0.00';
     draw();
@@ -2610,6 +2618,7 @@ function initTit(d){
     if(S.open){stop(); say('قفلت الصنبور. الحجم المضاف '+S.v.toFixed(2)+' mL — اضغط «اقرأ الحجم واحسب».');return;}
     if(S.v>=49.9){say('السحاحة فضيت — اضغط «املأ السحاحة» من جديد.','bad');return;}
     S.open=true;
+    if(window.SFX)SFX.play('drip');
     box.classList.add('dripping');
     handle.setAttribute('transform','rotate(90 140 298)');
     tapB.textContent='⏸ اقفل الصنبور';
@@ -2626,6 +2635,7 @@ function initTit(d){
       draw();
       if(S.v>=END-0.05 && !S.checked){
         S.checked=true; S.v=END; draw(); stop();
+        if(window.SFX)SFX.play('chime');
         say('اللون الوردي اختفى عند نقطة التعادل، والصنبور اتقفل. القراءة النهائية 25.00 mL — اضغط «اقرأ الحجم واحسب».','ok');
         return;
       }
@@ -2638,14 +2648,101 @@ function initTit(d){
     const v=S.v;
     if(v<END-0.3){say('الحجم المضاف '+v.toFixed(2)+' mL — لسه ناقص، كمّل تنقيط لحد ما اللون يختفي.','bad');return;}
     if(v>END+0.3){say('الحجم المضاف '+v.toFixed(2)+' mL — تجاوزت نقطة التعادل. اضغط «إعادة» وجرب تاني.','bad');return;}
+    if(window.SFX)SFX.play('chime');
     say('ممتاز! الحجم المضاف '+v.toFixed(2)+' mL وهو حجم التعادل تقريبًا. عند نقطة التعادل عدد مولات الحمض = عدد مولات القاعدة، والناتج ملح وماء.','ok');
     if(!S.scored){S.scored=true; addPts(10); logResult('معايرة','حجم التعادل '+v.toFixed(2)+' mL',10); toast('أحسنت! معايرة صحيحة +10 نقاط'); save();}
   };
   draw();
 }
 
+/* ================= الأصوات ================= */
+window.SFX=(function(){
+  const KEY='chem-sfx';
+  let on=true; try{on=localStorage.getItem(KEY)!=='0';}catch(e){}
+  let ctx=null,master=null,nbuf=null;
+  function ensure(){
+    if(ctx) return ctx;
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return null;
+    try{ctx=new AC();}catch(e){return null;}
+    master=ctx.createGain(); master.gain.value=on?0.5:0.0001;
+    let out=master;
+    try{const c=ctx.createDynamicsCompressor();c.threshold.value=-18;c.knee.value=18;c.ratio.value=6;c.attack.value=0.003;c.release.value=0.25;master.connect(c);out=c;}catch(e){}
+    out.connect(ctx.destination);
+    return ctx;
+  }
+  function noise(c){
+    if(nbuf&&nbuf.sampleRate===c.sampleRate) return nbuf;
+    const len=Math.floor(c.sampleRate*2), b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    nbuf=b; return b;
+  }
+  function nz(c,dest,t,dur,type,f0,f1,q,peak,att){
+    const s=c.createBufferSource(); s.buffer=noise(c); s.loop=true;
+    const bp=c.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=q||1;
+    bp.frequency.setValueAtTime(f0,t); if(f1&&f1!==f0) bp.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+dur);
+    const g=c.createGain(); const a=att||0.03;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    s.connect(bp); bp.connect(g); g.connect(dest);
+    s.start(t); s.stop(t+dur+0.05);
+    return g;
+  }
+  function tone(c,dest,t,f0,f1,dur,peak,type){
+    const o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f0,t);
+    if(f1&&f1!==f0) o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t+dur+0.03);
+  }
+  const G={
+    pour:function(c,d,t){ nz(c,d,t,0.55,'bandpass',1100,520,1.1,0.22,0.04);
+      for(let i=0;i<3;i++) tone(c,d,t+0.06+i*0.13,240-i*30,150,0.07,0.05,'sine'); },
+    granule:function(c,d,t){ for(let i=0;i<5;i++) nz(c,d,t+i*0.07,0.05,'bandpass',2200+Math.random()*900,0,3,0.07,0.005); },
+    fizz:function(c,d,t){ nz(c,d,t,1.5,'highpass',1400,900,0.8,0.16,0.06);
+      for(let i=0;i<16;i++) tone(c,d,t+Math.random()*1.2,420+Math.random()*520,900+Math.random()*600,0.05,0.03); },
+    bubbles:function(c,d,t){ for(let i=0;i<11;i++){const s=t+Math.random()*1.5; tone(c,d,s,230+Math.random()*260,520+Math.random()*420,0.07+Math.random()*0.05,0.055);}
+      nz(c,d,t,1.6,'lowpass',700,500,0.7,0.05,0.2); },
+    precip:function(c,d,t){ for(let i=0;i<34;i++){const s=t+Math.random()*1.2; nz(c,d,s,0.03,'bandpass',1600+Math.random()*1800,0,4,0.05,0.004);} },
+    crystals:function(c,d,t){ for(let i=0;i<6;i++) tone(c,d,t+Math.random()*0.9,1500+Math.random()*1100,0,0.14,0.045,'triangle'); },
+    flame:function(c,d,t){ nz(c,d,t,0.9,'lowpass',380,1500,0.7,0.15,0.12); tone(c,d,t,110,60,0.5,0.07,'sine'); },
+    sparks:function(c,d,t){ for(let i=0;i<14;i++){const s=t+Math.random()*0.7; nz(c,d,s,0.02,'highpass',3000,0,1,0.06,0.003);} },
+    smoke:function(c,d,t){ nz(c,d,t,1.7,'lowpass',900,420,0.6,0.06,0.5); },
+    drop:function(c,d,t){ tone(c,d,t,900,320,0.1,0.1,'sine'); nz(c,d,t+0.02,0.06,'bandpass',2400,0,2,0.03,0.004); },
+    electrode:function(c,d,t){ tone(c,d,t,60,60,1.3,0.05,'sawtooth'); nz(c,d,t,1.3,'bandpass',2200,1800,1.4,0.07,0.1); },
+    dissolve:function(c,d,t){ nz(c,d,t,0.9,'highpass',1800,1400,1,0.1,0.1); },
+    burner:function(c,d,t){ tone(c,d,t,140,60,0.28,0.1,'sine'); nz(c,d,t+0.05,1.4,'lowpass',900,600,0.7,0.09,0.15); },
+    fill:function(c,d,t){ nz(c,d,t,0.8,'bandpass',420,1150,1.2,0.13,0.1); },
+    chime:function(c,d,t){ tone(c,d,t,880,0,0.45,0.07); tone(c,d,t+0.09,1320,0,0.5,0.05); },
+    drip:function(c,d,t){ tone(c,d,t,1100,420,0.09,0.07); }
+  };
+  function play(name){
+    if(!on)return; const c=ensure(); if(!c||!G[name])return;
+    if(c.state==='suspended'){ try{c.resume();}catch(e){} }
+    try{ G[name](c,master,c.currentTime+0.02); }catch(e){}
+  }
+  const FXMAP={fizz:'fizz',bubbles:'bubbles',precip:'precip',milky:'precip',rust:'precip',crystals:'crystals',flame:'flame',glow:'chime',sparks:'sparks',smoke:'smoke',whitesmoke:'smoke',waterdrop:'drop',electrode:'electrode',dissolve:'dissolve',overflow:'pour',move:'granule'};
+  function fx(list){
+    if(!on)return; const seen={};
+    (list||[]).forEach(function(f){ const n=FXMAP[f]; if(!n||seen[n])return; seen[n]=1; play(n); });
+  }
+  function setOn(v){ on=!!v; try{localStorage.setItem(KEY,on?'1':'0');}catch(e){}
+    if(master){ master.gain.value = on?0.5:0.0001; }
+    document.querySelectorAll('.sfx-toggle').forEach(function(b){
+      if(b.id==='labSfx'){ b.textContent=on?'🔊 الصوت':'🔇 الصوت'; }
+      else { b.textContent=on?'🔊':'🔇'; }
+      b.classList.toggle('off',!on); b.setAttribute('aria-pressed',on?'true':'false');
+      b.title=on?'إيقاف صوت التفاعلات':'تشغيل صوت التفاعلات';
+    });
+  }
+  function unlock(){ const c=ensure(); if(c&&c.state==='suspended'){ try{c.resume();}catch(e){} } }
+  try{ document.addEventListener('pointerdown',unlock,{once:true,passive:true}); document.addEventListener('touchstart',unlock,{once:true,passive:true}); }catch(e){}
+  return {play:play,fx:fx,setOn:setOn,isOn:function(){return on;},unlock:unlock,state:function(){return ctx?ctx.state:'none';},_G:G};
+})();
+
 /* ================= المؤثرات ================= */
 function runFx(d,parts){
+  if(window.SFX)SFX.fx(d.fx||[]);
   const H=190,pc=d.pc||'#f2f4f7';
   (d.fx||[]).forEach(fx=>{
     if(fx==='bubbles')for(let i=0;i<24;i++)bubble(parts,i*70);
@@ -2896,6 +2993,7 @@ document.getElementById('heroStart').onclick=()=>{goBrowse(0,'');const b=documen
 (function(){const sp=new URLSearchParams(location.search);const s=+sp.get('sec');if(s>=1&&s<=3){browse={g:s,u:''};}
   try{const l=localStorage.getItem('chem-lang'); if(l==='en'||l==='ar')LANG=l;}catch(e){}
   const lb=document.getElementById('langBtn'); if(lb) lb.onclick=()=>{LANG=LANG==='en'?'ar':'en';applyLang();};
+  const sb=document.getElementById('sfxBtn'); if(sb&&window.SFX){ sb.onclick=()=>SFX.setOn(!SFX.isOn()); SFX.setOn(SFX.isOn()); }
   applyLang();
 })();
 renderBrowse();paintStats();
