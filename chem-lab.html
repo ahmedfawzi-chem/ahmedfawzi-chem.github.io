@@ -1154,46 +1154,17 @@ footer.site .wrap > img{display:none}
  .bench .app-balloon{bottom:calc(130px + 164px);width:56px;height:68px}
 }
 
-/* ===== v84: وضع المعلم ===== */
-.intro-teacher{margin-top:10px;background:rgba(255,255,255,.14)!important;border:1.5px solid rgba(255,255,255,.55)!important;color:#fff!important;box-shadow:none!important}
-#view-teacher{padding:14px 12px 40px}
-.tcard{max-width:860px;margin:0 auto;background:#fff;border:1px solid #dbe9f5;border-radius:18px;padding:16px 14px;box-shadow:0 8px 24px rgba(11,37,69,.07)}
-.tcard h2{margin:0 0 4px;font-size:19px;color:#0b2545}
-.thead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tsub{font-size:12.5px;color:#5b6b7f;font-weight:700}
-.tghost,.tgo{font-family:inherit;font-size:12px;font-weight:900;color:#0b6b8f;background:#eef7ff;border:1px solid #cfe4f5;border-radius:11px;padding:8px 12px;cursor:pointer}
-.tgo{background:linear-gradient(#0b6b8f,#0b4f74);color:#fff;border:0;font-size:14px;padding:11px 20px;margin-top:10px}
-.tnote{margin:10px 0 4px;font-size:12px;font-weight:800;color:#8a5a00;background:#fff7e6;border:1px solid #ffe2a8;border-radius:11px;padding:8px 10px}
-.tgrade{margin:18px 0 8px;font-size:15px;color:#0b2545;border-bottom:2px solid #e7f0f8;padding-bottom:6px}
-.tgrade i{font-style:normal;font-size:11.5px;font-weight:800;color:#7b8a9a;margin-inline-start:6px}
-.tlist{display:grid;gap:8px}
-.trow{border:1px solid #e3eef8;border-radius:14px;padding:10px 11px;background:linear-gradient(#fff,#f8fcff)}
-.trow .tt b{display:block;font-size:13.5px;color:#0b2545;font-weight:900}
-.trow .tt span{font-size:11px;color:#7b8a9a;font-weight:700}
-.taim{margin:6px 0 8px;font-size:12px;line-height:1.65;color:#41566b}
-.tbtns{display:flex;gap:8px;flex-wrap:wrap}
-.tbtn{font-family:inherit;font-size:11.5px;font-weight:900;color:#0b4f74;background:#eef7ff;border:1px solid #cfe4f5;border-radius:10px;padding:7px 11px;cursor:pointer}
-.tbtn.tpresent{background:linear-gradient(#ffe9a8,#ffcf5c);border-color:#e9b53c;color:#5a3a00}
-.tgate{position:fixed;inset:0;z-index:10050;background:rgba(6,26,46,.62);display:none;align-items:center;justify-content:center;padding:18px}
-.tgate.on{display:flex}
-.tgate-card{position:relative;width:min(360px,92vw);background:#fff;border-radius:20px;padding:20px 16px 16px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
-.tgate-card h3{margin:0 0 6px;font-size:18px;color:#0b2545}
-.tgate-card p{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:#5b6b7f;font-weight:700}
-.tgate-card input{width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;font-weight:800;color:#0b2545;border:1.5px solid #cfe4f5;border-radius:12px;padding:12px;text-align:center;background:#f8fcff}
-.tgate-go{width:100%;margin-top:10px;font-family:inherit;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(#0b6b8f,#0b4f74);border:0;border-radius:12px;padding:12px;cursor:pointer}
-.tgate-note{margin-top:10px;font-size:11px;font-weight:800;color:#8a5a00}
-.tgate-x{position:absolute;top:8px;inset-inline-end:10px;background:transparent;border:0;font-size:18px;color:#93a4b4;cursor:pointer}
+/* ===== v86: خانة المعلم تحت خانة الطالب + عرض كبير ===== */
+.tsep{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:#8aa0b4;font-size:11.5px;font-weight:800}
+.tsep:before,.tsep:after{content:"";flex:1;height:1px;background:#e3eef8}
 body.present #presentExit{position:fixed;top:10px;inset-inline-end:10px;z-index:9998;font-family:inherit;font-size:12px;font-weight:900;color:#fff;background:rgba(11,37,69,.9);border:0;border-radius:11px;padding:9px 13px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 body.present #sheet{max-width:1180px}
 body.present #sheet .steps,body.present #sheet .instr,body.present #sheet .panel>h4{display:none!important}
 body.present #sheet .bench{height:min(54vh,440px);margin:8px 0 6px}
 body.present #sheet .sheet-title h2{font-size:24px}
 body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-height:1.75}
-body.present #sheet .shelf{padding:6px 0}
-body.present #sheet .tools{gap:6px}
 @media(min-width:1000px){
   body.present .lab-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px}
-  body.present .lab-grid>div:nth-child(2){order:2}
   body.present .lab-grid>div:nth-child(2)>.panel:first-child{display:none!important}
   body.present #sheet .panel{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:10px 14px;align-items:start;max-width:1140px;margin:0 auto}
   body.present #sheet .bench{grid-column:1;grid-row:1 / span 5;height:min(58vh,470px);margin:0}
@@ -1203,7 +1174,6 @@ body.present #sheet .tools{gap:6px}
   body.present #sheet .dock{grid-column:2;grid-row:4}
   body.present #sheet .tools{grid-column:2;grid-row:5}
   body.present #sheet .gain{grid-column:1;grid-row:6;margin-top:6px}
-  body.present #sheet .shelf .bottle{transform:scale(.92)}
 }
 </style>
 </head>
@@ -1219,7 +1189,6 @@ body.present #sheet .tools{gap:6px}
     <div class="intro-line"></div>
     <div class="intro-by">إعداد الأستاذ: أحمد فوزي</div>
     <button class="intro-btn" id="introGo" type="button">🎀 افتح المنصة</button>
-    <button class="intro-btn intro-teacher" id="introTeacher" type="button">👨‍🏫 دخول المعلم</button>
   </div>
   <div class="ribbon" id="ribbon" aria-hidden="true">
     <span class="rb-l"></span><span class="rb-r"></span>
@@ -1371,7 +1340,6 @@ body.present #sheet .tools{gap:6px}
     <button class="navbtn" data-view="nb"><span data-i18n="nav.nb">📓 دفتر المختبر</span></button>
     <button class="navbtn" data-view="prog"><span data-i18n="nav.prog">🏅 تقدّمي</span></button>
     <button class="navbtn" data-view="data"><span data-i18n="nav.data">📋 بيانات الطلاب</span></button>
-    <button class="navbtn" data-view="teacher"><span>👨‍🏫 المعلم</span></button>
     <button class="navbtn langbtn" id="langBtn" title="العربية / English">EN</button>
   </div>
 
@@ -1379,8 +1347,6 @@ body.present #sheet .tools{gap:6px}
     <div class="browsebar" id="browseBar"></div>
     <div id="browseBody"></div>
   </section>
-
-  <section class="view" id="view-teacher"><div id="teacherBody"></div></section>
 
   <section class="view" id="view-tit">
     <div class="titlab">
@@ -1556,6 +1522,9 @@ body.present #sheet .tools{gap:6px}
     </select>
     <div class="note" style="margin-top:10px">اسمك ونجومك بيتحفظوا على جهازك أنت بس، ومش بيتبعتوا لأي حد.</div>
     <div class="tools" style="margin-top:10px"><button class="tool go" id="regSave">يلا نبدأ 🚀</button></div>
+    <div class="tsep"><span>أو ادخل كمعلم</span></div>
+    <label class="note">اسم المعلم</label><input class="nb-input" style="min-height:0" id="regTeacher" placeholder="اكتب اسم المعلم">
+    <div class="tools" style="margin-top:10px"><button class="tool" id="regTeacherGo">👨‍🏫 دخول المعلم</button></div>
   </div></div></div>
 <canvas id="praiseFx" aria-hidden="true"></canvas>
 <div class="praise" id="praise" role="status" aria-live="polite"><div class="st">🌹</div><b id="praiseT">أحسنت!</b><span id="praiseS"></span><button type="button" id="praiseGo">شوف لوحة التميّز ⭐</button></div>
@@ -2094,6 +2063,8 @@ function askStudent(){
   if(ST.teacherOnly)return;
   if(ST.student&&ST.student.name)return;
   $('#reg').classList.add('on');
+  const tgo=$('#regTeacherGo'); if(tgo) tgo.onclick=enterAsTeacher;
+  const tin=$('#regTeacher'); if(tin) tin.onkeydown=e=>{ if(e.key==='Enter') enterAsTeacher(); };
   $('#regSave').onclick=()=>{
     const n=$('#regName').value.trim(), c=$('#regClass').value;
     if(n.length<3||!c){toast('اكتب الاسم الكامل واختر الصف',true);return;}
@@ -2291,83 +2262,6 @@ function termExperiments(k,t){return DATA.filter(d=>d.s===k&&d.tm===t);}
 
 
 /* ================= التنقل ================= */
-
-/* ================= وضع المعلم (v84) ================= */
-function teacherGate(){
-  let g=$('#tGate');
-  if(!g){
-    g=document.createElement('div'); g.id='tGate'; g.className='tgate';
-    g.innerHTML='<div class="tgate-card"><button class="tgate-x" id="tGateX" type="button">✕</button>'+
-      '<h3>👨‍🏫 دخول المعلم</h3>'+
-      '<p>اكتب اسمك لعرض التجارب وشرحها على الشاشة الكبيرة.</p>'+
-      '<input id="tGateName" type="text" placeholder="اسم المعلم" autocomplete="off">'+
-      '<button class="tgate-go" id="tGateGo" type="button">ادخل</button>'+
-      '<div class="tgate-note">درجات الطلاب على موبايلاتهم لا تظهر في وضع المعلم.</div></div>';
-    document.body.appendChild(g);
-    g.addEventListener('click',e=>{if(e.target.id==='tGate')g.classList.remove('on');});
-    $('#tGateX').onclick=()=>g.classList.remove('on');
-    $('#tGateGo').onclick=()=>{
-      const nm=($('#tGateName').value||'').trim();
-      if(!nm){ $('#tGateName').focus(); return; }
-      ST.teacher={name:nm,ts:Date.now()};
-      if(typeof save==='function') save();
-      g.classList.remove('on');
-      const intro=$('#intro'); if(intro){ intro.classList.remove('on'); intro.classList.add('hide'); }
-      const reg=$('#reg'); if(reg) reg.classList.remove('on');
-      document.body.style.overflow='';
-      ST.teacherOnly=true; if(typeof save==='function') save();
-      showView('teacher');
-    };
-    $('#tGateName').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#tGateGo').click(); });
-  }
-  if(ST.teacher && ST.teacher.name) $('#tGateName').value=ST.teacher.name;
-  const intro=$('#intro'); if(intro){ intro.classList.add('hide'); intro.classList.remove('on'); }
-  document.body.style.overflow='hidden';
-  g.classList.add('on');
-  setTimeout(()=>{ const i=$('#tGateName'); if(i) i.focus(); },120);
-}
-function presentMode(id){
-  openDetail(id);
-  document.body.classList.add('present');
-  if(!$('#presentExit')){
-    const b=document.createElement('button'); b.id='presentExit'; b.type='button'; b.textContent='✕ خروج من العرض';
-    b.onclick=()=>{ document.body.classList.remove('present'); b.remove(); };
-    document.body.appendChild(b);
-  }
-}
-function renderTeacher(){
-  const el=$('#teacherBody'); if(!el) return;
-  const t=ST.teacher;
-  if(!t||!t.name){
-    el.innerHTML='<div class="tcard"><h2>👨‍🏫 وضع المعلم</h2><p>اكتب اسمك للدخول وعرض التجارب وشرحها.</p>'+
-      '<button class="tgo" id="tEnter" type="button">دخول المعلم</button></div>';
-    $('#tEnter').onclick=teacherGate; return;
-  }
-  const grades=[{k:1,n:'الصف الأول الثانوي'},{k:2,n:'الصف الثاني الثانوي'},{k:3,n:'الصف الثالث الثانوي'}];
-  let h='<div class="tcard"><div class="thead"><div><h2>👨‍🏫 وضع المعلم</h2>'+
-    '<div class="tsub">أهلاً '+t.name+' · اضغط «عرض كبير» لتشرح التجربة على شاشة الفصل.</div></div>'+
-    '<button class="tghost" id="tChange" type="button">تغيير الاسم</button></div>'+
-    '<div class="tnote">درجات الطلاب المسجّلة على موبايلاتهم لا تظهر هنا.</div>';
-  grades.forEach(g=>{
-    const list=DATA.filter(d=>d.s===g.k);
-    if(!list.length) return;
-    h+='<h3 class="tgrade">'+g.n+' <i>'+list.length+' تجربة</i></h3><div class="tlist">';
-    list.forEach(d=>{
-      h+='<div class="trow"><div class="tt"><b>'+d.ic+' '+d.t+'</b><span>'+d.u+' · '+d.type+'</span></div>'+
-         '<div class="taim">'+(d.aim||'')+'</div>'+
-         '<div class="tbtns"><button class="tbtn" data-topen="'+d.id+'" type="button">افتح الشرح</button>'+
-         '<button class="tbtn tpresent" data-tpresent="'+d.id+'" type="button">🖥️ عرض كبير</button></div></div>';
-    });
-    h+='</div>';
-  });
-  h+='</div>';
-  el.innerHTML=h;
-  $('#tChange').onclick=()=>{ ST.teacher=null; if(typeof save==='function') save(); renderTeacher(); };
-  $$('#teacherBody [data-topen]').forEach(b=>b.onclick=()=>openDetail(b.dataset.topen));
-  $$('#teacherBody [data-tpresent]').forEach(b=>b.onclick=()=>presentMode(b.dataset.tpresent));
-}
-$('#introTeacher') && ($('#introTeacher').onclick=teacherGate);
-
 function showView(name){
   $$('#topnav .navbtn').forEach(x=>x.classList.toggle('on', x.dataset.view===name));
   $$('.view').forEach(v=>v.classList.remove('on'));
@@ -2377,7 +2271,6 @@ function showView(name){
   if(name==='nb')renderNb();
   if(name==='prog')renderProg();
   if(name==='data')renderData();
-  if(name==='teacher')renderTeacher();
   if(name==='tit')TITLAB.init();
   const nav=document.getElementById('topnav');
   if(name!=='home'&&nav) nav.scrollIntoView({block:'start'});
@@ -2832,7 +2725,18 @@ function renderProg(){
 
 /* ================= صفحة التجربة ================= */
 let timers=[];function clearTimers(){timers.forEach(clearTimeout);timers=[];}function later(fn,ms){timers.push(setTimeout(fn,ms));}
-function closeSheet(){clearTimers();$('#detail').classList.remove('on');$('#sheet').innerHTML='';document.body.style.overflow='';document.body.classList.remove('present');}
+function closeSheet(){clearTimers();$('#detail').classList.remove('on');$('#sheet').innerHTML='';document.body.style.overflow='';document.body.classList.remove('present');const pe=$('#presentExit');if(pe)pe.remove();}
+function presentMode(id){ if(!$('#detail').classList.contains('on')) openDetail(id); document.body.classList.add('present');
+  if(!$('#presentExit')){ const b=document.createElement('button'); b.id='presentExit'; b.type='button'; b.textContent='✕ خروج من العرض';
+    b.onclick=()=>{ document.body.classList.remove('present'); b.remove(); }; document.body.appendChild(b); } }
+function enterAsTeacher(){
+  const el=$('#regTeacher'); const nm=(el&&el.value||'').trim();
+  if(nm.length<3){ toast('اكتب اسم المعلم كامل',true); if(el) el.focus(); return; }
+  ST.teacher={name:nm,ts:Date.now()}; ST.teacherOnly=true;
+  if(typeof save==='function') save();
+  $('#reg').classList.remove('on'); document.body.style.overflow='';
+  toast('أهلًا '+nm+' 👋 وضع المعلم: تقدر تشغّل أي تجربة وتفتح «عرض كبير»');
+}
 $('#detail').addEventListener('click',e=>{if(e.target.id==='detail')closeSheet();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 
@@ -2941,6 +2845,7 @@ function openDetail(id){
               ${d.elec?'<button class="tool heat" id="heatBtn" disabled>⚡ شغّل التيار</button>':''}
               ${hasLiquid?'<button class="tool" id="burBtn">🧪 <span data-i18n="lab.bur">أضف 1.0 mL بالسحاحة</span></button>':''}
               ${d.id==='neut'?'<button class="tool tit-open" id="titBtn">📈 مختبر المعايرة والمنحنى</button>':''}
+              ${ST.teacher?'<button class="tool" id="presentBtn">🖥️ عرض كبير</button>':''}
               <button class="tool" id="partBtn">⚛️ <span data-i18n="lab.part">مستوى الجزيئات</span></button>
               <button class="tool sfx-toggle" type="button" id="labSfx" aria-pressed="true" title="إيقاف صوت التفاعلات">🔊 الصوت</button>
               <button class="tool reset" id="resetBtn">↺ <span data-i18n="lab.reset">إعادة من البداية</span></button>
@@ -3745,6 +3650,7 @@ function setupLab(d){
   };
   if(d.tit)initTit(d);
   $('#partBtn').onclick=()=>{particlesOn=!particlesOn; $('#pcanvas').style.display=particlesOn?'block':'none'; if(particlesOn)startParticles(parts,d);};
+  const pbtn=$('#presentBtn'); if(pbtn) pbtn.onclick=()=>presentMode(d.id);
   const ls=$('#labSfx'); if(ls&&window.SFX){ ls.onclick=()=>SFX.setOn(!SFX.isOn()); SFX.setOn(SFX.isOn()); }
   function run(){
     if(done)return; done=true;
