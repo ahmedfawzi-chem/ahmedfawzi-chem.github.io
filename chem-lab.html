@@ -3241,10 +3241,12 @@ const MOL={
    ['H',-.4,.9,.6],['H',-.4,.9,-.6],['H',-.4,-.7,.7],['H',1.9,-.7,.4],['H',2.0,-.5,-.7],['H',5.0,-.7,0],['H',5.2,.6,-.9],['H',6.6,1.5,.3],['H',6.7,0,.5],['H',6.5,.2,-.7]],
    bonds:[[0,1],[1,2],[2,3],[2,4],[4,5],[0,6],[0,7],[0,8],[2,9],[2,10],[5,11],[5,12],[5,13],[5,14],[5,15]]},
  Cu:{name:'النحاس Cu — فلز',atoms:[['Cu',0,0,0]],bonds:[]},
+ Fe2O3:{name:'أكسيد الحديد الثلاثي Fe₂O₃ — الصدأ',atoms:[['Fe',0,0,0],['O',1.85,.35,.2],['O',-1.5,1.0,-.3],['O',-1.4,-1.1,.25]],bonds:[[0,1],[0,2],[0,3]]},
+ 'Ca(OH)2':{name:'هيدروكسيد الكالسيوم Ca(OH)₂ — ماء الجير',atoms:[['Ca',0,0,0],['O',1.95,.2,.3],['H',2.75,.9,.5],['O',-1.95,-.2,-.3],['H',-2.75,-.9,-.5]],bonds:[[0,1],[1,2],[0,3],[3,4]]},
  NaCl:{name:'كلوريد الصوديوم NaCl — أيوني',atoms:[['Na',0,0,0],['Cl',2.36,0,0]],bonds:[[0,1]]}
 };
-const MOLMAP={mg:'MgO',na:'NaOH',zn:'H2',agcl:'AgCl',cuco3:'CuO',ch4:'CH4',ca:'NaOH',sulfur:'SO2',fes:'FeS',mghcl:'H2',
- neut:'H2O',vinegar:'CO2',rust:'CuO',cuag:'Cu',caco3:'CO2',baso4:'BaSO4',pbi2:'PbI2',zncuso4:'Cu',nh4cl:'NH4Cl',lime:'CaCO3',
+const MOLMAP={mg:'MgO',na:'NaOH',zn:'H2',agcl:'AgCl',cuco3:'CuO',ch4:'CH4',ca:'Ca(OH)2',sulfur:'SO2',fes:'FeS',mghcl:'H2',
+ neut:'H2O',vinegar:'CO2',rust:'Fe2O3',cuag:'Cu',caco3:'CO2',baso4:'BaSO4',pbi2:'PbI2',zncuso4:'Cu',nh4cl:'NH4Cl',lime:'CaCO3',
  water:'H2O',nh3:'NH4Cl',ester:'C4H8O2',ethox:'CH3CHO',naetoh:'C2H5OH',etohburn:'CO2',galvanic:'Cu',
  diff:'NH4Cl',boyle:'O2',stens:'H2O',cond:'NaCl',charles:'O2',sublim:'I2',flame:'NaCl',rate:'CO2'};
 let MOLVIEW=null;
@@ -3438,11 +3440,12 @@ const CHEM={
     /* تعكر ماء الجير: CO2 + Ca(OH)2 → CaCO3 */
     if(!precip && ions['CO2'] && ions['Ca2+'] && ions['OH-']) precip=['راسب أبيض كربونات الكالسيوم CaCO3','#f4f8fb'];
     /* غاز */
+    var slowOx=/rust/.test(d.id)||(d.fx||[]).indexOf('slow')>=0;
     var gas='';
     if(acidVol && (carbSolid || ions['HCO3-'] || ions['CO3'])) gas='CO₂';
     else if(acidVol && metalSolid) gas='H₂';
     else if(ions['NH3'] && acidVol) gas='دخان NH₄Cl';
-    else if(metalSolid && ions['H2O'] && !acidVol) gas='H₂';
+    else if(metalSolid && ions['H2O'] && !acidVol && !slowOx) gas='H₂';
     /* pH تقديري من نسب الحمض والقاعدة */
     var ph=7;
     if(acidVol||baseVol){
@@ -3451,7 +3454,7 @@ const CHEM={
       ph=Math.max(1,Math.min(13,ph));
     }
     /* فلز نشط + ماء → محلول قاعدي (هيدروكسيد) */
-    if(metalSolid && ions['H2O'] && !acidVol) ph=Math.min(13, 11+(ions['Na+']||ions['Ca2+']?1:0));
+    if(metalSolid && ions['H2O'] && !acidVol && !slowOx) ph=Math.min(13, 11+(ions['Na+']||ions['Ca2+']?1:0));
     var dT = added.length ? (d.en==='طارد'?18:(d.en==='ماص'?-11:0)) : 0;
     rgb=vividRGB(rgb);
     var color='rgb('+Math.round(rgb[0])+','+Math.round(rgb[1])+','+Math.round(rgb[2])+')';
