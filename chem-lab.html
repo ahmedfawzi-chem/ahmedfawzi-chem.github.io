@@ -93,12 +93,13 @@ body.in-view .wrap{padding-top:4px}
 .bench.cell-on .vessel{display:none!important}
 .bench.cell-on .burner,.bench.cell-on .tripod,.bench.cell-on .flame-bar,.bench.cell-on .b-hint,
 .bench.cell-on .stand,.bench.cell-on .thermo,.bench.cell-on .props,.bench.cell-on .rgt{display:none!important}
-.bench .cnd{position:absolute;left:50%;transform:translateX(-50%);bottom:46px;width:136px;height:300px;z-index:5;pointer-events:none}
+.bench .cnd{position:absolute;inset:0;z-index:5;pointer-events:none}
 .bench .cnd svg{position:absolute;inset:0;width:100%;height:100%}
-.bench .cnd .cn-lamp{transition:opacity .3s}
 .bench .cnd .cn-glow{opacity:0;transition:opacity .35s}
 .bench.lit .cnd .cn-glow{opacity:1}
 .bench.lit .cnd .cn-bulb{fill:#ffe89a}
+.bench.cond-on .vessel,.bench.cond-on .stand,.bench.cond-on .thermo,.bench.cond-on .rgt,.bench.cond-on .props,
+.bench.cond-on .burner,.bench.cond-on .tripod,.bench.cond-on .flame-bar,.bench.cond-on .b-hint{display:none!important}
 .bench .galv{position:absolute;inset-inline:0;bottom:44px;height:176px;z-index:5;pointer-events:none}
 .bench .galv svg{position:absolute;inset:0;width:100%;height:100%}
 .bench .galv .gv-cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-32px;background:rgba(6,26,46,.75);color:#eaf6ff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:7px;white-space:nowrap}
@@ -2882,7 +2883,7 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
@@ -2906,7 +2907,21 @@ function openDetail(id){
 <text x="150" y="38" text-anchor="middle" font-size="9" font-weight="900" fill="#bfe6ff">فولتميتر</text>
 <rect x="26" y="66" width="30" height="17" rx="5" fill="rgba(6,26,46,.8)"/><text x="41" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#ffd9a8">Zn</text>
 <rect x="244" y="66" width="30" height="17" rx="5" fill="rgba(6,26,46,.8)"/><text x="259" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#ffd9a8">Cu</text>
-</svg><span class="gv-cap">خلية جلفانية: Zn في ZnSO₄ + Cu في CuSO₄ + قنطرة ملحية + فولتميتر</span></div>`:''}<div class="app" aria-hidden="true">${(d.glass||'')==='tongs'?'<span class="app-tongs"></span>':''}${(d.glass||'')==='jar'?'<span class="app-spoon"></span>':''}${(d.glass||'')==='jet'?'<span class="app-jet"></span>':''}${d.id==='charles'?'<span class="app-bath"></span><span class="app-balloon"></span>':''}</div>
+</svg><span class="gv-cap">خلية جلفانية: Zn في ZnSO₄ + Cu في CuSO₄ + قنطرة ملحية + فولتميتر</span></div>`:''}${d.id==='cond'?`<div class="cnd" aria-hidden="true"><svg viewBox="0 0 302 262" preserveAspectRatio="xMidYMax meet">
+<rect x="100" y="104" width="102" height="112" rx="8" fill="rgba(226,241,255,.10)" stroke="#a9c0d6" stroke-width="3"/>
+<rect id="cnLiq" x="100" y="150" width="102" height="66" fill="rgba(226,240,252,.55)"/>
+<rect x="24" y="96" width="52" height="32" rx="6" fill="#0b2545" stroke="#3b6f96" stroke-width="2"/>
+<text x="50" y="118" text-anchor="middle" font-size="13" font-weight="900" fill="#7ef2c0">9V</text>
+<circle class="cn-glow" cx="252" cy="110" r="22" fill="#ffe07a" opacity="0"/>
+<circle class="cn-bulb" cx="252" cy="110" r="15" fill="#dfe8f2" stroke="#8fa6bd" stroke-width="2"/>
+<path d="M246 116 L250 108 L254 113 L258 102" fill="none" stroke="#7a8b9c" stroke-width="2" stroke-linecap="round"/>
+<text x="252" y="146" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dff0ff">مصباح</text>
+<path d="M132 92 L132 70 L50 70 L50 96" fill="none" stroke="#d98a3a" stroke-width="3" stroke-linecap="round"/>
+<path d="M50 128 L50 242 L252 242 L252 125" fill="none" stroke="#d98a3a" stroke-width="3" stroke-linecap="round"/>
+<path d="M252 95 L252 70 L170 70 L170 92" fill="none" stroke="#d98a3a" stroke-width="3" stroke-linecap="round"/>
+<rect x="128" y="90" width="9" height="118" rx="3" fill="#2b2f36"/>
+<rect x="166" y="90" width="9" height="118" rx="3" fill="#2b2f36"/>
+</svg></div>`:''}<div class="app" aria-hidden="true">${(d.glass||'')==='tongs'?'<span class="app-tongs"></span>':''}${(d.glass||'')==='jar'?'<span class="app-spoon"></span>':''}${(d.glass||'')==='jet'?'<span class="app-jet"></span>':''}${d.id==='charles'?'<span class="app-bath"></span><span class="app-balloon"></span>':''}</div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
               <div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
               <div class="table"></div>
@@ -3604,6 +3619,11 @@ function setupLab(d){
     if(rl&&t0) rl.textContent=t0.n;})();
   let mass=0;
   function paint(){
+    if(d.id==='cond'){ const nm=(stackItems||[]).map(function(x){return x.n;}).join(' ');
+      const lit=/ملح/.test(nm);
+      const bEl=document.querySelector('#bench'); if(bEl) bEl.classList.toggle('lit', lit);
+      const gl=document.querySelector('.cn-glow'); if(gl) gl.style.opacity=lit?'1':'0';
+      const bl=document.querySelector('.cn-bulb'); if(bl) bl.style.fill=lit?'#ffe89a':'#dfe8f2'; }
     $('#mVol').textContent=vol; $('#mTmp').textContent=temp; $('#mSteps').textContent=steps; $('#mMass').textContent=mass.toFixed(1);
     const thF=$('#thFill'),thV=$('#thermoV'),thW=$('#thermo');
     if(thF) thF.style.height=Math.max(2,Math.min(100,temp/600*100))+'%';
