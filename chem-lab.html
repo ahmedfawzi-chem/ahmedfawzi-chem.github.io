@@ -92,24 +92,10 @@ body.in-view .wrap{padding-top:4px}
 .bench .table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#c9a273,#a9825a)}
 .bench.cell-on .vessel{display:none!important}
 .bench.cell-on .burner,.bench.cell-on .tripod,.bench.cell-on .flame-bar,.bench.cell-on .b-hint,
-.bench.cell-on .stand,.bench.cell-on .thermo,.bench.cell-on .props{display:none!important}
-.bench .galv{position:absolute;inset-inline:0;bottom:48px;height:172px;z-index:5;pointer-events:none}
-.bench .galv .gv-bk{position:absolute;bottom:0;width:86px;height:92px;border:3px solid #a9c0d6;border-radius:0 0 12px 12px;overflow:hidden;
- background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(226,239,250,.55))}
-.bench .galv .gv-bk:before{content:"";position:absolute;inset-inline:0;bottom:0;height:56%}
-.bench .galv .gv-bk.l{left:6%}
-.bench .galv .gv-bk.l:before{background:linear-gradient(180deg,rgba(140,205,255,.75),rgba(38,120,205,.85))}
-.bench .galv .gv-bk.r{right:6%}
-.bench .galv .gv-bk.r:before{background:linear-gradient(180deg,rgba(235,245,255,.9),rgba(205,225,242,.9))}
-.bench .galv .gv-el{position:absolute;bottom:10px;width:11px;height:108px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.bench .galv .gv-el.l{left:calc(6% + 38px);background:linear-gradient(90deg,#7d4a1e,#d29a5b 45%,#8a5526)}
-.bench .galv .gv-el.r{right:calc(6% + 38px);background:linear-gradient(90deg,#7f8b98,#eef4fa 45%,#8894a2)}
-.bench .galv .gv-br{position:absolute;left:24%;right:24%;top:22px;height:30px;border:5px solid #cbd8e6;border-bottom:0;border-radius:14px 14px 0 0;background:transparent}
-.bench .galv .gv-mtr{position:absolute;left:50%;transform:translateX(-50%);top:0;background:#0b2545;color:#7ef2c0;border-radius:8px;
- padding:3px 12px;font:900 13px/1.1 system-ui;box-shadow:0 4px 12px rgba(8,26,48,.45),0 0 0 2px rgba(126,242,192,.35)}
-.bench .galv .gv-cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;background:rgba(6,26,46,.75);color:#eaf6ff;
- border-radius:7px;padding:2px 7px;font-size:9px;font-weight:800;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
-.bench.no-heat .burner,.bench.no-heat .tripod,.bench.no-heat .flame-bar,.bench.no-heat .b-hint{display:none!important}
+.bench.cell-on .stand,.bench.cell-on .thermo,.bench.cell-on .props,.bench.cell-on .rgt{display:none!important}
+.bench .galv{position:absolute;inset-inline:0;bottom:44px;height:176px;z-index:5;pointer-events:none}
+.bench .galv svg{position:absolute;inset:0;width:100%;height:100%}
+.bench .galv .gv-cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-32px;background:rgba(6,26,46,.75);color:#eaf6ff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:7px;white-space:nowrap}
 .applabels{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
 .applabels b{font-size:11.5px;font-weight:900;color:#33557d;margin-inline-end:2px}
 .applabels span{background:#eef6ff;border:1px solid #cfe3f5;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;color:#12406b;white-space:nowrap}
@@ -1013,6 +999,14 @@ footer.site .wrap > img{display:none}
 .vessel .vstack .lay.prod.gas b{font-size:9px;line-height:1.15;padding:2px 5px}
 .vessel .vstack .lay b i{display:block;font-style:normal;font-size:6.3px;font-weight:700;opacity:.95;margin-top:1px;color:#dff0ff}
 .vessel .vstack.mixed .lay{opacity:.58}
+@keyframes mixSwirl{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(1.4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(2px) rotate(-1.4deg)}100%{transform:translateY(0) rotate(0)}}
+.vessel .vstack.mixing .lay{animation:mixSwirl 1s ease-in-out infinite}
+.vessel .mix-ov{position:absolute;inset:34% 8% 5%;pointer-events:none;border-radius:8px;opacity:0;transition:opacity .25s;filter:blur(2.5px);background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(255,255,255,.30) 0 7deg,rgba(255,255,255,0) 7deg 20deg);animation:mixSpin 2.4s linear infinite}
+.vessel .mix-ov.on{opacity:.55}
+.bench .rgt .rgt-lbl{font-size:8.2px!important;max-width:104px!important;-webkit-line-clamp:4!important;line-height:1.22!important;word-break:break-word}
+.vessel .vstack.mixing .lay b{opacity:0!important}
+.vessel .mix-lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;background:rgba(6,26,46,.82);color:#eaf6ff;border-radius:9px;padding:4px 8px;font-size:9.5px;font-weight:900;line-height:1.35;text-align:center;max-width:88%;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+@keyframes mixSpin{to{transform:rotate(360deg)}}
 .vessel .vstack .lay.fresh{animation:layIn .42s cubic-bezier(.34,1.28,.64,1) both}
 @keyframes layIn{0%{transform:translateY(-42px);opacity:0}55%{opacity:1}100%{transform:translateY(0);opacity:1}}
 .vessel .vstack .gasrow{position:absolute;inset-inline:0;top:0;transform:translateY(-102%);display:flex;flex-direction:column;gap:1px}
@@ -2887,7 +2881,26 @@ function openDetail(id){
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
-              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div>${d.id==='galvanic'?'<div class="galv" aria-hidden="true"><span class="gv-bk l"></span><span class="gv-bk r"></span><span class="gv-el l"></span><span class="gv-el r"></span><span class="gv-br"></span><span class="gv-mtr">V</span><span class="gv-cap">خلية جلفانية: قطب نحاس + قطب خارصين + قنطرة ملحية + مقياس جهد</span></div>':''}<div class="app" aria-hidden="true">${(d.glass||'')==='tongs'?'<span class="app-tongs"></span>':''}${(d.glass||'')==='jar'?'<span class="app-spoon"></span>':''}${(d.glass||'')==='jet'?'<span class="app-jet"></span>':''}${d.id==='charles'?'<span class="app-bath"></span><span class="app-balloon"></span>':''}</div>
+              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div>${d.id==='galvanic'?`<div class="galv" aria-hidden="true"><svg viewBox="0 0 300 176" preserveAspectRatio="xMidYMax meet">
+<defs><linearGradient id="gcu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d4a1e"/><stop offset=".45" stop-color="#d29a5b"/><stop offset="1" stop-color="#8a5526"/></linearGradient>
+<linearGradient id="gzn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8b98"/><stop offset=".45" stop-color="#eef4fa"/><stop offset="1" stop-color="#8894a2"/></linearGradient></defs>
+<rect x="16" y="80" width="84" height="92" rx="7" fill="rgba(226,241,255,.10)" stroke="#a9c0d6" stroke-width="3"/>
+<rect x="16" y="120" width="84" height="52" fill="rgba(56,140,220,.55)"/>
+<rect x="200" y="80" width="84" height="92" rx="7" fill="rgba(226,241,255,.10)" stroke="#a9c0d6" stroke-width="3"/>
+<rect x="200" y="128" width="84" height="44" fill="rgba(226,240,252,.62)"/>
+<rect x="44" y="30" width="12" height="126" rx="3" fill="url(#gcu)"/>
+<rect x="244" y="30" width="12" height="126" rx="3" fill="url(#gzn)"/>
+<path d="M50 30 L50 18 L138 18" fill="none" stroke="#d98a3a" stroke-width="3" stroke-linecap="round"/>
+<path d="M250 30 L250 18 L162 18" fill="none" stroke="#d98a3a" stroke-width="3" stroke-linecap="round"/>
+<rect x="132" y="6" width="36" height="24" rx="7" fill="#0b2545" stroke="#2f6f9e"/>
+<text x="150" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="#7ef2c0">V</text>
+<path d="M68 148 L68 62 Q68 46 84 46 L216 46 Q232 46 232 62 L232 148" fill="none" stroke="#cfe3f5" stroke-width="7" stroke-linecap="round" opacity=".92"/>
+<path d="M68 148 L68 62 Q68 46 84 46 L216 46 Q232 46 232 62 L232 148" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<text x="150" y="140" text-anchor="middle" font-size="11" font-weight="900" fill="#dff0ff">قنطرة ملحية</text>
+<text x="150" y="42" text-anchor="middle" font-size="9.5" font-weight="900" fill="#bfe6ff">فولتميتر</text>
+<rect x="26" y="66" width="30" height="17" rx="5" fill="rgba(6,26,46,.8)"/><text x="41" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#ffd9a8">Zn</text>
+<rect x="244" y="66" width="30" height="17" rx="5" fill="rgba(6,26,46,.8)"/><text x="259" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#ffd9a8">Cu</text>
+</svg><span class="gv-cap">خلية جلفانية: قطب خارصين (Zn) + قطب نحاس (Cu) + قنطرة ملحية + فولتميتر</span></div>`:''}<div class="app" aria-hidden="true">${(d.glass||'')==='tongs'?'<span class="app-tongs"></span>':''}${(d.glass||'')==='jar'?'<span class="app-spoon"></span>':''}${(d.glass||'')==='jet'?'<span class="app-jet"></span>':''}${d.id==='charles'?'<span class="app-bath"></span><span class="app-balloon"></span>':''}</div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
               <div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
               <div class="table"></div>
@@ -3345,7 +3358,7 @@ function setupLab(d){
       .replace(/^محلول\s+/,'').replace(/^مسحوق\s+/,'').replace(/^قطع\s+/,'').replace(/^قطعة\s+/,'')
       .replace(/^شريط\s+/,'').replace(/^سلك\s+/,'').replace(/^حبيبات\s+/,'').replace(/^بلورات\s+/,'')
       .replace(/^لوح\s+/,'').replace(/^ملح\s+/,'ملح ').replace(/\s+/g,' ').trim();
-    return t.length>24? t.slice(0,23)+'…' : t;
+    return t;
   }
   function shade(hex,amt){
     try{ let n=String(hex||'#dfe7f1').replace('#','');
@@ -3582,7 +3595,7 @@ function setupLab(d){
   const total=d.tools.length;
   (function(){const rf=$('#rgtFill'), rl=$('#rgtLbl'), t0=d.tools[0];
     if(rf&&t0) rf.style.background=vividCol(t0.n,t0.c);
-    if(rl&&t0) rl.textContent=t0.n.length>14? t0.n.slice(0,13)+'…' : t0.n;})();
+    if(rl&&t0) rl.textContent=t0.n;})();
   let mass=0;
   function paint(){
     $('#mVol').textContent=vol; $('#mTmp').textContent=temp; $('#mSteps').textContent=steps; $('#mMass').textContent=mass.toFixed(1);
@@ -3698,7 +3711,7 @@ function setupLab(d){
     markStep('add'+i);
     const rf=$('#rgtFill'), rl=$('#rgtLbl');
     if(rf) rf.style.background=vividCol(t.n,t.c);
-    if(rl) rl.textContent=t.n.length>14? t.n.slice(0,13)+'…' : t.n;
+    if(rl) rl.textContent=t.n;
     setTimeout(function(){paint();updateSim();},520);
     hint.textContent='أضفت '+t.n+' ('+pours[i]+'/'+need[i]+')';
     if(pours[i]>=need[i]){bottles[i].classList.add('done');}
@@ -3761,6 +3774,24 @@ function setupLab(d){
   $('#partBtn').onclick=()=>{particlesOn=!particlesOn; $('#pcanvas').style.display=particlesOn?'block':'none'; if(particlesOn)startParticles(parts,d);};
   const pbtn=$('#presentBtn'); if(pbtn) pbtn.onclick=()=>presentMode(d.id);
   const ls=$('#labSfx'); if(ls&&window.SFX){ ls.onclick=()=>SFX.setOn(!SFX.isOn()); SFX.setOn(SFX.isOn()); }
+  function startMix(ms){
+    if(!stackEl) return;
+    const names=stackItems.map(function(x){return x.n;}).filter(Boolean);
+    stackEl.classList.add('mixing');
+    const vv=document.querySelector('#vessel');
+    if(vv){ const old=vv.querySelector('.mix-lbl'); if(old) old.remove();
+      const lb=document.createElement('div'); lb.className='mix-lbl';
+      lb.textContent=(names.length?names.join(' + '):'المحلول')+' — بيتخلطوا'; vv.appendChild(lb); }
+    const v=document.querySelector('#vessel');
+    if(v && !v.querySelector('.mix-ov')){ const o=document.createElement('div'); o.className='mix-ov on'; v.appendChild(o); }
+    else { const o=v&&v.querySelector('.mix-ov'); if(o) o.classList.add('on'); }
+    hint.textContent='بيتخلطوا قدامك… استنى لحظة';
+  }
+  function stopMix(){
+    if(stackEl) stackEl.classList.remove('mixing');
+    const o=document.querySelector('#vessel .mix-ov'); if(o) o.classList.remove('on');
+    const lb=document.querySelector('#vessel .mix-lbl'); if(lb) lb.remove();
+  }
   function run(){
     if(done)return; done=true;
     hint.textContent='التفاعل جارٍ…';
@@ -3772,8 +3803,8 @@ function setupLab(d){
     if(d.en==='طارد'){temp=Math.min(600,temp+22);}
     if(d.en==='ماص'&&!burnerOn){temp=Math.max(5,temp-14);}
     paint();
-    mergeStack();
-    runFx(d,parts);
+    startMix(3000);
+    setTimeout(()=>{ stopMix(); mergeStack(); runFx(d,parts); },3000);
     setTimeout(()=>{
       hint.textContent='تم التفاعل ✔'; d.doneP=true; markStep('obs');
       const gb=$('#gainBox'); if(gb){ gb.classList.add('on'); }
@@ -3784,7 +3815,7 @@ function setupLab(d){
       if(stepsAllOk()){ if(!awardStar(d)) toast('التجربة اتحفظت في تقدّمك ✔'); }
       else { toast('أحسنت! التجربة اتحفظت في تقدّمك +10 نقاط'); }
       save();
-    },1300);
+    },4400);
   }
   paint(); updateSim();
 }
