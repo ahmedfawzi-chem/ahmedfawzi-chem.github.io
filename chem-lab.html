@@ -1521,13 +1521,13 @@ function initMol(d){
   const dpr=Math.min(2,window.devicePixelRatio||1);
   function fit(){ const r=cv.getBoundingClientRect(); cv.width=Math.max(320,Math.round(r.width*dpr)); cv.height=Math.max(240,Math.round(r.height*dpr)); }
   fit();
-  const st={yaw:0.6,pitch:0.35,zoom:1,spin:false,drag:false,px:0,py:0,last:0};
+  const st={yaw:0.6,pitch:0.35,zoom:1.2,spin:false,drag:false,px:0,py:0,last:0};
   MOLVIEW=st;
   const cx=mol.atoms.reduce((s,a)=>s+a[1],0)/mol.atoms.length,
         cy0=mol.atoms.reduce((s,a)=>s+a[2],0)/mol.atoms.length,
         cz=mol.atoms.reduce((s,a)=>s+a[3],0)/mol.atoms.length;
-  let halfX=0.6,halfY=0.6;
-  mol.atoms.forEach(a=>{halfX=Math.max(halfX,Math.abs(a[1]-cx));halfY=Math.max(halfY,Math.abs(a[2]-cy0));});
+  let halfR=0.9;
+  mol.atoms.forEach(a=>{halfR=Math.max(halfR,Math.hypot(a[1]-cx,a[2]-cy0,a[3]-cz));});
   let curS=60;
   function project(p){
     let [x,y,z]=p;
@@ -1541,7 +1541,7 @@ function initMol(d){
   function draw(){
     const W=cv.width,H=cv.height;
     ctx.clearRect(0,0,W,H);
-    curS=Math.min(W/(2*(halfX+0.55)), H/(2*(halfY+0.55)))*0.92*st.zoom;
+    curS=Math.min(W,H)*0.46/(halfR+0.6)*st.zoom;
     const pts=mol.atoms.map(a=>project([a[1]-cx,a[2]-cy0,a[3]-cz]));
     // روابط
     mol.bonds.forEach(b=>{
@@ -1588,7 +1588,7 @@ function initMol(d){
   if(bSpin) bSpin.onclick=()=>{ st.spin=!st.spin; bSpin.textContent=st.spin?'⏸ إيقاف التدوير':'↻ تدوير تلقائي'; if(st.spin) requestAnimationFrame(loop); };
   if(bIn) bIn.onclick=()=>{ st.zoom=Math.min(2.4,st.zoom*1.15); draw(); };
   if(bOut) bOut.onclick=()=>{ st.zoom=Math.max(.5,st.zoom/1.15); draw(); };
-  if(bRes) bRes.onclick=()=>{ st.yaw=.6; st.pitch=.35; st.zoom=1; draw(); };
+  if(bRes) bRes.onclick=()=>{ st.yaw=.6; st.pitch=.35; st.zoom=1.2; draw(); };
   window.addEventListener('resize',()=>{fit();draw();});
   draw();
 }
