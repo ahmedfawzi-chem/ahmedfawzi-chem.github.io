@@ -679,22 +679,22 @@ footer.site b{color:var(--navy)}
 .tl-stand .tl-rod{position:absolute;left:12px;top:0;width:10px;height:230px;border-radius:5px;background:linear-gradient(90deg,#64748b,#cbd5e1 45%,#475569)}
 .tl-stand .tl-base{position:absolute;left:-18px;bottom:0;width:70px;height:14px;border-radius:8px;background:linear-gradient(#475569,#1e293b)}
 .tl-stand .tl-clamp{position:absolute;left:-16px;top:52px;width:56px;height:9px;border-radius:5px;background:linear-gradient(#94a3b8,#475569)}
-.tl-bur{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);width:26px;height:190px;z-index:3;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.tl-bur{position:absolute;bottom:178px;left:50%;transform:translateX(-50%);width:26px;height:168px;z-index:3;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .tl-bur.on{opacity:1}
 .tl-bur .tl-bur-tube{position:absolute;inset:0 4px 22px 4px;border:2px solid rgba(216,240,255,.85);border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 45%,rgba(255,255,255,.25));overflow:hidden}
 .tl-bur .tl-bur-tube i{position:absolute;inset-inline:0;bottom:0;height:0%;background:linear-gradient(180deg,#8ecdf7,#3b9fe0);transition:height .35s}
 .tl-bur .tl-tap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2e8f0,#64748b);box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .tl-bur .tl-tap.open{background:radial-gradient(circle at 35% 30%,#5eead4,#0f766e)}
 .tl-bur .tl-grad{position:absolute;inset-inline-start:-16px;top:6px;width:12px;height:150px;background:repeating-linear-gradient(rgba(226,244,255,.85) 0 1px,transparent 1px 12px);opacity:.6}
-.tl-flask{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:104px;height:96px;z-index:2;opacity:0;transition:opacity .3s}
+.tl-flask{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:104px;height:116px;z-index:2;opacity:0;transition:opacity .3s}
 .tl-flask.on{opacity:1}
-.tl-flask:before{content:"";position:absolute;left:34px;top:0;width:36px;height:34px;border:3px solid rgba(216,240,255,.8);border-bottom:none;background:rgba(255,255,255,.14)}
-.tl-flask:after{content:"";position:absolute;left:0;bottom:0;width:104px;height:64px;border:3px solid rgba(216,240,255,.8);border-radius:6px 6px 52px 52px;background:rgba(255,255,255,.1);box-shadow:inset 0 -14px 22px rgba(0,0,0,.22)}
-.tl-flask .tl-liq{position:absolute;left:6px;right:6px;bottom:4px;height:0%;border-radius:4px 4px 46px 46px;transition:height .4s,background .5s;z-index:1;box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.tl-flask .tl-glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.tl-flask .tl-clip{position:absolute;inset:0;overflow:hidden;z-index:1;-webkit-clip-path:polygon(39% 4%,61% 4%,61% 38%,88% 88%,88% 95%,12% 95%,12% 88%,39% 38%);clip-path:polygon(39% 4%,61% 4%,61% 38%,88% 88%,88% 95%,12% 95%,12% 88%,39% 38%)}
+.tl-flask .tl-liq{position:absolute;left:0;right:0;bottom:0;height:0%;transition:height .4s,background .5s;z-index:1;box-shadow:inset 0 4px 0 rgba(255,255,255,.45)}
 .tl-flask .tl-liq.wave:after{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
 .tl-drop{position:absolute;left:50%;top:0;width:7px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8ecdf7;opacity:0;z-index:4}
 .tl-drop.fall{animation:tldrop .55s linear forwards}
-@keyframes tldrop{0%{opacity:1;transform:translate(-50%,150px) scale(.9)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,300px) scale(.7)}}
+@keyframes tldrop{0%{opacity:1;transform:translate(-50%,182px) scale(.9)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,250px) scale(.7)}}
 .tl-tray{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tl-tool{font-family:inherit;font-size:12.5px;font-weight:800;color:#12406b;background:linear-gradient(#fff,#f6fbff);border:1px solid #cfe3f5;border-radius:12px;padding:9px 12px;cursor:grab;box-shadow:0 3px 10px rgba(11,37,69,.07)}
 .tl-tool:active{transform:scale(.97)}
@@ -713,7 +713,7 @@ footer.site b{color:var(--navy)}
 .tl-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11.5px;color:#37567a;font-weight:800}
 .tl-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;font-style:normal;margin-inline-end:4px}
 .tl-calc{font-size:13px;color:#254a6d;line-height:1.8}
-.tl-calc .formula{direction:ltr;display:inline-block;background:#eef8ff;border:1px solid #cfe6f7;border-radius:10px;padding:6px 10px;font-weight:900;color:#0b4a6f}
+.tl-calc .formula{direction:ltr;unicode-bidi:isolate;text-align:left;display:block;background:#eef8ff;border:1px solid #cfe6f7;border-radius:10px;padding:7px 10px;font-weight:900;color:#0b4a6f;line-height:1.75;font-variant-numeric:tabular-nums}
 .tl-calc label{display:block;margin-top:10px;font-weight:800;color:#37567a;font-size:12.5px}
 .tl-calc input{font-family:inherit;font-size:15px;font-weight:900;color:#0b2545;border:1px solid #cfe3f5;border-radius:10px;padding:9px 12px;margin-top:6px;width:150px;direction:ltr;text-align:center}
 #tlCheck{font-family:inherit;font-size:13px;font-weight:900;color:#04202f;background:linear-gradient(135deg,#5eead4,#38bdf8);border:0;border-radius:12px;padding:10px 16px;margin-inline-start:8px;cursor:pointer}
@@ -965,7 +965,7 @@ footer.site b{color:var(--navy)}
             <span class="tl-grad"></span>
             <span class="tl-tap" id="tlTap"></span>
           </div>
-          <div class="tl-flask" id="tlFlask" aria-hidden="true"><span class="tl-liq" id="tlFlaskLiq"></span></div>
+          <div class="tl-flask" id="tlFlask" aria-hidden="true"><div class="tl-clip"><span class="tl-liq" id="tlFlaskLiq"></span></div><svg class="tl-glass" viewBox="0 0 104 116" preserveAspectRatio="none" aria-hidden="true"><path d="M40 6 L40 44 L12 102 Q8 112 20 112 L84 112 Q96 112 92 102 L64 44 L64 6" fill="rgba(255,255,255,.07)" stroke="rgba(216,240,255,.85)" stroke-width="3" stroke-linejoin="round"/><path d="M35 6 L69 6" stroke="rgba(216,240,255,.9)" stroke-width="3" stroke-linecap="round"/><path d="M42 22 L42 40 M62 22 L62 40" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/></svg></div>
           <div class="tl-drop" id="tlDrop"></div>
           <div class="tl-table"></div>
         </div>
@@ -1021,7 +1021,7 @@ footer.site b{color:var(--navy)}
       <div class="tl-card">
         <h3>٧. احسب وتحقّق <i>تقييم ذكي</i></h3>
         <div class="tl-calc">
-          <div>من نتائج المعايرة: <span class="formula">c(حمض) = c(قاعدة) × V(قاعدة) ÷ V(حمض)</span></div>
+          <div>من نتائج المعايرة: <span class="formula">c(HCl) = c(NaOH) × V(NaOH) ÷ V(HCl)</span></div>
           <label>اكتب تركيز الحمض المحسوب (M)
             <input id="tlAns" inputmode="decimal" placeholder="0.00">
             <button id="tlCheck">تحقّق من إجابتي</button>
@@ -2913,7 +2913,7 @@ const TITLAB=(function(){
     const liq=$s('#tlFlaskLiq');
     const ph=phNow();
     if(liq){
-      const h = S.acid ? Math.min(78, 34 + S.vb*0.55) : 0;
+      const h = S.acid ? Math.min(62, 24 + S.vb*0.55) : 0;
       liq.style.height=h+'%';
       if(S.acid){
         const base = S.indAdded&&ph!=null ? ind().hex(ph) : '#cfe9ff';
@@ -2998,15 +2998,16 @@ const TITLAB=(function(){
     if(c.width!==W*dpr){ c.width=W*dpr; c.height=H*dpr; }
     const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
     g.clearRect(0,0,W,H);
-    const pad={l:34,r:10,t:12,b:22};
+    const pad={l:40,r:12,t:26,b:22};
     const vmax=Math.max(2*veq(), 10);
     const X=v=>pad.l+(v/vmax)*(W-pad.l-pad.r);
     const Y=p=>pad.t+(1-p/14)*(H-pad.t-pad.b);
     g.strokeStyle='rgba(255,255,255,.14)'; g.lineWidth=1;
     for(let p=0;p<=14;p+=2){ g.beginPath(); g.moveTo(pad.l,Y(p)); g.lineTo(W-pad.r,Y(p)); g.stroke(); }
-    g.fillStyle='#9fc4dd'; g.font='9px system-ui';
-    for(let p=0;p<=14;p+=7){ g.fillText(String(p), 10, Y(p)+3); }
-    g.fillText('pH', 10, 10);
+    g.fillStyle='#9fc4dd'; g.font='10px system-ui'; g.textAlign='right';
+    for(let p=0;p<=14;p+=7){ g.fillText(String(p), pad.l-7, Y(p)+3.5); }
+    g.fillText('pH', pad.l-7, 12);
+    g.textAlign='start';
     // equivalence line
     g.strokeStyle='rgba(94,234,212,.5)'; g.setLineDash([4,4]);
     g.beginPath(); g.moveTo(X(veq()),pad.t); g.lineTo(X(veq()),H-pad.b); g.stroke(); g.setLineDash([]);
@@ -3023,11 +3024,13 @@ const TITLAB=(function(){
   /* ---------- الرؤية الجزيئية ---------- */
   function counts(){
     const na=S.ca*S.va, nb=S.cb*S.vb;         // مليمول
-    const scale=Math.min(26, 700/Math.max(1,(na+nb)));
-    const H=Math.max(0,Math.round((na-nb)*scale));
-    const OH=Math.max(0,Math.round((nb-na)*scale));
-    const Na=Math.max(0,Math.round(nb*scale));
-    const Cl=Math.max(0,Math.round(na*scale));
+    const scale=Math.min(5, 110/Math.max(1,(na+nb)));
+    let H=Math.max(0,Math.round((na-nb)*scale));
+    let OH=Math.max(0,Math.round((nb-na)*scale));
+    let Na=Math.max(1,Math.round(nb*scale));
+    let Cl=Math.max(1,Math.round(na*scale));
+    if(na-nb>0.001 && H<1) H=1;
+    if(nb-na>0.001 && OH<1) OH=1;
     return {H,OH,Na,Cl,key:H+'/'+OH+'/'+Na+'/'+Cl};
   }
   function syncParticles(){
@@ -3037,9 +3040,9 @@ const TITLAB=(function(){
     lastCounts=k.key;
     const W=c.clientWidth||320,H=c.clientHeight||220;
     const list=[];
-    const add=(n,type)=>{ for(let i=0;i<n;i++) list.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,t:type}); };
+    const add=(n,type)=>{ for(let i=0;i<n;i++) list.push({x:18+Math.random()*Math.max(1,W-36),y:18+Math.random()*Math.max(1,H-36),vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,t:type}); };
     add(k.H,'H'); add(k.OH,'OH'); add(k.Na,'Na'); add(k.Cl,'Cl');
-    if(S.indAdded) add(3,'ind');
+    if(S.indAdded) add(2,'ind');
     parts=list;
   }
   const PCOL={H:'#f87171',OH:'#38bdf8',Na:'#a78bfa',Cl:'#34d399',ind:'#fbbf24'};
@@ -3056,11 +3059,11 @@ const TITLAB=(function(){
       g.beginPath(); g.roundRect? g.roundRect(8,8,W-16,H-16,12): g.rect(8,8,W-16,H-16); g.fill();
       parts.forEach(p=>{
         p.x+=p.vx; p.y+=p.vy;
-        if(p.x<16||p.x>W-16) p.vx*=-1;
-        if(p.y<16||p.y>H-16) p.vy*=-1;
-        g.beginPath(); g.arc(p.x,p.y,7,0,7);
+        if(p.x<18){p.x=18;p.vx=Math.abs(p.vx);} else if(p.x>W-18){p.x=W-18;p.vx=-Math.abs(p.vx);}
+        if(p.y<18){p.y=18;p.vy=Math.abs(p.vy);} else if(p.y>H-18){p.y=H-18;p.vy=-Math.abs(p.vy);}
+        g.beginPath(); g.arc(p.x,p.y,11,0,7);
         g.fillStyle=PCOL[p.t]; g.globalAlpha=.9; g.fill(); g.globalAlpha=1;
-        g.fillStyle='#04202f'; g.font='700 8px system-ui'; g.textAlign='center'; g.textBaseline='middle';
+        g.fillStyle='#04202f'; g.font='700 9.5px system-ui'; g.textAlign='center'; g.textBaseline='middle';
         g.fillText(PLBL[p.t], p.x, p.y);
       });
       g.textAlign='start'; g.textBaseline='alphabetic';
@@ -3077,7 +3080,7 @@ const TITLAB=(function(){
     if(!S.closed){ show('warn','لسه ما سجّلتش قراءة نهائية. عاير لحد ما لون الدليل يتغيّر، وبعدها اضغط «أغلق وسجّل القراءة».'); return; }
     if(!isFinite(ans)){ show('warn','اكتب رقم تركيز الحمض بالمولارية (مثال: 0.10).'); return; }
     const trueC=S.ca, err=Math.abs(ans-trueC)/trueC*100;
-    const calc='<div class="formula">c(حمض) = c(قاعدة) × V(قاعدة) ÷ V(حمض) = '+S.cb.toFixed(2)+' × '+S.vb.toFixed(2)+' ÷ '+S.va+' = '+(S.cb*S.vb/S.va).toFixed(3)+' M</div>';
+    const calc='<div class="formula">c(HCl) = ( c(NaOH) × V(NaOH) ) ÷ V(HCl)<br>= ( '+S.cb.toFixed(2)+' × '+S.vb.toFixed(2)+' ) ÷ '+S.va+'<br>= '+(S.cb*S.vb/S.va).toFixed(3)+' M</div>';
     if(!S.endpoint){ show('warn','قفلت الصنبور قبل ما لون الدليل يتغيّر — القراءة دي مش عند نقطة النهاية. كمّل قطرات لحد أول تغيّر واضح في اللون.'); return; }
     if(err<=4){ show('ok','✅ إجابة صحيحة (خطأ '+err.toFixed(1)+'%). '+calc+'<br>المولارية الحقيقية في المحاكاة: '+trueC.toFixed(2)+' M. النسبة بين الحمض والقاعدة 1:1، فعدد مولات القاعدة عند التعادل = عدد مولات الحمض.'); return; }
     let hint='';
