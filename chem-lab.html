@@ -1495,6 +1495,7 @@ const CHEM={
     if(acidVol && (carbSolid || ions['HCO3-'] || ions['CO3'])) gas='CO₂';
     else if(acidVol && metalSolid) gas='H₂';
     else if(ions['NH3'] && acidVol) gas='دخان NH₄Cl';
+    else if(metalSolid && ions['H2O'] && !acidVol) gas='H₂';
     /* pH تقديري من نسب الحمض والقاعدة */
     var ph=7;
     if(acidVol||baseVol){
@@ -1502,6 +1503,8 @@ const CHEM={
       ph=7 + (r<0 ? Math.min(5,-r*6) : -Math.min(5,r*6));
       ph=Math.max(1,Math.min(13,ph));
     }
+    /* فلز نشط + ماء → محلول قاعدي (هيدروكسيد) */
+    if(metalSolid && ions['H2O'] && !acidVol) ph=Math.min(13, 11+(ions['Na+']||ions['Ca2+']?1:0));
     var dT = added.length ? (d.en==='طارد'?18:(d.en==='ماص'?-11:0)) : 0;
     var color='rgb('+Math.round(rgb[0])+','+Math.round(rgb[1])+','+Math.round(rgb[2])+')';
     if(precip) color=precip[1];
