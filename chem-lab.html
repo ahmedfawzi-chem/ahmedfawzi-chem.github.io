@@ -378,6 +378,20 @@ footer.site b{color:var(--navy)}
 .badgeT.on{opacity:1}
 @media(max-width:600px){.gtool{font-size:11.5px;padding:7px 10px}.readings{grid-template-columns:repeat(3,1fr)}}
 
+
+/* ==== عارض الجزيئات 3D ==== */
+.molwrap{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#0d2b4e,#071a30);border:1px solid #12395e}
+#molCanvas{display:block;width:100%;height:380px;touch-action:none;cursor:grab}
+#molCanvas:active{cursor:grabbing}
+.molbar{position:absolute;top:8px;inset-inline-start:8px;display:flex;gap:6px;flex-wrap:wrap}
+.molbar button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.molbar button:hover{background:rgba(255,255,255,.24)}
+.molinfo{position:absolute;bottom:8px;inset-inline-start:8px;inset-inline-end:8px;display:flex;justify-content:space-between;gap:8px;color:#cfe6f7;font-size:11.5px;pointer-events:none}
+.mollegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:#274a6d}
+.mollegend span{display:inline-flex;align-items:center;gap:5px}
+.mollegend i{width:11px;height:11px;border-radius:50%;display:inline-block;font-style:normal}
+@media(max-width:600px){#molCanvas{height:300px}}
+
 </style>
 </head>
 <body>
@@ -1237,6 +1251,7 @@ function openDetail(id){
   <div class="tabs" id="tabs">
     <button class="tab on" data-p="lab">🧪 المعمل</button>
     <button class="tab" data-p="info">📖 الشرح والخطوات</button>
+    <button class="tab" data-p="mol">🧬 الجزيء 3D</button>
     <button class="tab" data-p="ch">🎯 التحديات</button>
     <button class="tab" data-p="nb">📓 دفتر المختبر</button>
   </div>
@@ -1383,6 +1398,24 @@ function openDetail(id){
         </div>
       </div>
     </div>
+    <div class="pane" id="pane-mol">
+      <div class="panel">
+        <h4>الجزيء/المركب بثلاثة أبعاد</h4>
+        <div class="molwrap">
+          <canvas id="molCanvas" width="900" height="760"></canvas>
+          <div class="molbar">
+            <button id="molSpin">↻ تدوير تلقائي</button>
+            <button id="molIn">＋ تكبير</button>
+            <button id="molOut">－ تصغير</button>
+            <button id="molReset">⟲ إعادة</button>
+          </div>
+          <div class="molinfo"><span id="molName"></span></div>
+        </div>
+        <div class="mollegend" id="molLegend"></div>
+        <div class="note" style="margin-top:6px;font-size:12px">اسحب بإصبعك أو بالماوس لتدوير الجزيء، وقرّب بإصبعين أو بعجلة الماوس.</div>
+        <div class="note" style="margin-top:8px">الروابط مرسومة بأطوال وزوايا حقيقية (بالأنجستروم) مبسّطة للعرض المدرسي، والنموذج بيدور بالكامل — مش صورة.</div>
+      </div>
+    </div>
     <div class="pane" id="pane-ch"><div id="chWrap"></div></div>
     <div class="pane" id="pane-nb"><div id="nbWrap"></div></div>
   </div>`;
@@ -1395,8 +1428,10 @@ function openDetail(id){
     $$('.pane').forEach(p=>p.classList.remove('on')); $('#pane-'+t.dataset.p).classList.add('on');
     if(t.dataset.p==='ch')renderChallenges(d);
     if(t.dataset.p==='nb')renderNotebook(d);
+    if(t.dataset.p==='mol')initMol(d);
   });
   setupLab(d);
+  (function(){const tb=new URLSearchParams(location.search).get('tab'); if(tb){const b=document.querySelector('#tabs .tab[data-p="'+tb+'"]'); if(b)b.click();}})();
   $('#resetBtn').onclick=()=>{clearTimers();setupLab(d);};
 }
 
@@ -1425,6 +1460,132 @@ function applyLang(){
   $$('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(I18N[LANG][k]) el.textContent=I18N[LANG][k]; });
   const b=$('#langBtn'); if(b) b.textContent = LANG==='en' ? 'ع' : 'EN';
   try{ localStorage.setItem('chem-lang',LANG); }catch(e){}
+}
+
+
+/* ================= عارض الجزيئات 3D ================= */
+const ELEM={
+ H:{c:'#e8eef6',r:.32}, C:{c:'#334155',r:.70}, N:{c:'#3b82f6',r:.65}, O:{c:'#ef4444',r:.62},
+ Na:{c:'#a855f7',r:.85}, Mg:{c:'#22c55e',r:.80}, Cl:{c:'#16a34a',r:.75}, Ca:{c:'#84cc16',r:.85},
+ Fe:{c:'#b45309',r:.80}, Cu:{c:'#d97706',r:.80}, Zn:{c:'#64748b',r:.80}, Ag:{c:'#cbd5e1',r:.85},
+ Ba:{c:'#0ea5e9',r:.90}, Pb:{c:'#6b7280',r:.90}, I:{c:'#7c3aed',r:.90}, S:{c:'#eab308',r:.85}, K:{c:'#f472b6',r:.85}
+};
+function tetra(cx,cy,cz,d,ap){ /* 4 اتجاهات رباعية السطوح */
+  const a=109.47*Math.PI/180, out=[];
+  for(let i=0;i<4;i++){ const t=2*Math.PI*i/4 + (ap||0);
+    out.push([cx+d*Math.sin(a/2)*Math.cos(t), cy+d*Math.cos(a/2), cz+d*Math.sin(a/2)*Math.sin(t)]); }
+  return out;
+}
+const MOL={
+ H2O:{name:'الماء H₂O — زاوية 104.5°',atoms:[['O',0,0,0],['H',.76,.59,0],['H',-.76,.59,0]],bonds:[[0,1],[0,2]]},
+ CO2:{name:'ثاني أكسيد الكربون CO₂ — خطي 180°',atoms:[['C',0,0,0],['O',1.16,0,0],['O',-1.16,0,0]],bonds:[[0,1,2],[0,2,2]]},
+ CH4:{name:'الميثان CH₄ — رباعي السطوح 109.5°',atoms:[['C',0,0,0],...tetra(0,0,0,1.09).map(p=>['H',...p])],bonds:[[0,1],[0,2],[0,3],[0,4]]},
+ NH3:{name:'الأمونيا NH₃ — هرمي',atoms:[['N',0,.15,0],['H',.94,-.28,0],['H',-.47,-.28,.81],['H',-.47,-.28,-.81]],bonds:[[0,1],[0,2],[0,3]]},
+ HCl:{name:'كلوريد الهيدروجين HCl — خطي',atoms:[['H',0,0,0],['Cl',1.27,0,0]],bonds:[[0,1]]},
+ H2:{name:'الهيدروجين H₂',atoms:[['H',0,0,0],['H',.74,0,0]],bonds:[[0,1]]},
+ O2:{name:'الأكسجين O₂ — رابطة مزدوجة',atoms:[['O',0,0,0],['O',1.21,0,0]],bonds:[[0,1,2]]},
+ I2:{name:'اليود I₂',atoms:[['I',0,0,0],['I',2.67,0,0]],bonds:[[0,1]]},
+ SO2:{name:'ثاني أكسيد الكبريت SO₂ — زاوية 119°',atoms:[['S',0,0,0],['O',1.23,.72,0],['O',-1.23,.72,0]],bonds:[[0,1,2],[0,2,2]]},
+ MgO:{name:'أكسيد المغنيسيوم MgO — أيوني',atoms:[['Mg',0,0,0],['O',1.75,0,0]],bonds:[[0,1]]},
+ CuO:{name:'أكسيد النحاس CuO — أيوني',atoms:[['Cu',0,0,0],['O',1.73,0,0]],bonds:[[0,1]]},
+ FeS:{name:'كبريتيد الحديد FeS — أيوني',atoms:[['Fe',0,0,0],['S',2.05,0,0]],bonds:[[0,1]]},
+ AgCl:{name:'كلوريد الفضة AgCl — أيوني',atoms:[['Ag',0,0,0],['Cl',2.28,0,0]],bonds:[[0,1]]},
+ PbI2:{name:'يوديد الرصاص PbI₂',atoms:[['Pb',0,0,0],['I',2.0,.6,0],['I',-2.0,.6,0]],bonds:[[0,1],[0,2]]},
+ BaSO4:{name:'كبريتات الباريوم BaSO₄ — أيونات',atoms:[['Ba',0,0,0],['S',2.4,0,0],['O',3.0,.9,.5],['O',3.0,-.9,.5],['O',3.0,.0,-1.0],['O',3.0,.0,1.0]],bonds:[[0,1],[1,2,2],[1,3,2],[1,4,2],[1,5,2]]},
+ CaCO3:{name:'كربونات الكالسيوم CaCO₃ — أيونات',atoms:[['Ca',0,0,0],['C',2.5,0,0],['O',1.9,.85,.7],['O',1.9,-.85,.7],['O',3.3,0,-.9]],bonds:[[0,1],[1,2,2],[1,3,2],[1,4,2]]},
+ NaOH:{name:'هيدروكسيد الصوديوم NaOH — أيوني',atoms:[['Na',0,0,0],['O',2.0,0,0],['H',2.96,0,0]],bonds:[[0,1],[1,2]]},
+ NH4Cl:{name:'كلوريد الأمونيوم NH₄Cl — أيونات',atoms:[['N',0,0,0],['H',.9,.55,.3],['H',-.9,.55,.3],['H',0,.55,-.95],['H',0,-1.0,.1],['Cl',2.6,0,0]],bonds:[[0,1],[0,2],[0,3],[0,4]]},
+ C2H5OH:{name:'الإيثانول C₂H₅OH',atoms:[['C',0,0,0],['C',1.52,0,0],['O',2.1,1.3,.2],['H',3.0,1.35,.1],
+   ['H',-.4,.9,.4],['H',-.4,-.9,.4],['H',-.4,0,-1.0],['H',1.6,-.9,.5],['H',1.6,.4,-.9]],bonds:[[0,1],[1,2],[2,3],[0,4],[0,5],[0,6],[1,7],[1,8]]},
+ CH3CHO:{name:'الإيثانال (أسيتالدهيد) CH₃CHO',atoms:[['C',0,0,0],['C',1.5,0,0],['O',2.0,1.15,0],['H',2.1,-.85,0],
+   ['H',-.45,.9,.45],['H',-.45,.9,-.45],['H',-.45,-.9,0]],bonds:[[0,1],[1,2,2],[1,3],[0,4],[0,5],[0,6]]},
+ C4H8O2:{name:'إيثانوات الإيثيل (إستر) C₄H₈O₂',atoms:[['C',0,0,0],['O',1.2,.8,0],['C',2.4,.2,0],['O',3.5,.9,0],['C',4.7,.3,0],['C',6.1,.6,.2],
+   ['H',-.4,.9,.6],['H',-.4,.9,-.6],['H',-.4,-.7,.7],['H',1.9,-.7,.4],['H',2.0,-.5,-.7],['H',5.0,-.7,0],['H',5.2,.6,-.9],['H',6.6,1.5,.3],['H',6.7,0,.5],['H',6.5,.2,-.7]],
+   bonds:[[0,1],[1,2],[2,3],[2,4],[4,5],[0,6],[0,7],[0,8],[2,9],[2,10],[5,11],[5,12],[5,13],[5,14],[5,15]]},
+ Cu:{name:'النحاس Cu — فلز',atoms:[['Cu',0,0,0]],bonds:[]},
+ NaCl:{name:'كلوريد الصوديوم NaCl — أيوني',atoms:[['Na',0,0,0],['Cl',2.36,0,0]],bonds:[[0,1]]}
+};
+const MOLMAP={mg:'MgO',na:'NaOH',zn:'H2',agcl:'AgCl',cuco3:'CuO',ch4:'CH4',ca:'NaOH',sulfur:'SO2',fes:'FeS',mghcl:'H2',
+ neut:'H2O',vinegar:'CO2',rust:'CuO',cuag:'Cu',caco3:'CO2',baso4:'BaSO4',pbi2:'PbI2',zncuso4:'Cu',nh4cl:'NH4Cl',lime:'CaCO3',
+ water:'H2O',nh3:'NH4Cl',ester:'C4H8O2',ethox:'CH3CHO',naetoh:'C2H5OH',etohburn:'CO2',galvanic:'Cu',
+ diff:'NH4Cl',boyle:'O2',stens:'H2O',cond:'NaCl',charles:'O2',sublim:'I2',flame:'NaCl',rate:'CO2'};
+let MOLVIEW=null;
+function initMol(d){
+  const cv=document.getElementById('molCanvas'); if(!cv)return;
+  const key=MOLMAP[d.id]||'H2O', mol=MOL[key]||MOL.H2O;
+  const nameEl=document.getElementById('molName'); if(nameEl) nameEl.textContent=mol.name;
+  const leg=document.getElementById('molLegend');
+  if(leg){ const seen={}; mol.atoms.forEach(a=>seen[a[0]]=1);
+    leg.innerHTML=Object.keys(seen).map(el=>`<span><i style="background:${(ELEM[el]||{c:'#94a3b8'}).c}"></i>${el}</span>`).join(''); }
+  const ctx=cv.getContext('2d');
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  function fit(){ const r=cv.getBoundingClientRect(); cv.width=Math.max(320,Math.round(r.width*dpr)); cv.height=Math.max(240,Math.round(r.height*dpr)); }
+  fit();
+  const st={yaw:0.6,pitch:0.35,zoom:1.5,spin:false,drag:false,px:0,py:0,last:0};
+  MOLVIEW=st;
+  const R=Math.max.apply(null,mol.atoms.map(a=>Math.hypot(a[1],a[2],a[3])+0.9));
+  function project(p){
+    let [x,y,z]=p;
+    let cy=Math.cos(st.yaw),sy=Math.sin(st.yaw);
+    let x1=x*cy - z*sy, z1=x*sy + z*cy;
+    let cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+    let y1=y*cp - z1*sp, z2=y*sp + z1*cp;
+    const s=Math.min(cv.width,cv.height)*0.55/R*st.zoom;
+    const persp=1/(1+z2*0.08);
+    return {x:cv.width/2 + x1*s*persp, y:cv.height/2 - y1*s*persp, z:z2};
+  }
+  function draw(){
+    const W=cv.width,H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    const pts=mol.atoms.map(a=>project([a[1],a[2],a[3]]));
+    // روابط
+    mol.bonds.forEach(b=>{
+      const p1=pts[b[0]],p2=pts[b[1]],order=b[2]||1;
+      const off=(order-1)*4;
+      for(let k=0;k<order;k++){
+        const dx=p2.x-p1.x, dy=p2.y-p1.y, len=Math.hypot(dx,dy)||1;
+        const nx=-dy/len*(k*off), ny=dx/len*(k*off);
+        ctx.strokeStyle='rgba(226,240,252,.55)'; ctx.lineWidth=order>1?6:7; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(p1.x+nx,p1.y+ny); ctx.lineTo(p2.x+nx,p2.y+ny); ctx.stroke();
+      }
+    });
+    // ذرات مرتّبة حسب العمق
+    const order=mol.atoms.map((a,i)=>i).sort((i,j)=>pts[i].z-pts[j].z);
+    const scale=Math.min(W,H)*0.085;
+    order.forEach(i=>{
+      const a=mol.atoms[i], el=ELEM[a[0]]||{c:'#94a3b8',r:.6}, p=pts[i];
+      const persp=1/(1+p.z*0.06);
+      const r=el.r*scale*persp;
+      const g=ctx.createRadialGradient(p.x-r*.35,p.y-r*.35,r*.15,p.x,p.y,r);
+      g.addColorStop(0,'#ffffff'); g.addColorStop(.35,el.c); g.addColorStop(1,shade(el.c,-45));
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.fill();
+      ctx.strokeStyle='rgba(0,0,0,.25)'; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle='#071a30'; ctx.font=`700 ${Math.max(9,r*0.85)}px system-ui,sans-serif`;
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(a[0],p.x,p.y+r*0.05);
+    });
+  }
+  function shade(hex,amt){
+    const n=parseInt(hex.replace('#',''),16);
+    const r=Math.max(0,Math.min(255,((n>>16)&255)+amt)), g=Math.max(0,Math.min(255,((n>>8)&255)+amt)), b=Math.max(0,Math.min(255,(n&255)+amt));
+    return `rgb(${r},${g},${b})`;
+  }
+  function loop(t){
+    if(!st.spin) return;
+    st.yaw+=0.012; draw(); requestAnimationFrame(loop);
+  }
+  cv.onpointerdown=e=>{st.drag=true;st.px=e.clientX;st.py=e.clientY;cv.setPointerCapture(e.pointerId);};
+  cv.onpointermove=e=>{ if(!st.drag)return;
+    st.yaw+=(e.clientX-st.px)*0.01; st.pitch+=(e.clientY-st.py)*0.01;
+    st.pitch=Math.max(-1.4,Math.min(1.4,st.pitch)); st.px=e.clientX; st.py=e.clientY; draw(); };
+  cv.onpointerup=()=>{st.drag=false;};
+  cv.onwheel=e=>{e.preventDefault(); st.zoom=Math.max(.5,Math.min(2.4,st.zoom*(e.deltaY>0?0.92:1.08))); draw();};
+  const bSpin=document.getElementById('molSpin'), bIn=document.getElementById('molIn'), bOut=document.getElementById('molOut'), bRes=document.getElementById('molReset');
+  if(bSpin) bSpin.onclick=()=>{ st.spin=!st.spin; bSpin.textContent=st.spin?'⏸ إيقاف التدوير':'↻ تدوير تلقائي'; if(st.spin) requestAnimationFrame(loop); };
+  if(bIn) bIn.onclick=()=>{ st.zoom=Math.min(2.4,st.zoom*1.15); draw(); };
+  if(bOut) bOut.onclick=()=>{ st.zoom=Math.max(.5,st.zoom/1.15); draw(); };
+  if(bRes) bRes.onclick=()=>{ st.yaw=.6; st.pitch=.35; st.zoom=1.5; draw(); };
+  window.addEventListener('resize',()=>{fit();draw();});
+  draw();
 }
 
 /* ================= محاكاة كيميائية حقيقية (نموذج مبسّط مبني على الأيونات) ================= */
