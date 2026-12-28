@@ -90,6 +90,11 @@ body.in-view .wrap{padding-top:4px}
 /* bench */
 .bench{position:relative;height:330px;border-radius:14px;overflow:hidden;background:linear-gradient(#f7fbff,#e9f1fb);border:1px solid #e2ecf7}
 .bench .table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#c9a273,#a9825a)}
+.bench.no-heat .burner,.bench.no-heat .tripod,.bench.no-heat .flame-bar,.bench.no-heat .b-hint{display:none!important}
+.applabels{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
+.applabels b{font-size:11.5px;font-weight:900;color:#33557d;margin-inline-end:2px}
+.applabels span{background:#eef6ff;border:1px solid #cfe3f5;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;color:#12406b;white-space:nowrap}
+@media(max-width:520px){.applabels span{font-size:10.5px;padding:3px 8px}.applabels b{font-size:11px}}
 .vessel{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:136px;height:190px;border:4px solid #a9c0d6;border-top:none;border-radius:0 0 16px 16px;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(226,239,250,.6));overflow:hidden;box-shadow:inset 0 -16px 26px rgba(120,160,200,.2),inset 0 0 0 1px rgba(255,255,255,.7);transition:box-shadow .2s}
 .vessel.tube{width:64px;height:200px;border-radius:0 0 30px 30px}
 .vessel.flask{width:152px;height:182px;border-radius:6px 6px 30px 30px;border-top:4px solid #a9c0d6}.vessel.flask:before{display:none}.vessel.flask:after{height:120px;top:26px}
@@ -122,7 +127,7 @@ body.in-view .wrap{padding-top:4px}
 .bottle.gas .body:after{content:"";position:absolute;inset-inline-start:50%;transform:translateX(-50%);bottom:9px;width:38px;height:16px;border-radius:50%;background:rgba(191,219,254,.35)}
 .bottle.solid .body .fill{height:36%;border-radius:50% 50% 0 0/70% 70% 0 0;opacity:.95}
 .bottle.solid .cap{background:#a8b6c4}
-.bottle .lb{font-size:10px;font-weight:800;color:#1c3f66;margin-top:4px;line-height:1.25}
+.bottle .lb{font-size:9.6px;font-weight:800;color:#1c3f66;margin-top:4px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .bottle.drag{opacity:.35}
 .bottle.done .body{border-color:#bfe9d2}
 .bottle.done .cap{background:#0b9a63}
@@ -516,7 +521,8 @@ footer.site b{color:var(--navy)}
  filter:drop-shadow(0 0 15px rgba(255,138,38,.95))}
 .bench .burner .b-flame:after{content:"";position:absolute;left:50%;bottom:6px;width:12px;height:26px;transform:translateX(-50%);
  border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at 50% 80%,#fffdf2 0 28%,rgba(255,228,150,.92) 52%,rgba(255,168,54,0) 82%)}
-.bench .burner.on .b-flame{opacity:1;transform:translateX(-50%) scaleY(1);animation:bflame .42s infinite alternate}
+.bench .burner.on .b-flame{opacity:1;transform:translateX(-50%) scaleY(1.25);animation:bflame .42s infinite alternate;
+ filter:drop-shadow(0 0 16px rgba(255,150,40,.95)) drop-shadow(0 0 34px rgba(255,120,20,.55))}
 @keyframes bflame{from{transform:translateX(-50%) scale(var(--fx,1)) scaleY(var(--fy,1))}to{transform:translateX(-50%) scale(calc(var(--fx,1)*.93)) scaleY(calc(var(--fy,1)*1.12))}}
 .flame-bar{position:absolute;bottom:6px;inset-inline-start:8px;z-index:6;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);border:1px solid #dbe7f3;border-radius:999px;padding:3px 6px;box-shadow:0 3px 10px rgba(11,37,69,.12)}
 .flame-bar>span{font-size:10px;font-weight:800;color:#274a6d;margin-inline-end:2px}
@@ -696,9 +702,9 @@ footer.site b{color:var(--navy)}
  background:linear-gradient(100deg,rgba(255,255,255,.42),rgba(214,240,255,.16) 45%,rgba(255,255,255,.32))!important;
  box-shadow:inset 0 -14px 22px rgba(0,0,0,.28),0 6px 16px rgba(0,0,0,.34)!important}
 .bench .rgt .rgt-body i{box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 -3px 12px rgba(255,255,255,.22)}
-.bench .rgt .rgt-lbl{color:#f4fbff!important;text-shadow:0 1px 4px rgba(0,0,0,.8);font-size:9px!important;
+.bench .rgt .rgt-lbl{color:#f4fbff!important;text-shadow:0 1px 4px rgba(0,0,0,.8);font-size:8.8px!important;
  background:rgba(6,26,46,.62);border-radius:6px;padding:1px 4px;display:-webkit-box!important;max-width:116px;margin:2px auto 0;line-height:1.3;
- white-space:normal!important;overflow:hidden;text-overflow:clip;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
+ white-space:normal!important;overflow:hidden;text-overflow:clip;-webkit-line-clamp:3;-webkit-box-orient:vertical;text-align:center}
 /* زجاجات الكواشف: لون أقوى وحدود أنظف */
 .bottle .body{border-color:#b9cfe4!important;
  box-shadow:inset 0 -10px 14px rgba(120,160,200,.14),inset 5px 0 9px rgba(255,255,255,.95),0 5px 12px rgba(11,37,69,.13)!important}
@@ -969,18 +975,23 @@ footer.site .wrap > img{display:none}
 /* ===== طبقات المواد داخل الإناء: كل مادة بلونها واسمها ===== */
 .vessel .vstack{position:absolute;inset-inline:7%;bottom:0;height:0;z-index:2;display:flex;flex-direction:column-reverse;
  justify-content:flex-start;pointer-events:none;overflow:visible;transition:height .45s ease}
-.vessel .vstack .lay{position:relative;flex:0 0 auto;min-height:16px;display:flex;align-items:center;justify-content:center;
+.vessel .vstack .lay{position:relative;flex:0 0 auto;min-height:23px;display:flex;align-items:center;justify-content:center;
  overflow:hidden;transition:height .45s ease,background .5s ease,opacity .35s ease}
 .vessel .vstack .lay:first-child{border-radius:0 0 9px 9px}
 .vessel.tube .vstack .lay:first-child{border-radius:0 0 46% 46%/0 0 22% 22%}
 .vessel .vstack .lay+.lay{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-.vessel .vstack .lay b{position:relative;z-index:2;font-size:9px;line-height:1.05;font-weight:900;color:#fff;
- background:rgba(6,24,42,.58);border-radius:5px;padding:1px 3px;max-width:100%;white-space:nowrap;overflow:hidden;
- text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.75);direction:rtl}
+.vessel .vstack .lay b{position:relative;z-index:2;font-size:9px;line-height:1.08;font-weight:900;color:#fff;
+ background:rgba(6,24,42,.42);border-radius:5px;padding:1px 3px;max-width:100%;white-space:normal;overflow:hidden;
+ overflow-wrap:anywhere;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.75);direction:rtl}
+.vessel .vstack .lay.solid{box-shadow:inset 0 0 0 1px rgba(6,24,42,.28)}
 .vessel .vstack .lay.solid:after{content:"";position:absolute;inset:0;opacity:.5;
  background-image:radial-gradient(rgba(0,0,0,.4) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.55) 1px,transparent 1px);
  background-size:5px 5px,8px 8px;background-position:0 0,2px 3px}
 .vessel .vstack .lay.prod b{font-size:7.4px;white-space:normal;text-align:center;line-height:1.18;padding:1px 2px;max-width:97%}
+.vessel .vstack .lay.gas{min-height:30px;border:1px dashed rgba(255,255,255,.8);
+ background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.42) 0 5px,rgba(255,255,255,.06) 5px 10px)}
+.vessel .vstack .lay.gas b{white-space:normal;text-align:center;line-height:1.1;font-size:7.6px;padding:1px 3px}
+.vessel .vstack .lay b i{display:block;font-style:normal;font-size:6.3px;font-weight:700;opacity:.95;margin-top:1px;color:#dff0ff}
 .vessel .vstack.mixed .lay{opacity:.58}
 .vessel .vstack .lay.fresh{animation:layIn .42s cubic-bezier(.34,1.28,.64,1) both}
 @keyframes layIn{0%{transform:translateY(-42px);opacity:0}55%{opacity:1}100%{transform:translateY(0);opacity:1}}
@@ -1061,7 +1072,8 @@ footer.site .wrap > img{display:none}
  transition:height 2.4s cubic-bezier(.3,0,.4,1);
  box-shadow:inset 0 3px 4px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,0,0,.28)}
 .vessel.tube .sed{border-radius:0 0 26px 26px}
-.vessel.tube .vstack .lay b{font-size:8px;line-height:1.12;white-space:normal;text-align:center;padding:0 1px;overflow-wrap:anywhere}
+.vessel.tube .vstack .lay b{font-size:7.2px;line-height:1.06;white-space:normal;text-align:center;padding:0 1px;overflow-wrap:anywhere}
+.vessel.tube .vstack .lay{min-height:26px}
 .vessel.tube .vstack{inset-inline:6%}
 
 /* ===== v79: أجهزة زي المعمل الحقيقي ===== */
@@ -1071,7 +1083,8 @@ footer.site .wrap > img{display:none}
  background:linear-gradient(90deg,rgba(226,232,240,.85),rgba(148,163,184,.9) 45%,rgba(203,213,225,.85));
  box-shadow:0 0 0 1px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.35)}
 .vessel.tongs .rim,.vessel.tongs .gloss,.vessel.tongs .vstack{display:none}
-.vessel.tongs .pw{inset-inline:0;border-radius:3px}
+.vessel.tongs .pw{inset-inline:0;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.45);
+ background:linear-gradient(90deg,#8b98a6,#eef4fa 42%,#c3ced9 62%,#7d8b99)!important}
 .bench .app-tongs{position:absolute;left:calc(50% + 8px);bottom:262px;width:118px;height:13px;z-index:6;
  border-radius:6px;background:linear-gradient(#dfe7ef,#71808f);transform:rotate(-12deg);transform-origin:0 50%;
  box-shadow:0 2px 5px rgba(0,0,0,.45)}
@@ -1088,8 +1101,10 @@ footer.site .wrap > img{display:none}
 .bench .app-spoon:after{content:"";position:absolute;left:-17px;bottom:78px;width:34px;height:22px;border-radius:0 0 15px 15px;
  background:linear-gradient(#cfd8e2,#8794a3);border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 5px rgba(0,0,0,.35)}
 /* ٣) الغاز بيحترق عند فوهة الموقد */
-.vessel.jet{width:52px;height:16px;border-width:3px;border-radius:9px;bottom:150px}
-.vessel.jet .rim,.vessel.jet .gloss,.vessel.jet .vstack{display:none}
+.vessel.jet{width:124px;height:140px;border-width:4px;border-radius:10px 10px 14px 14px;bottom:152px}
+.vessel.jet .rim{left:-4px;right:-4px;top:-8px;height:12px;border-radius:5px}
+.vessel.jet .gloss{display:none}
+.vessel.jet .vstack{inset-inline:9%}
 .bench .app-jet{position:absolute;left:50%;bottom:146px;transform:translateX(-50%);width:12px;height:6px;border-radius:3px;
  background:linear-gradient(#c9d6e2,#71808f);z-index:6}
 /* ٤) قانون شارل: دورق وبالون في حمام مائي */
@@ -1109,7 +1124,7 @@ footer.site .wrap > img{display:none}
  .bench .app-tongs:after{width:104px;height:12px}
  .vessel.jar{width:146px;height:144px;bottom:132px}
  .bench .app-spoon{bottom:132px}
- .vessel.jet{bottom:146px;width:48px}
+ .vessel.jet{bottom:150px;width:118px;height:132px}
  .bench.balloon-on{height:444px}
  .bench .app-bath{width:182px;height:118px;bottom:116px}
  .bench .app-balloon{bottom:calc(128px + 190px);width:60px;height:74px}
@@ -1131,7 +1146,7 @@ footer.site .wrap > img{display:none}
 #pfull .pfull-msg{font-size:10.8px;line-height:1.55;margin-top:3px;color:#d7ecfb;max-height:3.2em;overflow:hidden;animation:none}
 @media(max-width:600px){#pfull{width:min(300px,92vw);padding:8px 12px 10px}#pfull .intro-title{font-size:14.5px}#pfull .pfull-msg{font-size:10.2px}}
 /* ===== v82: شريط المغنيسيوم في الملقاط + حمام مائي حقيقي لقانون شارل ===== */
-.bench .vessel.tongs{width:14px;height:112px;border:0!important;border-radius:3px;bottom:129px;
+.bench .vessel.tongs{width:20px;height:118px;border:0!important;border-radius:4px;bottom:129px;
  background:linear-gradient(90deg,#7f8b97 0,#dfe7ef 30%,#b6c1cc 58%,#6e7a86 100%);
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -14px 18px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.42)}
 .bench .vessel.tongs .rim,.bench .vessel.tongs .gloss,.bench .vessel.tongs .vstack{display:none!important}
@@ -1147,7 +1162,7 @@ footer.site .wrap > img{display:none}
 .bench.balloon-on .vessel.flask{width:140px;height:172px;bottom:134px}
 .bench .app-balloon{bottom:calc(134px + 172px);width:62px;height:76px}
 @media(max-width:600px){
- .bench .vessel.tongs{width:14px;height:112px;bottom:129px}
+ .bench .vessel.tongs{width:20px;height:112px;bottom:129px}
  .bench .app-tongs{top:96px;width:104px;height:10px;left:50%}
  .bench .app-tongs:after{width:104px;height:10px}
  .bench.balloon-on{height:444px}
@@ -2757,6 +2772,17 @@ $('#detail').addEventListener('click',e=>{if(e.target.id==='detail')closeSheet()
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 
 const SCHOOL_LOGO=(document.querySelector('footer.site img')||{}).src||'';
+const VESSELNAME={beaker:'كأس (بيشر)',flask:'دورق مخروطي',tube:'أنبوب اختبار',jar:'وعاء غاز (جار)',jet:'وعاء غاز على الموقد',tongs:'ماسك معدني + شريط الفلز',syringe:'محقنة غاز'};
+function appLabelsHTML(d){
+  const v=VESSELNAME[(d.glass||'beaker')]||'كأس (بيشر)';
+  const hasSolid=(d.tools||[]).some(t=>/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|أمونيوم|نيكروم|حديد/.test(t.n));
+  const hasLiq=(d.tools||[]).some(t=>/محلول|حمض|ماء|خل|إيثانول|هيدروكسيد/.test(t.n));
+  const items=['🧪 '+v,'🔥 موقد بنزن','🧱 حامل ثلاثي + شبكة سلكية','🌡️ مقياس حرارة','🪜 حامل معدني'];
+  if(hasSolid) items.push('⚖️ ميزان رقمي');
+  if(hasLiq) items.push('💧 ماصة ٥ mL');
+  items.push('🌀 قضيب تحريك');
+  return '<b>الأدوات اللي بتستخدمها:</b>'+items.map(x=>'<span>'+x+'</span>').join('');
+}
 function openDetail(id){
   const d=DATA.find(x=>x.id===id); if(!d)return;
   clearTimers();
@@ -2826,7 +2852,7 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench has-burner${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
+            <div class="bench${(d.heat||d.elec||(d.tools||[]).some(t=>/لهب/.test(t.n)))?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
@@ -2837,6 +2863,7 @@ function openDetail(id){
               <div class="table"></div>
               <div class="props" aria-hidden="true"><span class="p-rod"></span></div>
             </div>
+            <div class="applabels" id="appLabels">${appLabelsHTML(d)}</div>
             <div class="gain" id="gainBox"><span class="ln-ic">💡</span><div><b>استفدت إيه؟</b><p>${LIFE[d.id]||d.why||''}</p></div></div>
             <div class="shelf" id="shelf">
               ${d.tools.map((t,i)=>{
@@ -3288,7 +3315,7 @@ function setupLab(d){
       .replace(/^محلول\s+/,'').replace(/^مسحوق\s+/,'').replace(/^قطع\s+/,'').replace(/^قطعة\s+/,'')
       .replace(/^شريط\s+/,'').replace(/^سلك\s+/,'').replace(/^حبيبات\s+/,'').replace(/^بلورات\s+/,'')
       .replace(/^لوح\s+/,'').replace(/^ملح\s+/,'ملح ').replace(/\s+/g,' ').trim();
-    return t.length>15? t.slice(0,14)+'…' : t;
+    return t.length>24? t.slice(0,23)+'…' : t;
   }
   function shade(hex,amt){
     try{ let n=String(hex||'#dfe7f1').replace('#','');
@@ -3314,15 +3341,28 @@ function setupLab(d){
     const pick=ps.find(x=>/\(g\)/.test(x))||'';
     return pick? pick.replace(/\((aq|s|g|l)\)/g,'').replace(/↑/g,'').trim() : '';
   }
+  function gasTint(n){
+    n=String(n||'');
+    if(/ميثان|وقود/.test(n)) return '#9be7c4';
+    if(/أكسجين/.test(n))     return '#9ed4ff';
+    if(/هيدروجين/.test(n))   return '#c9bcff';
+    if(/كربون/.test(n))      return '#cfd8e3';
+    if(/نشادر/.test(n))      return '#ffd9a8';
+    if(/هواء/.test(n))       return '#d7e7fb';
+    if(/بخار/.test(n))       return '#e4f1ff';
+    return '#bfe3f7';
+  }
   function mkLayer(it,cls,pct){
     const el=document.createElement('div'); el.className='lay '+cls+(it.fresh?' fresh':'');
     it.fresh=false;
     el.style.flex='0 0 '+pct+'%';
     el.style.background = cls==='solid'
-      ? 'linear-gradient(180deg,'+shade(it.color,26)+','+it.color+')'
+      ? 'linear-gradient(180deg,'+shade(it.color,30)+','+shade(it.color,-16)+')'
       : 'linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.10) 34%,'+it.color+')';
+    if(cls==='gas') el.style.background='repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,rgba(255,255,255,.06) 5px 10px),linear-gradient(180deg,rgba(255,255,255,.72),'+gasTint(it.n)+')';
     const b=document.createElement('b');
     b.textContent=shortMat(it.n)+(it.k>1? ' ×'+it.k : '');
+    if(cls==='gas'){ const i=document.createElement('i'); i.textContent='عديم اللون في الحقيقة'; b.appendChild(i); }
     el.appendChild(b); return el;
   }
   function renderStack(){
@@ -3336,17 +3376,13 @@ function setupLab(d){
     if(stackMerged) return;
     const liqs=items.filter(x=>x.kind==='liq'), sols=items.filter(x=>x.kind==='solid'), gas=items.filter(x=>x.kind==='gas');
     const liqPct = liqVol? Math.min(86,8+liqVol*0.9) : 0;
-    const solPct = sols.length? Math.min(40,16+(sols.length-1)*9) : 0;
-    const total  = Math.min(94, liqPct+solPct);
+    const solPct = sols.length? Math.min(46,24+(sols.length-1)*9) : 0;
+    const gasPct = gas.length? Math.min(34,20+(gas.length-1)*8) : 0;
+    const total  = Math.min(94, liqPct+solPct+gasPct);
     stackEl.style.height=total+'%';
     sols.forEach(function(it){ stackEl.appendChild(mkLayer(it,'solid', sols.length? solPct/sols.length : 0)); });
-    liqs.forEach(function(it){ stackEl.appendChild(mkLayer(it,'liq', liqs.length? Math.max(12,total-solPct)/liqs.length : 0)); });
-    if(gas.length){
-      const gr=document.createElement('div'); gr.className='gasrow';
-      gas.forEach(function(it){ const b=document.createElement('b');
-        b.textContent='↑ '+shortMat(it.n)+(it.k>1? ' ×'+it.k : ''); gr.appendChild(b); });
-      stackEl.appendChild(gr);
-    }
+    liqs.forEach(function(it){ stackEl.appendChild(mkLayer(it,'liq', liqs.length? Math.max(12,total-solPct-gasPct)/liqs.length : 0)); });
+    gas.forEach(function(it){ stackEl.appendChild(mkLayer(it,'gas', gasPct/gas.length)); });
   }
   function syncSyr(){
     const syr=document.querySelector('.syr'); if(!syr) return;
@@ -3366,13 +3402,24 @@ function setupLab(d){
   }
   function mergeStack(){
     if(!stackEl) return;
+    const _liqNames=stackItems.filter(x=>x.kind==='liq').map(x=>shortMat(x.n));
     stackItems=[]; stackMerged=true; stackOn=true;
     stackEl.innerHTML=''; stackEl.classList.remove('mixed');
     const pwEl=$('#powder');
     const liqH=parseFloat(liquid.style.height)||0;
     const pwH=pwEl? (parseFloat(pwEl.style.height)||0) : 0;
     const h=Math.max(liqH,pwH);
-    if(!h){ stackEl.style.height='0px'; stackOn=false; return; }
+    if(!h){
+      const ps=eqProducts().map(function(x){return x.replace(/\((aq|s|g|l)\)/g,'').replace(/[↓↑]/g,'').trim();}).filter(Boolean);
+      stackOn=true; stackEl.style.height='44%';
+      const gp=document.createElement('div'); gp.className='lay prod gas';
+      gp.style.flex='1 1 auto';
+      gp.style.background='repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,rgba(255,255,255,.06) 5px 10px),linear-gradient(180deg,rgba(255,255,255,.72),#cfe0ee)';
+      const gb=document.createElement('b'); gb.textContent='الناتج: '+(ps.join(' + ')||'—');
+      const gi=document.createElement('i'); gi.textContent='الغازات عديمة اللون في الحقيقة'; gb.appendChild(gi);
+      gp.appendChild(gb); stackEl.appendChild(gp);
+      return;
+    }
     stackEl.style.height=Math.min(94,h)+'%';
     const base=d.resColor||'#cfd8e3';
     const solidProd=eqProducts().some(x=>/\(s\)|↓/.test(x));
@@ -3380,14 +3427,15 @@ function setupLab(d){
     prod.style.flex = liqVol? '0 0 46%' : '1 1 auto';
     prod.style.background='linear-gradient(180deg,'+shade(base,30)+','+base+')';
     const pb=document.createElement('b');
-    const _pl=productLabel();
-    pb.textContent=(_pl && _pl!=='الناتج')? ('الناتج: '+_pl) : '';
+    const _ps=eqProducts().map(function(x){return x.replace(/\((aq|s|g|l)\)/g,'').replace(/[↓↑]/g,'').trim();}).filter(Boolean);
+    const _pl=_ps.length? _ps.join(' + ') : productLabel();
+    pb.textContent='الناتج: '+(_pl||'—');
     prod.appendChild(pb); stackEl.appendChild(prod);
     if(liqVol){
       const sol=document.createElement('div'); sol.className='lay sol';
       sol.style.flex='1 1 auto';
       sol.style.background='linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14))';
-      const sb=document.createElement('b'); sb.textContent='المحلول';
+      const sb=document.createElement('b'); sb.textContent=_liqNames.length? _liqNames.join(' + ') : 'المحلول';
       sol.appendChild(sb); stackEl.appendChild(sol);
     }
     const gl=gasProductLabel();
@@ -3504,7 +3552,7 @@ function setupLab(d){
     if(thW) thW.classList.toggle('hot',temp>=150);
     const h=liqVol?Math.min(88,8+liqVol*0.9):0; liquid.style.height=h+'%';
     const pw=$('#powder');
-    if(pw){ const ph=powderAmt?Math.min(26,10+powderAmt*6):0; pw.style.height=ph+'%'; pw.style.opacity=(ph&&!stackOn)?'1':'0'; }
+    if(pw){ const ph=powderAmt?Math.min(26,10+powderAmt*6):0; const _tg=!!document.querySelector('.vessel.tongs'); pw.style.height=ph+'%'; pw.style.opacity=(ph&&(!stackOn||_tg))?'1':'0'; }
   }
   /* ===== المحاكاة: كل قراءة محسوبة من الأيونات والكميات ===== */
   function updateSim(){
@@ -3604,6 +3652,7 @@ function setupLab(d){
     if(_solid){ mass+=2; powderAmt+=1; const pw=$('#powder'); if(pw) pw.style.setProperty('--pwc',vividCol(t.n,t.c)); }
     else if(!_gas){ vol+=25; liqVol+=25; }
     addMat(t);
+    if(/لهب/.test(t.n)){ try{ setBurner(true); }catch(e){} }
     paint(); const simNow=updateSim(); streamFX(vividCol(t.n,t.c), simNow);
     if(window.SFX)SFX.play(/صلب|مسحوق|قطع|حبيبات|شريط|سلك|مسمار|لوح|قطب|رخام/.test(t.n)?'granule':'pour');
     markStep('add'+i);
