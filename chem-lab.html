@@ -504,8 +504,6 @@ footer.site b{color:var(--navy)}
 /* ===== الموقد الحقيقي: قاعدة + أنبوب + لهب أزرق تحت الكأس ===== */
 .bench.has-burner{height:372px}
 .bench.has-burner .vessel{bottom:136px;z-index:5}
-.bench .burner.parked{left:4px !important;right:auto !important;top:6px;bottom:auto;transform:scale(.68);transform-origin:top left;opacity:.97}
-.bench .burner.parked .b-hint{display:none}
 .bench .burner{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);width:100px;height:98px;z-index:3;cursor:pointer;
  -webkit-tap-highlight-color:transparent;outline:none;border-radius:10px}
 .bench .burner:focus-visible{box-shadow:0 0 0 3px rgba(56,189,248,.45)}
@@ -2530,7 +2528,7 @@ function openDetail(id){
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
               <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><span class="gloss"></span><div class="parts" id="parts"></div></div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
-              ${d.heat?`<div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div>`:''}<div class="burner${d.heat?'':' parked'}" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
+              <div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
               <div class="table"></div>
               <div class="props" aria-hidden="true"><span class="p-rod"></span></div>
             </div>
@@ -2993,26 +2991,35 @@ function setupLab(d){
       parts.appendChild(b); setTimeout(function(){b.remove();},1500);
     },360); }
   }
+  /* ملاحظة المعمل لما اللهب تحت إناء تجربة مش محتاجة تسخين (قائمة صريحة بالتجارب) */
+  const FLAME_NOTE={
+    ch4:'⚠️ غاز قابل للاشتعال: في المعمل الحقيقي ممنوع لهب مكشوف جوه التجربة. الحرارة هنا مش بتغيّر النتيجة.',
+    etohburn:'⚠️ بخار إيثانول قابل للاشتعال: اللهب المكشوف خطر في المعمل الحقيقي. الحرارة هنا مش بتغيّر النتيجة.',
+    ethox:'⚠️ أبخرة الإيثانول قابلة للاشتعال: في المعمل الحقيقي بنبعّد اللهب. الحرارة هنا مش بتغيّر النتيجة.',
+    nh3:'⚠️ غاز نفّاذ: التجربة دي بتتعمل في دولاب الغازات في المعمل الحقيقي. الحرارة هنا مش بتغيّر النتيجة.',
+    diff:'⚠️ غاز نفّاذ: بتتعمل في دولاب الغازات في المعمل الحقيقي. الحرارة هنا مش بتغيّر النتيجة.',
+    mg:'⚠️ احتراق عنيف وضوء قوي: مش محتاج لهب، والحرارة هنا مش بتغيّر النتيجة.',
+    sulfur:'⚠️ احتراق في أكسجين: خطر من غير إشراف في المعمل الحقيقي. الحرارة هنا مش بتغيّر النتيجة.',
+    na:'⚠️ صوديوم مع ماء: التفاعل بيطلّع هيدروجين — اللهب المكشوف خطر في المعمل الحقيقي. الحرارة هنا مش بتغيّر النتيجة.',
+    ca:'⚠️ كالسيوم مع ماء: بيطلّع هيدروجين — اللهب المكشوف خطر في المعمل الحقيقي. الحرارة هنا مش بتغيّر النتيجة.',
+    naetoh:'⚠️ صوديوم مع إيثانول: هيدروجين وبخار قابل للاشتعال. الحرارة هنا مش بتغيّر النتيجة.'
+  };
+  function flameNote(dd){ return FLAME_NOTE[dd.id] || 'الموقد شغال — التجربة دي مش فيها تسخين، فالتفاعل نفسه مش بيتغير بالحرارة.'; }
   function setBurner(on){
     burnerOn=!!on;
     if(burnerEl){ burnerEl.classList.toggle('on',burnerOn); burnerEl.setAttribute('aria-pressed',burnerOn?'true':'false'); }
     if(burnT){clearInterval(burnT);burnT=null;}
     if(coolT){clearInterval(coolT);coolT=null;}
-    if(!d.heat){
-      if(burnerOn){
-        if(window.SFX)SFX.play('burner');
-        hint.textContent='الموقد شغال — بس التجربة دي مش فيها تسخين، فالحرارة والنتيجة مش بيتأثروا.';
-      } else if(!done){ hint.textContent='الموقد مطفأ — التجربة دي بتتم في درجة حرارة الغرفة.'; }
-      return;
-    }
     if(burnerOn){
       if(window.SFX)SFX.play('burner');
       if(d.heat) markStep('heat');
-      if(!done) hint.textContent='الموقد شغال — اللهب تحت الكأس، والحرارة بتزيد.';
+      if(!done) hint.textContent = d.heat ? 'الموقد شغال — اللهب تحت الكأس، والحرارة بتزيد.' : flameNote(d);
       const thr=(d.thr||200);
       burnT=setInterval(function(){
         if(!burnerOn){clearInterval(burnT);burnT=null;return;}
-        const L=FL[flameLv], tmax=Math.max(L.max, Math.min(L.max, thr+40));
+        const L=FL[flameLv];
+        /* تجربة مش فيها تسخين: المحلول بيغلي عند ١٠٠°م وبيقف عندها، والصلب الجاف بيسخن لحد حد اللهب */
+        const tmax = d.heat ? Math.max(L.max, Math.min(L.max, thr+40)) : 100;
         if(temp<tmax){ temp=Math.min(tmax,temp+L.rate); paint(); if(temp>=100) setBoil(true); }
         else if(temp<thr && completeCount()===total && !done && temp>=tmax-1){ hint.textContent='اللهب '+L.n+' مش كفاية للتفاعل — ارفع قوة اللهب ⬆️'; }
         if(d.heat&&!done&&temp>=thr&&completeCount()===total){ later(run,340); }
