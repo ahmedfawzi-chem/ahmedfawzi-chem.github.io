@@ -938,6 +938,7 @@ footer.site b{color:var(--navy)}
 </g>
 </g>
 <rect x="0" y="0" width="900" height="300" fill="url(#sScrim)"/>
+<g id="heroUnitLayer"></g>
 <rect x="0" y="0" width="900" height="620" fill="url(#sVig)"/>
 </svg>
       <div class="stage-copy">
@@ -1703,10 +1704,80 @@ function textMatch(d){
   const hay=[d.t,d.sub,d.type,d.tp,d.u,d.aim,(d.obs||[]).join(' '),'كيمياء '+d.s+'ث'].join(' ');
   return hay.includes(t);
 }
+
+
+/* مشهد البطل يتغير حسب الوحدة المختارة */
+function heroUnitLayer(g,u){
+  if(!g||!u) return '';
+  const pal={1:'#2fd3c0',2:'#4aa8ff',3:'#a78bfa'};
+  const c=pal[g]||'#2fd3c0';
+  const ex=DATA.filter(d=>d.s===g&&d.u===u);
+  const fx=ex.reduce((a,d)=>a.concat(d.fx||[]),[]).join(' ');
+  const flame=/flame|spark|burn/.test(fx)||ex.some(d=>d.en==='طارد');
+  const solid=/precip|crystal/.test(fx);
+  const gas=/fizz|bubbles|smoke/.test(fx);
+  const uid='hu'+g+String(u.length);
+  let s='<defs><linearGradient id="'+uid+'fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient>'
+   +'<linearGradient id="'+uid+'liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".85"/><stop offset="1" stop-color="'+c+'" stop-opacity=".35"/></linearGradient></defs>';
+  s+='<ellipse cx="450" cy="480" rx="380" ry="150" fill="'+c+'" opacity=".13" filter="url(#b6)"/>';
+  // أنابيب اختبار على يمين المنضدة
+  const tubes=[[660,'#ff8ab8'],[706,'#8fd9ff'],[752,'#b6f5c9']];
+  tubes.forEach(t=>{ s+='<rect x="'+t[0]+'" y="352" width="28" height="126" rx="14" fill="#ffffff" fill-opacity=".08" stroke="#cfe6f5" stroke-opacity=".55" stroke-width="2.5"/>'
+    +'<rect x="'+(t[0]+5)+'" y="404" width="18" height="68" rx="9" fill="'+t[1]+'" opacity=".55"/>'
+    +'<rect x="'+(t[0]+8)+'" y="362" width="4" height="40" rx="2" fill="#fff" opacity=".35"/>'; });
+  // كأس على الشمال
+  s+='<path d="M120 372 h84 l-10 92 q-2 12 -14 12 h-36 q-12 0 -14 -12z" fill="#ffffff" fill-opacity=".07" stroke="#cfe6f5" stroke-opacity=".55" stroke-width="2.5"/>'
+    +'<path d="M126 412 h72 l-6 50 q-2 10 -12 10 h-36 q-10 0 -12 -10z" fill="url(#'+uid+'liq)"/>'
+    +'<ellipse cx="162" cy="412" rx="36" ry="5" fill="#fff" opacity=".35"/>';
+  if(flame) s+='<path d="M300 474 q-30 0 -30 -27 q0 -25 30 -56 q30 31 30 56 q0 27 -30 27z" fill="url(#'+uid+'fl)" opacity=".92"/><ellipse cx="300" cy="452" rx="46" ry="12" fill="#ffb020" opacity=".18" filter="url(#b6)"/>';
+  if(gas) s+='<g fill="#fff" opacity=".5"><circle cx="150" cy="392" r="4"/><circle cx="168" cy="378" r="3"/><circle cx="186" cy="390" r="3.6"/></g>';
+  if(solid) s+='<g fill="'+c+'" opacity=".85"><circle cx="150" cy="466" r="4"/><circle cx="164" cy="470" r="3"/><circle cx="180" cy="466" r="3.6"/><circle cx="192" cy="470" r="2.6"/></g>';
+  // شرارات خفيفة
+  s+='<g fill="'+c+'" opacity=".55"><circle cx="620" cy="330" r="2.6"/><circle cx="640" cy="300" r="1.8"/><circle cx="600" cy="288" r="2"/></g>';
+  return s;
+}
+/* صورة مرسومة لكل تجربة بدل صورة يوتيوب */
+function sceneSVG(d){
+  const cols=['#14b8a6','#3b82f6','#8b5cf6','#f59e0b','#ec4899','#10b981'];
+  let hh=0; for(let i=0;i<String(d.id).length;i++) hh=(hh*31+String(d.id).charCodeAt(i))%9973;
+  const c=cols[hh%cols.length];
+  const fx=((d.fx||[]).join(' ')+' '+(d.en||'')).toLowerCase();
+  const gas=/fizz|bubbles|gas|smoke/.test(fx);
+  const flame=/flame|sparks|burn/.test(fx)||d.en==='طارد';
+  const solid=/precip|crystal|رسوب|ترسيب/.test(fx);
+  const uid='g'+String(d.id).replace(/[^a-z0-9]/gi,'');
+  const light=c+'22';
+  let inner='';
+  // المنضدة
+  inner+='<rect x="0" y="138" width="320" height="42" fill="#e3edf6"/><rect x="0" y="138" width="320" height="3" fill="#cfdce8"/>';
+  // لهب تحت الدورق
+  if(flame) inner+='<path d="M160 168 q-13 0 -13 -12 q0 -11 13 -25 q13 14 13 25 q0 12 -13 12z" fill="url(#fl'+uid+')"/><ellipse cx="160" cy="150" rx="26" ry="8" fill="#ffb020" opacity=".22"/>';
+  // الدورق
+  inner+='<path d="M148 54 h24 v20 l25 47 q7 14 -8 14 h-58 q-15 0 -8 -14 z" fill="#ffffff" fill-opacity=".92" stroke="#c8dcee" stroke-width="2.5"/>';
+  // السائل
+  if(solid) inner+='<path d="M137 112 h46 l12 22 q4 8 -6 8 h-58 q-10 0 -6 -8z" fill="#e8f4fb" stroke="#cfe6f2" stroke-width="1.5"/>';
+  else inner+='<path d="M137 108 h46 l13 26 q4 8 -6 8 h-60 q-10 0 -6 -8z" fill="'+c+'" fill-opacity=".82"/>';
+  // فقاعات
+  if(gas){ inner+='<circle cx="150" cy="104" r="3.4" fill="#fff" opacity=".85"/><circle cx="164" cy="96" r="2.6" fill="#fff" opacity=".75"/><circle cx="172" cy="108" r="3" fill="#fff" opacity=".8"/><circle cx="158" cy="88" r="2.2" fill="#fff" opacity=".6"/>'; }
+  // راسب
+  if(solid){ inner+='<circle cx="146" cy="136" r="3" fill="'+c+'" opacity=".85"/><circle cx="156" cy="138" r="2.4" fill="'+c+'" opacity=".7"/><circle cx="168" cy="136" r="3.2" fill="'+c+'" opacity=".8"/><circle cx="177" cy="138" r="2" fill="'+c+'" opacity=".6"/>'; }
+  // لمعة الزجاج
+  inner+='<path d="M152 58 h5 v18 l-5 10z" fill="#ffffff" opacity=".85"/>';
+  // لمعة على السائل
+  inner+='<ellipse cx="160" cy="109" rx="22" ry="3.4" fill="#ffffff" opacity=".45"/>';
+  // أنبوبة اختبار صغيرة على اليمين
+  inner+='<rect x="232" y="96" width="18" height="46" rx="9" fill="#ffffff" fill-opacity=".9" stroke="#c8dcee" stroke-width="2"/><rect x="235" y="118" width="12" height="21" rx="6" fill="'+c+'" fill-opacity=".55"/>';
+  // ماصة على الشمال
+  inner+='<rect x="72" y="70" width="7" height="70" rx="3.5" fill="#ffffff" fill-opacity=".9" stroke="#c8dcee" stroke-width="2"/><rect x="74" y="120" width="3" height="18" fill="'+c+'" fill-opacity=".7"/>';
+  return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+d.t+'" style="width:100%;height:100%;display:block">'
+    +'<defs><linearGradient id="bg'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+light+'"/><stop offset="1" stop-color="#eaf4fb"/></linearGradient>'
+    +'<linearGradient id="fl'+uid+'" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a00"/><stop offset=".6" stop-color="#ffb020"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs>'
+    +'<rect width="320" height="180" fill="url(#bg'+uid+')"/>'+inner+'</svg>';
+}
 function cardHTML(d){
   return `<div class="card" role="button" tabindex="0" aria-label="افتح تجربة ${d.t}" style="--c:${secColor(d.s)}" data-id="${d.id}">
       ${ST.done[d.id]?'<span class="pts">✔ منجزة</span>':''}
-      <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${d.vid}/mqdefault.jpg" alt="${d.t}"><span class="dur">⏱ ~${d.tools.length*2+3} دقائق</span><span class="play2">▶</span></div>
+      <div class="thumb">${sceneSVG(d)}<span class="dur">⏱ ~${d.tools.length*2+3} دقائق</span></div>
       <div class="ic">${d.ic}</div>
       <h3>${d.t}</h3>
       <div class="sub">${d.sub}</div>
@@ -1715,11 +1786,15 @@ function cardHTML(d){
         <span class="chip">${d.type}</span>
         <span class="chip tmc">${d.tm===2?'الترم الثاني':'الترم الأول'}</span>
         <span class="chip ${d.en==='طارد'?'exo':(d.en==='ماص'?'endo':'')}">${d.en==='—'?'طاقة متعادلة':d.en+' للحرارة'}</span>
-        <span class="chip yt">▶ يوتيوب</span>
+        <span class="chip">🎬 فيديو توضيحي</span>
       </div>
     </div>`;
 }
-function goBrowse(g,u){browse={g:g,u:u||''};term='';renderBrowse();window.scrollTo({top:0,behavior:'smooth'});}
+function goBrowse(g,u){
+  browse={g:g,u:u||''};term='';renderBrowse();
+  try{const hl=document.getElementById('heroUnitLayer'); if(hl) hl.innerHTML=heroUnitLayer(g,u);}catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
 function bindCards(){
   $$('#browseBody .card').forEach(el=>{
@@ -1999,9 +2074,9 @@ function openDetail(id){
           <div class="panel">
             <h4>فيديو التجربة الحقيقية</h4>
             <div class="vidwrap" id="vid">
-              <div class="vidposter" id="poster">
-                <img src="https://i.ytimg.com/vi/${d.vid}/hqdefault.jpg" alt="${d.vt}">
-                <div class="play"></div>
+              <div class="vidposter" id="poster" style="background:#eaf4fb">
+                ${sceneSVG(d)}
+                <button class="vidbtn" id="vidBtn" type="button" style="position:absolute;inset-inline-start:50%;transform:translateX(50%);bottom:14px;padding:10px 16px;border:0;border-radius:12px;background:#0b2545;color:#fff;font:800 13px/1 system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(11,37,69,.28)">▶ شاهد الفيديو</button>
               </div>
             </div>
             <div class="vidcap">${d.vt}<br>
@@ -2067,7 +2142,8 @@ function openDetail(id){
 
   $('#closeSheet').onclick=closeSheet;
   $('#detail').classList.add('on'); document.body.style.overflow='hidden';
-  $('#poster').onclick=()=>{$('#vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;};
+  const openVid=()=>{$('#vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;};
+  const vb=$('#vidBtn'); if(vb) vb.onclick=(e)=>{e.stopPropagation();openVid();};
   $$('#tabs .tab').forEach(t=>t.onclick=()=>{
     const pane=$('#pane-'+t.dataset.p);
     if(pane) pane.scrollIntoView({behavior:'smooth',block:'start'});
