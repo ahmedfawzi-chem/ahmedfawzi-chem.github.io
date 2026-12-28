@@ -108,6 +108,7 @@ body.in-view .wrap{padding-top:4px}
 .bench.sug-gone .sug-cube{animation:none !important;opacity:0 !important;transform:scale(.04) !important;}
 .bench.solub-on .stream,.bench.solub-on .ripple{display:none !important;}
 .bench.solub-on .tripod{display:none !important}
+.bench.mole-on .vessel,.bench.mole-on .stand,.bench.mole-on .props,.bench.mole-on .thermo,.bench.mole-on .rgt,.bench.mole-on .tripod,.bench.mole-on .burner,.bench.mole-on .flame-bar,.bench.mole-on .b-hint,.bench.mole-on .galv{display:none!important}
 .bench.cond-on .vessel,.bench.cond-on .thermo,.bench.cond-on .rgt,.bench.cond-on .props,
 .bench.cond-on .burner,.bench.cond-on .tripod,.bench.cond-on .flame-bar,.bench.cond-on .b-hint{display:none!important}
 .bench .galv{position:absolute;inset-inline:0;bottom:44px;height:176px;z-index:5;pointer-events:none}
@@ -2964,7 +2965,7 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
@@ -3714,12 +3715,41 @@ function setupLab(d){
           e.setAttribute('points',[[cx,cy-r],[cx+r*.9,cy],[cx,cy+r],[cx-r*.9,cy]].map(function(q){return q.join(',');}).join(' '));
           e.setAttribute('fill','#fffdf4'); e.setAttribute('stroke','#ddc59b'); e.setAttribute('stroke-width','1'); e.setAttribute('opacity','.97');
           g.appendChild(e); }); }
-      if(id==='mole'){ const bw=56,bh=24,bx=4,by=B.height-44;
-        mk('rect',{x:bx,y:by+2,width:bw,height:bh,rx:5,fill:'#b9c6d4',stroke:'#6f8496','stroke-width':1.2});
-        mk('rect',{x:bx+4,y:by+6,width:bw-8,height:11,rx:2,fill:'#0f2231'});
-        const t=mk('text',{x:bx+bw/2,y:by+15,'text-anchor':'middle','font-size':9,'font-family':'ui-monospace,monospace',fill:'#8ef0b0',direction:'ltr','unicode-bidi':'bidi-override'}); t.textContent='58.5 g';
-        mk('ellipse',{cx:bx+bw/2,cy:by-1,rx:bw*.42,ry:4.4,fill:'#dde8f2',stroke:'#7c8b9a','stroke-width':1});
-        mk('rect',{x:bx+bw/2-3,y:by+1,width:6,height:3,fill:'#8b99a8'});
+      if(id==='mole'){
+        const bw=Math.min(B.width*0.86,340), bh=Math.round(bw*0.40);
+        const bx=(B.width-bw)/2, by=B.height-42-bh;
+        mk('ellipse',{cx:bx+bw/2,cy:by+bh+5,rx:bw*.47,ry:7,fill:'#06182b',opacity:.32});
+        mk('rect',{x:bx,y:by,width:bw,height:bh,rx:11,fill:'#e9eff6',stroke:'#b3c3d4','stroke-width':1.5});
+        mk('rect',{x:bx+7,y:by+7,width:bw-14,height:11,rx:5,fill:'#f8fbfe'});
+        mk('rect',{x:bx,y:by+bh-9,width:bw,height:9,rx:4,fill:'#d7e1ea',opacity:.9});
+        const dw=bw*0.60, dh=bh*0.44, dx=bx+(bw-dw)/2, dy=by+bh*0.36;
+        mk('rect',{x:dx-3,y:dy-3,width:dw+6,height:dh+6,rx:7,fill:'#0b1c2b'});
+        mk('rect',{x:dx,y:dy,width:dw,height:dh,rx:5,fill:'#102636',stroke:'#8ea3b6','stroke-width':1});
+        const tt=mk('text',{x:dx+dw/2,y:dy+dh*0.70,'text-anchor':'middle','font-size':Math.round(dh*0.66),'font-family':'ui-monospace,SFMono-Regular,Menlo,monospace','font-weight':700,fill:'#79f0b2',direction:'ltr','unicode-bidi':'bidi-override'});
+        tt.textContent='58.5 g';
+        mk('circle',{cx:bx+bw*0.13,cy:by+bh*0.58,r:4.6,fill:'#c5d3e0',stroke:'#9fb0c0','stroke-width':1});
+        mk('circle',{cx:bx+bw*0.13,cy:by+bh*0.80,r:4.6,fill:'#c5d3e0',stroke:'#9fb0c0','stroke-width':1});
+        const pcx=bx+bw/2, panRX=bw*0.40, panY=by-16;
+        mk('rect',{x:pcx-7,y:by-16,width:14,height:18,rx:3,fill:'#c9d5e1',stroke:'#93a5b7','stroke-width':1});
+        mk('ellipse',{cx:pcx,cy:panY,rx:panRX,ry:7,fill:'#cfdce8',stroke:'#8fa2b5','stroke-width':1.3});
+        mk('ellipse',{cx:pcx,cy:panY-2.5,rx:panRX*.88,ry:7,fill:'#f3f9fd'});
+        const dishW=panRX*1.30, dishTop=panY-6;
+        mk('path',{d:'M'+(pcx-dishW/2)+','+dishTop+' Q'+pcx+','+(dishTop+24)+' '+(pcx+dishW/2)+','+dishTop+' Z',fill:'#ffffff','fill-opacity':.42,stroke:'#a7bacc','stroke-width':1.5});
+        mk('ellipse',{cx:pcx,cy:dishTop,rx:dishW/2,ry:3.4,fill:'#fbfdff',stroke:'#a7bacc','stroke-width':1.2});
+        const heapW=dishW*0.72, heapH=Math.max(34,dishW*0.42), heapBase=dishTop+3;
+        const cone='M'+(pcx-heapW/2)+','+heapBase+' Q'+pcx+','+(heapBase-heapH*1.55)+' '+(pcx+heapW/2)+','+heapBase+' Z';
+        mk('path',{d:cone,fill:'#fcfdff',stroke:'#e6ecf3','stroke-width':1});
+        mk('path',{d:'M'+(pcx-heapW*0.30)+','+heapBase+' Q'+pcx+','+(heapBase-heapH*1.2)+' '+(pcx+heapW*0.14)+','+heapBase+' Z',fill:'#eef3f9',opacity:.75});
+        let sd=991;
+        for(let i=0;i<190;i++){
+          sd=(sd*9301+49297)%233280; const u=sd/233280;
+          sd=(sd*9301+49297)%233280; const vv=sd/233280;
+          const wid=heapW*(1-vv*0.92), gx=pcx+(u-0.5)*wid, gy=heapBase-vv*heapH*0.98;
+          const rr=0.75+((i%5)*0.26);
+          const col=(i%3===0)?'#ffffff':(i%3===1?'#e9eff6':'#dfe7ef');
+          mk('circle',{cx:gx.toFixed(1),cy:gy.toFixed(1),r:rr.toFixed(1),fill:col,opacity:.95});
+        }
+        for(let i=0;i<7;i++){ mk('circle',{cx:(pcx-dishW*0.42+i*dishW*0.14).toFixed(1),cy:(dishTop+6+(i%2)*3).toFixed(1),r:1.2,fill:'#eef3f9',opacity:.9}); }
       }
       if(id==='mg'&&f){ const cx=f.x+f.w/2, tipY=f.y+f.h*.34;
         mk('rect',{x:cx-3.5,y:tipY-54,width:7,height:62,rx:3,fill:'#f5f9fd',stroke:'#c4d3e2','stroke-width':1});
