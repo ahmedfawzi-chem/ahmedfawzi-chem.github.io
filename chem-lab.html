@@ -3101,17 +3101,6 @@ function openDetail(id){
           </div>
         </div>
         <div>
-          <div class="panel">
-            <h4>محاكاة التجربة</h4>
-            <div class="vidwrap" id="vid">
-              <div class="vidposter" id="poster" style="background:#eaf4fb">
-                ${sceneSVG(d)}
-                <span class="vidbtn" style="position:absolute;inset-inline-start:50%;transform:translateX(50%);bottom:14px;padding:9px 15px;border-radius:12px;background:#0f766e;color:#fff;font:800 12.5px/1 system-ui">🧪 محاكاة تفاعلية</span>
-              </div>
-            </div>
-            <div class="vidcap">${d.vid?'الفيديو الحقيقي بيظهر بعد ما تنفّذ خطوات التجربة — من زر «شوفها على الحقيقة» في الآخر.':'محاكاة من بيانات التجربة.'}</div>
-            <div class="note" style="margin-top:8px">هتشوف تنفيذ التجربة خطوة بخطوة، ولاحظ التغيرات اللي هتظهر: ${d.obs[0]}</div>
-          </div>
           <div class="panel" style="margin-top:12px">
             <h4>الملاحظات أثناء التنفيذ</h4>
             <ul class="obs" id="obs"><li style="color:#5b6b7f"><span class="b" style="background:#c9d6e6"></span>لسه ما بدأتش — نفّذ الخطوات في المعمل.</li></ul>
@@ -3169,7 +3158,7 @@ function openDetail(id){
 
   $('#closeSheet').onclick=closeSheet;
   $('#detail').classList.add('on'); document.body.style.overflow='hidden';
-  const openVid=()=>{$('#vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;};
+  const openVid=()=>{const _v=$('#vid'); if(!_v) return; _v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;};
   const vb=$('#vidBtn'); if(vb) vb.onclick=(e)=>{e.stopPropagation();openVid();};
   $$('#tabs .tab').forEach(t=>t.onclick=()=>{
     const pane=$('#pane-'+t.dataset.p);
