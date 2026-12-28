@@ -990,7 +990,8 @@ footer.site .wrap > img{display:none}
 .vessel .vstack .lay.prod b{font-size:7.4px;white-space:normal;text-align:center;line-height:1.18;padding:1px 2px;max-width:97%}
 .vessel .vstack .lay.gas{min-height:30px;border:1px dashed rgba(255,255,255,.8);
  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.42) 0 5px,rgba(255,255,255,.06) 5px 10px)}
-.vessel .vstack .lay.gas b{white-space:normal;text-align:center;line-height:1.1;font-size:7.6px;padding:1px 3px}
+.vessel .vstack .lay.gas b{white-space:normal;text-align:center;line-height:1.12;font-size:8.6px;padding:1px 4px}
+.vessel .vstack .lay.prod.gas b{font-size:9px;line-height:1.15;padding:2px 5px}
 .vessel .vstack .lay b i{display:block;font-style:normal;font-size:6.3px;font-weight:700;opacity:.95;margin-top:1px;color:#dff0ff}
 .vessel .vstack.mixed .lay{opacity:.58}
 .vessel .vstack .lay.fresh{animation:layIn .42s cubic-bezier(.34,1.28,.64,1) both}
@@ -3341,6 +3342,12 @@ function setupLab(d){
     const pick=ps.find(x=>/\(g\)/.test(x))||'';
     return pick? pick.replace(/\((aq|s|g|l)\)/g,'').replace(/↑/g,'').trim() : '';
   }
+  function isPale(hex){
+    const m=String(hex||'').match(/^#?([0-9a-f]{6})$/i);
+    if(!m) return false;
+    const v=parseInt(m[1],16), r=(v>>16)&255, g=(v>>8)&255, b=v&255;
+    return Math.min(r,g,b)>214;
+  }
   function gasTint(n){
     n=String(n||'');
     if(/ميثان|وقود/.test(n)) return '#9be7c4';
@@ -3362,7 +3369,7 @@ function setupLab(d){
     if(cls==='gas') el.style.background='repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 5px,rgba(255,255,255,.06) 5px 10px),linear-gradient(180deg,rgba(255,255,255,.72),'+gasTint(it.n)+')';
     const b=document.createElement('b');
     b.textContent=shortMat(it.n)+(it.k>1? ' ×'+it.k : '');
-    if(cls==='gas'){ const i=document.createElement('i'); i.textContent='عديم اللون في الحقيقة'; b.appendChild(i); }
+    if(cls==='gas'||(cls==='liq'&&isPale(it.color))){ const i=document.createElement('i'); i.textContent='عديم اللون في الحقيقة'; b.appendChild(i); }
     el.appendChild(b); return el;
   }
   function renderStack(){
