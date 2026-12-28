@@ -3040,7 +3040,7 @@ const TITLAB=(function(){
     lastCounts=k.key;
     const W=c.clientWidth||320,H=c.clientHeight||220;
     const list=[];
-    const add=(n,type)=>{ for(let i=0;i<n;i++) list.push({x:18+Math.random()*Math.max(1,W-36),y:18+Math.random()*Math.max(1,H-36),vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,t:type}); };
+    const add=(n,type)=>{ for(let i=0;i<n;i++) list.push({x:26+Math.random()*Math.max(1,W-52),y:26+Math.random()*Math.max(1,H-52),vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,t:type}); };
     add(k.H,'H'); add(k.OH,'OH'); add(k.Na,'Na'); add(k.Cl,'Cl');
     if(S.indAdded) add(2,'ind');
     parts=list;
@@ -3059,8 +3059,8 @@ const TITLAB=(function(){
       g.beginPath(); g.roundRect? g.roundRect(8,8,W-16,H-16,12): g.rect(8,8,W-16,H-16); g.fill();
       parts.forEach(p=>{
         p.x+=p.vx; p.y+=p.vy;
-        if(p.x<18){p.x=18;p.vx=Math.abs(p.vx);} else if(p.x>W-18){p.x=W-18;p.vx=-Math.abs(p.vx);}
-        if(p.y<18){p.y=18;p.vy=Math.abs(p.vy);} else if(p.y>H-18){p.y=H-18;p.vy=-Math.abs(p.vy);}
+        if(p.x<26){p.x=26;p.vx=Math.abs(p.vx);} else if(p.x>W-26){p.x=W-26;p.vx=-Math.abs(p.vx);}
+        if(p.y<26){p.y=26;p.vy=Math.abs(p.vy);} else if(p.y>H-26){p.y=H-26;p.vy=-Math.abs(p.vy);}
         g.beginPath(); g.arc(p.x,p.y,11,0,7);
         g.fillStyle=PCOL[p.t]; g.globalAlpha=.9; g.fill(); g.globalAlpha=1;
         g.fillStyle='#04202f'; g.font='700 9.5px system-ui'; g.textAlign='center'; g.textBaseline='middle';
