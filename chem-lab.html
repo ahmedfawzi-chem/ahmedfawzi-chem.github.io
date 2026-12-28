@@ -2083,7 +2083,7 @@ function renderBrowse(){
 
   /* ---- مستوى التجارب ---- */
   const list=termExperiments(browse.g,browse.t).filter(d=>d.u===browse.u);
-  body.innerHTML=selStrip()+'<div class="browse-h">'+browse.u+'</div><div class="grid">'+
+  body.innerHTML=selStrip()+'<div class="browse-h">'+browse.u+' · تجارب الوحدة</div><div class="grid">'+
     (list.length? list.map(cardHTML).join('') : '<div class="empty">لا توجد تجارب في الوحدة دي</div>')+'</div>';
   bindCards();
 }
