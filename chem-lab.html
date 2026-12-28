@@ -1847,7 +1847,7 @@ function awardStar(d){
   if(ST.stars[d.id])return false;
   ST.stars[d.id]=Date.now();
   ST.pts=(ST.pts||0)+5; save(); paintStats();
-  setTimeout(function(){ showPraise(d); },3000);  /* ٣ ثواني يشوف فيها الطالب نتيجة التجربة قبل التهنئة */
+  setTimeout(function(){ showPraise(d); },5000);  /* ٥ ثواني يشوف فيها الطالب نتيجة التجربة قبل التهنئة */
   return true;
 }
 /* ===== التهنئة: مطر ورد + تصفيق + «أحسنت يا فلان» ===== */
@@ -1928,7 +1928,7 @@ function celebrate(o){
   if(window.SFX&&SFX.applause) SFX.applause(!!o.short);
 }
 function showPraise(d){
-  celebrate({msg:'نجحت في تجربة «'+d.t+'» وخدت نجمة في لوحة التميّز. كل تجربة تعملها صح = نجمة.',board:true,ms:9000,scale:1});
+  celebrate({msg:'أحسنت على إنهاء التجربة بشكل صحيح — «'+d.t+'» اتسجلت في تقدّمك، وخدت نجمة في لوحة التميّز.',board:true,ms:9000,scale:1});
 }
 function honorHTML(){
   const stars=ST.stars||{};
