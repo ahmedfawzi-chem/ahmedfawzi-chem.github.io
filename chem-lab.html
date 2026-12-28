@@ -447,6 +447,25 @@ footer.site b{color:var(--navy)}
 .bub{background:radial-gradient(circle at 32% 28%,#fff 0%,rgba(255,255,255,.8) 42%,rgba(198,232,255,.35) 72%);border:1px solid rgba(255,255,255,.9)}
 .flame{filter:drop-shadow(0 0 20px rgba(255,150,40,.9)) saturate(1.3)}
 .smoke{filter:blur(.4px)}
+
+/* ===== تنظيم الوحدات ===== */
+#units.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+.ub{display:flex;gap:11px;text-align:start;align-items:flex-start;font-family:inherit;cursor:pointer;
+ background:linear-gradient(#fff,#f8fcff);border:1px solid #dbe9f6;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px rgba(11,37,69,.05);transition:.15s}
+.ub:hover{border-color:#9dc3e6;transform:translateY(-1px)}
+.ub.on{border-color:#14b8a6;box-shadow:0 0 0 3px rgba(20,184,166,.16),0 6px 18px rgba(11,37,69,.08);background:linear-gradient(#f4fffd,#eefbff)}
+.ub-n{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:14px;
+ color:#fff;background:linear-gradient(135deg,#0ea5e9,#14b8a6)}
+.ub-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.ub-t{font-weight:900;font-size:13.6px;color:#0b2545;line-height:1.35}
+.ub-d{font-size:11.6px;color:#5b6b7f;line-height:1.5}
+.ub-bar{height:5px;border-radius:99px;background:#e8f1f9;overflow:hidden;margin-top:4px}
+.ub-bar i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#38bdf8);border-radius:99px;transition:width .4s}
+.ub-c{font-size:10.8px;color:#7b8a9c;font-weight:700}
+.ub-all{align-items:center;justify-content:center;font-weight:800;font-size:12.5px;color:#0b6b8f;min-height:56px}
+.grp.unit-grp{flex-direction:column;align-items:flex-start;gap:2px;margin-top:20px}
+.grp.unit-grp:after{display:none}
+.grp.unit-grp em{font-style:normal;font-size:12px;font-weight:600;color:#5b6b7f;padding-inline-start:4px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -643,9 +662,9 @@ footer.site b{color:var(--navy)}
 <div class="toast" id="toast"><div class="t" id="toastTxt"></div></div>
 
 <script>
-const SEC=[{k:1,name:'كيمياء ١ث',desc:'الفلزات والتفاعلات',c:'var(--s1)'},
-{k:2,name:'كيمياء ٢ث',desc:'حالات المادة والغازات والعضوية',c:'var(--s2)'},
-{k:3,name:'كيمياء ٣ث',desc:'الأحماض والمحاليل والكهربية',c:'var(--s3)'}];
+const SEC=[{k:1,name:'كيمياء ١ث',desc:'٣ وحدات · الجدول الدوري والروابط والتفاعلات',c:'var(--s1)'},
+{k:2,name:'كيمياء ٢ث',desc:'٦ وحدات · حالات المادة والغازات والعضوية',c:'var(--s2)'},
+{k:3,name:'كيمياء ٣ث',desc:'٣ وحدات · الأحماض والمحاليل والكهربية',c:'var(--s3)'}];
 
 const DATA=[
 /* ================= كيمياء ١ث ================= */
@@ -1147,6 +1166,26 @@ const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 function toast(msg,warn){const t=$('#toast'),x=$('#toastTxt');x.textContent=msg;t.className='toast on'+(warn?' warn':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',2600);}
 function secColor(k){const s=SEC.find(x=>x.k===k);return s?s.c:'var(--s1)';}
+/* ===== تنظيم الوحدات لكل صف (كيمياء ١ / ٢ / ٣) ===== */
+const UNITS=[
+ {s:1,n:'الجدول الدوري ونشاط العناصر',d:'ليه الصوديوم يتفاعل بعنف والمغنيسيوم أهدى؟ نشاط الفلزات واللافلزات واختبار اللهب.',ids:['na','ca','mghcl','sulfur','flame']},
+ {s:1,n:'الروابط والمركبات',d:'كيف يتحد عنصران ويكوّنان مركبًا بخواص جديدة؟ الحديد مع الكبريت، والأمونيا مع كلوريد الهيدروجين.',ids:['fes','nh3']},
+ {s:1,n:'التفاعلات الكيميائية',d:'أنواع التفاعلات: اتحاد، تحلل، إحلال وترسيب — مع قراءة الراسب والغاز والحرارة.',ids:['mg','zn','agcl','cuco3']},
+ {s:2,n:'حالات المادة',d:'الانتشار والتوتر السطحي والتسامي: سلوك الجزيئات في الحالات الثلاث.',ids:['diff','stens','sublim']},
+ {s:2,n:'قوانين الغازات',d:'بويل وشارل: الضغط والحجم ودرجة الحرارة في غاز محبوس.',ids:['boyle','charles']},
+ {s:2,n:'الطاقة وسرعة التفاعل',d:'تفاعلات طاردة وماصة للحرارة، وعوامل زيادة سرعة التفاعل.',ids:['nh4cl','rate']},
+ {s:2,n:'الروابط والتوصيل',d:'المركبات الأيونية والجزيئية: أيها يوصل الكهرباء في المحلول؟',ids:['cond']},
+ {s:2,n:'الهيدروكربونات',d:'احتراق الميثان: وقود هيدروكربوني وطاقة.',ids:['ch4']},
+ {s:2,n:'الكيمياء العضوية ومشتقاتها',d:'الإيثانول والألدهيد والحمض والإستر: تحولات العائلة العضوية.',ids:['ester','ethox','naetoh','etohburn']},
+ {s:3,n:'الأحماض والقواعد',d:'التعادل وقراءة pH، والكشف عن ثاني أكسيد الكربون.',ids:['neut','vinegar']},
+ {s:3,n:'التفاعلات في المحاليل',d:'الترسيب وإزاحة الفلزات والصدأ: ماذا يحدث عند خلط المحاليل؟',ids:['rust','cuag','caco3','baso4','pbi2','zncuso4','lime']},
+ {s:3,n:'الكيمياء الكهربية',d:'التحليل الكهربائي للماء والخلايا الجلفانية: تحويل الطاقة.',ids:['water','galvanic']}
+];
+(function(){const m={};UNITS.forEach(function(u){u.ids.forEach(function(id){m[id]=u.n;});});
+  DATA.forEach(function(d){ if(m[d.id]) d.u=m[d.id]; });})();
+function unitInfo(n){return UNITS.filter(function(u){return u.n===n;})[0]||{n:n,d:'',ids:[],s:0};}
+function unitNum(n){const u=unitInfo(n);if(!u.s)return '';const same=UNITS.filter(function(x){return x.s===u.s;});
+  return arN(same.indexOf(u)+1);}
 let secFilter=0,unitFilter='',term='',termFilter=0;
 
 /* ================= التنقل ================= */
@@ -1171,11 +1210,23 @@ function renderSections(){
   $$('#sections .sec').forEach(el=>el.onclick=()=>{secFilter=+el.dataset.k;unitFilter='';termFilter=0;renderSections();renderUnits();renderTerms();renderGrid();});
 }
 function renderUnits(){
+  const box=$('#units'); if(!box)return;
   const list=DATA.filter(d=>!secFilter||d.s===secFilter);
-  const units=[...new Set(list.map(d=>d.u))];
-  $('#units').innerHTML=`<span class="u-chip ${unitFilter?'':'on'}" data-u="">كل الوحدات</span>`+
-    units.map(u=>`<span class="u-chip ${unitFilter===u?'on':''}" data-u="${u}">${u}</span>`).join('');
-  $$('#units .u-chip').forEach(el=>el.onclick=()=>{unitFilter=el.dataset.u;renderUnits();renderGrid();});
+  const names=[...new Set(list.map(d=>d.u))];
+  const ord=UNITS.filter(u=>!secFilter||u.s===secFilter).map(u=>u.n);
+  names.sort((a,b)=>{const i=ord.indexOf(a),j=ord.indexOf(b);return (i<0?99:i)-(j<0?99:j);});
+  if(names.length<2){box.innerHTML='';return;}
+  box.innerHTML=names.map(n=>{
+    const u=unitInfo(n), all=DATA.filter(d=>d.u===n), dn=all.filter(d=>ST.done[d.id]).length;
+    const pct=all.length?Math.round(dn/all.length*100):0;
+    return `<button class="ub ${unitFilter===n?'on':''}" data-u="${n}">
+      <span class="ub-n">${unitNum(n)}</span>
+      <span class="ub-body"><span class="ub-t">${n}</span>
+      <span class="ub-d">${u.d||'تجارب المنهج في هذه الوحدة'}</span>
+      <span class="ub-bar"><i style="width:${pct}%"></i></span>
+      <span class="ub-c">${arN(all.length)} تجربة · ${arN(dn)} منجزة</span></span></button>`;}).join('')
+    + (unitFilter?'<button class="ub ub-all" data-u="">↩ رجوع لكل وحدات الصف</button>':'');
+  $$('#units .ub').forEach(el=>el.onclick=()=>{unitFilter=el.dataset.u;renderUnits();renderGrid();});
 }
 function renderTerms(){
   const list=DATA.filter(d=>!secFilter||d.s===secFilter);
@@ -1217,8 +1268,18 @@ function renderGrid(){
   list=list.slice().sort((a,b)=>a.s-b.s||a.tm-b.tm);
   let html='',last=null;
   if(!list.length){html='<div class="empty">لا يوجد تفاعل بهذا الاسم — جرّب كلمة تانية</div>';}
+  else if(secFilter&&!unitFilter&&!termFilter){
+    const order=UNITS.filter(u=>u.s===secFilter).map(u=>u.n);
+    order.forEach(n=>{
+      const arr=list.filter(d=>d.u===n); if(!arr.length)return;
+      const u=unitInfo(n);
+      html+=`<div class="grp unit-grp"><span>الوحدة ${unitNum(n)} · ${n}</span><em>${u.d||''}</em></div>`;
+      arr.forEach(d=>{html+=cardHTML(d);});
+    });
+    list.filter(d=>order.indexOf(d.u)<0).forEach(d=>{html+=cardHTML(d);});
+  }
   else list.forEach(d=>{
-    if(!termFilter&&d.tm!==last){html+=`<div class="grp"><span>${secFilter?'':'كيمياء '+arN(d.s)+'ث · '}${d.tm===2?'تفاعلات الترم الثاني':'تفاعلات الترم الأول'}</span></div>`;last=d.tm;}
+    if(!termFilter&&!unitFilter&&d.tm!==last){html+=`<div class="grp"><span>${secFilter?'':'كيمياء '+arN(d.s)+'ث · '}${d.tm===2?'تفاعلات الترم الثاني':'تفاعلات الترم الأول'}</span></div>`;last=d.tm;}
     html+=cardHTML(d);
   });
   $('#grid').innerHTML=html;
