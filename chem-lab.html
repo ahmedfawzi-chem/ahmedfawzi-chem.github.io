@@ -1122,7 +1122,7 @@ footer.site .wrap > img{display:none}
  background:linear-gradient(90deg,rgba(226,232,240,.85),rgba(148,163,184,.9) 45%,rgba(203,213,225,.85));
  box-shadow:0 0 0 1px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.35)}
 .vessel.tongs .rim,.vessel.tongs .gloss,.vessel.tongs .vstack{display:none}
-.vessel.tongs .pw{inset-inline:0;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.45);
+.vessel.tongs .pw{inset-inline:-18px;border-radius:50% 50% 6px 6px;background:#ffffff!important;border:1px solid #d7e5f2;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.45);
  background:linear-gradient(90deg,#8b98a6,#eef4fa 42%,#c3ced9 62%,#7d8b99)!important}
 .bench .app-tongs{position:absolute;left:calc(50% + 8px);bottom:262px;width:118px;height:13px;z-index:6;
  border-radius:6px;background:linear-gradient(#dfe7ef,#71808f);transform:rotate(-12deg);transform-origin:0 50%;
@@ -2404,7 +2404,7 @@ function heroUnitLayer(g,u){
 function sceneSVG(d){
   const id=d.id, fx=(d.fx||[]).join(' ');
   const PAL={agcl:'#eef2f6',baso4:'#eef2f6',lime:'#e8eef4',pbi2:'#f2cf2a',cuag:'#cfe3f7',zncuso4:'#cfe3f7',neut:'#f7c6d8',sublim:'#c4a6f2',flame:'#fff2c2',rust:'#d9c3ab',vinegar:'#f6efdc'};
-  const SOLID={zn:'#9aa3ad',mghcl:'#9aa3ad',cuag:'#b9bec4',zncuso4:'#a9552b',rust:'#a15c2c',cuco3:'#1f1f1f',fes:'#2b2b2b',na:'#c9ced6',ca:'#c9ced6'};
+  const SOLID={zn:'#6b7280',mghcl:'#9aa3ad',cuag:'#b9bec4',zncuso4:'#a9552b',rust:'#a15c2c',cuco3:'#1f1f1f',fes:'#2b2b2b',na:'#c9ced6',ca:'#c9ced6'};
   let c=PAL[id]||d.resColor||'#dbeafe';
   const lum=(function(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(x){return x+x}).join('');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (0.299*r+0.587*g+0.114*b)/255;})(c);
   if(lum>0.9) c='#cfe4f5';
@@ -2521,7 +2521,10 @@ function sceneSVG(d){
       +'<rect x="138" y="80" width="54" height="9" rx="4.5" transform="rotate(-18 138 80)" fill="#b9c0c9"/>'
       +'<circle cx="196" cy="66" r="26" fill="#fff8d6" opacity=".55"/><circle cx="196" cy="66" r="14" fill="#ffffff" opacity=".95"/>'
       +'<circle cx="196" cy="66" r="7" fill="#fffbe8"/>'
-      +'<g fill="#ffffff" opacity=".85"><circle cx="206" cy="88" r="5"/><circle cx="214" cy="98" r="4"/><circle cx="200" cy="100" r="3.4"/></g>';
+      +'<g fill="#ffffff" opacity=".85"><circle cx="206" cy="88" r="5"/><circle cx="214" cy="98" r="4"/><circle cx="200" cy="100" r="3.4"/></g>'
+      +'<ellipse cx="252" cy="132" rx="34" ry="8" fill="#ffffff" stroke="#c8dcee" stroke-width="1.8"/>'
+      +'<path d="M230 132 q12 -14 22 -13 q10 -1 22 13 q-22 8 -44 0z" fill="#ffffff" stroke="#dbe7f1" stroke-width="1.2"/>'
+      +'<text x="252" y="129" font-size="9" text-anchor="middle" fill="#7d8b99" font-family="system-ui,sans-serif" font-weight="700">MgO</text>';
   }
   // كتلة صلبة (فلز/راسب صلب) في القاع
   if(SOLID[id]){ o+='<path d="M138 '+(kind==='tube'?126:126)+' h44 v6 q0 6 -8 6 h-28 q-8 0 -8 -6z" fill="'+SOLID[id]+'"/>'; }
@@ -3579,10 +3582,10 @@ function setupLab(d){
       sol.appendChild(sb); stackEl.appendChild(sol);
     }
     if((splitProducts().gas||[]).length){ try{ foamFX(); }catch(e){} }
-    const _gl2=(splitProducts().gas||[]).join(' + ')||gasProductLabel();
+    const _gl2=((splitProducts().gas||[]).join(' + ')||gasProductLabel()).replace(/[↑↓\u200b-\u200f\u061c]/g,'').trim();
     const gl=_gl2;
     setCap(_noEq? '' : (_ps.join(' + ')||''), gl||'');
-    if(gl){ const gr=document.createElement('div'); gr.className='gasrow';
+    if(gl && /\S/.test(gl.replace(/\(g\)/g,''))){ const gr=document.createElement('div'); gr.className='gasrow';
       const b=document.createElement('b'); b.textContent='↑ '+gl; gr.appendChild(b); stackEl.appendChild(gr); }
   }
   /* ===== الموقد: تشغيل/إطفاء بلهب حقيقي ===== */
@@ -3700,7 +3703,7 @@ function setupLab(d){
     if(thW) thW.classList.toggle('hot',temp>=150);
     const h=liqVol?Math.min(88,8+liqVol*0.9):0; liquid.style.height=h+'%';
     const pw=$('#powder');
-    if(pw){ const ph=powderAmt?Math.min(26,10+powderAmt*6):0; const _tg=!!document.querySelector('.vessel.tongs'); pw.style.height=ph+'%'; pw.style.opacity=(ph&&(!stackOn||_tg))?'1':'0'; }
+    if(pw){ const _amg=(d.id==='mg'&&(typeof done!=='undefined')&&done)?3:powderAmt; const ph=_amg?Math.min(26,10+_amg*6):0; const _tg=!!document.querySelector('.vessel.tongs'); if(d.id==='mg') pw.style.setProperty('--pwc','#ffffff'); pw.style.height=ph+'%'; pw.style.opacity=(ph&&(!stackOn||_tg))?'1':'0'; }
   }
   /* ===== المحاكاة: كل قراءة محسوبة من الأيونات والكميات ===== */
   function updateSim(){
@@ -3788,6 +3791,7 @@ function setupLab(d){
       if(!cap){ cap=document.createElement('div'); cap.id='vcap'; cap.className='vcap'; bench.parentElement.insertBefore(cap, bench.nextSibling); }
       cap.innerHTML='';
       if(prod){ const a=document.createElement('span'); a.textContent='الناتج: '+prod; cap.appendChild(a); }
+      gas=String(gas||'').replace(/\(g\)/g,'').replace(/[↑↓\u200b-\u200f\u061c]/g,'').replace(/\s+/g,' ').trim();
       if(gas){ const sep=document.createElement('span'); sep.textContent='·'; sep.style.opacity='.45'; cap.appendChild(sep); const b=document.createElement('span'); b.className='vcap-g'; b.textContent='↑ '+gas; cap.appendChild(b); }
       if(!prod && !gas){ cap.style.display='none'; } else { cap.style.display='flex'; }
     }catch(e){}
