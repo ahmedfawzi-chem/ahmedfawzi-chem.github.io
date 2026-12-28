@@ -1184,12 +1184,27 @@ footer.site .wrap > img{display:none}
 .tgate-note{margin-top:10px;font-size:11px;font-weight:800;color:#8a5a00}
 .tgate-x{position:absolute;top:8px;inset-inline-end:10px;background:transparent;border:0;font-size:18px;color:#93a4b4;cursor:pointer}
 body.present #presentExit{position:fixed;top:10px;inset-inline-end:10px;z-index:9998;font-family:inherit;font-size:12px;font-weight:900;color:#fff;background:rgba(11,37,69,.9);border:0;border-radius:11px;padding:9px 13px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-body.present #sheet{max-width:1080px}
-body.present #sheet .steps,body.present #sheet .shelf,body.present #sheet .gear,body.present #sheet .tools,body.present #sheet .dock,body.present #sheet .instr,body.present #sheet .flame-bar{display:none!important}
-body.present #sheet .bench{height:min(62vh,520px);margin:10px 0 6px}
+body.present #sheet{max-width:1180px}
+body.present #sheet .steps,body.present #sheet .instr,body.present #sheet .panel>h4{display:none!important}
+body.present #sheet .bench{height:min(54vh,440px);margin:8px 0 6px}
 body.present #sheet .sheet-title h2{font-size:24px}
-body.present #sheet .learn p,body.present #sheet .gain p{font-size:15px;line-height:1.8}
-@media(min-width:900px){ body.present #sheet .panel{max-width:900px;margin:0 auto} }
+body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-height:1.75}
+body.present #sheet .shelf{padding:6px 0}
+body.present #sheet .tools{gap:6px}
+@media(min-width:1000px){
+  body.present .lab-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+  body.present .lab-grid>div:nth-child(2){order:2}
+  body.present .lab-grid>div:nth-child(2)>.panel:first-child{display:none!important}
+  body.present #sheet .panel{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:10px 14px;align-items:start;max-width:1140px;margin:0 auto}
+  body.present #sheet .bench{grid-column:1;grid-row:1 / span 5;height:min(58vh,470px);margin:0}
+  body.present #sheet .learn{grid-column:2;grid-row:1}
+  body.present #sheet .shelf{grid-column:2;grid-row:2}
+  body.present #sheet .gear{grid-column:2;grid-row:3}
+  body.present #sheet .dock{grid-column:2;grid-row:4}
+  body.present #sheet .tools{grid-column:2;grid-row:5}
+  body.present #sheet .gain{grid-column:1;grid-row:6;margin-top:6px}
+  body.present #sheet .shelf .bottle{transform:scale(.92)}
+}
 </style>
 </head>
 <body>
