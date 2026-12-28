@@ -91,6 +91,7 @@ body.in-view .wrap{padding-top:4px}
 .bench{position:relative;height:330px;border-radius:14px;overflow:hidden;background:linear-gradient(#f7fbff,#e9f1fb);border:1px solid #e2ecf7}
 .bench .table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#c9a273,#a9825a)}
 .bench.cell-on .vessel{display:none!important}
+.bench.no-heat .burner,.bench.no-heat .tripod,.bench.no-heat .flame-bar,.bench.no-heat .b-hint{display:none!important}
 .bench.cell-on .burner,.bench.cell-on .tripod,.bench.cell-on .flame-bar,.bench.cell-on .b-hint,
 .bench.cell-on .stand,.bench.cell-on .thermo,.bench.cell-on .props,.bench.cell-on .rgt{display:none!important}
 .bench .cnd{position:absolute;inset:0;z-index:5;pointer-events:none}
@@ -98,6 +99,11 @@ body.in-view .wrap{padding-top:4px}
 .bench .cnd .cn-glow{opacity:0;transition:opacity .35s}
 .bench.lit .cnd .cn-glow{opacity:1}
 .bench.lit .cnd .cn-bulb{fill:#ffe89a}
+.bench.solub-on .vessel,.bench.solub-on .stand,.bench.solub-on .props{display:none!important}
+.bench .sug-cube{animation:cryShrink var(--cd,3s) ease-in forwards;animation-play-state:paused;transform-box:fill-box;transform-origin:50% 100%}
+.bench.mixing .sug-cube{animation-play-state:running}
+.bench.sug-gone .sug-cube{animation:none !important;opacity:0 !important;transform:scale(.04) !important;}
+.bench.solub-on .stream,.bench.solub-on .ripple{display:none !important;}
 .bench.cond-on .vessel,.bench.cond-on .stand,.bench.cond-on .thermo,.bench.cond-on .rgt,.bench.cond-on .props,
 .bench.cond-on .burner,.bench.cond-on .tripod,.bench.cond-on .flame-bar,.bench.cond-on .b-hint{display:none!important}
 .bench .galv{position:absolute;inset-inline:0;bottom:44px;height:176px;z-index:5;pointer-events:none}
@@ -1007,11 +1013,14 @@ footer.site .wrap > img{display:none}
 .vessel .vstack .lay b i{display:block;font-style:normal;font-size:6.3px;font-weight:700;opacity:.95;margin-top:1px;color:#dff0ff}
 .vessel .vstack.mixed .lay{opacity:.58}
 @keyframes mixSwirl{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(1.4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(2px) rotate(-1.4deg)}100%{transform:translateY(0) rotate(0)}}
-.vessel .vstack.mixing .lay{animation:mixSwirl 1s ease-in-out infinite}
-.vessel .mix-ov{position:absolute;inset:34% 8% 5%;pointer-events:none;border-radius:8px;opacity:0;transition:opacity .25s;filter:blur(2.5px);background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(255,255,255,.30) 0 7deg,rgba(255,255,255,0) 7deg 20deg);animation:mixSpin 2.4s linear infinite}
+.vessel .vstack.mixing .lay{animation:mixSwirl 1.1s ease-in-out 3}
+.vessel .mix-ov{position:absolute;inset:34% 8% 5%;pointer-events:none;border-radius:8px;opacity:0;transition:opacity .25s;background:radial-gradient(120% 90% at 50% 60%,rgba(255,255,255,.34),rgba(255,255,255,0) 62%);animation:mixSpin 3s linear 2}
 .vessel .mix-ov.on{opacity:.55}
 .bench .rgt .rgt-lbl{font-size:8.2px!important;max-width:104px!important;-webkit-line-clamp:4!important;line-height:1.22!important;word-break:break-word}
 .vessel .vstack.mixing .lay b{opacity:0!important}
+.vessel .crystals{position:absolute;inset-inline:0;bottom:4px;height:46px;pointer-events:none;z-index:7}
+.vessel .crystal{position:absolute;width:13px;height:12px;border-radius:3px;background:linear-gradient(150deg,#ffffff,#eaf4fc 55%,#cfe3f3);border:1px solid #b9d3e6;box-shadow:0 2px 4px rgba(20,50,80,.35),inset 0 1px 0 #fff;animation:cryShrink var(--cd,3s) ease-in forwards;animation-delay:var(--cdl,0s)}
+@keyframes cryShrink{0%{transform:scale(1) translateY(0);opacity:1}70%{opacity:.85}100%{transform:scale(.15) translateY(4px);opacity:0}}
 .vessel .mix-lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;background:rgba(6,26,46,.82);color:#eaf6ff;border-radius:9px;padding:4px 8px;font-size:9.5px;font-weight:900;line-height:1.35;text-align:center;max-width:88%;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 @keyframes mixSpin{to{transform:rotate(360deg)}}
 .vessel .vstack .lay.fresh{animation:layIn .42s cubic-bezier(.34,1.28,.64,1) both}
@@ -1986,18 +1995,19 @@ qs:[{q:'لو تضاعف الضغط عند ثبات الحرارة، ماذا ي�
 {q:'ما الشرط الأساسي لتطبيق قانون بويل؟',o:['ثبات درجة الحرارة وكمية الغاز','ثبات الحجم','ثبات الكثافة'],a:0,w:'القانون يطبَّق عند ثبات الحرارة وعدد المولات.'}],
 hints:['راقب المكبس وهو ينزل.','اضرب الضغط في الحجم في كل قراءة — الرقم ثابت.'],
 vid:'KqPj63FOb84',vt:"تجربة قانون بويل عملي — ثانوية المباركية",vq:'تجربة قانون بويل عملي'},
-{id:'stens',s:2,tm:1,why:'جزيئات الماء تتجاذب بقوة على السطح فتكوّن طبقة مرنة تشبه الغشاء. الفلفل يستقر على هذه الطبقة؛ وعندما نضيف الصابون تقل قوى التجاذب فتنفتح الطبقة وينتشر الفلفل إلى الأطراف.',ion:'',ic:'💧',t:'التوتر السطحي للماء',sub:'طبقة مرنة على سطح الماء تكسرها نقطة صابون',type:'خواص السوائل',en:'—',u:'حالات المادة',tp:'خواص السوائل',glass:'beaker',
+{id:'stens',s:2,tm:1,why:'جزيئات الماء على السطح تتجاذب بقوة أكبر فتكوّن طبقة مرنة تشبه الغشاء. هذه الطبقة تحمل مشبك الورق المعدني مع أنه أثقل من الماء، ويستقر عليها الفلفل. عند إضافة الصابون تقل هذه القوى، فينكسر الغشاء ويهبط المشبك، ويهرب الفلفل إلى الأطراف مبتعدًا عن الصابون.',ion:'',ic:'💧',t:'التوتر السطحي للماء',sub:'طبقة مرنة على سطح الماء تكسرها نقطة صابون',type:'خواص السوائل',en:'—',u:'حالات المادة',tp:'خواص السوائل',glass:'beaker',
 aim:'أن يفسّر الطالب التوتر السطحي بقوى التجاذب بين الجزيئات، ويستنتج أثر الصابون عليه.',
 safe:'تجربة آمنة — استخدم صابونًا سائلًا، ولا تبلع المحلول.',
-tools:[{n:'ماء',c:'#dff1ff',q:1},{n:'فلفل أسود مطحون',c:'#3a3a3a',q:1},{n:'سائل غسيل',c:'#c7f0d8',q:1}],
+tools:[{n:'ماء',c:'#dff1ff',q:1},{n:'مشبك ورق معدني',c:'#b9c2cc',q:1},{n:'فلفل أسود مطحون',c:'#3a3a3a',q:1},{n:'سائل غسيل',c:'#c7f0d8',q:1}],
 fx:['color'],resColor:'#dff1ff',
 eq:'',eqn:'قوى التجاذب بين جزيئات الماء تُنشئ توترًا سطحيًا؛ وجزيئات الصابون تُضعف هذه القوى فينكسر السطح.',
-obs:['الفلفل يستقر على سطح الماء ولا يغرق','عند لمس السطح بالصابون ينتشر الفلفل إلى الأطراف فورًا','السطح يفقد شكله المرن'],
+obs:['مشبك الورق المعدني يطفو على سطح الماء رغم أنه أثقل من الماء','الفلفل يستقر على السطح ولا يغرق','بعد لمس السطح بنقطة صابون يهرب الفلفل إلى الأطراف ويهبط المشبك إلى القاع'],
 app:'الصابون يغسل الملابس لأن إضعافه للتوتر السطحي يسمح للماء باختراق نسيج القماش.',
-conc:'التوتر السطحي خاصية للسوائل ناتجة عن تجاذب الجزيئات، ويقل بوجود مواد خافضة مثل الصابون.',
+why2:'قبل: المشبك طافٍ والفلفل موزّع على السطح. بعد: المشبك غرق والفلفل تجمّع عند الأطراف.',
+conc:'التوتر السطحي غشاء مرن على سطح السائل ناتج عن تجاذب الجزيئات؛ يسمح لأشياء معدنية خفيفة بالطفو، ويقل بوجود مواد خافضة مثل الصابون.',
 qs:[{q:'ما سبب التوتر السطحي؟',o:['تجاذب جزيئات الماء','كثافة الماء العالية','برودة الماء'],a:0,w:'قوى التجاذب بين جزيئات السطح هي السبب.'},
 {q:'ما أثر الصابون على التوتر السطحي؟',o:['يزيده','يقلله','لا يؤثر'],a:1,w:'الصابون يقلل التوتر السطحي فينكسر سطح الماء.'}],
-hints:['رش الفلفل بهدوء على السطح.','المس نقطة واحدة بالصابون وراقب الفلفل.'],
+hints:['ضع المشبك على السطح بحرص مستويًا — لا تُلقه.','رش الفلفل بهدوء على السطح.','المس نقطة واحدة بالصابون وراقب الفلفل والمشبك.'],
 vid:'Kvm8wFGpwnk',vt:'تجربة التوتر السطحي — تجارب So',vq:'تجربة التوتر السطحي'},
 {id:'cond',s:2,tm:1,why:'المركبات الأيونية مثل ملح الطعام تتفكك في الماء إلى أيونات حرة تحمل الشحنة، فتوصل التيار ويضيء المصباح. أما المركبات التساهمية مثل السكر فتذوب كجزيئات متعادلة بلا أيونات، فلا يوصل محلولها الكهرباء.',ion:'NaCl (s) → Na⁺ (aq) + Cl⁻ (aq)',ic:'💡',t:'توصيل المحاليل للكهرباء',sub:'محلول الملح يوصل التيار ومحلول السكر لا يوصل',type:'توصيل كهربائي',en:'—',u:'الروابط الكيميائية',tp:'المركبات الأيونية والتساهمية',glass:'beaker',
 aim:'أن يفرّق الطالب بين المركب الأيوني والتساهمي من قدرة محلوله على توصيل الكهرباء.',
@@ -2250,11 +2260,11 @@ function closePraiseFull(){
 function confettiIn(box){
   if(!box) return;
   const cols=['#f87171','#fbbf24','#34d399','#38bdf8','#a78bfa','#f472b6','#facc15'];
-  for(var i=0;i<60;i++){ var c=document.createElement('i');
+  for(var i=0;i<24;i++){ var c=document.createElement('i');
     c.style.left=(Math.random()*100)+'%'; c.style.background=cols[i%cols.length];
     c.style.animationDuration=(1.9+Math.random()*1.8)+'s'; c.style.animationDelay=(Math.random()*.4)+'s';
     c.style.transform='rotate('+(Math.random()*180)+'deg)';
-    box.appendChild(c); setTimeout((function(el){return function(){el.remove();};})(c),4200); }
+    box.appendChild(c); setTimeout((function(el){return function(){el.remove();};})(c),2600); }
 }
 function showPraise(d){
   celebrate({msg:'أحسنت على إنهاء التجربة بشكل صحيح — «'+d.t+'» اتسجلت في تقدّمك، وخدت نجمة في لوحة التميّز.',board:false,full:true,ms:3000,scale:0.7});
@@ -2883,7 +2893,7 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
@@ -2921,6 +2931,13 @@ function openDetail(id){
 <path d="M252 95 L252 70 L170 70 L170 92" fill="none" stroke="#d98a3a" stroke-width="3" stroke-linecap="round"/>
 <rect x="128" y="90" width="9" height="118" rx="3" fill="#2b2f36"/>
 <rect x="166" y="90" width="9" height="118" rx="3" fill="#2b2f36"/>
+</svg></div>`:''}${d.id==='solub'?`<div class="cnd" aria-hidden="true"><svg viewBox="0 0 302 262" preserveAspectRatio="xMidYMax meet">
+<rect x="96" y="104" width="110" height="112" rx="9" fill="rgba(236,246,255,.12)" stroke="#a9c0d6" stroke-width="3"/>
+<rect x="96" y="148" width="110" height="68" rx="2" fill="rgba(150,205,245,.45)"/>
+<ellipse cx="151" cy="148" rx="55" ry="5" fill="#eaf7ff" opacity=".55"/>
+<g fill="url(#sugG)"><rect class="sug-cube" x="112" y="196" width="15" height="14" rx="2"/><rect class="sug-cube" x="132" y="199" width="14" height="12" rx="2"/><rect class="sug-cube" x="150" y="194" width="16" height="15" rx="2"/><rect class="sug-cube" x="170" y="198" width="14" height="13" rx="2"/><rect class="sug-cube" x="120" y="184" width="13" height="12" rx="2"/><rect class="sug-cube" x="158" y="182" width="13" height="12" rx="2"/></g>
+<defs><linearGradient id="sugG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f2f9ff"/><stop offset="1" stop-color="#d8e9f7"/></linearGradient></defs>
+<text x="151" y="134" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dff0ff">ماء + حبيبات سكر</text>
 </svg></div>`:''}<div class="app" aria-hidden="true">${(d.glass||'')==='tongs'?'<span class="app-tongs"></span>':''}${(d.glass||'')==='jar'?'<span class="app-spoon"></span>':''}${(d.glass||'')==='jet'?'<span class="app-jet"></span>':''}${d.id==='charles'?'<span class="app-bath"></span><span class="app-balloon"></span>':''}</div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
               <div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
@@ -3469,6 +3486,24 @@ function setupLab(d){
     const _fresh = ex || stackItems[stackItems.length-1];
     if(_fresh) _fresh.fresh=true;
     renderStack();
+    const _sug=(stackItems||[]).some(function(x){return /سكر/.test(x.n);});
+    const _wat=(stackItems||[]).some(function(x){return /ماء/.test(x.n);});
+    if(d.id==='solub' && _sug && _wat && !window.__sugTimer){
+      const nm2=stackItems.map(function(x){return x.n;}).join(' ');
+      const dur=/ساخن/.test(nm2)?1600:3400;
+      const t0=Date.now();
+      if(window.__sugTimer) clearInterval(window.__sugTimer);
+      window.__sugTimer=setInterval(function(){
+        const p=Math.min(1,(Date.now()-t0)/dur);
+        const sc=1-0.88*p;
+        document.querySelectorAll('.sug-cube').forEach(function(c,i){
+          const pp=Math.max(0,Math.min(1,(p-i*0.06)/0.7));
+          c.style.transformBox='fill-box'; c.style.transformOrigin='50% 100%';
+          c.style.transform='scale('+(1-0.88*pp)+')'; c.style.opacity=String(1-pp);
+        });
+        if(p>=1){ clearInterval(window.__sugTimer); window.__sugTimer=null; var _bb=document.getElementById('bench'); if(_bb)_bb.classList.add('sug-gone'); }
+      },80);
+    }
   }
   function mergeStack(){
     if(!stackEl) return;
@@ -3491,11 +3526,13 @@ function setupLab(d){
       return;
     }
     stackEl.style.height=Math.min(94,h)+'%';
+    const isDissolve=(d.fx||[]).indexOf('dissolve')>=0;
     const base=d.resColor||'#cfd8e3';
     const solidProd=eqProducts().some(x=>/\(s\)|↓/.test(x));
     const prod=document.createElement('div'); prod.className='lay prod'+(solidProd?' solid':'');
     prod.style.flex = liqVol? '0 0 46%' : '1 1 auto';
-    prod.style.background='linear-gradient(180deg,'+shade(base,30)+','+base+')';
+    prod.style.background = isDissolve ? 'linear-gradient(180deg,rgba(255,255,255,.16),rgba(226,241,252,.30))'
+      : 'linear-gradient(180deg,'+shade(base,30)+','+base+')';
     const pb=document.createElement('b');
     const _ps=eqProducts().map(function(x){return x.replace(/\((aq|s|g|l)\)/g,'').replace(/[↓↑]/g,'').trim();}).filter(Boolean);
     let _pl=_ps.length? _ps.join(' + ') : productLabel();
@@ -3674,7 +3711,6 @@ function setupLab(d){
       stirred=true; steps++; paint();
       if(stackEl) stackEl.classList.add('mixed');
       const st=updateSim();
-      liquid.style.filter='blur(.2px)';
       toast(st.precip? 'التقليب جعل الراسب معلّقًا في المحلول' : 'تم التقليب — المحلول متجانس الآن');
     }
     if(g==='pipette'){
@@ -3713,6 +3749,7 @@ function setupLab(d){
     rp.style.borderColor='rgba(255,255,255,.85)';
     bench.appendChild(rp); setTimeout(function(){rp.remove();},1000);
   }
+  function _mixGuard(){setTimeout(function(){try{var bs=document.querySelectorAll('.vstack.mixing');for(var i=0;i<bs.length;i++)bs[i].classList.remove('mixing');var ov=document.querySelectorAll('.mix-ov.on');for(var j=0;j<ov.length;j++)ov[j].classList.remove('on');}catch(e){}},4200);}
   function completeCount(){return Object.keys(need).filter(i=>pours[i]>=need[i]).length;}
   let lastPour=0;
   function pour(i){
@@ -3802,9 +3839,25 @@ function setupLab(d){
   const ls=$('#labSfx'); if(ls&&window.SFX){ ls.onclick=()=>SFX.setOn(!SFX.isOn()); SFX.setOn(SFX.isOn()); }
   function startMix(ms){
     if(!stackEl) return;
+    try{_mixGuard();}catch(e){}
     const names=stackItems.map(function(x){return x.n;}).filter(Boolean);
     stackEl.classList.add('mixing');
+    const bEl0=document.querySelector('#bench');
+    if(bEl0){ bEl0.classList.add('mixing'); bEl0.style.setProperty('--cd', (temp>=45?1.4:3.2)+'s'); }
     const vv=document.querySelector('#vessel');
+    if(vv && (d.fx||[]).indexOf('dissolve')>=0){
+      const box=document.createElement('div'); box.className='crystals';
+      const fast = temp>=45; const dur = fast? 1.5 : 3.2;
+      for(let k=0;k<7;k++){
+        const c=document.createElement('i'); c.className='crystal';
+        c.style.left=(8+k*12+((k%3)*3))+'%';
+        c.style.bottom=((k%2)?2:7)+'px';
+        c.style.setProperty('--cd', dur+'s');
+        c.style.setProperty('--cdl', (k*0.08)+'s');
+        box.appendChild(c);
+      }
+      vv.appendChild(box);
+    }
     if(vv){ const old=vv.querySelector('.mix-lbl'); if(old) old.remove();
       const lb=document.createElement('div'); lb.className='mix-lbl';
       lb.textContent=(names.length?names.join(' + '):'المحلول')+' — بيتخلطوا'; vv.appendChild(lb); }
@@ -3816,7 +3869,9 @@ function setupLab(d){
   function stopMix(){
     if(stackEl) stackEl.classList.remove('mixing');
     const o=document.querySelector('#vessel .mix-ov'); if(o) o.classList.remove('on');
+    const bEl1=document.querySelector('#bench'); if(bEl1) bEl1.classList.remove('mixing');
     const lb=document.querySelector('#vessel .mix-lbl'); if(lb) lb.remove();
+    const cr=document.querySelector('#vessel .crystals'); if(cr) cr.remove();
   }
   function run(){
     if(done)return; done=true;
@@ -4280,11 +4335,11 @@ function introShow(force){
   function confettiBurst(){
     var box=document.getElementById('confetti'); if(!box) return;
     var cols=['#f87171','#fbbf24','#34d399','#38bdf8','#a78bfa','#f472b6','#facc15'];
-    for(var i=0;i<70;i++){ var c=document.createElement('i');
+    for(var i=0;i<26;i++){ var c=document.createElement('i');
       c.style.left=(Math.random()*100)+'%'; c.style.background=cols[i%cols.length];
       c.style.animationDuration=(1.9+Math.random()*1.8)+'s'; c.style.animationDelay=(Math.random()*.5)+'s';
       c.style.transform='rotate('+(Math.random()*180)+'deg)';
-      box.appendChild(c); setTimeout((function(el){return function(){el.remove();};})(c),4200); }
+      box.appendChild(c); setTimeout((function(el){return function(){el.remove();};})(c),2600); }
   }
   function openPlatform(){
     if(go){go.disabled=true;go.textContent='...';}
