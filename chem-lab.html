@@ -90,6 +90,25 @@ body.in-view .wrap{padding-top:4px}
 /* bench */
 .bench{position:relative;height:330px;border-radius:14px;overflow:hidden;background:linear-gradient(#f7fbff,#e9f1fb);border:1px solid #e2ecf7}
 .bench .table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#c9a273,#a9825a)}
+.bench.cell-on .vessel{display:none!important}
+.bench.cell-on .burner,.bench.cell-on .tripod,.bench.cell-on .flame-bar,.bench.cell-on .b-hint,
+.bench.cell-on .stand,.bench.cell-on .thermo{display:none!important}
+.bench .galv{position:absolute;inset-inline:0;bottom:48px;height:172px;z-index:5;pointer-events:none}
+.bench .galv .gv-bk{position:absolute;bottom:0;width:86px;height:92px;border:3px solid #a9c0d6;border-radius:0 0 12px 12px;overflow:hidden;
+ background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(226,239,250,.55))}
+.bench .galv .gv-bk:before{content:"";position:absolute;inset-inline:0;bottom:0;height:56%}
+.bench .galv .gv-bk.l{left:6%}
+.bench .galv .gv-bk.l:before{background:linear-gradient(180deg,rgba(140,205,255,.75),rgba(38,120,205,.85))}
+.bench .galv .gv-bk.r{right:6%}
+.bench .galv .gv-bk.r:before{background:linear-gradient(180deg,rgba(235,245,255,.9),rgba(205,225,242,.9))}
+.bench .galv .gv-el{position:absolute;bottom:10px;width:11px;height:108px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.bench .galv .gv-el.l{left:calc(6% + 38px);background:linear-gradient(90deg,#7d4a1e,#d29a5b 45%,#8a5526)}
+.bench .galv .gv-el.r{right:calc(6% + 38px);background:linear-gradient(90deg,#7f8b98,#eef4fa 45%,#8894a2)}
+.bench .galv .gv-br{position:absolute;left:24%;right:24%;top:22px;height:30px;border:5px solid #cbd8e6;border-bottom:0;border-radius:14px 14px 0 0;background:transparent}
+.bench .galv .gv-mtr{position:absolute;left:50%;transform:translateX(-50%);top:0;background:#0b2545;color:#7ef2c0;border-radius:8px;
+ padding:3px 12px;font:900 13px/1.1 system-ui;box-shadow:0 4px 12px rgba(8,26,48,.45),0 0 0 2px rgba(126,242,192,.35)}
+.bench .galv .gv-cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;background:rgba(6,26,46,.75);color:#eaf6ff;
+ border-radius:7px;padding:2px 7px;font-size:9px;font-weight:800;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
 .bench.no-heat .burner,.bench.no-heat .tripod,.bench.no-heat .flame-bar,.bench.no-heat .b-hint{display:none!important}
 .applabels{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
 .applabels b{font-size:11.5px;font-weight:900;color:#33557d;margin-inline-end:2px}
@@ -2778,7 +2797,10 @@ function appLabelsHTML(d){
   const v=VESSELNAME[(d.glass||'beaker')]||'كأس (بيشر)';
   const hasSolid=(d.tools||[]).some(t=>/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|أمونيوم|نيكروم|حديد/.test(t.n));
   const hasLiq=(d.tools||[]).some(t=>/محلول|حمض|ماء|خل|إيثانول|هيدروكسيد/.test(t.n));
-  const items=['🧪 '+v,'🔥 موقد بنزن','🧱 حامل ثلاثي + شبكة سلكية','🌡️ مقياس حرارة','🪜 حامل معدني'];
+  const needsHeat=!!(d.heat||d.elec||(d.tools||[]).some(t=>/لهب/.test(t.n)));
+  const items=['🧪 '+v];
+  if(needsHeat) items.push('🔥 موقد بنزن','🧱 حامل ثلاثي + شبكة سلكية');
+  items.push('🌡️ مقياس حرارة','🪜 حامل معدني');
   if(hasSolid) items.push('⚖️ ميزان رقمي');
   if(hasLiq) items.push('💧 ماصة ٥ mL');
   items.push('🌀 قضيب تحريك');
@@ -2853,12 +2875,12 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.heat||d.elec||(d.tools||[]).some(t=>/لهب/.test(t.n)))?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.heat||d.elec||(d.tools||[]).some(t=>/لهب/.test(t.n)))?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
               <div class="glow" id="glow"></div>
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
-              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div><div class="app" aria-hidden="true">${(d.glass||'')==='tongs'?'<span class="app-tongs"></span>':''}${(d.glass||'')==='jar'?'<span class="app-spoon"></span>':''}${(d.glass||'')==='jet'?'<span class="app-jet"></span>':''}${d.id==='charles'?'<span class="app-bath"></span><span class="app-balloon"></span>':''}</div>
+              <div class="vessel ${d.glass||'beaker'}" id="vessel"><span class="rim"></span><div class="liquid" id="liquid"></div><span class="pw" id="powder"></span><div class="vstack" id="vstack"></div><span class="gloss"></span><div class="parts" id="parts"></div></div><div class="syr" id="syr" aria-hidden="true"><span class="syr-tip"></span><span class="syr-nozzle"></span><span class="syr-rod"></span><span class="syr-pad"></span><span class="syr-w"></span><span class="syr-gas">هواء محبوس</span></div>${d.id==='galvanic'?'<div class="galv" aria-hidden="true"><span class="gv-bk l"></span><span class="gv-bk r"></span><span class="gv-el l"></span><span class="gv-el r"></span><span class="gv-br"></span><span class="gv-mtr">V</span><span class="gv-cap">خلية جلفانية: قطب نحاس + قطب خارصين + قنطرة ملحية + مقياس جهد</span></div>':''}<div class="app" aria-hidden="true">${(d.glass||'')==='tongs'?'<span class="app-tongs"></span>':''}${(d.glass||'')==='jar'?'<span class="app-spoon"></span>':''}${(d.glass||'')==='jet'?'<span class="app-jet"></span>':''}${d.id==='charles'?'<span class="app-bath"></span><span class="app-balloon"></span>':''}</div>
               <div class="badgeT" id="tBadge">25 °C</div><div class="thermo" id="thermo" aria-label="مقياس الحرارة"><b id="thermoV">25°</b><span class="th-tube"><i id="thFill"></i></span><span class="th-lbl">°C</span></div>
               <div class="tripod" aria-hidden="true"><span class="tp-l"></span><span class="tp-r"></span><span class="tp-g"></span></div><div class="burner" id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="موقد بنزن: اضغط لتشغيل اللهب أو إطفائه" title="اضغط لتشغيل/إطفاء الموقد"><div class="b-flame" id="flame"></div><div class="b-collar"></div><div class="b-barrel"></div><div class="b-hole"></div><div class="b-base"></div><span class="b-hint">اضغط لتشغيل الموقد</span></div><div class="flame-bar" id="flameBar" role="group" aria-label="قوة اللهب"><span>قوة اللهب</span><button type="button" data-lv="1">هادي</button><button type="button" data-lv="2" class="on">متوسط</button><button type="button" data-lv="3">قوي</button></div>
               <div class="table"></div>
