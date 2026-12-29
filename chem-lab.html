@@ -99,14 +99,15 @@ body.in-view .wrap{padding-top:4px}
 .bench.filt-on .vessel,.bench.filt-on #thermo,.bench.filt-on #tBadge,.bench.filt-on #tlegend,.bench.filt-on .stand,.bench.filt-on .rgt,.bench.filt-on .props,.bench.filt-on .app,.bench.filt-on .parts,.bench.filt-on .table:before{display:none!important}
 .bench .filtscene{position:absolute;inset:0;z-index:5;display:none}
 .bench.filt-on .filtscene{display:block}
+.bench.mg-on .vessel,.bench.mg-on #thermo,.bench.mg-on #tBadge,.bench.mg-on #tlegend,.bench.mg-on .stand,.bench.mg-on .rgt,.bench.mg-on .props,.bench.mg-on .app,.bench.mg-on .parts,.bench.mg-on .table:before,.bench.mg-on .tripod,.bench.mg-on .burner,.bench.mg-on .flame-bar,.bench.mg-on .syr{display:none!important}
 .bench.filt-on .stand,.bench.filt-on .tripod,.bench.filt-on .burner,.bench.filt-on .flame-bar{display:none}
 .bench .mgscene{position:absolute;inset:0;z-index:6;display:none}
 .bench.mg-on .mgscene{display:block}
 .bench.mg-on .stand,.bench.mg-on .tripod,.bench.mg-on .burner,.bench.mg-on .flame-bar{display:none}
 .bench.mg-on .vessel{opacity:0}
 .bench .mgscene svg{position:absolute;inset:0;width:100%;height:100%}
-.bench .mg-tongs{transition:transform 1.2s ease;transform-box:view-box;transform-origin:250px 120px;cursor:pointer}
-.bench .mg-tongs.in{transform:translate(60px,34px)}
+.bench .mg-tongs{transition:transform 1.4s cubic-bezier(.4,.05,.3,1);transform:translate(-82px,6px);cursor:pointer}
+.bench .mg-tongs.in{transform:translate(0,0)}
 .bench .mg-glow{opacity:0;transition:opacity .8s}
 .bench .mg-glow.on{opacity:1}
 .bench .mg-powder{opacity:0;transition:opacity 1.2s}
@@ -3553,26 +3554,27 @@ function openDetail(id,_nav){
 <circle class="f-drop" cx="495" cy="192" r="4.2" fill="#bfe4fb"/>
 </svg><div class="fhint" id="fHint">اضغط الكأس لترفعه وتصبّ في القمع</div></div>`:''}
               ${d.id==='mg'?`<div class="mgscene" id="mgScene">
-<svg viewBox="0 0 725 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 <defs>
-<radialGradient id="mgGlowG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/><stop offset="60%" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="100%" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
-<linearGradient id="mgFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff9d2e"/><stop offset="55%" stop-color="#ffcc4d"/><stop offset="100%" stop-color="#fff3c4"/></linearGradient>
+<radialGradient id="mgGlowG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/><stop offset="55%" stop-color="#fff8dc" stop-opacity=".6"/><stop offset="100%" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+<linearGradient id="mgFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff9d2e"/><stop offset="50%" stop-color="#ffd05a"/><stop offset="100%" stop-color="#fff6d0"/></linearGradient>
+<linearGradient id="mgMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8edf3"/><stop offset="100%" stop-color="#9aa7b4"/></linearGradient>
 </defs>
-<rect x="300" y="240" width="60" height="22" rx="7" fill="#8d9aa7"/>
-<ellipse cx="330" cy="262" rx="48" ry="8" fill="#8d9aa7"/>
-<rect x="312" y="214" width="36" height="28" rx="5" fill="#a9b6c2"/>
-<path d="M330 120 C356 158 358 188 330 214 C302 188 304 158 330 120 Z" fill="url(#mgFlame)"/>
-<path d="M330 152 C342 172 342 190 330 206 C318 190 318 172 330 152 Z" fill="#7fd0ff" opacity=".55"/>
-<ellipse cx="330" cy="258" rx="56" ry="10" fill="rgba(226,240,252,.35)" stroke="#a9c0d6" stroke-width="2"/>
-<ellipse class="mg-powder" id="mgPowder" cx="330" cy="256" rx="42" ry="7" fill="#f7f7f2"/>
-<circle class="mg-glow" id="mgGlow" cx="330" cy="146" r="86" fill="url(#mgGlowG)"/>
+<ellipse cx="250" cy="332" rx="46" ry="8" fill="#8d9aa7"/>
+<rect x="232" y="298" width="36" height="30" rx="5" fill="#a9b6c2"/>
+<rect x="222" y="290" width="56" height="9" rx="4" fill="#b6c2cd"/>
+<path d="M250 196 C276 236 278 268 250 290 C222 268 224 236 250 196 Z" fill="url(#mgFlame)"/>
+<path d="M250 226 C262 248 262 268 250 284 C238 268 238 248 250 226 Z" fill="#8fd8ff" opacity=".55"/>
+<ellipse cx="250" cy="340" rx="58" ry="10" fill="rgba(226,240,252,.35)" stroke="#a9c0d6" stroke-width="2"/>
+<ellipse class="mg-powder" id="mgPowder" cx="250" cy="337" rx="40" ry="7" fill="#fbfbf6"/>
+<circle class="mg-glow" id="mgGlow" cx="250" cy="235" r="84" fill="url(#mgGlowG)"/>
 <g class="mg-tongs" id="mgTongs">
-<rect x="150" y="112" width="150" height="9" rx="4" fill="#b8c4d0" transform="rotate(-8 150 116)"/>
-<rect x="150" y="126" width="150" height="9" rx="4" fill="#9fadba" transform="rotate(4 150 130)"/>
-<rect class="mg-ribbon" id="mgRibbon" x="268" y="118" width="76" height="8" rx="3" fill="#d8dee6"/>
+<circle cx="140" cy="142" r="9" fill="#7f8d9a"/>
+<rect x="140" y="134" width="132" height="11" rx="5.5" fill="#c3ced9" transform="rotate(23 140 139)"/>
+<rect x="140" y="143" width="132" height="11" rx="5.5" fill="#a6b3c0" transform="rotate(31 140 148)"/>
+<rect class="mg-ribbon" id="mgRibbon" x="250" y="196" width="9" height="74" rx="3" fill="url(#mgMetal)"/>
 </g>
-<text x="330" y="300" text-anchor="middle" font-size="13" font-weight="800" fill="#dbeaf8">اضغط الماسك لتدخل الشريط في اللهب</text>
-</svg></div>`:''}
+</svg><div class="fhint mgHint" id="mgHint">اضغط الماسك لتدخل الشريط في اللهب</div></div>`:''}
               ${d.id==='alloys'?`<div class="alloybar" id="alloyBar" aria-hidden="true"></div>`:''}
               ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-hw l"></div><div class="dt-hw r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
               ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
@@ -4859,7 +4861,9 @@ function setupLab(d){
   }
   if(d.id==='mg'){ var _mg=document.querySelector('#mgTongs');
     if(_mg){ _mg.addEventListener('click',function(){ if(done) return; _mg.classList.add('in');
+      var _mh=document.querySelector('#mgHint'); if(_mh) _mh.textContent='الشريط داخل اللهب… لاحظ اللون الأبيض الساطع';
       setTimeout(function(){ var g=document.querySelector('#mgGlow'); if(g)g.classList.add('on'); try{ markStep('s1'); }catch(e){} },900);
+      setTimeout(function(){ var _h=document.querySelector('#mgHint'); if(_h) _h.textContent='الشريط احترق وتحوّل إلى مسحوق أبيض (أكسيد المغنيسيوم) في الطبق'; },3200);
       setTimeout(function(){ var g=document.querySelector('#mgGlow'); if(g)g.classList.remove('on'); var r=document.querySelector('#mgRibbon'); if(r)r.setAttribute('opacity','0'); var pw=document.querySelector('#mgPowder'); if(pw)pw.classList.add('on'); try{ markStep('s2'); markStep('s3'); }catch(e){} },3200);
       run(); }); } }
   if(d.id==='mixsep'){ var _fk=document.querySelector('#fBeaker'),_fh=document.querySelector('#fHint');
