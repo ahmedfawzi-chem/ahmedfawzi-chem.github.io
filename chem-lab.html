@@ -3566,7 +3566,7 @@ function openDetail(id,_nav){
 <path d="M250 196 C276 236 278 268 250 290 C222 268 224 236 250 196 Z" fill="url(#mgFlame)"/>
 <path d="M250 226 C262 248 262 268 250 284 C238 268 238 248 250 226 Z" fill="#8fd8ff" opacity=".55"/>
 <ellipse cx="250" cy="340" rx="58" ry="10" fill="rgba(226,240,252,.35)" stroke="#a9c0d6" stroke-width="2"/>
-<ellipse class="mg-powder" id="mgPowder" cx="250" cy="337" rx="40" ry="7" fill="#fbfbf6"/>
+<g class="mg-powder" id="mgPowder"><ellipse cx="250" cy="338" rx="34" ry="6" fill="#f7f7f0"/><ellipse cx="250" cy="334" rx="20" ry="7" fill="#fdfdf8"/><ellipse cx="244" cy="331" rx="9" ry="5" fill="#ffffff"/></g>
 <circle class="mg-glow" id="mgGlow" cx="250" cy="235" r="84" fill="url(#mgGlowG)"/>
 <g class="mg-tongs" id="mgTongs">
 <path d="M118 126 L252 148 L252 164 L118 142 Z" fill="#d3dde7" stroke="#7f8d9a" stroke-width="1.6" stroke-linejoin="round"/>
@@ -5060,6 +5060,7 @@ window.SFX=(function(){
 /* ================= المؤثرات ================= */
 function runFx(d,parts){
   if(window.SFX)SFX.fx(d.fx||[]);
+  if(document.querySelector('.bench.mg-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
   const pc=d.pc||'#f2f4f7';
   (d.fx||[]).forEach(fx=>{
     if(fx==='bubbles'){ for(let i=0;i<12;i++)bubble(parts,i*90); effervesce(parts,2000,150); }
