@@ -1106,7 +1106,6 @@ footer.site .wrap > img{display:none}
 .bench .mole-bal:after{content:'';position:absolute;left:22px;bottom:5px;width:10px;height:14px;border-radius:3px;background:#b9c4d0}
 .bench .mole-pan{position:absolute;left:0;right:0;top:0;height:8px;border-radius:50%;background:linear-gradient(#f4f8fc,#c9d6e2);border:1px solid #b6c6d4}
 .bench .mole-read{position:absolute;left:0;right:0;top:-14px;text-align:center;font:700 10px system-ui;color:#0b2545;direction:ltr}
-.bench .mg-ash{position:absolute;left:calc(50% + 26px);bottom:116px;width:46px;height:15px;border-radius:50% 50% 9px 9px;background:#ffffff;border:1px solid #dbe7f1;box-shadow:0 2px 7px rgba(0,0,0,.14);z-index:6}
 .bench.ft .ft-base{position:absolute;left:calc(50% - 34px);bottom:96px;width:68px;height:12px;border-radius:6px;background:linear-gradient(#8e9aa6,#5f6b78);z-index:5}
 .bench.ft .ft-barrel{position:absolute;left:calc(50% - 8px);bottom:104px;width:16px;height:42px;border-radius:4px;background:linear-gradient(90deg,#9aa6b2,#dbe3ea,#9aa6b2);z-index:5}
 .bench.ft .ft-flame{position:absolute;left:calc(50% - 13px);bottom:146px;width:26px;height:54px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 78%,#f4fff8 0%,#8ef2b6 30%,#17b45c 58%,rgba(23,180,92,.12) 76%,transparent 80%);filter:drop-shadow(0 0 16px rgba(23,180,92,.8));z-index:6;animation:flick .35s infinite alternate}
@@ -3566,7 +3565,7 @@ function openDetail(id,_nav){
 <path d="M250 196 C276 236 278 268 250 290 C222 268 224 236 250 196 Z" fill="url(#mgFlame)"/>
 <path d="M250 226 C262 248 262 268 250 284 C238 268 238 248 250 226 Z" fill="#8fd8ff" opacity=".55"/>
 <ellipse cx="250" cy="340" rx="58" ry="10" fill="rgba(226,240,252,.35)" stroke="#a9c0d6" stroke-width="2"/>
-<g class="mg-powder" id="mgPowder"><ellipse cx="250" cy="338" rx="34" ry="6" fill="#f7f7f0"/><ellipse cx="250" cy="334" rx="20" ry="7" fill="#fdfdf8"/><ellipse cx="244" cy="331" rx="9" ry="5" fill="#ffffff"/></g>
+<g class="mg-powder" id="mgPowder"><ellipse cx="250" cy="339" rx="36" ry="7" fill="#eef0ea" stroke="#cfd6d2" stroke-width="1"/><ellipse cx="250" cy="334" rx="22" ry="8" fill="#fbfcf6" stroke="#d6dcd6" stroke-width=".8"/><ellipse cx="243" cy="329" rx="10" ry="6" fill="#ffffff"/></g>
 <circle class="mg-glow" id="mgGlow" cx="250" cy="235" r="84" fill="url(#mgGlowG)"/>
 <g class="mg-tongs" id="mgTongs">
 <path d="M118 126 L252 148 L252 164 L118 142 Z" fill="#d3dde7" stroke="#7f8d9a" stroke-width="1.6" stroke-linejoin="round"/>
@@ -4412,7 +4411,6 @@ function setupLab(d){
       if(!stackEl) return;
       const OV={sublim:['fx-vapour','fx-cryst','fx-lid','fx-lidcryst'],diff:['fx-ring'],nh3:['fx-ring'],stens:['fx-pepper','fx-clip'],rate:['fx-bub','fx-tablet'],mole:['fx-salt'],cuag:['fx-cuwire'],solub:['fx-sugar']};
       if(false&&d.id==='mole'){ const bn1=document.getElementById('bench'); if(bn1&&!bn1.querySelector('.mole-bal')){ const w=document.createElement('span'); w.className='mole-bal'; const p=document.createElement('span'); p.className='mole-pan'; w.appendChild(p); const t=document.createElement('span'); t.className='mole-read'; t.textContent='58.5 g'; w.appendChild(t); bn1.appendChild(w); } }
-      if(d.id==='mg'){ const bn0=document.getElementById('bench'); if(bn0&&!bn0.querySelector('.mg-ash')){ const a=document.createElement('span'); a.className='mg-ash'; bn0.appendChild(a); } }
       if(d.id==='flame'){ const bn=document.getElementById('bench'); if(bn){ bn.classList.add('ft'); const br=document.getElementById('burner'); if(br){ br.classList.add('on'); const fl=document.getElementById('flame'); if(fl) fl.style.opacity='1'; }
         if(!bn.querySelector('.ft-loop')){ const r=document.createElement('span'); r.className='ft-loop'; bn.appendChild(r); const sa=document.createElement('span'); sa.className='ft-salt'; bn.appendChild(sa); const f2=document.createElement('span'); f2.className='ft-flame'; bn.appendChild(f2); const bb=document.createElement('span'); bb.className='ft-barrel'; bn.appendChild(bb); const bs2=document.createElement('span'); bs2.className='ft-base'; bn.appendChild(bs2); } } }
       if(d.id==='solub' && bEl){ bEl.querySelectorAll('.sugarbed2').forEach(function(x){x.remove();}); const sb2=document.createElement('span'); sb2.className='sugarbed2'; bEl.appendChild(sb2); }
