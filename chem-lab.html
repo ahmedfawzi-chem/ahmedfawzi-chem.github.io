@@ -3243,7 +3243,14 @@ function renderProg(){
 
 /* ================= صفحة التجربة ================= */
 let timers=[];function clearTimers(){timers.forEach(clearTimeout);timers=[];}function later(fn,ms){timers.push(setTimeout(fn,ms));}
-function closeSheet(){clearTimers();$('#detail').classList.remove('on');$('#sheet').innerHTML='';document.body.style.overflow='';document.body.classList.remove('present');const pe=$('#presentExit');if(pe)pe.remove();}
+function closeSheetNow(){clearTimers();$('#detail').classList.remove('on');$('#sheet').innerHTML='';document.body.style.overflow='';document.body.classList.remove('present');const pe=$('#presentExit');if(pe)pe.remove();}
+function closeSheet(){ try{ if(history.state&&history.state.lab){ history.back(); return; } }catch(e){} closeSheetNow(); }
+try{ history.replaceState({lab:''},''); }catch(e){}
+window.addEventListener('popstate',function(ev){
+  const st=ev.state;
+  if(st&&st.lab){ openDetail(st.lab,1); }
+  else { closeSheetNow(); }
+});
 function presentMode(id){ if(!$('#detail').classList.contains('on')) openDetail(id); document.body.classList.add('present');
   if(!$('#presentExit')){ const b=document.createElement('button'); b.id='presentExit'; b.type='button'; b.textContent='✕ خروج من العرض';
     b.onclick=()=>{ document.body.classList.remove('present'); b.remove(); }; document.body.appendChild(b); } }
@@ -3415,8 +3422,9 @@ function openIons(d){
   };});
 }
 
-function openDetail(id){
+function openDetail(id,_nav){
   const d=DATA.find(x=>x.id===id); if(!d)return;
+  if(!_nav){ try{ history.pushState({lab:id},''); }catch(e){} }
   if(d.ions){ return openIons(d); }
   clearTimers();
   const sec=SEC.find(s=>s.k===d.s);
