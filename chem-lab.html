@@ -296,6 +296,11 @@ body.in-view .wrap{padding-top:4px}
 .bench .cd-ion{opacity:0;transition:opacity .8s ease}
 .bench .cd-ion.on{opacity:1}
 .bench .cd-hit{cursor:pointer}
+.bench .mlscene{position:absolute;inset:0;z-index:6;display:none}
+.bench.ml-on .mlscene{display:block}
+.bench.ml-on .vessel,.bench.ml-on #thermo,.bench.ml-on #tBadge,.bench.ml-on #tlegend,.bench.ml-on .stand,.bench.ml-on .rgt,.bench.ml-on .props,.bench.ml-on .app,.bench.ml-on .parts,.bench.ml-on .table:before,.bench.ml-on .tripod,.bench.ml-on .burner,.bench.ml-on .flame-bar,.bench.ml-on .syr,.bench.ml-on .galv,.bench.ml-on .cnd{display:none!important}
+.bench .ml-salt{transition:height 1s ease,y 1s ease}
+.bench .ml-hit{cursor:pointer}
 .bench.nh-on .nhscene,.bench.df-on .dfscene{display:block}
 .bench.nh-on .vessel,.bench.nh-on #thermo,.bench.nh-on #tBadge,.bench.nh-on #tlegend,.bench.nh-on .stand,.bench.nh-on .rgt,.bench.nh-on .props,.bench.nh-on .app,.bench.nh-on .parts,.bench.nh-on .table:before,.bench.nh-on .tripod,.bench.nh-on .burner,.bench.nh-on .flame-bar,.bench.nh-on .syr,.bench.df-on .vessel,.bench.df-on #thermo,.bench.df-on #tBadge,.bench.df-on #tlegend,.bench.df-on .stand,.bench.df-on .rgt,.bench.df-on .props,.bench.df-on .app,.bench.df-on .parts,.bench.df-on .table:before,.bench.df-on .tripod,.bench.df-on .burner,.bench.df-on .flame-bar,.bench.df-on .syr{display:none!important}
 .bench .nh-wisp{opacity:0}
@@ -3377,6 +3382,32 @@ function flameSceneHTML(d){
     '</svg><div class="fhint" id="flHint">اضغط السلك لتغمسه في ملح الصوديوم</div></div>';
 }
 
+/* ===== مشهد المول ===== */
+function moleSceneHTML(d){
+  return '<div class="mlscene" id="mlScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<text x="362" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">المول: كتلة المادة ÷ الكتلة المولية = عدد المولات</text>'+
+    '<rect x="300" y="216" width="140" height="10" rx="4" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
+    '<rect x="262" y="226" width="216" height="34" rx="7" fill="#5c6773" stroke="#3f4854" stroke-width="2"/>'+
+    '<rect x="286" y="232" width="120" height="22" rx="4" fill="#0d1f16"/>'+
+    '<text id="mlMass" x="346" y="248" text-anchor="middle" font-size="13" font-weight="900" fill="#7dffb0">٠٫٠ g</text>'+
+    '<text x="362" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">ميزان رقمي</text>'+
+    '<rect x="330" y="150" width="72" height="66" rx="6" fill="rgba(226,240,252,.35)" stroke="#a9c0d6" stroke-width="3"/>'+
+    '<rect class="ml-salt" id="mlSalt" x="334" y="216" width="64" height="0" fill="#f2f6fa"/>'+
+    '<g id="mlSpoon" opacity="0">'+
+      '<rect x="418" y="120" width="66" height="10" rx="4" fill="#c9d6e3" stroke="#9aa7b4" stroke-width="2" transform="rotate(18 451 125)"/>'+
+      '<ellipse cx="424" cy="136" rx="14" ry="8" fill="#dfe8f1" stroke="#9aa7b4" stroke-width="2"/>'+
+    '</g>'+
+    '<g>'+
+      '<rect x="500" y="150" width="176" height="104" rx="12" fill="rgba(9,30,52,.55)" stroke="#3f6d95" stroke-width="2"/>'+
+      '<text x="588" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#cfe3f2">الحساب</text>'+
+      '<text id="mlM" x="588" y="196" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">الكتلة المولية NaCl</text>'+
+      '<text id="mlM2" x="588" y="216" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">= ٥٨٫٥ g/mol</text>'+
+      '<text id="mlMol" x="588" y="240" text-anchor="middle" font-size="11.5" font-weight="900" fill="#7dffb0">عدد المولات = ٠</text>'+
+    '</g>'+
+    '<rect class="ml-hit" id="mlHit" x="250" y="100" width="300" height="170" fill="transparent"/>'+
+    '</svg><div class="fhint" id="mlHint">اضغط الميزان: اضبط الصفر أولًا</div></div>';
+}
+
 /* ===== مشهد التوصيل الكهربائي ===== */
 function condSceneHTML(d){
   var ions='';
@@ -4393,7 +4424,7 @@ function openDetail(id,_nav){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}${d.id==='cuag'?' cg-on':''}${['agcl','baso4','pbi2'].indexOf(d.id)>=0?' pp-on':''}${d.id==='galvanic'?' gv-on':''}${d.id==='discharge'?' dc-on':''}${d.id==='hydro'?' hy-on':''}${d.id==='ch4'?' mh-on':''}${d.id==='nh3'?' nh-on':''}${d.id==='diff'?' df-on':''}${d.id==='water'?' wt-on':''}${d.id==='rust'?' rs-on':''}${d.id==='ester'?' es-on':''}${d.id==='naetoh'?' ne-on':''}${d.id==='etohburn'?' eb-on':''}${d.id==='sublim'?' sb-on':''}${d.id==='flame'?' fl-on':''}${d.id==='stens'?' st-on':''}${d.id==='charles'?' cs-on':''}${d.id==='boyle'?' by-on':''}${d.id==='cond'?' cd-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}${d.id==='cuag'?' cg-on':''}${['agcl','baso4','pbi2'].indexOf(d.id)>=0?' pp-on':''}${d.id==='galvanic'?' gv-on':''}${d.id==='discharge'?' dc-on':''}${d.id==='hydro'?' hy-on':''}${d.id==='ch4'?' mh-on':''}${d.id==='nh3'?' nh-on':''}${d.id==='diff'?' df-on':''}${d.id==='water'?' wt-on':''}${d.id==='rust'?' rs-on':''}${d.id==='ester'?' es-on':''}${d.id==='naetoh'?' ne-on':''}${d.id==='etohburn'?' eb-on':''}${d.id==='sublim'?' sb-on':''}${d.id==='flame'?' fl-on':''}${d.id==='stens'?' st-on':''}${d.id==='charles'?' cs-on':''}${d.id==='boyle'?' by-on':''}${d.id==='cond'?' cd-on':''}${d.id==='mole'?' ml-on':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
               ${d.id==='mixsep'?`<div class="filtscene" id="filtScene">
@@ -4449,7 +4480,7 @@ function openDetail(id,_nav){
               ${d.id==='galvanic'?galvanicSceneHTML(d):''}
               ${d.id==='discharge'?dischargeSceneHTML(d):''}
               ${d.id==='hydro'?hydroSceneHTML(d):''}
-              ${d.id==='nh3'?nh3SceneHTML(d):''}${d.id==='diff'?diffSceneHTML(d):''}${d.id==='water'?waterSceneHTML(d):''}${d.id==='rust'?rustSceneHTML(d):''}${d.id==='ester'?esterSceneHTML(d):''}${d.id==='naetoh'?naetohSceneHTML(d):''}${d.id==='etohburn'?etohburnSceneHTML(d):''}${d.id==='sublim'?sublimSceneHTML(d):''}${d.id==='flame'?flameSceneHTML(d):''}${d.id==='stens'?stensSceneHTML(d):''}${d.id==='charles'?charlesSceneHTML(d):''}${d.id==='boyle'?boyleSceneHTML(d):''}${d.id==='cond'?condSceneHTML(d):''}
+              ${d.id==='nh3'?nh3SceneHTML(d):''}${d.id==='diff'?diffSceneHTML(d):''}${d.id==='water'?waterSceneHTML(d):''}${d.id==='rust'?rustSceneHTML(d):''}${d.id==='ester'?esterSceneHTML(d):''}${d.id==='naetoh'?naetohSceneHTML(d):''}${d.id==='etohburn'?etohburnSceneHTML(d):''}${d.id==='sublim'?sublimSceneHTML(d):''}${d.id==='flame'?flameSceneHTML(d):''}${d.id==='stens'?stensSceneHTML(d):''}${d.id==='charles'?charlesSceneHTML(d):''}${d.id==='boyle'?boyleSceneHTML(d):''}${d.id==='cond'?condSceneHTML(d):''}${d.id==='mole'?moleSceneHTML(d):''}
               ${d.id==='ch4'?methaneSceneHTML(d):''}
               ${d.id==='alloys'?`<div class="alloybar" id="alloyBar" aria-hidden="true"></div>`:''}
               ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-hw l"></div><div class="dt-hw r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
@@ -5776,6 +5807,18 @@ function setupLab(d){
       setTimeout(function(){ if(_ml) _ml.classList.add('milky');
         if(_mh2) _mh2.textContent='ماء الجير يتعكر: ثاني أكسيد كربون'; try{ markStep('s4'); }catch(e){} },7200);
       run(); }); } }
+  if(d.id==='mole'){ var _ml=document.querySelector('#mlHit'),_mm=document.querySelector('#mlMass'),_ms=document.querySelector('#mlSalt'),_msp=document.querySelector('#mlSpoon'),_mo=document.querySelector('#mlMol'),_mh=document.querySelector('#mlHint'),_mn=0;
+    if(_ml){ _ml.addEventListener('click',function(){ if(_mn>=2) return; _mn++;
+      if(_mn===1){ if(_mm) _mm.textContent='٠٫٠ g'; if(_mo) _mo.textContent='عدد المولات = ٠';
+        if(_mh) _mh.textContent='الميزان مضبوط على الصفر: الكأس وازن';
+        try{ markStep('s0'); }catch(e){} }
+      else { if(_ms){ _ms.setAttribute('y','190'); _ms.setAttribute('height','26'); }
+        if(_msp) _msp.setAttribute('opacity','1');
+        if(_mm) _mm.textContent='٥٨٫٥ g';
+        if(_mo) _mo.textContent='عدد المولات = ١ mol';
+        if(_mh) _mh.textContent='٥٨٫٥ جرام من NaCl = مول واحد (٥٨٫٥ ÷ ٥٨٫٥)';
+        try{ markStep('s1'); markStep('s2'); markStep('s3'); }catch(e){} }
+      run(); }); } }
   if(d.id==='cond'){ var _cd=document.querySelector('#cdHit'),_cw=document.querySelector('#cdWater'),_cg=document.querySelector('#cdGlow'),_cb=document.querySelector('#cdBulb'),_ch=document.querySelector('#cdHint'),_cn=0;
     if(_cd){ _cd.addEventListener('click',function(){ if(_cn>=2) return; _cn++;
       if(_cn===1){ if(_cw) _cw.setAttribute('fill','#e8e2c0'); if(_cg) _cg.classList.add('on'); if(_cb) _cb.setAttribute('fill','#fff0a8');
@@ -6153,7 +6196,7 @@ window.SFX=(function(){
 /* ================= المؤثرات ================= */
 function runFx(d,parts){
   if(window.SFX)SFX.fx(d.fx||[]);
-  if(document.querySelector('.bench.mg-on')||document.querySelector('.bench.mt-on')||document.querySelector('.bench.ht-on')||document.querySelector('.bench.cg-on')||document.querySelector('.bench.pp-on')||document.querySelector('.bench.gv-on')||document.querySelector('.bench.dc-on')||document.querySelector('.bench.hy-on')||document.querySelector('.bench.mh-on')||document.querySelector('.bench.nh-on')||document.querySelector('.bench.df-on')||document.querySelector('.bench.wt-on')||document.querySelector('.bench.rs-on')||document.querySelector('.bench.es-on')||document.querySelector('.bench.ne-on')||document.querySelector('.bench.eb-on')||document.querySelector('.bench.sb-on')||document.querySelector('.bench.fl-on')||document.querySelector('.bench.st-on')||document.querySelector('.bench.cs-on')||document.querySelector('.bench.by-on')||document.querySelector('.bench.cd-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
+  if(document.querySelector('.bench.mg-on')||document.querySelector('.bench.mt-on')||document.querySelector('.bench.ht-on')||document.querySelector('.bench.cg-on')||document.querySelector('.bench.pp-on')||document.querySelector('.bench.gv-on')||document.querySelector('.bench.dc-on')||document.querySelector('.bench.hy-on')||document.querySelector('.bench.mh-on')||document.querySelector('.bench.nh-on')||document.querySelector('.bench.df-on')||document.querySelector('.bench.wt-on')||document.querySelector('.bench.rs-on')||document.querySelector('.bench.es-on')||document.querySelector('.bench.ne-on')||document.querySelector('.bench.eb-on')||document.querySelector('.bench.sb-on')||document.querySelector('.bench.fl-on')||document.querySelector('.bench.st-on')||document.querySelector('.bench.cs-on')||document.querySelector('.bench.by-on')||document.querySelector('.bench.cd-on')||document.querySelector('.bench.ml-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
   const pc=d.pc||'#f2f4f7';
   (d.fx||[]).forEach(fx=>{
     if(fx==='bubbles'){ for(let i=0;i<12;i++)bubble(parts,i*90); effervesce(parts,2000,150); }
