@@ -5622,7 +5622,7 @@ function setupLab(d){
         if(_mh2) _mh2.textContent='ماء الجير يتعكر: ثاني أكسيد كربون'; try{ markStep('s4'); }catch(e){} },7200);
       run(); }); } }
   if(d.id==='flame'){ var _fl=document.querySelector('#flHit'),_flc=document.querySelector('#flCore'),_flo=document.querySelector('#flOuter'),_flt=document.querySelector('#flTip'),_fll=document.querySelector('#flLab'),_fl2=document.querySelector('#flHint');
-    if(_fl){ var _flN=0; _fl.addEventListener('click',function(){ if(done) return;
+    if(_fl){ var _flN=0; _fl.addEventListener('click',function(){ if(_flN>=3) return;
       _flN++;
       if(_flN===1){ if(_flc)_flc.setAttribute('fill','#ffd23f'); if(_flo)_flo.setAttribute('fill','#ffe9a3'); if(_flt)_flt.setAttribute('fill','#fff8dc');
         if(_fll){_fll.textContent='صوديوم: أصفر ذهبي'; _fll.classList.add('on');} if(_fl2)_fl2.textContent='اغمس السلك في ملح البوتاسيوم بعد تنظيفه'; try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
