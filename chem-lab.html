@@ -289,7 +289,7 @@ body.in-view .wrap{padding-top:4px}
 .bench .by-hit{cursor:pointer}
 .bench .cdscene{position:absolute;inset:0;z-index:6;display:none}
 .bench.cd-on .cdscene{display:block}
-.bench.cd-on .vessel,.bench.cd-on #thermo,.bench.cd-on #tBadge,.bench.cd-on #tlegend,.bench.cd-on .stand,.bench.cd-on .rgt,.bench.cd-on .props,.bench.cd-on .app,.bench.cd-on .parts,.bench.cd-on .table:before,.bench.cd-on .tripod,.bench.cd-on .burner,.bench.cd-on .flame-bar,.bench.cd-on .syr,.bench.cd-on .galv{display:none!important}
+.bench.cd-on .vessel,.bench.cd-on #thermo,.bench.cd-on #tBadge,.bench.cd-on #tlegend,.bench.cd-on .stand,.bench.cd-on .rgt,.bench.cd-on .props,.bench.cd-on .app,.bench.cd-on .parts,.bench.cd-on .table:before,.bench.cd-on .tripod,.bench.cd-on .burner,.bench.cd-on .flame-bar,.bench.cd-on .syr,.bench.cd-on .galv,.bench.cd-on .cnd,.bench.cd-on #glow{display:none!important}
 .bench .cd-glow{opacity:0;transition:opacity .7s ease}
 .bench .cd-glow.on{opacity:1}
 .bench .cd-water{transition:fill 1s ease}
@@ -3400,7 +3400,8 @@ function condSceneHTML(d){
     '<rect x="490" y="188" width="20" height="12" rx="3" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
     '<text x="545" y="204" text-anchor="start" font-size="10.5" font-weight="700" fill="#a9c6dc">مصباح</text>'+
     '<text x="214" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a9c6dc">بطارية</text>'+
-    '<text x="362" y="286" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a9c6dc">قطبا جرافيت في الماء</text>'+
+    '<text x="256" y="244" text-anchor="end" font-size="10.5" font-weight="700" fill="#a9c6dc">قطبا جرافيت</text>'+
+    '<line x1="262" y1="240" x2="328" y2="232" stroke="#a9c6dc" stroke-width="1.3"/>'+
     '<rect class="cd-hit" id="cdHit" x="270" y="120" width="200" height="150" fill="transparent"/>'+
     '</svg><div class="fhint" id="cdHint">اضغط الكأس: أضف ملح طعام</div></div>';
 }
