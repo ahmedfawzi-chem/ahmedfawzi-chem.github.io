@@ -138,8 +138,16 @@ body.in-view .wrap{padding-top:4px}
 .bench .mhscene .fhint{bottom:auto;top:10px}
 .bench .mh-flame{opacity:0;transition:opacity .5s;transform-box:fill-box;transform-origin:50% 100%}
 .bench .mh-flame.on{opacity:1;animation:mtFlick .3s ease-in-out infinite alternate}
+.bench .mh-cup{transition:transform 1.7s cubic-bezier(.4,.05,.3,1),opacity 1s ease}
+.bench .mh-cup.down{transform:translateY(74px)}
+.bench .mh-cup.away{transform:translateY(-58px);opacity:.22}
 .bench .mh-drop{opacity:0;transition:opacity 1.6s ease}
 .bench .mh-drop.on{opacity:1}
+.bench .mh-funnel{opacity:0;transition:opacity .8s ease}
+.bench .mh-funnel.on{opacity:1}
+.bench .mh-bubs{opacity:0;transition:opacity .6s}
+.bench .mh-bubs.on{opacity:1}
+.bench .mh-bubs circle{animation:gvBub 2.2s linear infinite}
 .bench .mh-lime{transition:fill 3s ease}
 .bench .mh-lime.milky{fill:#eef2f5}
 .bench .mh-hit{cursor:pointer}
@@ -2890,27 +2898,38 @@ function metalSceneHTML(d){
 
 /* ===== مشهد احتراق الميثان ===== */
 function methaneSceneHTML(d){
-  const drops=[[352,206,0],[372,212,.4],[392,204,.8],[412,214,1.2],[382,196,1.6]].map(function(b){return '<circle class="mh-drop" cx="'+b[0]+'" cy="'+b[1]+'" r="4.2" fill="#dff0fb" style="transition-delay:'+b[2]+'s"/>'}).join('');
+  const drops=[[206,142,0],[210,164,.3],[272,148,.6],[268,168,.9],[240,128,1.2],[226,126,1.5]]
+    .map(function(b){return '<circle class="mh-drop" cx="'+b[0]+'" cy="'+b[1]+'" r="3.6" fill="#dff0fb" style="transition-delay:'+b[2]+'s"/>'}).join('');
+  const bubs=[[534,282,0],[542,274,.5],[528,266,1]].map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="3" fill="#ffffff" opacity=".9" style="animation-delay:'+b[2]+'s"/>'}).join('');
   return '<div class="mhscene" id="mhScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<ellipse cx="360" cy="332" rx="120" ry="9" fill="rgba(226,240,252,.30)"/>'+
-    '<rect x="296" y="250" width="18" height="82" rx="4" fill="#b9c4cf" stroke="#8d9aa7" stroke-width="2"/>'+
-    '<rect x="292" y="240" width="26" height="14" rx="4" fill="#9daab6" stroke="#8d9aa7" stroke-width="2"/>'+
-    '<ellipse cx="305" cy="332" rx="26" ry="6" fill="#9daab6"/>'+
+    '<ellipse cx="240" cy="314" rx="46" ry="8" fill="rgba(226,240,252,.30)"/>'+
+    '<rect x="232" y="240" width="16" height="72" rx="4" fill="#b9c4cf" stroke="#8d9aa7" stroke-width="2"/>'+
+    '<rect x="226" y="230" width="28" height="12" rx="4" fill="#9daab6" stroke="#8d9aa7" stroke-width="2"/>'+
     '<g class="mh-flame" id="mhFlame">'+
-      '<ellipse cx="305" cy="216" rx="16" ry="26" fill="#7fc4ff" opacity=".3"/>'+
-      '<path d="M305 188 C312 204 316 216 313 226 C311 234 299 234 297 226 C294 216 298 204 305 188 Z" fill="#3f8fe0" opacity=".92"/>'+
-      '<path d="M305 198 C309 210 311 220 309 226 C308 230 302 230 301 226 C299 220 301 210 305 198 Z" fill="#dceeff"/>'+
+      '<ellipse cx="240" cy="200" rx="15" ry="27" fill="#7fc4ff" opacity=".3"/>'+
+      '<path d="M240 172 C247 188 251 200 248 210 C246 218 234 218 232 210 C229 200 233 188 240 172 Z" fill="#3f8fe0" opacity=".92"/>'+
+      '<path d="M240 184 C244 196 246 206 244 212 C243 216 237 216 236 212 C234 206 236 196 240 184 Z" fill="#dceeff"/>'+
     '</g>'+
-    '<path d="M330 150 L430 150 L430 236 Q430 246 420 246 L340 246 Q330 246 330 236 Z" fill="rgba(226,240,252,.22)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
-    '<line x1="330" y1="150" x2="430" y2="150" stroke="#cfe3f2" stroke-width="2"/>'+
-    '<g id="mhDrops">'+drops+'</g>'+
-    '<text x="380" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5">كأس بارد مقلوب</text>'+
-    '<rect x="520" y="188" width="40" height="98" rx="7" fill="rgba(226,240,252,.22)" stroke="#9db6cd" stroke-width="3"/>'+
-    '<rect class="mh-lime" id="mhLime" x="525" y="218" width="30" height="62" rx="4" fill="#dff0fb"/>'+
-    '<line x1="525" y1="218" x2="555" y2="218" stroke="#b6d3e6" stroke-width="2"/>'+
-    '<text x="540" y="308" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">ماء الجير</text>'+
-    '<text x="305" y="352" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">غاز الميثان</text>'+
-    '<rect class="mh-hit" id="mhHit" x="276" y="182" width="60" height="70" fill="transparent"/>'+
+    '<g class="mh-cup" id="mhCup">'+
+      '<path d="M196 196 L196 128 Q196 120 204 120 L276 120 Q284 120 284 128 L284 196" fill="rgba(226,240,252,.24)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+      '<ellipse cx="240" cy="196" rx="44" ry="6" fill="none" stroke="#9db6cd" stroke-width="3"/>'+
+      drops+
+      '<text x="240" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5">كأس بارد مقلوب فوق اللهب</text>'+
+    '</g>'+
+    '<g class="mh-funnel" id="mhFunnel">'+
+      '<path d="M196 198 L284 198 L252 158 L228 158 Z" fill="rgba(226,240,252,.26)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+      '<rect x="232" y="146" width="16" height="14" rx="3" fill="rgba(226,240,252,.26)" stroke="#9db6cd" stroke-width="3"/>'+
+      '<path d="M240 146 Q240 122 300 122 Q396 122 458 176 Q500 214 530 228" fill="none" stroke="#9db6cd" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M240 146 Q240 122 300 122 Q396 122 458 176 Q500 214 530 228" fill="none" stroke="#eaf6ff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>'+
+      '<text x="356" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5">قمع + أنبوب توصيل</text>'+
+    '</g>'+
+    '<rect x="518" y="196" width="42" height="100" rx="7" fill="rgba(226,240,252,.20)" stroke="#9db6cd" stroke-width="3"/>'+
+    '<rect class="mh-lime" id="mhLime" x="523" y="226" width="32" height="64" rx="4" fill="#dff0fb"/>'+
+    '<line x1="523" y1="226" x2="555" y2="226" stroke="#b6d3e6" stroke-width="2"/>'+
+    '<g class="mh-bubs" id="mhBubs">'+bubs+'</g>'+
+    '<text x="539" y="312" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">ماء الجير</text>'+
+    '<text x="240" y="338" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">غاز الميثان</text>'+
+    '<rect class="mh-hit" id="mhHit" x="206" y="166" width="70" height="74" fill="transparent"/>'+
     '</svg><div class="fhint" id="mhHint">اضغط فوهة الأنبوب لإشعال الميثان</div></div>';
 }
 
@@ -3640,7 +3659,8 @@ const CUSTOM_ITEMS={
   galvanic:['🧪 كأسان (بيشر)','🔩 قطب نحاس + قطب خارصين','🧂 قنطرة ملحية','🔌 مقياس جهد (فولتميتر)','🔗 أسلاك توصيل','🌀 قضيب تحريك'],
   water:['🧪 كأس (بيشر)','⚫ قطبَا جرافيت','🔋 بطارية ٩ فولت + أسلاك','💧 ماصة ٥ mL','🌀 قضيب تحريك'],
   cond:['🧪 كأس (بيشر)','⚫ قطبَا جرافيت','🔋 بطارية + مصباح','💧 ماصة ٥ mL','⚖️ ميزان رقمي','🌀 قضيب تحريك'],
-  discharge:['💡 أنبوب تفريغ مغلق بغاز النيون','⚡ مصدر جهد عالٍ بأسلاك','🟣 غاز نيون']
+  discharge:['💡 أنبوب تفريغ مغلق بغاز النيون','⚡ مصدر جهد عالٍ بأسلاك','🟣 غاز نيون'],
+  ch4:['🔥 أنبوب غاز الميثان على المنضدة','🧊 كأس زجاجي بارد','🧴 قمع + أنبوب توصيل','🧪 أنبوب ماء الجير']
 };
 function appLabelsHTML(d){
   if(CUSTOM_ITEMS[d.id]) return '<b>الأدوات اللي بتستخدمها:</b>'+CUSTOM_ITEMS[d.id].map(x=>'<span>'+x+'</span>').join('');
@@ -5219,15 +5239,19 @@ function setupLab(d){
         try{ markStep('s4'); }catch(e){} },6200);
       setTimeout(function(){ if(d.id!=='cuco3')return; var lm=document.querySelector('#htLime'); if(lm) lm.classList.add('milky'); var lb=document.querySelector('#htLbubs'); if(lb) lb.classList.add('on'); },4300);
       run(); }); } }
-  if(d.id==='ch4'){ var _mh=document.querySelector('#mhHit'),_mh2=document.querySelector('#mhHint'),_mf=document.querySelector('#mhFlame'),_ml=document.querySelector('#mhLime');
+  if(d.id==='ch4'){ var _mh=document.querySelector('#mhHit'),_mh2=document.querySelector('#mhHint'),_mf=document.querySelector('#mhFlame'),_ml=document.querySelector('#mhLime'),_mc=document.querySelector('#mhCup'),_mfn=document.querySelector('#mhFunnel'),_mb=document.querySelector('#mhBubs');
     if(_mh){ _mh.addEventListener('click',function(){ if(done) return;
       if(_mf) _mf.classList.add('on');
+      if(_mc) _mc.classList.add('down');
       try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){}
-      if(_mh2) _mh2.textContent='لهب أزرق: احتراق تام للميثان';
+      if(_mh2) _mh2.textContent='لهب أزرق والكأس فوقه: احتراق تام للميثان';
       setTimeout(function(){ document.querySelectorAll('.mh-drop').forEach(function(x){x.classList.add('on')});
-        if(_mh2) _mh2.textContent='قطرات ماء تتكوّن على الكأس البارد'; try{ markStep('s3'); }catch(e){} },2300);
+        if(_mh2) _mh2.textContent='قطرات ماء على الجدار الداخلي: بخار الماء تكاثف'; try{ markStep('s3'); }catch(e){} },2600);
+      setTimeout(function(){ if(_mc){ _mc.classList.remove('down'); _mc.classList.add('away'); }
+        if(_mfn) _mfn.classList.add('on'); if(_mb) _mb.classList.add('on');
+        if(_mh2) _mh2.textContent='نجمع الغاز في القمع ونمرّره في ماء الجير'; },4800);
       setTimeout(function(){ if(_ml) _ml.classList.add('milky');
-        if(_mh2) _mh2.textContent='الغاز يعكّر ماء الجير: ثاني أكسيد كربون'; try{ markStep('s4'); }catch(e){} },5200);
+        if(_mh2) _mh2.textContent='ماء الجير يتعكر: ثاني أكسيد كربون'; try{ markStep('s4'); }catch(e){} },7200);
       run(); }); } }
   if(d.id==='galvanic'){ var _gh=document.querySelector('#gvHit'),_gh2=document.querySelector('#gvHint');
     if(_gh){ _gh.addEventListener('click',function(){ if(done) return;
