@@ -3199,8 +3199,8 @@ function esterSceneHTML(d){
     '<path d="M298 186 L298 228 Q298 236 308 236 L432 236 Q442 236 442 228 L442 186" fill="rgba(226,240,252,.16)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
     '<rect x="304" y="200" width="132" height="34" fill="#bfe2f6"/>'+
     '<path d="M362 112 L382 112 L382 140 L410 196 Q414 206 402 206 L342 206 Q330 206 334 196 L362 140 Z" fill="rgba(226,240,252,.20)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
-    '<path d="M344 200 Q342 202 344 202 L400 202 Q402 202 400 200 L378 176 L366 176 Z" fill="#f6f2e6"/>'+
-    '<rect class="es-layer" id="esLayer" x="356" y="178" width="32" height="9" rx="3" fill="#f0cf8e"/>'+
+    '<polygon points="343,201 401,201 391,186 353,186" fill="#f6f2e6"/>'+
+    '<polygon class="es-layer" id="esLayer" points="353,186 391,186 389,175 355,175" fill="#f0cf8e"/>'+
     '<g id="esVap">'+vap+'</g>'+
     '<text x="466" y="176" text-anchor="start" font-size="11.5" font-weight="800" fill="#ffe6b0">طبقة الإستر</text>'+
     '<text x="466" y="194" text-anchor="start" font-size="11" font-weight="700" fill="#a9c6dc">فوق الخليط</text>'+
@@ -3214,7 +3214,8 @@ function naetohSceneHTML(d){
   var bub='';
   [[344,214,0],[356,208,.5],[368,214,1],[350,200,1.5],[362,196,2]].forEach(function(b){bub+='<circle class="ne-bub" cx="'+b[0]+'" cy="'+b[1]+'" r="3" fill="#ffffff" style="animation-delay:'+b[2]+'s"/>'});
   return '<div class="nescene" id="neScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="356" y="118" text-anchor="middle" font-size="12.5" font-weight="800" fill="#eaf6ff">فقاعات هادئة: هيدروجين — أهدأ من تفاعله مع الماء</text>'+
+    '<text x="356" y="112" text-anchor="middle" font-size="12.5" font-weight="800" fill="#eaf6ff">فقاعات هادئة: هيدروجين — أهدأ من تفاعله مع الماء</text>'+
+    '<text x="356" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">يتكوّن إيثوكسيد الصوديوم C₂H₅ONa</text>'+
     '<ellipse cx="356" cy="272" rx="86" ry="8" fill="rgba(226,240,252,.26)"/>'+
     '<path d="M280 168 L280 258 Q280 270 294 270 L418 270 Q432 270 432 258 L432 168" fill="rgba(226,240,252,.16)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
     '<rect x="286" y="196" width="140" height="68" fill="#e8f0f8"/>'+
@@ -3222,7 +3223,7 @@ function naetohSceneHTML(d){
     '<g class="ne-cur" id="neCur">'+bub+'</g>'+
     '<ellipse class="ne-piece" id="nePiece" cx="356" cy="196" rx="15" ry="8" fill="#dfe6ee" stroke="#b9c2cc" stroke-width="1.5"/>'+
     '<text x="356" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f3b57">إيثانول C₂H₅OH</text>'+
-    '<text x="356" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">يتكوّن إيثوكسيد الصوديوم C₂H₅ONa</text>'+
+    ''+
     '<rect class="ne-hit" id="neHit" x="280" y="168" width="152" height="104" fill="transparent"/>'+
     '</svg><div class="fhint" id="neHint">اضغط الكأس لإضافة قطعة الصوديوم</div></div>';
 }
