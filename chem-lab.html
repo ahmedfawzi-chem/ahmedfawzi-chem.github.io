@@ -99,6 +99,8 @@ body.in-view .wrap{padding-top:4px}
 .bench.filt-on .vessel,.bench.filt-on #thermo,.bench.filt-on #tBadge,.bench.filt-on #tlegend,.bench.filt-on .stand,.bench.filt-on .rgt,.bench.filt-on .props,.bench.filt-on .app,.bench.filt-on .parts,.bench.filt-on .table:before{display:none!important}
 .bench .filtscene{position:absolute;inset:0;z-index:5;display:none}
 .bench.filt-on .filtscene{display:block}
+.bench.filt-on .stand{display:none}
+.bench .f-mix{transition:y 1.6s ease,height 1.6s ease}
 .bench .filtscene svg{position:absolute;inset:0;width:100%;height:100%}
 .bench .f-beaker{transition:transform 1.4s cubic-bezier(.4,.05,.3,1);transform-box:view-box;transform-origin:175px 208px;cursor:pointer}
 .bench .f-beaker.pour{transform:translate(155px,-110px) rotate(32deg)}
@@ -3528,8 +3530,8 @@ function openDetail(id,_nav){
 <polygon class="f-sand" id="fSand" points="474,130 520,130 497,147" fill="#c8a97a"/>
 <g class="f-beaker" id="fBeaker">
 <rect x="120" y="158" width="110" height="100" rx="10" fill="rgba(226,240,252,.30)" stroke="#a9c0d6" stroke-width="2.6"/>
-<rect x="126" y="196" width="98" height="56" rx="7" fill="#e4d7b4"/>
-<rect x="126" y="196" width="98" height="9" fill="#d8c79c"/>
+<rect class="f-mix" id="fMix" x="126" y="196" width="98" height="56" rx="7" fill="#e4d7b4"/>
+<rect class="f-mix" id="fMixTop" x="126" y="196" width="98" height="9" fill="#d8c79c"/>
 </g>
 <path class="f-stream" id="fStream" d="M405 88 Q448 96 472 114" stroke="#bfe4fb" stroke-width="6" fill="none" stroke-linecap="round"/>
 <circle class="f-drop" cx="495" cy="192" r="4.2" fill="#bfe4fb"/>
@@ -4787,6 +4789,7 @@ function setupLab(d){
         setTimeout(function(){ _fs.classList.add('dripping'); },1500);
         setTimeout(function(){ _st&&_st.classList.remove('on'); _bk.classList.remove('pour'); var _sd=document.querySelector('#fSand'); if(_sd)_sd.classList.add('on');
           var _fl=document.querySelector('#fFill'); if(_fl)_fl.setAttribute('height','44');
+          var _mx=document.querySelector('#fMix'),_mt=document.querySelector('#fMixTop'); if(_mx){_mx.setAttribute('y','228');_mx.setAttribute('height','24');} if(_mt){_mt.setAttribute('y','228');_mt.setAttribute('height','7');}
           try{ markStep('s3'); markStep('s4'); }catch(e){}
           setTimeout(function(){ try{ var _fh2=document.querySelector('#fHint'); if(_fh2) _fh2.textContent='خلص الترشيح: الرمل على الورق والماء الصافي في الدورق'; }catch(e){} },900); },3900); } }
     const pwEl=$('#powder');
