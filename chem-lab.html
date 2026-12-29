@@ -3138,6 +3138,7 @@ function openIons(d){
     <div id="ionvid" style="display:none;margin-top:14px"></div>
   </div>`;
   $('#closeSheet').onclick=closeSheet;
+  $('#detail').classList.add('on'); document.body.style.overflow='hidden'; $('#sheet').scrollTop=0;
   document.querySelectorAll('#ionhead .ionpick').forEach(function(b){ b.onclick=function(){
     reagent=b.getAttribute('data-r');
     document.querySelectorAll('#ionhead .ionpick').forEach(function(x){x.classList.toggle('on',x===b);});
