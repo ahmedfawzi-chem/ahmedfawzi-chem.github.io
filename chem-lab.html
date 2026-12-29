@@ -253,7 +253,7 @@ body.in-view .wrap{padding-top:4px}
 .bench.sb-on .sbscene{display:block}
 .bench.sb-on .vessel,.bench.sb-on #thermo,.bench.sb-on #tBadge,.bench.sb-on #tlegend,.bench.sb-on .stand,.bench.sb-on .rgt,.bench.sb-on .props,.bench.sb-on .app,.bench.sb-on .parts,.bench.sb-on .table:before,.bench.sb-on .tripod,.bench.sb-on .burner,.bench.sb-on .flame-bar,.bench.sb-on .syr{display:none!important}
 .bench .sb-vap{opacity:0;transition:opacity 1.6s ease}
-.bench .sb-vap.on{opacity:.55;animation:sbRise 3.2s ease-in-out infinite}
+.bench .sb-vap.on{opacity:.45;animation:sbRise 3.2s ease-in-out infinite}
 @keyframes sbRise{0%{transform:translateY(0);opacity:0}30%{opacity:.6}100%{transform:translateY(-26px);opacity:0}}
 .bench .sb-cryst{opacity:0;transition:opacity 1.2s ease}
 .bench .sb-cryst.on{opacity:1}
@@ -3290,7 +3290,7 @@ function etohburnSceneHTML(d){
 function sublimSceneHTML(d){
   var vap='';
   [[330,206,.2],[350,198,.5],[372,204,.8],[392,196,1.1],[360,186,1.4]].forEach(function(b){
-    vap+='<circle class="sb-vap" cx="'+b[0]+'" cy="'+b[1]+'" r="9" fill="#b98cf0" style="animation-delay:'+b[2]+'s"/>'});
+    vap+='<circle class="sb-vap" cx="'+b[0]+'" cy="'+b[1]+'" r="6" fill="#b98cf0" style="animation-delay:'+b[2]+'s"/>'});
   var cry='';
   [[312,148,.2],[330,150,.35],[348,147,.5],[366,150,.65],[384,147,.8],[402,149,.95],[356,152,1.1]].forEach(function(b){
     cry+='<circle class="sb-cryst" cx="'+b[0]+'" cy="'+b[1]+'" r="2.8" fill="#6b3fa0" style="transition-delay:'+b[2]+'s"/>'});
@@ -3984,6 +3984,7 @@ const CUSTOM_ITEMS={
   ester:['🧪 دورق مخروطي','🍶 إيثانول','🧴 حمض إيثانويك','🧪 حمض كبريتيك مركز','♨️ حمام مائي + موقد','🧊 كأس ماء بارد'],
   naetoh:['🧪 كأس (بيشر)','🍶 إيثانول','🔩 قطعة صوديوم صغيرة','🧤 ماسك معدني'],
   etohburn:['🧪 كأس (بيشر)','🍶 إيثانول','🔥 لهب','🧊 كأس زجاجية باردة','🧪 أنبوب ماء الجير'],
+  sublim:['🧪 كأس زجاجي','🟣 بلورات يود','🧊 طبق زجاجي بارد'],
   cond:['🧪 كأس (بيشر)','⚫ قطبَا جرافيت','🔋 بطارية + مصباح','💧 ماصة ٥ mL','⚖️ ميزان رقمي','🌀 قضيب تحريك'],
   discharge:['💡 أنبوب تفريغ مغلق بغاز النيون','⚡ مصدر جهد عالٍ بأسلاك','🟣 غاز نيون'],
   ch4:['🔥 أنبوب غاز الميثان على المنضدة','🧊 كأس زجاجي بارد','🧴 قمع + أنبوب توصيل','🧪 أنبوب ماء الجير']
