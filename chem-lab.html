@@ -112,13 +112,15 @@ body.in-view .wrap{padding-top:4px}
 .bench.mt-on .vessel,.bench.mt-on #thermo,.bench.mt-on #tBadge,.bench.mt-on #tlegend,.bench.mt-on .stand,.bench.mt-on .rgt,.bench.mt-on .props,.bench.mt-on .app,.bench.mt-on .parts,.bench.mt-on .table:before,.bench.mt-on .tripod,.bench.mt-on .burner,.bench.mt-on .flame-bar,.bench.mt-on .syr{display:none!important}
 .bench .mtscene svg{position:absolute;inset:0;width:100%;height:100%}
 .bench .mtscene .fhint{bottom:auto;top:10px}
-.bench .mt-piece{transition:transform 1.3s cubic-bezier(.4,.05,.3,1),opacity 1.4s ease;cursor:pointer}
+.bench .mt-piece{transition:transform 1.3s cubic-bezier(.4,.05,.3,1),opacity 1.6s ease;cursor:pointer;transform-box:fill-box;transform-origin:50% 50%}
 .bench.mt-na .mt-piece.go{transform:translate(-192px,-96px)}
 .bench.mt-ca .mt-piece.go{transform:translate(-192px,-18px)}
-.bench.mt-zn .mt-piece.go{transform:translate(-190px,-58px)}
+.bench.mt-zn .mt-piece.go{transform:translate(-190px,-12px)}
 .bench .mt-piece.dart{animation:mtDart 1.1s ease-in-out infinite alternate}
 @keyframes mtDart{from{transform:translate(-192px,-96px)}to{transform:translate(-168px,-96px)}}
-.bench .mt-piece.gone{opacity:0}
+.bench.mt-na .mt-piece.gone{transform:translate(-192px,-96px) scale(.14);opacity:0;animation:none;transition:transform 2.6s ease,opacity 1.4s ease 1.2s}
+.bench.mt-ca .mt-piece.gone{transform:translate(-192px,-18px) scale(.14);opacity:0;transition:transform 2.6s ease,opacity 1.4s ease 1.2s}
+.bench.mt-zn .mt-piece.gone{transform:translate(-190px,-12px) scale(.18);opacity:0;transition:transform 2.6s ease,opacity 1.4s ease 1.2s}
 .bench .mt-bubs{opacity:0;transition:opacity .5s}
 .bench .mt-bubs.on{opacity:1}
 .bench .mt-bubs circle{animation:mtBub 1.7s linear infinite}
