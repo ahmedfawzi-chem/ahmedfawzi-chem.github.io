@@ -96,6 +96,9 @@ body.in-view .wrap{padding-top:4px}
 .bench .balbox small{display:block;margin-top:3px;font-size:9.5px;font-weight:800;color:#3f6280}
 .bench .balbox i{display:block;font-style:normal;font-size:11px;margin-bottom:2px}
 .bench.low-vessel .vessel.flask{bottom:104px!important;transform:translateX(-50%) scale(.94);transform-origin:bottom center}
+.bench.discharge-on .stand,.bench.discharge-on .rgt,.bench.discharge-on .syr,.bench.discharge-on .tripod,.bench.discharge-on .burner{display:none!important}
+.bench .dtbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:7;background:linear-gradient(#1e6fa8,#124f7c);color:#fff;border:0;border-radius:11px;padding:9px 16px;font-weight:900;font-size:13px;font-family:inherit;cursor:pointer;box-shadow:0 6px 14px rgba(4,24,44,.4)}
+.bench .dtbtn:disabled{opacity:.6;cursor:default}
 .bench.discharge-on .vessel,.bench.discharge-on #thermo,.bench.discharge-on #tBadge,.bench.discharge-on #tlegend,.bench.discharge-on .parts{display:none!important}
 .bench .dtube{position:absolute;inset-inline:5%;top:30px;height:180px;z-index:4;display:none}
 .bench.discharge-on .dtube{display:block}
@@ -2404,7 +2407,7 @@ vid:'8_o8SnT4lfA',vt:'اتزان كلوريد الكوبالت — وردي وأ
 {id:'discharge',s:2,tm:2,why:'الغاز في أنبوب التفريغ بيكون مخلخل، فلما يعدي فيه تيار بجهد عالي الإلكترونات بتصطدم بذرات الغاز فتنقلها لمستوى طاقة أعلى. الذرة المثارة ما بتفضلش كده، بترجع لمستواها الأصلي وتطلع الفرق طاقة على شكل ضوء بلون مميز لكل غاز. ده اللي بيفسّر ألوان لافتات النيون، وأيضًا ليه كل عنصر له طيف انبعاث مختلف.',ion:'',ic:'💡',t:'أنبوب التفريغ وألوان الغازات',sub:'غاز مخلخل + جهد عالي ← توهج بلون مميز لكل غاز',type:'طيف الانبعاث',en:'ماص',u:'الوحدة ٣ · تركيب الذرة',tp:'طيف الانبعاث',glass:'tube',elec:1,
 aim:'أن يربط الطالب بين نوع الغاز داخل أنبوب التفريغ ولون التوهج، ويفسّره بانتقال الإلكترون بين مستويات الطاقة.',
 safe:'الجهد العالي خطر: الأنبوب يُشغَّل من مصدر معزول ولا يُلمس أثناء التشغيل، ويُشاهد في غرفة مظلمة.',
-tools:[{n:'أنبوب تفريغ مفرّغ من الهواء',c:'#e4edf8',q:1},{n:'غاز النيون',c:'#f9d7e1',q:1},{n:'مصدر جهد عالٍ',c:'#ccd6e2',q:1}],
+tools:[{n:'أنبوب تفريغ مغلق بغاز النيون',c:'#e4edf8',q:1}],
 fx:['glow'],resColor:'#ff7fb6',rise:88,glowtube:1,
 eq:'Ne + طاقة كهربائية → Ne* (مثارة) → Ne + ضوء',eqn:'الإلكترونات المعجّلة تصطدم بذرات النيون فترفع إلكتروناتها لمستوى أعلى، وعند رجوعها لمستواها الأصلي يُطلق فرق الطاقة ضوءًا بلون مميز. لون النيون أحمر برتقالي، والأرجون بنفسجي، والهيليوم وردي.',
 obs:['الأنبوب مظلم قبل توصيل الجهد العالي','عند توصيل الجهد يتوهج الغاز داخل الأنبوب بلون وردي برتقالي واضح','اللون يتغير بتغيير الغاز، وهو دليل على نوع الغاز داخل الأنبوب'],
@@ -3234,7 +3237,8 @@ const CUSTOM_ITEMS={
   nh3:['🧪 أنبوب اختبار','🧴 قطارة أمونيا','🧴 قطارة حمض هيدروكلوريك','🧤 ملقط'],
   galvanic:['🧪 كأسان (بيشر)','🔩 قطب نحاس + قطب خارصين','🧂 قنطرة ملحية','🔌 مقياس جهد (فولتميتر)','🔗 أسلاك توصيل','🌀 قضيب تحريك'],
   water:['🧪 كأس (بيشر)','⚫ قطبَا جرافيت','🔋 بطارية ٩ فولت + أسلاك','💧 ماصة ٥ mL','🌀 قضيب تحريك'],
-  cond:['🧪 كأس (بيشر)','⚫ قطبَا جرافيت','🔋 بطارية + مصباح','💧 ماصة ٥ mL','⚖️ ميزان رقمي','🌀 قضيب تحريك']
+  cond:['🧪 كأس (بيشر)','⚫ قطبَا جرافيت','🔋 بطارية + مصباح','💧 ماصة ٥ mL','⚖️ ميزان رقمي','🌀 قضيب تحريك'],
+  discharge:['💡 أنبوب تفريغ مغلق بغاز النيون','⚡ مصدر جهد عالٍ بأسلاك','🟣 غاز نيون']
 };
 function appLabelsHTML(d){
   if(CUSTOM_ITEMS[d.id]) return '<b>الأدوات اللي بتستخدمها:</b>'+CUSTOM_ITEMS[d.id].map(x=>'<span>'+x+'</span>').join('');
@@ -3448,7 +3452,7 @@ function openDetail(id){
             <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
-              ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div>`:''}
+              ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
               ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
@@ -3505,7 +3509,7 @@ function openDetail(id){
             </div>
             <div class="applabels" id="appLabels">${appLabelsHTML(d)}</div>
             <div class="gain" id="gainBox"><span class="ln-ic">💡</span><div><b>استفدت إيه؟</b><p>${LIFE[d.id]||d.why||''}</p></div></div>
-            <div class="shelf" id="shelf">
+            <div class="shelf" id="shelf"${d.id==='discharge'?' style="display:none"':''}>
               ${d.tools.map((t,i)=>{
                 const isGas=/أكسجين|غاز|ثاني أكسيد الكربون|نشادر|هواء|بخار/.test(t.n);
                 const isSolid=/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|فلفل|أمونيوم|نيكروم|حديد/.test(t.n)&&!isGas;
@@ -4719,6 +4723,8 @@ function setupLab(d){
       save();
     },4400);
   }
+  if(d.id==='discharge'){ var _bp=document.querySelector('#dtPower');
+    if(_bp){ _bp.onclick=function(){ if(done) return; try{ markStep('add0'); markStep('heat'); }catch(e){} run(); }; } }
   paint(); updateSim();
   try{ requestAnimationFrame(function(){ try{ sceneFX(); }catch(e){} }); }catch(e){}
   setTimeout(function(){ try{ sceneFX(); }catch(e){} },240);
