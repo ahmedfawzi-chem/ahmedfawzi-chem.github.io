@@ -143,7 +143,7 @@ body.in-view .wrap{padding-top:4px}
 @keyframes ppFall{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(46px);opacity:0}}
 .bench .pp-cloud{opacity:0;transition:opacity 2.6s ease}
 .bench .pp-cloud.on{opacity:1}
-.bench .pp-cloud.settling{opacity:.42}
+.bench .pp-cloud.settling{opacity:.05}
 .bench .pp-settled{opacity:0;transform:scaleY(.05);transform-box:fill-box;transform-origin:50% 100%;transition:opacity 1.2s ease,transform 3.4s ease}
 .bench .pp-settled.on{opacity:1;transform:scaleY(1)}
 .bench .cgscene{position:absolute;inset:0;z-index:6;display:none}
@@ -2845,7 +2845,7 @@ function precipSceneHTML(d){
     '<ellipse cx="365" cy="332" rx="96" ry="9" fill="rgba(226,240,252,.35)"/>'+
     '<rect id="ppLiquid" x="306" y="240" width="118" height="76" fill="#eef6fb"/>'+
     '<rect class="pp-cloud" id="ppCloud" x="306" y="240" width="118" height="76" fill="'+conf.c+'" opacity="0"/>'+
-    '<ellipse class="pp-settled" id="ppSettled" cx="365" cy="312" rx="56" ry="12" fill="'+conf.edge+'"/>'+
+    '<ellipse class="pp-settled" id="ppSettled" cx="365" cy="310" rx="57" ry="14" fill="'+conf.c+'"/><ellipse class="pp-settled" id="ppSettled2" cx="365" cy="302" rx="37" ry="9" fill="'+conf.c+'" opacity=".92"/>'+
     '<path d="M300 196 L300 306 Q300 320 316 320 L414 320 Q430 320 430 306 L430 196" fill="rgba(226,240,252,.20)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
     '<line x1="300" y1="240" x2="430" y2="240" stroke="#cfe3f2" stroke-width="2"/>'+
     '<g class="pp-drop" id="ppDrop">'+
@@ -4411,6 +4411,8 @@ function setupLab(d){
     const h=Math.max(liqH,pwH);
     if(!h){
       const _sp2=splitProducts(); const ps=_sp2.all.map(function(x){return x.replace(/\((aq|s|g|l)\)/g,'').replace(/[↓↑]/g,'').trim();}).filter(Boolean);
+      const _cond2=(_sp2.cond||[]).map(function(x){return x.replace(/\((aq|s|g|l)\)/g,'').replace(/[↓↑]/g,'').trim();}).filter(Boolean).join(' + ');
+      const _gas2=(_sp2.gas||[]).map(function(x){return x.replace(/\((aq|s|g|l)\)/g,'').replace(/[↓↑]/g,'').trim();}).filter(Boolean).join(' + ');
       stackOn=true; stackEl.style.height='44%';
       const gp=document.createElement('div'); gp.className='lay prod gas';
       gp.style.flex='1 1 auto';
@@ -4418,7 +4420,7 @@ function setupLab(d){
       const gb=document.createElement('b'); gb.textContent='الناتج: '+(ps.join(' + ')||'—');
       const gi=document.createElement('i'); gi.textContent='الغازات عديمة اللون في الحقيقة'; gb.appendChild(gi);
       gp.appendChild(gb); stackEl.appendChild(gp);
-      setCap('', ps.join(' + '));
+      setCap(_cond2, _gas2);
       renderLegend();
       return;
     }
