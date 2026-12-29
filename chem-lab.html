@@ -5690,10 +5690,10 @@ function setupLab(d){
       run(); }); } }
   if(d.id==='charles'){ var _ch=document.querySelector('#csHit'),_cf=document.querySelector('#csFlask'),_cb=document.querySelector('#csBall'),_ch2=document.querySelector('#csHint'),_cn=0;
     if(_ch){ _ch.addEventListener('click',function(){ if(_cn>=2) return; _cn++;
-      if(_cn===1){ if(_cf) _cf.style.transform='translate(-135px,0)'; if(_cb){ _cb.setAttribute('rx','27'); _cb.setAttribute('ry','33'); _cb.setAttribute('cy','134'); _cb.setAttribute('fill','#ff8ab8'); }
+      if(_cn===1){ if(_cf) _cf.style.transform='translate(-177px,0)'; if(_cb){ _cb.setAttribute('rx','27'); _cb.setAttribute('ry','33'); _cb.setAttribute('cy','134'); _cb.setAttribute('fill','#ff8ab8'); }
         if(_ch2) _ch2.textContent='في الماء الساخن: جزيئات الغاز أسرع فكبر البالون والحجم زاد';
         try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
-      else { if(_cf) _cf.style.transform='translate(135px,0)'; if(_cb){ _cb.setAttribute('rx','14'); _cb.setAttribute('ry','18'); _cb.setAttribute('cy','146'); _cb.setAttribute('fill','#ffb3cf'); }
+      else { if(_cf) _cf.style.transform='translate(177px,0)'; if(_cb){ _cb.setAttribute('rx','14'); _cb.setAttribute('ry','18'); _cb.setAttribute('cy','146'); _cb.setAttribute('fill','#ffb3cf'); }
         if(_ch2) _ch2.textContent='في الماء البارد: الجزيئات تبطأ فينكمش البالون والحجم قل';
         try{ markStep('s3'); markStep('s4'); }catch(e){} }
       run(); }); } }
