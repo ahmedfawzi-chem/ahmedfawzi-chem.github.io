@@ -2843,9 +2843,9 @@ function precipSceneHTML(d){
     [[352,0],[365,.35],[378,.7]].map(function(b){return '<circle cx="'+b[0]+'" cy="204" r="4.6" fill="#bcd9ee" style="animation-delay:'+b[1]+'s"/>'}).join('')+'</g>';
   return '<div class="ppscene" id="ppScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<ellipse cx="365" cy="332" rx="96" ry="9" fill="rgba(226,240,252,.35)"/>'+
-    '<rect id="ppLiquid" x="306" y="240" width="118" height="76" fill="#eef6fb"/>'+
+    '<rect id="ppLiquid" x="306" y="240" width="118" height="76" fill="#cfe6f6"/>'+
     '<rect class="pp-cloud" id="ppCloud" x="306" y="240" width="118" height="76" fill="'+conf.c+'" opacity="0"/>'+
-    '<ellipse class="pp-settled" id="ppSettled" cx="365" cy="310" rx="57" ry="14" fill="'+conf.c+'"/><ellipse class="pp-settled" id="ppSettled2" cx="365" cy="302" rx="37" ry="9" fill="'+conf.c+'" opacity=".92"/>'+
+    '<ellipse class="pp-settled" id="ppSettled" cx="365" cy="310" rx="57" ry="15" fill="'+conf.c+'" stroke="'+conf.edge+'" stroke-width="1.5"/><ellipse class="pp-settled" id="ppSettled2" cx="365" cy="301" rx="38" ry="10" fill="'+conf.c+'" stroke="'+conf.edge+'" stroke-width="1.2"/>'+
     '<path d="M300 196 L300 306 Q300 320 316 320 L414 320 Q430 320 430 306 L430 196" fill="rgba(226,240,252,.20)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
     '<line x1="300" y1="240" x2="430" y2="240" stroke="#cfe3f2" stroke-width="2"/>'+
     '<g class="pp-drop" id="ppDrop">'+
