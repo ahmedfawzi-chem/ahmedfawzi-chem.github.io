@@ -3445,14 +3445,14 @@ function catalystSceneHTML(d){
   var o='';
   for(var i=0;i<12;i++){o+='<circle class="cat-bub" cx="'+(300+(i%4)*30)+'" cy="'+(236-Math.floor(i/4)*22)+'" r="'+(3+(i%3)*1.4)+'" fill="#ffffff" style="--d:0.75s;animation-delay:'+(i*0.1).toFixed(2)+'s"/>';}
   var foam='';
-  for(var j=0;j<9;j++){foam+='<circle cx="'+(296+j*16)+'" cy="'+(186+((j%2)?4:0))+'" r="9" fill="#f8fcff"/>';}
+  for(var j=0;j<9;j++){foam+='<circle cx="'+(294+j*16)+'" cy="'+(180+((j%2)?5:0))+'" r="10" fill="#f8fcff"/>';}
   return '<div class="catscene" id="catScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">حفاز بيغيّر السرعة… ومن غير ما يُستهلك</text>'+
     '<text x="362" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">فوق أكسيد الهيدروجين + ثاني أكسيد المنجنيز</text>'+
     '<rect x="275" y="150" width="175" height="108" rx="8" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
     '<rect id="catLiq" x="279" y="176" width="167" height="78" fill="#e3f0fb"/>'+
     '<g id="catFoam" opacity="0" style="transition:opacity 1s ease">'+
-      '<rect x="279" y="206" width="167" height="48" fill="#f8fcff" opacity="0.66"/>'+
+      '<rect x="279" y="176" width="167" height="40" fill="#f8fcff" opacity="0.7"/>'+
       foam+
     '</g>'+
     '<g id="catB">'+o+'</g>'+
