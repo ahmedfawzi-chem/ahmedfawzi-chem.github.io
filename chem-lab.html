@@ -147,7 +147,9 @@ body.in-view .wrap{padding-top:4px}
 .bench .ht-sflame{opacity:0;transition:opacity .8s}
 .bench .ht-sflame.on{opacity:1;animation:mtFlick .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 .bench .ht-lime{transition:fill 2.2s ease}
-.bench .ht-lime.milky{fill:#e9edf1}
+.bench .ht-lime.milky{fill:#eef2f5}
+.bench .ht-lbubs{opacity:0;transition:opacity .8s}
+.bench .ht-lbubs.on{opacity:1}
 
 
 .bench .mg-tongs{transition:transform 1.4s cubic-bezier(.4,.05,.3,1);transform:translate(-82px,6px);cursor:pointer}
@@ -2825,7 +2827,7 @@ function heatSceneHTML(d){
     '<g class="ht-smoke" id="htSmoke">'+
       [[318,0],[336,.8],[326,1.6],[344,2.4]].map(function(b){return '<circle cx="'+b[0]+'" cy="206" r="5" fill="#e6ecf2" opacity=".5" style="animation-delay:'+b[1]+'s"/>'}).join('')+
     '</g>'+
-    (isS?'':('<rect x="506" y="244" width="36" height="70" rx="6" fill="rgba(226,240,252,.25)" stroke="#9db6cd" stroke-width="3"/>'+'<rect class="ht-lime" id="htLime" x="511" y="268" width="26" height="40" rx="4" fill="#dbeefb"/>'+'<text x="524" y="330" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">ماء الجير</text>'))+'<rect class="ht-burner" id="htBurner" x="296" y="286" width="68" height="52" fill="transparent"/>'+
+    (isS?'':('<text x="520" y="232" text-anchor="middle" font-size="13" font-weight="800" fill="#cfe3f5">ماء الجير</text>'+'<rect x="496" y="240" width="48" height="86" rx="9" fill="rgba(214,236,247,.18)" stroke="#8fa9c2" stroke-width="3"/>'+'<rect class="ht-lime" id="htLime" x="502" y="268" width="36" height="52" rx="5" fill="#cfe8f6"/>'+'<line x1="502" y1="268" x2="538" y2="268" stroke="#a9c6dc" stroke-width="2"/>'+'<g class="ht-lbubs" id="htLbubs"><circle cx="514" cy="310" r="3.5" fill="#ffffff" opacity=".85"/><circle cx="526" cy="300" r="3" fill="#ffffff" opacity=".85"/><circle cx="518" cy="292" r="2.6" fill="#ffffff" opacity=".85"/></g>'))+'<rect class="ht-burner" id="htBurner" x="296" y="286" width="68" height="52" fill="transparent"/>'+
     '</svg><div class="fhint htHint" id="htHint">'+hint+'</div></div>';
 }
 
@@ -4982,7 +4984,7 @@ function setupLab(d){
       setTimeout(function(){ document.querySelectorAll('.ht-flame').forEach(function(f){f.classList.remove('on')}); var sf2=document.querySelector('#htSflame'); if(sf2)sf2.classList.remove('on');
         if(_hh) _hh.textContent = d.id==='sulfur'?'ابعد اللهب: الغاز يكوّن حمضًا عند إذابته في الماء':'المسحوق الأسود مادة جديدة (أكسيد نحاس) وماء الجير تعكّر';
         try{ markStep('s4'); }catch(e){} },6200);
-      setTimeout(function(){ var lm=document.querySelector('#htLime'); if(lm&&d.id==='cuco3') lm.classList.add('milky'); },4600);
+      setTimeout(function(){ if(d.id!=='cuco3')return; var lm=document.querySelector('#htLime'); if(lm) lm.classList.add('milky'); var lb=document.querySelector('#htLbubs'); if(lb) lb.classList.add('on'); },4300);
       run(); }); } }
   if(d.id==='na'||d.id==='ca'||d.id==='zn'){ var _mp=document.querySelector('#mtPiece'),_mh2=document.querySelector('#mtHint');
     if(_mp){ _mp.addEventListener('click',function(){ if(done) return; _mp.classList.add('go');
