@@ -3134,8 +3134,8 @@ function waterSceneHTML(d){
 /* ===== مشهد صدأ الحديد ===== */
 function rustSceneHTML(d){
   var spots='';
-  [[246,236,.2],[262,230,.5],[278,222,.8],[292,216,1.1],[252,226,1.4],[270,218,1.7]].forEach(function(b){
-    spots+='<ellipse class="rs-spot" cx="'+b[0]+'" cy="'+b[1]+'" rx="7" ry="4.5" fill="#8b5a2b" style="transition-delay:'+b[2]+'s"/>'});
+  [[216,231,.2],[228,229,.4],[240,229,.6],[252,230,.8],[264,231,1.0],[276,232,1.2],[288,233,1.4],[222,235,1.6],[246,235,1.8],[270,236,2.0]].forEach(function(b){
+    spots+='<ellipse class="rs-spot" cx="'+b[0]+'" cy="'+b[1]+'" rx="5" ry="2.6" fill="#8b5a2b" style="transition-delay:'+b[2]+'s"/>'});
   return '<div class="rsscene" id="rsScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<text x="362" y="108" text-anchor="middle" font-size="12.5" font-weight="800" fill="#eaf6ff">الصدأ يحتاج ماءً وأكسجينًا معًا</text>'+
     '<text x="250" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">كأس ماء + هواء</text>'+
@@ -3160,8 +3160,6 @@ function rustSceneHTML(d){
     '</g>'+
     '<rect class="rs-tint" id="rsTint" x="186" y="198" width="128" height="72" fill="#c8a678"/>'+
     '<circle class="rs-ring" id="rsRing" cx="470" cy="232" r="54" fill="none" stroke="#8fe3b0" stroke-width="3" stroke-dasharray="7 6"/>'+
-    '<text x="250" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">ماء + أكسجين الهواء</text>'+
-    '<text x="470" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">الزيت يمنع وصول الماء والأكسجين</text>'+
     '<rect class="rs-hit" id="rsHit" x="180" y="150" width="360" height="130" fill="transparent"/>'+
     '</svg><div class="fhint" id="rsHint">اضغط الكأس واترك المسمار عدة أيام</div></div>';
 }
