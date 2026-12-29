@@ -131,6 +131,44 @@ body.in-view .wrap{padding-top:4px}
 .bench .mt-water{transition:fill 2.4s ease}
 .bench .mt-water.milky{fill:#e8eef3}
 .bench .mt-water.pink{fill:#f6dbe8}
+.bench .gvscene{position:absolute;inset:0;z-index:6;display:none}
+.bench.gv-on .gvscene{display:block}
+.bench.gv-on .vessel,.bench.gv-on #thermo,.bench.gv-on #tBadge,.bench.gv-on #tlegend,.bench.gv-on .stand,.bench.gv-on .rgt,.bench.gv-on .props,.bench.gv-on .app,.bench.gv-on .parts,.bench.gv-on .table:before,.bench.gv-on .tripod,.bench.gv-on .burner,.bench.gv-on .flame-bar,.bench.gv-on .syr{display:none!important}
+.bench .gvscene svg,.bench .dcscene svg,.bench .hyscene svg{position:absolute;inset:0;width:100%;height:100%}
+.bench .gvscene .fhint,.bench .dcscene .fhint,.bench .hyscene .fhint{bottom:auto;top:10px}
+.bench .gv-wire{opacity:.12;transition:opacity .5s}
+.bench .gv-wire.on{opacity:1}
+.bench .gv-glow{opacity:0;transition:opacity .6s}
+.bench .gv-glow.on{opacity:1}
+.bench .gv-bulb{transition:fill .4s}
+.bench .gv-bulb.on{fill:#ffeaa6}
+.bench .gv-spark{opacity:0}
+.bench .gv-spark.on{opacity:1;animation:gvRun 1.7s linear infinite}
+@keyframes gvRun{0%{transform:translateX(-28px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(28px);opacity:0}}
+.bench .gv-zn{transition:transform 3.2s ease;transform-box:fill-box;transform-origin:50% 0%}
+.bench .gv-zn.eaten{transform:scaleX(.64)}
+.bench .gv-dep{opacity:0;transition:opacity 3s ease}
+.bench .gv-dep.on{opacity:1}
+.bench .gv-liquid{transition:fill 5.5s ease}
+.bench .gv-liquid.fade{fill:#dcecf8}
+.bench .gv-bubs{opacity:0;transition:opacity .5s}
+.bench .gv-bubs.on{opacity:1}
+.bench .gv-bubs circle{animation:gvBub 2s linear infinite}
+@keyframes gvBub{0%{transform:translateY(0);opacity:.85}100%{transform:translateY(-42px);opacity:0}}
+.bench .dcscene{position:absolute;inset:0;z-index:6;display:none}
+.bench.dc-on .dcscene{display:block}
+.bench.dc-on .vessel,.bench.dc-on #thermo,.bench.dc-on #tBadge,.bench.dc-on #tlegend,.bench.dc-on .stand,.bench.dc-on .rgt,.bench.dc-on .props,.bench.dc-on .app,.bench.dc-on .parts,.bench.dc-on .table:before,.bench.dc-on .tripod,.bench.dc-on .burner,.bench.dc-on .flame-bar,.bench.dc-on .syr,.bench.dc-on .glowtube{display:none!important}
+.bench .dc-glow{opacity:0;transition:opacity .8s ease,fill .8s ease}
+.bench .dc-glow.on{opacity:.92}
+.bench .dc-hit{cursor:pointer}
+.bench .hyscene{position:absolute;inset:0;z-index:6;display:none}
+.bench.hy-on .hyscene{display:block}
+.bench.hy-on .vessel,.bench.hy-on #thermo,.bench.hy-on #tBadge,.bench.hy-on #tlegend,.bench.hy-on .stand,.bench.hy-on .rgt,.bench.hy-on .props,.bench.hy-on .app,.bench.hy-on .parts,.bench.hy-on .table:before,.bench.hy-on .tripod,.bench.hy-on .burner,.bench.hy-on .flame-bar,.bench.hy-on .syr{display:none!important}
+.bench .hy-emul{opacity:0;transition:opacity 1.2s ease}
+.bench .hy-emul.on{opacity:.85}
+.bench .hy-layers.shake{animation:hyShake .5s ease-in-out 3}
+@keyframes hyShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.bench .hy-hit{cursor:pointer}
 .bench .ppscene{position:absolute;inset:0;z-index:6;display:none}
 .bench.pp-on .ppscene{display:block}
 .bench.pp-on .vessel,.bench.pp-on #thermo,.bench.pp-on #tBadge,.bench.pp-on #tlegend,.bench.pp-on .stand,.bench.pp-on .rgt,.bench.pp-on .props,.bench.pp-on .app,.bench.pp-on .parts,.bench.pp-on .table:before,.bench.pp-on .tripod,.bench.pp-on .burner,.bench.pp-on .flame-bar,.bench.pp-on .syr{display:none!important}
@@ -2832,6 +2870,67 @@ function metalSceneHTML(d){
     '</svg><div class="fhint mtHint" id="mtHint">'+label+'</div></div>';
 }
 
+/* ===== مشهد خلية الزنك والنحاس ===== */
+function galvanicSceneHTML(d){
+  const bubs=[[320,300,0],[328,304,.4],[322,296,.8],[330,308,1.2]].map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="3.4" fill="#ffffff" opacity=".85" style="animation-delay:'+b[2]+'s"/>'}).join('');
+  return '<div class="gvscene" id="gvScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<ellipse cx="365" cy="332" rx="96" ry="9" fill="rgba(226,240,252,.35)"/>'+
+    '<rect class="gv-liquid" id="gvLiquid" x="286" y="236" width="158" height="80" fill="#8fc0e2"/>'+
+    '<path d="M280 196 L280 306 Q280 320 296 320 L434 320 Q450 320 450 306 L450 196" fill="rgba(226,240,252,.18)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+    '<line x1="280" y1="236" x2="450" y2="236" stroke="#cfe3f2" stroke-width="2"/>'+
+    '<g class="gv-bubs" id="gvBubs">'+bubs+'</g>'+
+    '<rect class="gv-zn" id="gvZn" x="316" y="166" width="26" height="120" rx="3" fill="#b7bec6" stroke="#8b949c" stroke-width="2"/>'+
+    '<rect id="gvCu" x="396" y="166" width="26" height="120" rx="3" fill="#b87333" stroke="#8a5624" stroke-width="2"/>'+
+    '<rect class="gv-dep" id="gvDep" x="396" y="238" width="26" height="46" fill="#6f757c"/>'+
+    '<path class="gv-wire" id="gvWire" d="M329 166 L329 138 L409 138 L409 166" fill="none" stroke="#6f7a84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<circle class="gv-glow" id="gvGlow" cx="369" cy="138" r="24" fill="#ffe07a"/>'+
+    '<circle class="gv-bulb" id="gvBulb" cx="369" cy="138" r="13" fill="#e9eef3" stroke="#8d9aa7" stroke-width="2"/>'+
+    '<path d="M363 138 q6 -7 12 0" fill="none" stroke="#8d9aa7" stroke-width="1.8"/>'+
+    '<circle class="gv-spark" cx="345" cy="138" r="3" fill="#ffd54a"/>'+
+    '<circle class="gv-spark" cx="369" cy="138" r="3" fill="#ffd54a" style="animation-delay:.5s"/>'+
+    '<circle class="gv-spark" cx="393" cy="138" r="3" fill="#ffd54a" style="animation-delay:1s"/>'+
+    '<text x="329" y="336" text-anchor="middle" font-size="13" font-weight="800" fill="#dbeaf8">Zn</text>'+
+    '<text x="409" y="336" text-anchor="middle" font-size="13" font-weight="800" fill="#dbeaf8">Cu</text>'+
+    '<text x="365" y="352" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5">محلول كبريتات النحاس</text>'+
+    '<rect class="gv-hit" id="gvHit" x="316" y="112" width="112" height="66" fill="transparent"/>'+
+    '</svg><div class="fhint" id="gvHint">اضغط السلك لتوصيل اللوحين بالمصباح</div></div>';
+}
+
+/* ===== مشهد أنبوب التفريغ ===== */
+function dischargeSceneHTML(d){
+  return '<div class="dcscene" id="dcScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<rect x="300" y="196" width="130" height="70" rx="34" fill="rgba(226,240,252,.16)" stroke="#9db6cd" stroke-width="3"/>'+
+    '<rect class="dc-glow" id="dcGlow" x="307" y="203" width="116" height="56" rx="28" fill="#ff7a4d"/>'+
+    '<rect x="312" y="214" width="10" height="34" rx="3" fill="#9aa7b4"/>'+
+    '<rect x="408" y="214" width="10" height="34" rx="3" fill="#9aa7b4"/>'+
+    '<path d="M312 214 L262 214 L262 300" fill="none" stroke="#6f7a84" stroke-width="4" stroke-linecap="round"/>'+
+    '<path d="M418 214 L468 214 L468 300" fill="none" stroke="#6f7a84" stroke-width="4" stroke-linecap="round"/>'+
+    '<rect x="228" y="300" width="74" height="34" rx="6" fill="#dbe5ee" stroke="#8d9aa7" stroke-width="2"/>'+
+    '<text x="265" y="322" text-anchor="middle" font-size="11" font-weight="800" fill="#4a5a68">جهد عالٍ</text>'+
+    '<rect x="432" y="300" width="74" height="34" rx="6" fill="#dbe5ee" stroke="#8d9aa7" stroke-width="2"/>'+
+    '<text x="469" y="322" text-anchor="middle" font-size="11" font-weight="800" fill="#4a5a68">مهبط</text>'+
+    '<text id="dcGas" x="365" y="292" text-anchor="middle" font-size="13" font-weight="800" fill="#dbeaf8">نيون Ne</text>'+
+    '<rect class="dc-hit" id="dcHit" x="300" y="196" width="130" height="70" fill="transparent"/>'+
+    '</svg><div class="fhint" id="dcHint">اضغط الأنبوب لتوصيل الجهد العالي</div></div>';
+}
+
+/* ===== مشهد الهكسان والماء ===== */
+function hydroSceneHTML(d){
+  return '<div class="hyscene" id="hyScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<ellipse cx="365" cy="332" rx="96" ry="9" fill="rgba(226,240,252,.35)"/>'+
+    '<g class="hy-layers" id="hyLayers">'+
+      '<rect x="306" y="252" width="118" height="64" fill="#cfe6f6"/>'+
+      '<rect x="306" y="214" width="118" height="38" fill="#f7f5ea"/>'+
+      '<line x1="306" y1="252" x2="424" y2="252" stroke="#a9c6dc" stroke-width="2"/>'+
+    '</g>'+
+    '<rect class="hy-emul" id="hyEmul" x="306" y="214" width="118" height="102" fill="#eef3f5"/>'+
+    '<path d="M300 190 L300 306 Q300 320 316 320 L414 320 Q430 320 430 306 L430 190" fill="rgba(226,240,252,.18)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+    '<text x="365" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5">هكسان</text>'+
+    '<text x="365" y="336" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">ماء</text>'+
+    '<rect class="hy-hit" id="hyHit" x="300" y="190" width="130" height="132" fill="transparent"/>'+
+    '</svg><div class="fhint" id="hyHint">اضغط الكأس لرجّ الخليط</div></div>';
+}
+
 /* ===== مشهد الترسيب (كلوريد فضة، يوديد رصاص، كبريتات باريوم) ===== */
 function precipSceneHTML(d){
   const conf = {
@@ -3703,7 +3802,7 @@ function openDetail(id,_nav){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}${d.id==='cuag'?' cg-on':''}${['agcl','baso4','pbi2'].indexOf(d.id)>=0?' pp-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}${d.id==='cuag'?' cg-on':''}${['agcl','baso4','pbi2'].indexOf(d.id)>=0?' pp-on':''}${d.id==='galvanic'?' gv-on':''}${d.id==='discharge'?' dc-on':''}${d.id==='hydro'?' hy-on':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
               ${d.id==='mixsep'?`<div class="filtscene" id="filtScene">
@@ -3756,6 +3855,9 @@ function openDetail(id,_nav){
               ${['sulfur','cuco3'].indexOf(d.id)>=0?heatSceneHTML(d):''}
               ${d.id==='cuag'?cuagSceneHTML(d):''}
               ${['agcl','baso4','pbi2'].indexOf(d.id)>=0?precipSceneHTML(d):''}
+              ${d.id==='galvanic'?galvanicSceneHTML(d):''}
+              ${d.id==='discharge'?dischargeSceneHTML(d):''}
+              ${d.id==='hydro'?hydroSceneHTML(d):''}
               ${d.id==='alloys'?`<div class="alloybar" id="alloyBar" aria-hidden="true"></div>`:''}
               ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-hw l"></div><div class="dt-hw r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
               ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
@@ -5064,6 +5166,40 @@ function setupLab(d){
         try{ markStep('s4'); }catch(e){} },6200);
       setTimeout(function(){ if(d.id!=='cuco3')return; var lm=document.querySelector('#htLime'); if(lm) lm.classList.add('milky'); var lb=document.querySelector('#htLbubs'); if(lb) lb.classList.add('on'); },4300);
       run(); }); } }
+  if(d.id==='galvanic'){ var _gh=document.querySelector('#gvHit'),_gh2=document.querySelector('#gvHint');
+    if(_gh){ _gh.addEventListener('click',function(){ if(done) return;
+      document.querySelectorAll('.gv-wire').forEach(function(w){w.classList.add('on')});
+      try{ markStep('s0'); markStep('s1'); }catch(e){}
+      setTimeout(function(){ document.querySelectorAll('.gv-glow,.gv-bulb,.gv-spark').forEach(function(x){x.classList.add('on')});
+        document.querySelectorAll('.gv-bubs').forEach(function(x){x.classList.add('on')});
+        if(_gh2) _gh2.textContent='المصباح يضيء: إلكترونات تسري في السلك'; try{ markStep('s2'); }catch(e){} },1200);
+      setTimeout(function(){ var z=document.querySelector('#gvZn'),dp=document.querySelector('#gvDep');
+        if(z) z.classList.add('eaten'); if(dp) dp.classList.add('on');
+        if(_gh2) _gh2.textContent='الخارصين يتآكل والنحاس يكتسب طبقة فضية داكنة'; try{ markStep('s3'); }catch(e){} },4600);
+      setTimeout(function(){ var l=document.querySelector('#gvLiquid'); if(l) l.classList.add('fade');
+        if(_gh2) _gh2.textContent='اللون الأزرق يخف: أيونات النحاس تُختزل'; try{ markStep('s4'); }catch(e){} },8200);
+      run(); }); } }
+  if(d.id==='discharge'){ var _dt=document.querySelector('#dcHit'),_dg=document.querySelector('#dcGlow'),_dh=document.querySelector('#dcHint'),_dl=document.querySelector('#dcGas'),_dn=0;
+    if(_dt){ _dt.addEventListener('click',function(){ if(done) return; _dn++;
+      if(_dn===1){
+        if(_dg){ _dg.setAttribute('fill','#ff7a4d'); _dg.classList.add('on'); }
+        if(_dh) _dh.textContent='توهج أحمر برتقالي داخل الأنبوب (نيون)';
+        try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){}
+      } else {
+        if(_dg){ _dg.setAttribute('fill','#8f7dff'); }
+        if(_dl) _dl.textContent='أرجون Ar';
+        if(_dh) _dh.textContent='غيّرنا الغاز: اللون اختلف — لكل غاز توهج مميز';
+        try{ markStep('s3'); markStep('s4'); }catch(e){}
+      }
+      run(); }); } }
+  if(d.id==='hydro'){ var _hh=document.querySelector('#hyHit'),_he=document.querySelector('#hyEmul'),_hl=document.querySelector('#hyLayers'),_hh2=document.querySelector('#hyHint');
+    if(_hh){ _hh.addEventListener('click',function(){ if(done) return;
+      if(_hl) _hl.classList.add('shake');
+      try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){}
+      setTimeout(function(){ if(_he) _he.classList.add('on'); if(_hh2) _hh2.textContent='مستحلب لبني لحظي بعد الرج'; },700);
+      setTimeout(function(){ if(_he) _he.classList.remove('on'); if(_hl) _hl.classList.remove('shake'); if(_hh2) _hh2.textContent='رجعوا طبقتين: الهكسان فوق والماء تحت'; try{ markStep('s3'); }catch(e){} },3600);
+      setTimeout(function(){ if(_hh2) _hh2.textContent='لا امتزاج دائم: الهيدروكربون غير قطبي'; try{ markStep('s4'); }catch(e){} },6200);
+      run(); }); } }
   if(['agcl','baso4','pbi2'].indexOf(d.id)>=0){ var _pd=document.querySelector('#ppDrop'),_pdr=document.querySelector('#ppDrops'),_pc=document.querySelector('#ppCloud'),_ps=document.querySelector('#ppSettled'),_ph=document.querySelector('#ppHint');
     if(_pd){ _pd.addEventListener('click',function(){ if(done) return;
       if(_pdr) _pdr.classList.add('on');
@@ -5285,7 +5421,7 @@ window.SFX=(function(){
 /* ================= المؤثرات ================= */
 function runFx(d,parts){
   if(window.SFX)SFX.fx(d.fx||[]);
-  if(document.querySelector('.bench.mg-on')||document.querySelector('.bench.mt-on')||document.querySelector('.bench.ht-on')||document.querySelector('.bench.cg-on')||document.querySelector('.bench.pp-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
+  if(document.querySelector('.bench.mg-on')||document.querySelector('.bench.mt-on')||document.querySelector('.bench.ht-on')||document.querySelector('.bench.cg-on')||document.querySelector('.bench.pp-on')||document.querySelector('.bench.gv-on')||document.querySelector('.bench.dc-on')||document.querySelector('.bench.hy-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
   const pc=d.pc||'#f2f4f7';
   (d.fx||[]).forEach(fx=>{
     if(fx==='bubbles'){ for(let i=0;i<12;i++)bubble(parts,i*90); effervesce(parts,2000,150); }
