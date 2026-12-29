@@ -1331,6 +1331,17 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
 .iontable th{background:#eef4fb;color:#0f2a4a;font-weight:800}
 .iontable td.empty{color:#9aa9bb}
 .ionnote{margin-top:12px;background:#fff8e6;border:1px solid #f4dfa8;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.7;color:#5a4210}
+
+/* ===== مربع البحث عن تجربة ===== */
+.sbox{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.sbox input{flex:1;min-height:0;border:2px solid #dbe6f2;border-radius:14px;background:#fff;padding:11px 14px;font:600 15px/1.3 inherit;color:#0f2a4a}
+.sbox input:focus{outline:none;border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.12)}
+.sbox button{border:none;background:#eef4fb;color:#42556b;border-radius:12px;padding:10px 12px;font:700 14px/1 inherit;cursor:pointer}
+.srch-list{display:grid;gap:8px}
+.srch-item{display:block;text-align:right;width:100%;border:1px solid #e2eaf4;background:#fff;border-radius:14px;padding:11px 13px;cursor:pointer;font:inherit}
+.srch-item b{display:block;color:#0f2a4a;font-size:15px}
+.srch-item i{display:block;color:#5b7085;font-size:12.5px;font-style:normal;margin-top:3px}
+.srch-empty{background:#fff8e6;border:1px solid #f4dfa8;border-radius:14px;padding:12px;color:#5a4210;font-size:13.5px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -2939,6 +2950,15 @@ function selStrip(){
    +'<div class="selhero-top"><b>'+selTitle()+'</b>'+(browse.g?'<span>'+d.t+'</span>':'')+'</div>'
    +'<div class="selhero-art">'+heroScene(d)+'</div></div>';
 }
+let browseQ='';
+function normAr(x){return String(x||'').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase();}
+function searchExps(q){
+  const nq=normAr(q); if(!nq) return [];
+  return DATA.filter(function(d){
+    const hay=normAr([d.t,d.sub,d.type,d.u,d.tp,d.vq,d.en].join(' '));
+    return hay.indexOf(nq)>-1;
+  });
+}
 function renderBrowse(){
   const bar=$('#browseBar'), body=$('#browseBody'); if(!bar||!body)return;
   let bc='<button class="bc" data-g="0">كل الصفوف</button>';
@@ -2946,7 +2966,20 @@ function renderBrowse(){
   if(browse.g&&browse.t){const T=TERMS[browse.g][browse.t];
     bc+='<span class="bc-sep">‹</span>'+(browse.u?'<button class="bc" data-t="'+browse.t+'">'+T.n+'</button>':'<span class="bc on">'+T.n+'</span>');}
   if(browse.u) bc+='<span class="bc-sep">‹</span><span class="bc on">'+browse.u+'</span>';
-  bar.innerHTML='<div class="bc-row">'+bc+'</div>';
+  bar.innerHTML='<div class="sbox"><input id="expSearch" type="text" inputmode="search" placeholder="🔍 ابحث عن تجربة بالاسم…" value="'+String(browseQ).replace(/"/g,'&quot;')+'"><button id="expSearchClear" aria-label="مسح البحث">✕</button></div>'+'<div class="bc-row">'+bc+'</div>';
+  (function(){
+    const si=$('#expSearch'), sc=$('#expSearchClear');
+    if(si){ si.oninput=function(){ browseQ=si.value; renderBrowse(); const e2=$('#expSearch'); if(e2){ e2.focus(); try{e2.setSelectionRange(e2.value.length,e2.value.length);}catch(err){} } }; }
+    if(sc){ sc.onclick=function(){ browseQ=''; renderBrowse(); }; }
+  })();
+  if(browseQ && normAr(browseQ)){
+    const res=searchExps(browseQ);
+    body.innerHTML='<div class="browse-h">نتائج البحث ('+arN(res.length)+')</div>'+
+      (res.length? '<div class="srch-list">'+res.map(function(d){ return '<button class="srch-item" data-id="'+d.id+'"><b>'+d.ic+' '+d.t+'</b><i>'+gradeName(d.s)+' · '+(d.u||d.type||'')+'</i></button>'; }).join('')+'</div>'
+        : '<div class="srch-empty">مفيش تجربة بالاسم ده. جرّب كلمة أقصر — مثلًا «يود» أو «كثافة» أو «اتزان».</div>');
+    $$('#browseBody .srch-item').forEach(function(el){ el.onclick=function(){ openDetail(el.getAttribute('data-id')); }; });
+    return;
+  }
   $$('#browseBar .bc[data-g]').forEach(el=>el.onclick=()=>goBrowse(+el.dataset.g,0,''));
   $$('#browseBar .bc[data-t]').forEach(el=>el.onclick=()=>goBrowse(browse.g,+el.dataset.t,''));
 
