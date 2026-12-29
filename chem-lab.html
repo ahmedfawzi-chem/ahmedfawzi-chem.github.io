@@ -143,6 +143,7 @@ body.in-view .wrap{padding-top:4px}
 @keyframes ppFall{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(46px);opacity:0}}
 .bench .pp-cloud{opacity:0;transition:opacity 2.6s ease}
 .bench .pp-cloud.on{opacity:1}
+.bench .pp-cloud.settling{opacity:.42}
 .bench .pp-settled{opacity:0;transform:scaleY(.05);transform-box:fill-box;transform-origin:50% 100%;transition:opacity 1.2s ease,transform 3.4s ease}
 .bench .pp-settled.on{opacity:1;transform:scaleY(1)}
 .bench .cgscene{position:absolute;inset:0;z-index:6;display:none}
@@ -5068,7 +5069,7 @@ function setupLab(d){
       if(_ph) _ph.textContent='قطرات تتساقط في المحلول';
       setTimeout(function(){ if(_pc)_pc.classList.add('on'); if(_ph)_ph.textContent='لاحِظ: راسب '+(d.id==='pbi2'?'أصفر':'أبيض')+' يتكوّن فورًا'; try{ markStep('s2'); }catch(e){} },2200);
       setTimeout(function(){ if(_pdr)_pdr.classList.remove('on'); if(_ph)_ph.textContent='رجّ الكأس: الراسب لا يذوب ولا يختفي'; try{ markStep('s3'); }catch(e){} },5200);
-      setTimeout(function(){ if(_ps)_ps.classList.add('on'); if(_ph) _ph.textContent='الراسب يستقر في القاع: مادة جديدة غير ذائبة'; try{ markStep('s4'); }catch(e){} },7800);
+      setTimeout(function(){ if(_ps)_ps.classList.add('on'); if(_pc)_pc.classList.add('settling'); if(_ph) _ph.textContent='الراسب يستقر في القاع: مادة جديدة غير ذائبة'; try{ markStep('s4'); }catch(e){} },7800);
       run(); }); } }
   if(d.id==='cuag'){ var _cw=document.querySelector('#cgDip'),_cl=document.querySelector('#cgLiquid'),_cs=document.querySelector('#cgSilver'),_ch=document.querySelector('#cgHint'),_clab=document.querySelector('#cgLab');
     if(_cw){ _cw.addEventListener('click',function(){ if(done) return;
