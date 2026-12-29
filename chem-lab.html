@@ -96,6 +96,9 @@ body.in-view .wrap{padding-top:4px}
 .bench .balbox small{display:block;margin-top:3px;font-size:9.5px;font-weight:800;color:#3f6280}
 .bench .balbox i{display:block;font-style:normal;font-size:11px;margin-bottom:2px}
 .bench.low-vessel .vessel.flask{bottom:104px!important;transform:translateX(-50%) scale(.94);transform-origin:bottom center}
+.bench .alloybar{position:absolute;left:calc(50% - 168px);bottom:96px;width:96px;height:13px;border-radius:7px;z-index:5;display:none;background:linear-gradient(#f2f6fa,#9aa8b7 55%,#7d8b99);box-shadow:0 3px 8px rgba(3,20,38,.45),inset 0 1px 0 rgba(255,255,255,.7);transform:rotate(-16deg);transition:all .9s ease}
+.bench.alloy-on .alloybar{display:block}
+.bench.alloy-on.melted .alloybar{bottom:54px;left:calc(50% - 158px);width:112px;height:8px;border-radius:12px;transform:rotate(0);background:linear-gradient(#eef4fa,#a7b4c2 60%,#8b98a6);box-shadow:0 2px 6px rgba(3,20,38,.4)}
 .bench.discharge-on .stand,.bench.discharge-on .rgt,.bench.discharge-on .syr,.bench.discharge-on .tripod,.bench.discharge-on .burner{display:none!important}
 .bench.discharge-on .table:before{display:none!important}
 .bench.discharge-on .props,.bench.discharge-on .app{display:none!important}
@@ -2420,6 +2423,20 @@ qs:[{q:'ليه الغاز في أنبوب التفريغ بيتوهج؟',o:['ل�
 {q:'أي جملة صحيحة عن طيف الانبعاث؟',o:['خطوط مضيئة على خلفية داكنة','خطوط داكنة على خلفية مضيئة','طيف متصل بلا خطوط'],a:0,w:'طيف الانبعاث خطوط مضيئة عند أطوال موجية محددة.'}],
 hints:['وصّل الجهد العالي أولًا، وبعدها بص على الأنبوب في غرفة مظلمة.','سجّل اللون بدقة: أحمر برتقالي، وردي، بنفسجي.','اربط اللون بمستويات الطاقة، مش بحرارة الغاز.'],
 vid:'scYRQN3ZK44',vt:'ألوان الغازات في أنبوب التفريغ — تجربة معملية حقيقية (إنجليزي)',vq:'أنبوب التفريغ وألوان الغازات',runMsg:'بنوصل الجهد العالي…',doneMsg:'الغاز اتوهج بلونه المميز ✔'},
+{id:'alloys',s:2,tm:2,why:'السبيكة مخلوط من فلزين أو أكتر بنسبة ثابتة، وخصائصها مختلفة عن الفلزات اللي عملتها. سبيكة وود فيها بزموت ورصاص وقصدير وكادميوم، ونسبة كل فلز فيها بتخلّي درجة انصهارها ٧٠°م تقريبًا — يعني تنصهر في ماء ساخن، وده اللي مش بيحصل مع أي فلز من مكوناتها لوحده.',ion:'',ic:'🔩',t:'السبائك: سبيكة تنصهر في الماء الساخن',sub:'سبيكة وود تنصهر عند ٧٠°م وده يوضّح معنى السبيكة',type:'الفلزات والسبائك',en:'ماص',u:'الفلزات والسبائك',tp:'السبائك',glass:'beaker',heat:1,thr:70,
+aim:'أن يستنتج الطالب أن السبيكة مخلوط فلزي بخصائص مختلفة عن مكوناته، وأن نسبة المكونات تحدد درجة انصهارها.',
+safe:'سبيكة وود تحتوي رصاص وكادميوم وهما سامّان؛ لا تُلمس باليد ولا تُسخَّن في إناء طعام، ويُستخدم القفاز والماء الساخن بحذر.',
+tools:[{n:'ماء ساخن',c:'#dbeefc',q:1},{n:'شريط سبيكة وود',c:'#c9d3de',q:1}],
+fx:['color'],resColor:'#c3d0dd',rise:60,
+eq:'سبيكة وود (Bi + Pb + Sn + Cd) — درجة انصهار ≈ ٧٠°م',eqn:'نسب الفلزات الأربعة مع بعض بتقلل درجة الانصهار لدرجة أقل من انصهار أي فلز منها لوحده. لما الشريط يوصل ٧٠°م بيتحول لسائل لامع، ولما يبرد يرجع صلب تاني.',
+obs:['الشريط صلب ولامع في ماء بدرجة حرارة الغرفة','عند تسخين الماء فوق ٧٠°م يبدأ الشريط يلين وينحني','بعد دقيقة يصبح سائلًا لامعًا في القاع، وده انصهار مش ذوبان'],
+app:'السبائك في الصناعة: الصلب والفولاذ المقاوم للصدأ، والنحاس الأصفر، وسبائك اللحام، وسبائك الذاكرة الشكلية، وحشو الأسنان.',
+conc:'السبيكة مش مركب كيميائي بالضرورة، لكنها مخلوط فلزي بخصائص جديدة. اختيار النسب بيدي خصائص مطلوبة: صلابة أعلى، أو مقاومة صدأ، أو درجة انصهار أقل.',
+qs:[{q:'إيه الفرق بين السبيكة والفلز النقي؟',o:['السبيكة مخلوط من فلزين أو أكثر بخصائص مختلفة','السبيكة عنصر جديد','مفيش فرق'],a:0,w:'السبيكة مخلوط فلزي بنسب محددة، وخصائصها تختلف عن مكوناتها.'},
+{q:'ليه سبيكة وود بتنصهر في ماء ساخن؟',o:['لأن نسب مكوناتها خفّضت درجة الانصهار','لأن الماء يذيب الفلز','لأنها غير معدنية'],a:0,w:'نسب الفلزات مع بعض بتخفض درجة الانصهار لـ٧٠°م تقريبًا.'},
+{q:'الانصهار معناه إيه؟',o:['تحول الصلب إلى سائل بالحرارة','ذوبان الفلز في الماء','تفاعل الفلز مع الأكسجين'],a:0,w:'الانصهار تغيّر فيزيائي بالحرارة، مش ذوبان في مذيب.'}],
+hints:['سخّن الماء الأول ولاحظ درجة الحرارة قبل ما تحط الشريط.','الانصهار تغيّر فيزيائي: المادة نفسها، الحالة اتغيرت.','قارن درجة انصهار السبيكة بدرجة انصهار أي مكوّن منها.'],
+vid:'TmdwGP1kaZM',vt:'سبيكة تنصهر في الماء الساخن — تجربة معملية حقيقية (إنجليزي)',vq:'السبائك ودرجة الانصهار',runMsg:'بنحط الشريط في الماء الساخن…',doneMsg:'السبيكة انصهرت عند ٧٠°م ✔'},
 {id:'masscons',s:1,tm:2,why:'في النظام المغلق مفيش مادة بتدخل ولا بتخرج، فكتلة المواد قبل التفاعل لازم تساوي كتلتها بعد التفاعل. بنوزن الدورق وهو مقفول قبل الرج وبعده، ولو الوزن اتغير يبقى فيه غاز دخل أو خرج. تفاعل نترات الرصاص مع يوديد البوتاسيوم بيدي راسب أصفر من يوديد الرصاص، والكتلة الكلية بتفضل ثابتة.',ion:'',ic:'⚖️',t:'حفظ الكتلة في إناء مغلق',sub:'راسب أصفر يتكوّن داخل دورق مقفول والكتلة لا تتغير',type:'قانون حفظ الكتلة',en:'—',u:'الوحدة ٤ · التفاعلات الكيميائية',tp:'حفظ الكتلة',glass:'flask',
 aim:'أن يتحقق الطالب بنفسه أن كتلة المواد الناتجة تساوي كتلة المواد المتفاعلة داخل نظام مغلق.',
 safe:'نترات الرصاص سامة وملوّثة للبيئة؛ تُستخدم بكميات صغيرة بالقفاز، ولا تُصب في الحوض مباشرة.',
@@ -3451,9 +3468,10 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
+              ${d.id==='alloys'?`<div class="alloybar" id="alloyBar" aria-hidden="true"></div>`:''}
               ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
               ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
@@ -4695,6 +4713,7 @@ function setupLab(d){
     hint.textContent=d.runMsg||'التفاعل جارٍ…';
     if(d.heat||d.elec) markStep('heat');
     if(d.id==='discharge'){ var _db=document.querySelector('#bench'); if(_db) _db.classList.add('lit'); }
+    if(d.id==='alloys'){ var _ab=document.querySelector('#bench'); if(_ab) _ab.classList.add('melted'); }
     const pwEl=$('#powder');
     if(liqVol){ diffuseLiquid(d.resColor||'#eaf2fb', !!(d.heat||d.elec));
       if(d.twoLayer){ setTimeout(twoLayerPaint,900); } }
