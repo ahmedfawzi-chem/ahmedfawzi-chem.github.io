@@ -4629,6 +4629,7 @@ function setupLab(d){
     }catch(e){}
   }
   function twoLayerPaint(){ try{ var L=document.querySelector('#liquid'); if(!L||!d.twoLayer) return;
+    var vv=document.querySelector('#vessel'); if(vv){ vv.querySelectorAll('.vstack .lay').forEach(function(e){ e.style.display='none'; }); }
     L.style.background='linear-gradient(to bottom,'+d.twoLayer[1]+' 0 48.6%,rgba(255,255,255,.92) 48.6% 51.4%,'+d.twoLayer[0]+' 51.4% 100%)';
     L.style.boxShadow='inset 0 0 0 1px rgba(12,40,66,.10), inset 0 -6px 10px rgba(0,0,0,.06)';
   }catch(e){} }
