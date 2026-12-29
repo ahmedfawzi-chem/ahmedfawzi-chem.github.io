@@ -2274,6 +2274,7 @@ vid:'Wi9Dh3Xx5rs',vt:'قياس كثافة المواد الصلبة والسائ
 aim:'أن يختار الطالب طريقة الفصل المناسبة اعتمادًا على اختلاف خواص مكونات المخلوط.',
 safe:'يُعاد تسخين المحلول بلطف حتى التبخير، ولا يُترك اللهب دون انتباه.',
 tools:[{n:'خليط رمل وملح في ماء',c:'#e9dcb8',q:1}],
+steps:['ضع ورقة الترشيح في القمع، وثبّت القمع فوق الدورق','ارفع الكأس الذي فيه خليط الماء والرمل','صبّ الخليط ببطء في القمع','لاحِظ: الماء ينزل صافيًا قطرة قطرة في الدورق','لاحِظ: الرمل يبقى على ورقة الترشيح'],
 fx:['dissolve','milky','crystals'],resColor:'#eef6ff',rise:62,
 eq:'مخلوط (رمل + ملح) ← إذابة في الماء ← ترشيح ← رمل على الورق + محلول ملح ← تبخير ← بلورات ملح',eqn:'المخلوط بيتفصل بطرق فيزيائية لأن مكوناته محتفظة بخواصها. الماء بيذيب الملح فقط، والترشيح بيحبس الرمل غير الذائب، والتبخير بيرجّع الملح بلورات.',
 obs:['الماء يذيب الملح ويترك الرمل دون ذوبان','الترشيح يحبس الرمل على ورق الترشيح ويعدّي محلول الملح صافيًا','التبخير يرجّع بلورات الملح البيضاء، وكل مادة رجعت لوحدها'],
@@ -3524,11 +3525,11 @@ function openDetail(id,_nav){
 <polygon points="268,112 332,112 300,178" fill="#f5f5ef" stroke="#d9d6c8" stroke-width="1.6"/>
 <polygon class="f-sand" id="fSand" points="286,160 314,160 300,177" fill="#c8a97a"/>
 <g class="f-beaker" id="fBeaker">
-<rect x="66" y="86" width="86" height="104" rx="8" fill="rgba(226,240,252,.30)" stroke="#a9c0d6" stroke-width="2.5"/>
-<rect x="70" y="120" width="78" height="66" rx="6" fill="#e4d7b4"/>
-<rect x="70" y="120" width="78" height="10" fill="#d8c79c"/>
+<rect x="52" y="150" width="80" height="96" rx="8" fill="rgba(226,240,252,.30)" stroke="#a9c0d6" stroke-width="2.5"/>
+<rect x="56" y="186" width="72" height="56" rx="6" fill="#e4d7b4"/>
+<rect x="56" y="186" width="72" height="9" fill="#d8c79c"/>
 </g>
-<path class="f-stream" id="fStream" d="M150 128 Q230 120 296 116" stroke="#bfe4fb" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path class="f-stream" id="fStream" d="M132 168 Q210 150 292 118" stroke="#bfe4fb" stroke-width="5" fill="none" stroke-linecap="round"/>
 <circle class="f-drop" cx="300" cy="234" r="4" fill="#bfe4fb"/>
 <circle class="f-drop" cx="300" cy="234" r="4" fill="#bfe4fb"/>
 <circle class="f-drop" cx="300" cy="234" r="4" fill="#bfe4fb"/>
@@ -4461,9 +4462,12 @@ function setupLab(d){
   const bottles=$$('#shelf .bottle');
   const stepList=$('#stepList');
   const plan=[];
-  d.tools.forEach(function(t,i){ plan.push({k:'add'+i, t:'أضف '+(t.q&&t.q>1? t.q+' × ':'')+t.n}); });
-  if(d.heat||d.elec) plan.push({k:'heat', t:(d.elec?'وصّل التيار الكهربائي':'أشعل الموقد، اضبط قوة اللهب (هادي/متوسط/قوي) وسخّن بلطف')});
-  plan.push({k:'obs', t:'لاحِظ: '+((d.obs&&d.obs[0])?d.obs[0]:'تغيّر اللون أو تكوّن راسب أو تصاعد غاز')});
+  if(d.steps&&d.steps.length){ d.steps.forEach(function(t,i){ plan.push({k:'s'+i, t:t}); }); }
+  else { d.tools.forEach(function(t,i){ plan.push({k:'add'+i, t:'أضف '+(t.q&&t.q>1? t.q+' × ':'')+t.n}); }); }
+  if(!(d.steps&&d.steps.length)){
+    if(d.heat||d.elec) plan.push({k:'heat', t:(d.elec?'وصّل التيار الكهربائي':'أشعل الموقد، اضبط قوة اللهب (هادي/متوسط/قوي) وسخّن بلطف')});
+    plan.push({k:'obs', t:'لاحِظ: '+((d.obs&&d.obs[0])?d.obs[0]:'تغيّر اللون أو تكوّن راسب أو تصاعد غاز')});
+  }
   if(stepList){
     stepList.innerHTML = plan.map(function(p,i){
       return '<li data-k="'+p.k+'"><b>'+(i+1)+'.</b><span>'+p.t+'</span><i class="ok-mark">○</i></li>';
@@ -4779,7 +4783,9 @@ function setupLab(d){
     if(d.id==='mixsep'){ var _fs=document.querySelector('#filtScene'),_bk=document.querySelector('#fBeaker'),_st=document.querySelector('#fStream');
       if(_fs&&_bk){ _fs.classList.add('dripping'); setTimeout(function(){ _st&&_st.classList.add('on'); _bk.classList.add('pour'); },260);
         setTimeout(function(){ _st&&_st.classList.remove('on'); _bk.classList.remove('pour'); var _sd=document.querySelector('#fSand'); if(_sd)_sd.classList.add('on');
-          var _fl=document.querySelector('#fFill'); if(_fl)_fl.setAttribute('height','44'); },2200); } }
+          var _fl=document.querySelector('#fFill'); if(_fl)_fl.setAttribute('height','44');
+          try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){}
+          setTimeout(function(){ try{ markStep('s3'); markStep('s4'); }catch(e){} },1600); },2200); } }
     const pwEl=$('#powder');
     if(liqVol){ diffuseLiquid(d.resColor||'#eaf2fb', !!(d.heat||d.elec));
       if(d.twoLayer){ setTimeout(twoLayerPaint,900); } }
