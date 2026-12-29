@@ -2921,8 +2921,8 @@ function hydroSceneHTML(d){
   return '<div class="hyscene" id="hyScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<ellipse cx="365" cy="332" rx="96" ry="9" fill="rgba(226,240,252,.35)"/>'+
     '<g class="hy-layers" id="hyLayers">'+
-      '<rect x="306" y="252" width="118" height="64" fill="#cfe6f6"/>'+
-      '<rect x="306" y="214" width="118" height="38" fill="#f7f5ea"/>'+
+      '<rect x="306" y="252" width="118" height="64" fill="#a9d3ee"/>'+
+      '<rect x="306" y="214" width="118" height="38" fill="#f9f4d9"/>'+
       '<line x1="306" y1="252" x2="424" y2="252" stroke="#a9c6dc" stroke-width="2"/>'+
     '</g>'+
     '<rect class="hy-emul" id="hyEmul" x="306" y="214" width="118" height="102" fill="#eef3f5"/>'+
@@ -4569,6 +4569,7 @@ function setupLab(d){
     const gl=_gl2;
     let _plab=_ps.join(' + ')||'';
     if(d.id==='nh4cl') _plab='NH₄⁺ + Cl⁻';
+    if(d.id==='discharge') _plab='ضوء (توهج)';
     setCap(_noEq? '' : _plab, gl||'');
     if(gl && /\S/.test(gl.replace(/\(g\)/g,''))){ const gr=document.createElement('div'); gr.className='gasrow';
       const b=document.createElement('b'); b.textContent='↑ '+gl; gr.appendChild(b); stackEl.appendChild(gr); }
