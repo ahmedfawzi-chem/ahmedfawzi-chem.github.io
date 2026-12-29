@@ -3389,20 +3389,21 @@ function moleSceneHTML(d){
     '<rect x="300" y="216" width="140" height="10" rx="4" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
     '<rect x="262" y="226" width="216" height="34" rx="7" fill="#5c6773" stroke="#3f4854" stroke-width="2"/>'+
     '<rect x="286" y="232" width="120" height="22" rx="4" fill="#0d1f16"/>'+
-    '<text id="mlMass" x="346" y="248" text-anchor="middle" font-size="13" font-weight="900" fill="#7dffb0">٠٫٠ g</text>'+
+    '<text id="mlMass" x="346" y="248" text-anchor="middle" font-size="13" font-weight="900" fill="#7dffb0" direction="ltr">0.0 g</text>'+
     '<text x="362" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">ميزان رقمي</text>'+
     '<rect x="330" y="150" width="72" height="66" rx="6" fill="rgba(226,240,252,.35)" stroke="#a9c0d6" stroke-width="3"/>'+
     '<rect class="ml-salt" id="mlSalt" x="334" y="216" width="64" height="0" fill="#f2f6fa"/>'+
     '<g id="mlSpoon" opacity="0">'+
-      '<rect x="418" y="120" width="66" height="10" rx="4" fill="#c9d6e3" stroke="#9aa7b4" stroke-width="2" transform="rotate(18 451 125)"/>'+
-      '<ellipse cx="424" cy="136" rx="14" ry="8" fill="#dfe8f1" stroke="#9aa7b4" stroke-width="2"/>'+
+      '<rect x="336" y="112" width="70" height="10" rx="4" fill="#c9d6e3" stroke="#9aa7b4" stroke-width="2" transform="rotate(-16 371 117)"/>'+
+      '<ellipse cx="350" cy="128" rx="14" ry="8" fill="#eef4fa" stroke="#9aa7b4" stroke-width="2"/>'+
+      '<circle cx="356" cy="140" r="2" fill="#ffffff"/><circle cx="366" cy="146" r="1.8" fill="#ffffff"/><circle cx="376" cy="140" r="2" fill="#ffffff"/>'+
     '</g>'+
     '<g>'+
       '<rect x="478" y="150" width="168" height="104" rx="12" fill="rgba(9,30,52,.55)" stroke="#3f6d95" stroke-width="2"/>'+
       '<text x="562" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#cfe3f2">الحساب</text>'+
       '<text id="mlM" x="562" y="196" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">الكتلة المولية NaCl</text>'+
-      '<text id="mlM2" x="562" y="216" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">= ٥٨٫٥ g/mol</text>'+
-      '<text id="mlMol" x="562" y="240" text-anchor="middle" font-size="11" font-weight="900" fill="#7dffb0">عدد المولات = ٠</text>'+
+      '<text id="mlM2" x="562" y="216" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff" direction="ltr">58.5 g/mol</text>'+
+      '<text id="mlMol" x="562" y="240" text-anchor="middle" font-size="11" font-weight="900" fill="#7dffb0">عدد المولات = 0</text>'+
     '</g>'+
     '<rect class="ml-hit" id="mlHit" x="250" y="100" width="300" height="170" fill="transparent"/>'+
     '</svg><div class="fhint" id="mlHint">اضغط الميزان: اضبط الصفر أولًا</div></div>';
@@ -5809,13 +5810,13 @@ function setupLab(d){
       run(); }); } }
   if(d.id==='mole'){ var _ml=document.querySelector('#mlHit'),_mm=document.querySelector('#mlMass'),_ms=document.querySelector('#mlSalt'),_msp=document.querySelector('#mlSpoon'),_mo=document.querySelector('#mlMol'),_mh=document.querySelector('#mlHint'),_mn=0;
     if(_ml){ _ml.addEventListener('click',function(){ if(_mn>=2) return; _mn++;
-      if(_mn===1){ if(_mm) _mm.textContent='٠٫٠ g'; if(_mo) _mo.textContent='عدد المولات = ٠';
+      if(_mn===1){ if(_mm) _mm.textContent='0.0 g'; if(_mo) _mo.textContent='عدد المولات = ٠';
         if(_mh) _mh.textContent='الميزان مضبوط على الصفر: الكأس وازن';
         try{ markStep('s0'); }catch(e){} }
       else { if(_ms){ _ms.setAttribute('y','190'); _ms.setAttribute('height','26'); }
         if(_msp) _msp.setAttribute('opacity','1');
-        if(_mm) _mm.textContent='٥٨٫٥ g';
-        if(_mo) _mo.textContent='عدد المولات = ١ mol';
+        if(_mm) _mm.textContent='58.5 g';
+        if(_mo) _mo.textContent='عدد المولات = 1 mol';
         if(_mh) _mh.textContent='٥٨٫٥ جرام من NaCl = مول واحد (٥٨٫٥ ÷ ٥٨٫٥)';
         try{ markStep('s1'); markStep('s2'); markStep('s3'); }catch(e){} }
       run(); }); } }
