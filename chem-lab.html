@@ -3421,10 +3421,10 @@ function concSceneHTML(d){
     '<text x="470" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">ثيوكبريتات مركّزة</text>'+
     '<rect x="160" y="160" width="110" height="98" rx="7" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
     '<rect x="164" y="184" width="102" height="70" fill="#e7f2fb"/>'+
-    '<rect class="cc-haze" id="ccHazeC" x="164" y="184" width="102" height="70" fill="#ffffff" opacity="0"/>'+
+    '<rect class="cc-haze" id="ccHazeC" x="164" y="184" width="102" height="70" fill="#f4f1e6" opacity="0"/>'+
     '<rect x="415" y="160" width="110" height="98" rx="7" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
     '<rect x="419" y="184" width="102" height="70" fill="#e7f2fb"/>'+
-    '<rect class="cc-haze" id="ccHazeH" x="419" y="184" width="102" height="70" fill="#ffffff" opacity="0"/>'+
+    '<rect class="cc-haze" id="ccHazeH" x="419" y="184" width="102" height="70" fill="#f4f1e6" opacity="0"/>'+
     '<text id="ccT1" x="215" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc"></text>'+
     '<text id="ccT2" x="470" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc"></text>'+
     '<rect class="cc-hit" id="ccHit" x="140" y="110" width="450" height="160" fill="transparent"/>'+
@@ -5963,12 +5963,12 @@ function setupLab(d){
   if(d.id==='conc'){ var _cc=document.querySelector('#ccHit'),_h1=document.querySelector('#ccHazeC'),_h2=document.querySelector('#ccHazeH'),_t1=document.querySelector('#ccT1'),_t2=document.querySelector('#ccT2'),_ch=document.querySelector('#ccHint'),_cn=0;
     if(_cc){ _cc.addEventListener('click',function(){ if(_cn>=2) return; _cn++;
       if(_cn===1){
-        if(_h1){ _h1.style.transitionDuration='3.4s'; _h1.style.opacity='.85'; }
+        if(_h1){ _h1.style.transitionDuration='3.4s'; _h1.style.opacity='.62'; }
         if(_t1) _t1.textContent='ظهرت العكارة بعد نحو ٨ ثوانٍ';
         if(_ch) _ch.textContent='المخففة: العكارة تأخرت — سجّل الزمن';
         try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
       else {
-        if(_h2){ _h2.style.transitionDuration='0.7s'; _h2.style.opacity='.85'; }
+        if(_h2){ _h2.style.transitionDuration='0.7s'; _h2.style.opacity='.62'; }
         if(_t2) _t2.textContent='ظهرت العكارة في أقل من ثانيتين';
         if(_ch) _ch.textContent='المركّزة عكّرت أسرع بكثير — التركيز زاد السرعة';
         try{ markStep('s3'); markStep('s4'); }catch(e){} }
