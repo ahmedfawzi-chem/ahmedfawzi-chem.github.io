@@ -2768,13 +2768,13 @@ function metalSceneHTML(d){
         : '<g class="mt-piece" id="mtPiece"><rect x="514" y="288" width="26" height="15" rx="3" fill="#d7dbe0" stroke="#a7aeb6" stroke-width="1"/></g>');
   const bubs = '<g class="mt-bubs" id="mtBubs">'+
     [[300,286,0],[318,290,.25],[338,284,.5],[356,289,.75],[326,292,1.0],[348,287,1.25],[310,290,1.5],[364,283,1.75]]
-      .map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="3.4" fill="#ffffff" opacity=".85" style="animation-delay:'+b[2]+'s"/>'}).join('')+'</g>';
+      .map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="4.2" fill="#ffffff" opacity=".9" style="animation-delay:'+b[2]+'s"/>'}).join('')+'</g>';
   return '<div class="mtscene" id="mtScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<rect x="256" y="196" width="150" height="98" rx="6" class="mt-water" fill="'+waterFill+'"/>'+
+    '<rect x="256" y="206" width="150" height="88" rx="6" class="mt-water" fill="'+waterFill+'"/>'+
     '<path d="M250 150 L250 282 Q250 296 266 296 L396 296 Q412 296 412 282 L412 150" fill="rgba(226,240,252,.22)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
-    '<line x1="250" y1="196" x2="412" y2="196" stroke="#cfe3f2" stroke-width="2"/>'+
-    '<ellipse class="mt-flame" id="mtFlame" cx="331" cy="178" rx="18" ry="30" fill="#ffb43d" opacity="0" style="transform-box:fill-box;transform-origin:50% 100%"/>'+
-    '<ellipse class="mt-flame" cx="331" cy="184" rx="9" ry="18" fill="#fff2b8" opacity=".9" style="transform-box:fill-box;transform-origin:50% 100%"/>'+
+    '<line x1="250" y1="206" x2="412" y2="206" stroke="#cfe3f2" stroke-width="2"/>'+
+    '<ellipse class="mt-flame" id="mtFlame" cx="331" cy="192" rx="13" ry="24" fill="#ffb43d" opacity="0" style="transform-box:fill-box;transform-origin:50% 100%"/>'+
+    '<ellipse class="mt-flame" cx="331" cy="196" rx="6" ry="14" fill="#fff2b8" opacity=".9" style="transform-box:fill-box;transform-origin:50% 100%"/>'+
     bubs+
     '<ellipse cx="527" cy="306" rx="42" ry="9" fill="rgba(226,240,252,.45)" stroke="#9db6cd" stroke-width="2"/>'+
     piece+
