@@ -113,8 +113,11 @@ body.in-view .wrap{padding-top:4px}
 .bench.discharge-on.lit .dt-glow{opacity:1;box-shadow:0 0 42px rgba(255,130,185,.8)}
 .bench .dt-e{position:absolute;top:48px;width:15px;height:40px;border-radius:4px;background:linear-gradient(#a9bccf,#46596e)}
 .bench .dt-e.left{left:5%}.bench .dt-e.right{right:5%}
-.bench .dt-wire{position:absolute;top:86px;width:3px;height:52px;background:#8fa3b8}
+.bench .dt-wire{position:absolute;top:86px;width:3px;height:64px;background:#8fa3b8}
 .bench .dt-wire.l{left:8%}.bench .dt-wire.r{right:8%}
+.bench .dt-hw{position:absolute;bottom:146px;height:3px;background:#8fa3b8}
+.bench .dt-hw.l{left:8%;width:calc(42% - 62px)}
+.bench .dt-hw.r{right:8%;width:calc(42% - 62px)}
 .bench .dt-src{position:absolute;left:50%;transform:translateX(-50%);bottom:2px;padding:5px 14px;border-radius:10px;background:linear-gradient(#eaf1f8,#c7d5e3);border:1px solid #9db0c4;font-size:11px;font-weight:900;color:#123a5c;text-align:center;box-shadow:0 4px 10px rgba(2,16,32,.35)}
 .bench .dt-src small{display:block;font-size:9px;font-weight:800;color:#5b7f9f}
 .bench.glowtube .vessel.tube .liquid{height:88%!important;background:linear-gradient(to top,rgba(255,127,182,.98),rgba(255,158,198,.86) 45%,rgba(255,205,225,.6))!important;box-shadow:0 0 26px rgba(255,127,182,.8),inset 0 0 18px rgba(255,255,255,.55)!important;border-radius:0 0 46% 46%/0 0 22% 22%}
@@ -2423,6 +2426,20 @@ qs:[{q:'ليه الغاز في أنبوب التفريغ بيتوهج؟',o:['ل�
 {q:'أي جملة صحيحة عن طيف الانبعاث؟',o:['خطوط مضيئة على خلفية داكنة','خطوط داكنة على خلفية مضيئة','طيف متصل بلا خطوط'],a:0,w:'طيف الانبعاث خطوط مضيئة عند أطوال موجية محددة.'}],
 hints:['وصّل الجهد العالي أولًا، وبعدها بص على الأنبوب في غرفة مظلمة.','سجّل اللون بدقة: أحمر برتقالي، وردي، بنفسجي.','اربط اللون بمستويات الطاقة، مش بحرارة الغاز.'],
 vid:'scYRQN3ZK44',vt:'ألوان الغازات في أنبوب التفريغ — تجربة معملية حقيقية (إنجليزي)',vq:'أنبوب التفريغ وألوان الغازات',runMsg:'بنوصل الجهد العالي…',doneMsg:'الغاز اتوهج بلونه المميز ✔'},
+{id:'hydro',s:2,tm:1,why:'الهكسان هيدروكربون غير قطبي، والماء قطبي، فقوى التجاذب بين جزيئات الماء أقوى من تجاذبها مع الهكسان، فما بيختلطوش. لما نرج الأنبوب بيتكوّن طبقتان: الهكسان فوق لأن كثافته أقل من الماء، والماء تحت. وده يفسّر ليه البنزين والزيوت ما بتختلطش بالماء.',ion:'',ic:'🛢️',t:'الهيدروكربونات لا تذوب في الماء',sub:'هكسان + ماء ← طبقتان منفصلتان حتى بعد الرج',type:'الذوبانية والقطبية',en:'—',u:'الهيدروكربونات',tp:'الهيدروكربونات',glass:'tube',twoLayer:['#e9f6ff','#f2d98a'],
+aim:'أن يستنتج الطالب أن الهيدروكربونات غير القطبية لا تمتزج بالماء، وأن الأقل كثافة يكون الطبقة العليا.',
+safe:'الهكسان سريع الاشتعال وسام للاستنشاق؛ يُستخدم في دولاب الغازات بعيدًا عن أي لهب، ويُغلق الأنبوب بإحكام.',
+tools:[{n:'ماء مقطر',c:'#dceffd',q:1},{n:'هكسان (هيدروكربون)',c:'#f6e9c2',q:1}],
+fx:['mix'],resColor:'#f2d98a',rise:78,
+eq:'هكسان + ماء → طبقتان لا تمتزجان (الهكسان أعلى)',eqn:'جزيئات الماء قطبية وترتبط ببعضها بروابط هيدروجينية قوية، والهكسان غير قطبي. القاعدة: الشبيه يذيب الشبيه. لذلك يبقى كل سائل في طبقة مستقلة، والهكسان الأقل كثافة يستقر أعلى.',
+obs:['الماء والهكسان لا يمتزجان: طبقتان واضحتان من أول لحظة','بعد الرج يظهر مستحلب لبني لحظيًا ثم ينفصل بسرعة','الهكسان يعود طبقة عليا شفافة والماء تحته — لا اختلاط دائم'],
+app:'فصل الزيوت عن الماء في الصناعة، ومعالجة مياه الصرف من الزيوت، وتنظيف الملابس بالمذيبات، وفهم سلوك الوقود المسكوب على الماء.',
+conc:'الذوبانية تعتمد على القطبية: القطبي يذوب في القطبي، وغير القطبي في غير القطبي. الهيدروكربونات غير قطبية فلا تذوب في الماء، وكثافتها أقل من الماء فتعوم فوقه.',
+qs:[{q:'ليه الهكسان ما بيختلطش بالماء؟',o:['لأنه غير قطبي والماء قطبي','لأنه أثقل من الماء','لأنه يتفاعل مع الماء ويختفي'],a:0,w:'اختلاف القطبية يمنع الامتزاج: الشبيه يذيب الشبيه.'},
+{q:'أي طبقة تكون أعلى بعد الرج؟',o:['الهكسان لأن كثافته أقل','الماء لأن كثافته أقل','حسب لون الأنبوب'],a:0,w:'الأقل كثافة يستقر أعلى: الهكسان فوق الماء.'},
+{q:'لو أضفنا قطرة يود إلى الأنبوب ورجّينا، فين يتركز اللون؟',o:['في طبقة الهكسان','في طبقة الماء','يتوزع بالتساوي'],a:0,w:'اليود غير قطبي فينتقل لطبقة الهكسان غير القطبية.'}],
+hints:['أضف الماء الأول ثم الهكسان بلطف على الجدار.','بص على السطح الفاصل بين الطبقتين بعد ما تسكن.','اربط النتيجة بالقطبية والكثافة، مش بلون السائل.'],
+vid:'GFJcMOaSaqs',vt:'ذوبانية الهكسان والماء: طبقتان لا تمتزجان — تجربة معملية حقيقية (إنجليزي)',vq:'عدم ذوبان الهيدروكربونات في الماء',runMsg:'بنرج الأنبوب…',doneMsg:'طبقتان منفصلتان ✔'},
 {id:'alloys',s:2,tm:2,why:'السبيكة مخلوط من فلزين أو أكتر بنسبة ثابتة، وخصائصها مختلفة عن الفلزات اللي عملتها. سبيكة وود فيها بزموت ورصاص وقصدير وكادميوم، ونسبة كل فلز فيها بتخلّي درجة انصهارها ٧٠°م تقريبًا — يعني تنصهر في ماء ساخن، وده اللي مش بيحصل مع أي فلز من مكوناتها لوحده.',ion:'',ic:'🔩',t:'السبائك: سبيكة تنصهر في الماء الساخن',sub:'سبيكة وود تنصهر عند ٧٠°م وده يوضّح معنى السبيكة',type:'الفلزات والسبائك',en:'ماص',u:'الفلزات والسبائك',tp:'السبائك',glass:'beaker',heat:1,thr:70,
 aim:'أن يستنتج الطالب أن السبيكة مخلوط فلزي بخصائص مختلفة عن مكوناته، وأن نسبة المكونات تحدد درجة انصهارها.',
 safe:'سبيكة وود تحتوي رصاص وكادميوم وهما سامّان؛ لا تُلمس باليد ولا تُسخَّن في إناء طعام، ويُستخدم القفاز والماء الساخن بحذر.',
@@ -3472,7 +3489,7 @@ function openDetail(id){
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
               ${d.id==='alloys'?`<div class="alloybar" id="alloyBar" aria-hidden="true"></div>`:''}
-              ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
+              ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-hw l"></div><div class="dt-hw r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
               ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
