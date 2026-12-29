@@ -3470,10 +3470,10 @@ function formulaSceneHTML(d){
     '<path id="fmPowder" d="M320 224 q42 -14 84 0 q-8 10 -42 10 q-34 0 -42 -10 z" fill="#ffffff" stroke="#d7dee6" stroke-width="1.4"/>'+
     '<rect x="240" y="248" width="245" height="22" rx="5" fill="#cfd8e2" stroke="#a9b6c4" stroke-width="1.4"/>'+
     '<rect x="252" y="253" width="221" height="13" rx="3" fill="#0f2536"/>'+
-    '<text id="fmRead" x="362" y="263" text-anchor="middle" font-size="10" font-weight="800" fill="#c8f5c0">قبل الحرق ٢٤٫٠٠ جم</text>'+
+    '<text id="fmRead" x="362" y="263" text-anchor="middle" font-size="10" font-weight="800" fill="#c8f5c0">قبل الحرق ٢٤٫٤٨ جم</text>'+
     '<text id="fmCap" x="362" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">الزيادة في الكتلة = أكسجين اتحد بالمغنيسيوم</text>'+
     '<rect class="fm-hit" id="fmHit" x="230" y="120" width="270" height="160" fill="transparent"/>'+
-    '</svg><div class="fhint" id="fmHint">اضغط: أشعل الشريط داخل البوتقة</div></div>';
+    '</svg><div class="fhint" id="fmHint">البوتقة الفاضية ٢٤٫٠٠ جم — اضغط: أشعل الشريط</div></div>';
 }
 
 /* ===== مشهد ألوان أيونات الفلزات ===== */
@@ -6187,12 +6187,12 @@ function setupLab(d){
   if(d.id==='formula'){ var _fm=document.querySelector('#fmHit'),_fr=document.querySelector('#fmRibbon'),_fp=document.querySelector('#fmPowder'),_fg=document.querySelector('#fmGlow'),_frd=document.querySelector('#fmRead'),_fh=document.querySelector('#fmHint'),_fc=document.querySelector('#fmCap'),_fn=0;
     if(_fm){ _fm.addEventListener('click',function(){ if(_fn>=2) return; _fn++;
       if(_fn===1){ if(_fg) _fg.style.opacity='0.95'; if(_fr) _fr.style.opacity='0'; if(_fp) _fp.style.opacity='1';
-        if(_frd) _frd.textContent='بعد الحرق ٢٤٫٣٢ جم';
+        if(_frd) _frd.textContent='بعد الحرق ٢٤٫٨٠ جم';
         if(_fh) _fh.textContent='ضوء أبيض ساطع، وبقى مسحوق أبيض — أكسيد مغنيسيوم';
         try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
       else { if(_fg) _fg.style.opacity='0';
         if(_fh) _fh.textContent='النسبة ١ : ١ ← الصيغة MgO';
-        if(_fc) _fc.textContent='٠٫٣٢ جم O = ٠٫٠٢ مول، و٠٫٤٨ جم Mg = ٠٫٠٢ مول';
+        if(_fc) _fc.textContent='Mg = ٠٫٤٨ جم (٠٫٠٢ مول) + O = ٠٫٣٢ جم (٠٫٠٢ مول)';
         try{ markStep('s3'); markStep('s4'); }catch(e){} }
       run(); }); } }
   if(d.id==='ions'){ var _io=document.querySelector('#ioHit'),_ih=document.querySelector('#ioHint'),_in=0;
