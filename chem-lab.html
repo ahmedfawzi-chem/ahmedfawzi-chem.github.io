@@ -3280,7 +3280,8 @@ function termExperiments(k,t){return DATA.filter(d=>d.s===k&&d.tm===t);}
 
 
 /* ================= التنقل ================= */
-function showView(name){
+function showView(name,_nav){
+  if(!_nav&&NAV_ON) navPush({ch:'view',v:name});
   $$('#topnav .navbtn').forEach(x=>x.classList.toggle('on', x.dataset.view===name));
   $$('.view').forEach(v=>v.classList.remove('on'));
   const v=$('#view-'+name); if(v) v.classList.add('on');
@@ -3521,7 +3522,8 @@ function cardHTML(d){
       </div>
     </div>`;
 }
-function goBrowse(g,t,u){
+function goBrowse(g,t,u,_nav){
+  if(!_nav&&NAV_ON) navPush({ch:'home',g:g,t:t||0,u:u||''});
   browse={g:g,t:t||0,u:u||''};term='';
   const sel=selUnit();
   renderBrowse();
@@ -3786,12 +3788,20 @@ function renderProg(){
 /* ================= صفحة التجربة ================= */
 let timers=[];function clearTimers(){timers.forEach(clearTimeout);timers=[];}function later(fn,ms){timers.push(setTimeout(fn,ms));}
 function closeSheetNow(){clearTimers();$('#detail').classList.remove('on');$('#sheet').innerHTML='';document.body.style.overflow='';document.body.classList.remove('present');const pe=$('#presentExit');if(pe)pe.remove();}
-function closeSheet(){ try{ if(history.state&&history.state.lab){ history.back(); return; } }catch(e){} closeSheetNow(); }
-try{ history.replaceState({lab:''},''); }catch(e){}
+let NAV_ON=false; setTimeout(function(){NAV_ON=true;},0);
+function navPush(st){ try{ history.pushState(st,''); }catch(e){} }
+function navBack(){ try{ const s=history.state; if(s&&s.ch&&s.ch!=='base'){ history.back(); return; } }catch(e){} closeSheetNow(); }
+function closeSheet(){ navBack(); }
+try{ history.replaceState({ch:'base'},''); }catch(e){}
 window.addEventListener('popstate',function(ev){
-  const st=ev.state;
-  if(st&&st.lab){ openDetail(st.lab,1); }
-  else { closeSheetNow(); }
+  const st=ev.state||{};
+  try{
+    if(st.ch==='exp'){ if(st.id){ openDetail(st.id,1); } return; }
+    closeSheetNow();
+    if(st.ch==='view'){ showView(st.v,1); return; }
+    showView('home',1);
+    goBrowse(st.g||0,st.t||0,st.u||'',1);
+  }catch(e){ closeSheetNow(); }
 });
 function presentMode(id){ if(!$('#detail').classList.contains('on')) openDetail(id); document.body.classList.add('present');
   if(!$('#presentExit')){ const b=document.createElement('button'); b.id='presentExit'; b.type='button'; b.textContent='✕ خروج من العرض';
@@ -3968,7 +3978,11 @@ function openIons(d){
 
 function openDetail(id,_nav){
   const d=DATA.find(x=>x.id===id); if(!d)return;
-  if(!_nav){ try{ history.pushState({lab:id},''); }catch(e){} }
+  if(!_nav&&NAV_ON){
+    const _s=history.state||{}, _open=document.getElementById('detail').classList.contains('on');
+    if(_open){ try{ history.replaceState({ch:'exp',id:id},''); }catch(e){} }
+    else { if(_s.ch!=='home') navPush({ch:'home',g:d.s,t:d.tm,u:d.u}); navPush({ch:'exp',id:id}); }
+  }
   if(d.ions){ return openIons(d); }
   clearTimers();
   const sec=SEC.find(s=>s.k===d.s);
@@ -5248,7 +5262,7 @@ function setupLab(d){
     else hint.textContent='السحاحة: صرفت '+bur.toFixed(1)+' mL';
   };
   const titB=$('#titBtn');
-  if(titB)titB.onclick=()=>{ try{ if(typeof closeSheet==='function') closeSheet(); showView('tit'); window.scrollTo(0,0); }catch(e){} };
+  if(titB)titB.onclick=()=>{ try{ if(typeof closeSheetNow==='function') closeSheetNow(); showView('tit'); window.scrollTo(0,0); }catch(e){} };
   const hb=$('#heatBtn');
   if(hb)hb.onclick=()=>{
     if(d.heat){ setBurner(true); return; }
@@ -6014,9 +6028,9 @@ document.getElementById('heroStart').onclick=()=>{goBrowse(0,'');const b=documen
 renderBrowse();paintStats();
 {const _e=new URLSearchParams(location.search).get('e'); if(_e) setTimeout(()=>openDetail(_e),150);}if(new URLSearchParams(location.search).get('reg')!=='0')askStudent();
 {const pf=$('#pfull'); if(pf){ pf.onclick=function(ev){ if(ev.target&&(ev.target.id==='pfullGo'||ev.target.id==='pfullSkip')) return; closePraiseFull(); };
- const pfGo=$('#pfullGo'); if(pfGo) pfGo.onclick=function(){ closePraiseFull(); closeSheet(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},320); };
+ const pfGo=$('#pfullGo'); if(pfGo) pfGo.onclick=function(){ closePraiseFull(); closeSheetNow(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},320); };
  const pfSk=$('#pfullSkip'); if(pfSk) pfSk.onclick=function(){ closePraiseFull(); };}}
-{const pr=$('#praise'); if(pr) pr.onclick=function(ev){ if(ev.target&&ev.target.id==='praiseGo') return; pr.classList.remove('on'); }; const pg=$('#praiseGo'); if(pg) pg.onclick=function(){ $('#praise').classList.remove('on'); closeSheet(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},260); };}$('#stExp').textContent=arN(DATA.length)+' تجربة';
+{const pr=$('#praise'); if(pr) pr.onclick=function(ev){ if(ev.target&&ev.target.id==='praiseGo') return; pr.classList.remove('on'); }; const pg=$('#praiseGo'); if(pg) pg.onclick=function(){ $('#praise').classList.remove('on'); closeSheetNow(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},260); };}$('#stExp').textContent=arN(DATA.length)+' تجربة';
 (function(){
   const q0=new URLSearchParams(location.search);
   if(q0.get('lab')==='tit'){ setTimeout(()=>showView('tit'),150); return; }
