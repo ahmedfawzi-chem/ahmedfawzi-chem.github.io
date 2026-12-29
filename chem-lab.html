@@ -131,6 +131,19 @@ body.in-view .wrap{padding-top:4px}
 .bench .mt-water{transition:fill 2.4s ease}
 .bench .mt-water.milky{fill:#e8eef3}
 .bench .mt-water.pink{fill:#f6dbe8}
+.bench .cgscene{position:absolute;inset:0;z-index:6;display:none}
+.bench.cg-on .cgscene{display:block}
+.bench.cg-on .vessel,.bench.cg-on #thermo,.bench.cg-on #tBadge,.bench.cg-on #tlegend,.bench.cg-on .stand,.bench.cg-on .rgt,.bench.cg-on .props,.bench.cg-on .app,.bench.cg-on .parts,.bench.cg-on .table:before,.bench.cg-on .tripod,.bench.cg-on .burner,.bench.cg-on .flame-bar,.bench.cg-on .syr{display:none!important}
+.bench .cgscene svg{position:absolute;inset:0;width:100%;height:100%}
+.bench .cgscene .fhint{bottom:auto;top:10px}
+.bench .cg-dip{transition:transform 1.5s cubic-bezier(.4,.05,.3,1);cursor:pointer;transform-box:fill-box;transform-origin:50% 50%}
+.bench .cg-dip.dip{transform:translateY(80px)}
+.bench .cg-dip.lift{transform:translateY(-14px)}
+.bench .cg-silver{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform 4.2s ease}
+.bench .cg-silver.on{transform:scaleY(1)}
+.bench .cg-liquid{transition:fill 6s ease}
+.bench .cg-liquid.blue{fill:#8fc4e6}
+.bench .cg-label{transition:opacity .8s}
 .bench .htscene{position:absolute;inset:0;z-index:6;display:none}
 .bench.ht-on .htscene{display:block}
 .bench.ht-on .vessel,.bench.ht-on #thermo,.bench.ht-on #tBadge,.bench.ht-on #tlegend,.bench.ht-on .stand,.bench.ht-on .rgt,.bench.ht-on .props,.bench.ht-on .app,.bench.ht-on .parts,.bench.ht-on .table:before,.bench.ht-on .tripod,.bench.ht-on .burner,.bench.ht-on .flame-bar,.bench.ht-on .syr{display:none!important}
@@ -1908,7 +1921,7 @@ qs:[{q:'ما الغاز الذي يعكّر ماء الجير؟',o:['الأكس�
 {q:'لماذا ظهرت قطرات ماء على الكأس؟',o:['لأن بخار الماء الناتج تكاثف','لأن الكأس كان مبللًا','لأن الميثان يحتوي ماءً'],a:0,w:'ناتج الاحتراق بخار ماء يتكاثف على السطح البارد.'}],
 hints:['فكّر في نواتج احتراق أي وقود.','كلمة «تام» معناها أكسجين كافٍ.'],
 vid:'neIkxow4syI',vt:'تجربة احتراق الميثان — تجارب كيمياء للمرحلة الثانوية',vq:'تجربة احتراق الميثان'},
-{id:'ca',s:1,tm:1,why:'الكالسيوم فلز نشط يتفاعل مع الماء البارد، لكن أهدأ من الصوديوم وأقل منه عنفًا، ويكوّن هيدروكسيد الكالسيوم (ماء الجير) وينطلق هيدروجين. المحلول الناتج قاعدي يحوّل ورقة عبّاد الشمس للأزرق.',ion:'Ca + 2H₂O → Ca²⁺ + 2OH⁻ + H₂↑',ic:'🥛',t:'الكالسيوم مع الماء',sub:'فلز يتفاعل بهدوء وينتج محلولًا قاعديًا وغازًا',type:'استبدال أحادي',en:'طارد',u:'الوحدة ٢ · الجدول الدوري ونشاط الفلزات',tp:'نشاط الفلزات',glass:'beaker',
+{id:'ca',s:1,tm:1,why:'الكالسيوم فلز نشط يتفاعل مع الماء البارد ويكوّن هيدروكسيد الكالسيوم (ماء الجير) وينطلق هيدروجين. التفاعل هادئ نسبيًا: فقاعات منتظمة دون اشتعال. المحلول الناتج قاعدي يحوّل ورقة عبّاد الشمس للأزرق.',ion:'Ca + 2H₂O → Ca²⁺ + 2OH⁻ + H₂↑',ic:'🥛',t:'الكالسيوم مع الماء',sub:'فلز يتفاعل بهدوء وينتج محلولًا قاعديًا وغازًا',type:'استبدال أحادي',en:'طارد',u:'الوحدة ٢ · الجدول الدوري ونشاط الفلزات',tp:'نشاط الفلزات',glass:'beaker',
 aim:'أن يقارن الطالب بين نشاط الصوديوم والكالسيوم من سرعة التفاعل مع الماء.',
 safe:'يُجرى بإشراف المعلم؛ الفلز بكمية صغيرة والغاز لا يُشعل إلا في تجربة محكومة.',
 tools:[{n:'ماء مقطر',c:'#d8efff',q:2},{n:'قطع كالسيوم صغيرة',c:'#dfe3e8',q:1}],
@@ -1916,8 +1929,8 @@ fx:['bubbles','milky'],resColor:'#e4f1f5',rise:80,
 eq:'Ca(s) + 2H₂O(l) → Ca(OH)₂(aq) + H₂(g)',eqn:'الكالسيوم يحل محل الهيدروجين، ويتكون هيدروكسيد الكالسيوم (ماء الجير) وينطلق الهيدروجين.',
 obs:['فقاعات هادئة حول قطع الكالسيوم','يتعكر الماء تدريجيًا لتكوّن هيدروكسيد الكالسيوم','يتصاعد غاز الهيدروجين'],
 app:'ماء الجير الناتج يُستخدم للكشف عن ثاني أكسيد الكربون.',
-conc:'الكالسيوم أقل نشاطًا من الصوديوم، فتفاعله مع الماء أهدأ.',
-qs:[{q:'أيهما أكثر نشاطًا مع الماء؟',o:['الكالسيوم','الصوديوم','متساويان'],a:1,w:'الصوديوم يتفاعل بعنف أشد فهو أكثر نشاطًا.'},
+conc:'تفاعل الكالسيوم مع الماء هادئ نسبيًا مع أنه فلز نشط: فقاعات منتظمة ومحلول قاعدي، من غير اشتعال.',
+qs:[{q:'لماذا يتعكر الماء أثناء التفاعل؟',o:['لتكوّن هيدروكسيد كالسيوم قليل الذوبان','لتكوّن غاز هيدروجين','لذوبان الكالسيوم في الماء'],a:0,w:'هيدروكسيد الكالسيوم قليل الذوبان في الماء، فيظهر تعكر أبيض (ماء الجير).'},
 {q:'ما المحلول الناتج؟',o:['هيدروكسيد الكالسيوم','كلوريد الكالسيوم','كبريتات الكالسيوم'],a:0,w:'الماء يمد الفلز بالهيدروكسيد فيتكون Ca(OH)₂.'}],
 hints:['قارن شدة التفاعل بين الصوديوم والكالسيوم.','الماء بيدّي الهيدروكسيد مش الكلوريد.'],
 vid:'i-rFsFwdkTU',vt:'تفاعل الكالسيوم مع الماء — تجربة حقيقية مشروحة (إنجليزي)',vq:'تفاعل الكالسيوم مع الماء'},
@@ -2804,6 +2817,25 @@ function metalSceneHTML(d){
     '</svg><div class="fhint mtHint" id="mtHint">'+label+'</div></div>';
 }
 
+/* ===== مشهد النحاس مع نترات الفضة ===== */
+function cuagSceneHTML(d){
+  return '<div class="cgscene" id="cgScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<ellipse cx="365" cy="332" rx="96" ry="9" fill="rgba(226,240,252,.35)"/>'+
+    '<rect class="cg-liquid" id="cgLiquid" x="306" y="232" width="118" height="84" fill="#eef6fb"/>'+
+    '<path d="M300 190 L300 306 Q300 320 316 320 L414 320 Q430 320 430 306 L430 190" fill="rgba(226,240,252,.20)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+    '<line x1="300" y1="232" x2="430" y2="232" stroke="#cfe3f2" stroke-width="2"/>'+
+    '<g class="cg-dip" id="cgDip">'+
+      '<rect x="362" y="110" width="7" height="118" rx="3" fill="#b87333"/>'+
+      '<rect x="364" y="112" width="2.5" height="114" rx="1" fill="#d79a5b" opacity=".8"/>'+
+      '<rect class="cg-silver" id="cgSilver" x="359" y="172" width="13" height="56" rx="4" fill="#d3d9df"/>'+
+      '<path d="M369 112 L446 96" stroke="#8d9aa7" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M369 112 L448 130" stroke="#8d9aa7" stroke-width="6" stroke-linecap="round"/>'+
+      '<circle cx="447" cy="113" r="7" fill="#7d8a97"/>'+
+    '</g>'+
+    '<text class="cg-label" id="cgLab" x="365" y="348" text-anchor="middle" font-size="13" font-weight="800" fill="#cfe3f5">محلول نترات الفضة (شفاف)</text>'+
+    '</svg><div class="fhint" id="cgHint">اضغط سلك النحاس لغمسه في المحلول</div></div>';
+}
+
 /* ===== مشهد التسخين في بوتقة (كبريت، كربونات نحاس) ===== */
 function heatSceneHTML(d){
   const isS = d.id==='sulfur';
@@ -3629,7 +3661,7 @@ function openDetail(id,_nav){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}${d.id==='cuag'?' cg-on':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
               ${d.id==='mixsep'?`<div class="filtscene" id="filtScene">
@@ -3680,6 +3712,7 @@ function openDetail(id,_nav){
 </svg><div class="fhint mgHint" id="mgHint">اضغط الماسك لتدخل الشريط في اللهب</div></div>`:''}
               ${['na','zn','ca'].indexOf(d.id)>=0?metalSceneHTML(d):''}
               ${['sulfur','cuco3'].indexOf(d.id)>=0?heatSceneHTML(d):''}
+              ${d.id==='cuag'?cuagSceneHTML(d):''}
               ${d.id==='alloys'?`<div class="alloybar" id="alloyBar" aria-hidden="true"></div>`:''}
               ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-hw l"></div><div class="dt-hw r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
               ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
@@ -4986,6 +5019,15 @@ function setupLab(d){
         try{ markStep('s4'); }catch(e){} },6200);
       setTimeout(function(){ if(d.id!=='cuco3')return; var lm=document.querySelector('#htLime'); if(lm) lm.classList.add('milky'); var lb=document.querySelector('#htLbubs'); if(lb) lb.classList.add('on'); },4300);
       run(); }); } }
+  if(d.id==='cuag'){ var _cw=document.querySelector('#cgDip'),_cl=document.querySelector('#cgLiquid'),_cs=document.querySelector('#cgSilver'),_ch=document.querySelector('#cgHint'),_clab=document.querySelector('#cgLab');
+    if(_cw){ _cw.addEventListener('click',function(){ if(done) return;
+      _cw.classList.add('dip');
+      try{ markStep('s0'); markStep('s1'); }catch(e){}
+      if(_ch) _ch.textContent='السلك في المحلول: انتظر ولاحِظ السلك والمحلول';
+      setTimeout(function(){ if(_cs)_cs.classList.add('on'); if(_ch)_ch.textContent='لاحِظ: طبقة فضية تترسب على السلك'; try{ markStep('s2'); }catch(e){} },2900);
+      setTimeout(function(){ if(_cl)_cl.classList.add('blue'); if(_ch)_ch.textContent='لاحِظ: المحلول يتحول أزرق (أيونات نحاس)'; try{ markStep('s3'); }catch(e){} },4400);
+      setTimeout(function(){ _cw.classList.remove('dip'); _cw.classList.add('lift'); if(_clab)_clab.textContent='محلول أزرق: أيونات نحاس'; if(_ch)_ch.textContent='ارفع السلك: عليه فضة والمحلول أزرق'; try{ markStep('s4'); }catch(e){} },9200);
+      run(); }); } }
   if(d.id==='na'||d.id==='ca'||d.id==='zn'){ var _mp=document.querySelector('#mtPiece'),_mh2=document.querySelector('#mtHint');
     if(_mp){ _mp.addEventListener('click',function(){ if(done) return; _mp.classList.add('go');
       var w=document.querySelector('.mt-water');
@@ -5189,7 +5231,7 @@ window.SFX=(function(){
 /* ================= المؤثرات ================= */
 function runFx(d,parts){
   if(window.SFX)SFX.fx(d.fx||[]);
-  if(document.querySelector('.bench.mg-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
+  if(document.querySelector('.bench.mg-on')||document.querySelector('.bench.mt-on')||document.querySelector('.bench.ht-on')||document.querySelector('.bench.cg-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
   const pc=d.pc||'#f2f4f7';
   (d.fx||[]).forEach(fx=>{
     if(fx==='bubbles'){ for(let i=0;i<12;i++)bubble(parts,i*90); effervesce(parts,2000,150); }
