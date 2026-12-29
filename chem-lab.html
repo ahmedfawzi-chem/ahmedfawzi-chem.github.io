@@ -140,7 +140,7 @@ body.in-view .wrap{padding-top:4px}
 .bench .mh-flame.on{opacity:1;animation:mtFlick .3s ease-in-out infinite alternate}
 .bench .mh-cup{transition:transform 1.7s cubic-bezier(.4,.05,.3,1),opacity 1s ease}
 .bench .mh-cup.down{transform:translateY(74px)}
-.bench .mh-cup.away{transform:translateY(-58px);opacity:.22}
+.bench .mh-cup.away{transform:translateY(-58px);opacity:0}
 .bench .mh-drop{opacity:0;transition:opacity 1.6s ease}
 .bench .mh-drop.on{opacity:1}
 .bench .mh-funnel{opacity:0;transition:opacity .8s ease}
@@ -2915,7 +2915,7 @@ function methaneSceneHTML(d){
       '<ellipse cx="240" cy="196" rx="44" ry="6" fill="none" stroke="#9db6cd" stroke-width="3"/>'+
       drops+
     '</g>'+
-    '<text x="240" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5">كأس بارد مقلوب فوق اللهب</text>'+
+    '<text id="mhCupLab" x="240" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5">كأس بارد مقلوب فوق اللهب</text>'+
     '<g class="mh-funnel" id="mhFunnel">'+
       '<path d="M196 198 L284 198 L252 158 L228 158 Z" fill="rgba(226,240,252,.26)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
       '<rect x="232" y="146" width="16" height="14" rx="3" fill="rgba(226,240,252,.26)" stroke="#9db6cd" stroke-width="3"/>'+
@@ -5249,6 +5249,7 @@ function setupLab(d){
         if(_mh2) _mh2.textContent='قطرات ماء على الجدار الداخلي: بخار الماء تكاثف'; try{ markStep('s3'); }catch(e){} },2600);
       setTimeout(function(){ if(_mc){ _mc.classList.remove('down'); _mc.classList.add('away'); }
         if(_mfn) _mfn.classList.add('on'); if(_mb) _mb.classList.add('on');
+        var _mcl=document.querySelector('#mhCupLab'); if(_mcl) _mcl.style.opacity='0';
         if(_mh2) _mh2.textContent='نجمع الغاز في القمع ونمرّره في ماء الجير'; },4800);
       setTimeout(function(){ if(_ml) _ml.classList.add('milky');
         if(_mh2) _mh2.textContent='ماء الجير يتعكر: ثاني أكسيد كربون'; try{ markStep('s4'); }catch(e){} },7200);
