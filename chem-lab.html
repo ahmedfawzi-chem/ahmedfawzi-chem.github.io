@@ -2278,7 +2278,7 @@ vid:'jI__JY7pqOM',vt:'مقارنة تفاعل الفلزات القلوية (ل�
 aim:'أن يستنتج الطالب علاقة القطبية بالذوبان من انتقال لون اليود إلى طبقة الهكسان.',
 safe:'الهكسان قابل للاشتعال وسام للاستنشاق؛ يُستخدم في دولاب الغازات بعيدًا عن اللهب.',
 tools:[{n:'ماء مقطر',c:'#d8efff',q:1},{n:'محلول يود بني',c:'#a9702f',q:1},{n:'هكسان',c:'#eef2f7',q:1}],
-fx:['color','mix'],resColor:'#8b4fc0',rise:65,
+fx:['color','mix'],resColor:'#8b4fc0',rise:65,twoLayer:['#eef7ff','#8b4fc0'],
 eq:'I₂(في الماء) + هكسان → I₂ ينتقل إلى طبقة الهكسان (بنفسجي)',eqn:'اليود غير قطبي، فقوى التجاذب بينه وبين جزيئات الهكسان (غير قطبية) أقوى من تجاذبه مع الماء القطبي، فينتقل إلى طبقة الهكسان ويظهر بلونه البنفسجي.',
 obs:['الماء والهكسان لا يمتزجان: طبقتان واضحتان','لون اليود البني في الماء يبهت','طبقة الهكسان العليا تبقى بنفسجية واضحة'],
 app:'استخلاص المواد في المعامل، وفصل الصبغات، وفهم ذوبان الأدوية في الجسم.',
@@ -4633,7 +4633,11 @@ function setupLab(d){
     hint.textContent=d.runMsg||'التفاعل جارٍ…';
     if(d.heat||d.elec) markStep('heat');
     const pwEl=$('#powder');
-    if(liqVol){ diffuseLiquid(d.resColor||'#eaf2fb', !!(d.heat||d.elec)); }
+    if(liqVol){ diffuseLiquid(d.resColor||'#eaf2fb', !!(d.heat||d.elec));
+      if(d.twoLayer){ setTimeout(function(){ var L=document.querySelector('#liquid'); if(!L) return;
+        L.style.background='linear-gradient(to top,'+d.twoLayer[0]+' 0 49.2%,rgba(255,255,255,.95) 49.2% 50.6%,'+d.twoLayer[1]+' 50.6% 100%)';
+        L.style.boxShadow='inset 0 0 0 1px rgba(12,40,66,.10), inset 0 -6px 10px rgba(0,0,0,.06)';
+      },900); } }
     if(d.layers && liqVol){ try{ setTimeout(function(){ var L=document.querySelector('#liquid'); if(!L) return;
       var v=document.querySelector('#vessel'); if(!v) return; var rL=L.getBoundingClientRect(), rV=v.getBoundingClientRect(); if(!rL.height) return;
       var n=d.layers.length, hh=rL.height/n, base=(rV.bottom-rL.bottom);
