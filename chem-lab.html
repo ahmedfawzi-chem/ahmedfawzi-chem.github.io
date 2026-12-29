@@ -164,8 +164,6 @@ body.in-view .wrap{padding-top:4px}
 .bench .sbscene .fhint{bottom:auto;top:10px}
 .bench .flscene .fhint{bottom:auto;top:10px}
 .bench .stscene .fhint{bottom:auto;top:10px}
-.bench .byscene .fhint{bottom:auto;top:8px}
-.bench .csscene .fhint{bottom:auto;top:8px}
 .bench .gv-wire{opacity:.12;transition:opacity .5s}
 .bench .gv-wire.on{opacity:1}
 .bench .gv-glow{opacity:0;transition:opacity .6s}
@@ -5746,12 +5744,12 @@ function setupLab(d){
       if(_bn===1){ if(_bw1) _bw1.setAttribute('opacity','1');
         boyleLayout(1);
         if(_br) _br.textContent='الضغط: ٢ atm'; if(_b2) _b2.textContent='الحجم: ٢٠ mL';
-        if(_bh) _bh.textContent='ثقل صغير: المكبس نزل والحجم قل للنص والضغط اتضاعف';
+        if(_bh) _bh.textContent='ثقل صغير: المكبس نزل والحجم قل للنص';
         try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
       else { if(_bw2) _bw2.setAttribute('opacity','1');
         boyleLayout(2);
         if(_br) _br.textContent='الضغط: ٤ atm'; if(_b2) _b2.textContent='الحجم: ١٠ mL';
-        if(_bh) _bh.textContent='ثقل تاني: المكبس نزل أكتر، الجزيئات بقت أكثف، والحجم قل — حاصل الضرب ثابت';
+        if(_bh) _bh.textContent='ثقل تاني: المكبس نزل أكتر والجزيئات أكثف والحجم قل';
         try{ markStep('s3'); markStep('s4'); }catch(e){} }
       run(); }); } }
   if(d.id==='charles'){ var _ch=document.querySelector('#csHit'),_cf=document.querySelector('#csFlask'),_cb=document.querySelector('#csBall'),_ch2=document.querySelector('#csHint'),_cn=0;
