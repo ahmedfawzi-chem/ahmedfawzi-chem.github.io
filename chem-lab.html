@@ -284,7 +284,7 @@ body.in-view .wrap{padding-top:4px}
 .bench .byscene{position:absolute;inset:0;z-index:6;display:none}
 .bench.by-on .byscene{display:block}
 .bench.by-on .vessel,.bench.by-on #thermo,.bench.by-on #tBadge,.bench.by-on #tlegend,.bench.by-on .stand,.bench.by-on .rgt,.bench.by-on .props,.bench.by-on .app,.bench.by-on .parts,.bench.by-on .table:before,.bench.by-on .tripod,.bench.by-on .burner,.bench.by-on .flame-bar,.bench.by-on .syr{display:none!important}
-.bench .by-gas{transition:height 1.2s ease,y 1.2s ease}
+.bench .by-dot{transition:cx .9s ease,cy .9s ease,opacity .6s ease}
 .bench .by-plunger{transition:transform 1.2s ease}
 .bench .by-hit{cursor:pointer}
 .bench.nh-on .nhscene,.bench.df-on .dfscene{display:block}
@@ -3370,20 +3370,22 @@ function flameSceneHTML(d){
 
 /* ===== مشهد قانون بويل ===== */
 function boyleSceneHTML(d){
+  var dots='';
+  for(var k=0;k<24;k++){ dots+='<circle class="by-dot" data-k="'+k+'" cx="0" cy="0" r="2.3" fill="#5f8fb8"/>'; }
   return '<div class="byscene" id="byScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<text x="362" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">محقنة محكمة: كل ما تزيد الضغط يقل حجم الغاز</text>'+
-    '<rect x="330" y="148" width="70" height="112" rx="8" fill="rgba(226,240,252,.35)" stroke="#a9c0d6" stroke-width="3.5"/>'+
-    '<rect class="by-gas" id="byGas" x="334" y="182" width="62" height="74" fill="#bfe0f5"/>'+
-    '<rect x="334" y="182" width="62" height="74" fill="none" stroke="#8fc3e2" stroke-width="2" opacity=".8"/>'+
-    '<rect x="348" y="258" width="34" height="12" rx="3" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
-    '<text x="474" y="168" text-anchor="start" font-size="10.5" font-weight="700" fill="#a9c6dc">هواء محبوس</text>'+
-    '<line x1="468" y1="174" x2="400" y2="206" stroke="#a9c6dc" stroke-width="1.4"/>'+
+    '<rect x="330" y="140" width="70" height="122" rx="8" fill="rgba(226,240,252,.22)" stroke="#a9c0d6" stroke-width="3.5"/>'+
+    '<g id="byDots">'+dots+'</g>'+
     '<g class="by-plunger" id="byPlunger">'+
-      '<rect x="352" y="108" width="26" height="76" rx="4" fill="#c9d6e3" stroke="#9aa7b4" stroke-width="2"/>'+
-      '<rect x="322" y="96" width="86" height="14" rx="6" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
+      '<rect x="326" y="164" width="78" height="14" rx="4" fill="#7b8794" stroke="#525d69" stroke-width="2"/>'+
+      '<rect x="355" y="104" width="20" height="62" rx="3" fill="#c9d6e3" stroke="#9aa7b4" stroke-width="2"/>'+
+      '<rect x="320" y="94" width="90" height="13" rx="5" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
     '</g>'+
     '<g id="byW1" opacity="0"></g>'+
     '<g id="byW2" opacity="0"></g>'+
+    '<rect x="348" y="258" width="34" height="12" rx="3" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
+    '<text x="474" y="150" text-anchor="start" font-size="10.5" font-weight="700" fill="#a9c6dc">غاز محبوس</text>'+
+    '<line x1="468" y1="156" x2="402" y2="200" stroke="#a9c6dc" stroke-width="1.4"/>'+
     '<g>'+
       '<rect x="512" y="140" width="176" height="104" rx="12" fill="rgba(9,30,52,.55)" stroke="#3f6d95" stroke-width="2"/>'+
       '<text x="600" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#cfe3f2">القراءة</text>'+
@@ -3394,7 +3396,22 @@ function boyleSceneHTML(d){
     '<rect class="by-hit" id="byHit" x="300" y="60" width="130" height="216" fill="transparent"/>'+
     '</svg><div class="fhint" id="byHint">اضغط المحقنة: ضع ثقلًا صغيرًا على المكبس</div></div>';
 }
-
+function boyleLayout(n){
+  var piston=[164,190,208][n], count=[10,17,24][n];
+  var pl=document.querySelector('#byPlunger'), dy=piston-164;
+  if(pl) pl.style.transform='translateY('+dy+'px)';
+  var dots=document.querySelectorAll('.by-dot');
+  var top=piston+14, bot=256, h=bot-top, w=56;
+  for(var i=0;i<dots.length;i++){
+    var dd=dots[i];
+    if(i>=count){ dd.setAttribute('opacity','0'); continue; }
+    dd.setAttribute('opacity','1');
+    var cols=Math.ceil(Math.sqrt(count*w/h))||4, col=i%cols, row=Math.floor(i/cols);
+    var rows=Math.ceil(count/cols);
+    var x=338+(col+0.5)*(w/cols), y=top+(row+0.5)*(h/rows);
+    dd.setAttribute('cx',x.toFixed(1)); dd.setAttribute('cy',y.toFixed(1));
+  }
+}
 /* ===== مشهد قانون شارل ===== */
 function charlesSceneHTML(d){
   return '<div class="csscene" id="csScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
@@ -5721,19 +5738,18 @@ function setupLab(d){
       setTimeout(function(){ if(_ml) _ml.classList.add('milky');
         if(_mh2) _mh2.textContent='ماء الجير يتعكر: ثاني أكسيد كربون'; try{ markStep('s4'); }catch(e){} },7200);
       run(); }); } }
-  if(d.id==='boyle'){ var _by=document.querySelector('#byHit'),_bg=document.querySelector('#byGas'),_bp=document.querySelector('#byPlunger'),_br=document.querySelector('#byRead'),_bh=document.querySelector('#byHint'),_bw1=document.querySelector('#byW1'),_bw2=document.querySelector('#byW2'),_bn=0;
-    if(_by){ _by.addEventListener('click',function(){ if(_bn>=2) return; _bn++;
-      if(_bn===1){ if(_bw1){ _bw1.innerHTML='<rect x="336" y="82" width="58" height="14" rx="4" fill="#8d98a4" stroke="#5f6b78" stroke-width="2"/>'; _bw1.setAttribute('opacity','1'); }
-        if(_bp) _bp.style.transform='translateY(12px)';
-        if(_bg){ _bg.setAttribute('y','194'); _bg.setAttribute('height','62'); }
-        if(_br){ _br.textContent='الضغط: ٢ atm'; var _b2=document.querySelector('#byRead2'); if(_b2) _b2.textContent='الحجم: ٢٠ mL'; }
-        if(_bh) _bh.textContent='ثقل صغير: الحجم قل للنص والضغط اتضاعف';
+  if(d.id==='boyle'){ var _by=document.querySelector('#byHit'),_br=document.querySelector('#byRead'),_b2=document.querySelector('#byRead2'),_bh=document.querySelector('#byHint'),_bw1=document.querySelector('#byW1'),_bw2=document.querySelector('#byW2'),_bn=0;
+    if(_by){ boyleLayout(0);
+      _by.addEventListener('click',function(){ if(_bn>=2) return; _bn++;
+      if(_bn===1){ if(_bw1){ _bw1.innerHTML='<rect x="330" y="60" width="70" height="13" rx="4" fill="#8d98a4" stroke="#5f6b78" stroke-width="2"/>'; _bw1.setAttribute('opacity','1'); }
+        boyleLayout(1);
+        if(_br) _br.textContent='الضغط: ٢ atm'; if(_b2) _b2.textContent='الحجم: ٢٠ mL';
+        if(_bh) _bh.textContent='ثقل صغير: المكبس نزل والحجم قل للنص والضغط اتضاعف';
         try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
-      else { if(_bw2){ _bw2.innerHTML='<rect x="330" y="68" width="70" height="14" rx="4" fill="#7d8794" stroke="#525d69" stroke-width="2"/>'; _bw2.setAttribute('opacity','1'); }
-        if(_bp) _bp.style.transform='translateY(24px)';
-        if(_bg){ _bg.setAttribute('y','206'); _bg.setAttribute('height','50'); }
-        if(_br){ _br.textContent='الضغط: ٤ atm'; var _b3=document.querySelector('#byRead2'); if(_b3) _b3.textContent='الحجم: ١٠ mL'; }
-        if(_bh) _bh.textContent='ثقل تاني: الضغط زاد تاني والحجم قل — حاصل الضرب ثابت';
+      else { if(_bw2){ _bw2.innerHTML='<rect x="322" y="44" width="86" height="13" rx="4" fill="#7d8794" stroke="#525d69" stroke-width="2"/>'; _bw2.setAttribute('opacity','1'); }
+        boyleLayout(2);
+        if(_br) _br.textContent='الضغط: ٤ atm'; if(_b2) _b2.textContent='الحجم: ١٠ mL';
+        if(_bh) _bh.textContent='ثقل تاني: المكبس نزل أكتر، الجزيئات بقت أكثف، والحجم قل — حاصل الضرب ثابت';
         try{ markStep('s3'); markStep('s4'); }catch(e){} }
       run(); }); } }
   if(d.id==='charles'){ var _ch=document.querySelector('#csHit'),_cf=document.querySelector('#csFlask'),_cb=document.querySelector('#csBall'),_ch2=document.querySelector('#csHint'),_cn=0;
