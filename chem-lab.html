@@ -1308,6 +1308,29 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
   body.present #sheet .tools{grid-column:2;grid-row:5}
   body.present #sheet .gain{grid-column:1;grid-row:6;margin-top:6px}
 }
+
+/* ===== شاشة الكشف عن الأيونات ===== */
+.ionwrap{padding:14px}
+.ionhead{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.ionpick{flex:1 1 150px;border:2px solid #dbe6f2;background:#fff;border-radius:14px;padding:10px 12px;font:700 14px/1.4 inherit;color:#0f2a4a;cursor:pointer;text-align:center}
+.ionpick.on{border-color:#0d9488;background:#e6fffb;box-shadow:0 2px 10px rgba(13,148,136,.18)}
+.iongrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.iongrid{grid-template-columns:repeat(2,1fr)}}
+.ioncard{background:#fff;border:1px solid #e2eaf4;border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 2px 8px rgba(15,42,74,.05)}
+.ioncard b{display:block;font-size:15px;color:#0f2a4a;margin-bottom:6px}
+.iontube{position:relative;width:46px;height:104px;margin:0 auto 8px;border:2px solid #c7d6e6;border-top:none;border-radius:0 0 23px 23px;background:linear-gradient(180deg,#f8fbff,#eef5fc);overflow:hidden}
+.ionliq{position:absolute;left:0;right:0;bottom:0;height:64%;background:#dfeaf5;transition:background .7s ease,height .7s ease}
+.iondrop{position:absolute;left:50%;top:-6px;width:8px;height:12px;margin-left:-4px;border-radius:50% 50% 50% 50%;background:#7fb3e0;opacity:0}
+.iondrop.go{animation:iondrop 1s ease-in forwards}
+@keyframes iondrop{0%{opacity:1;top:-4px}70%{opacity:1;top:52%}100%{opacity:0;top:64%}}
+.ioncap{font-size:11.5px;line-height:1.45;color:#42556b;min-height:32px}
+.ionbtn{margin-top:6px;width:100%;border:none;border-radius:10px;background:#0f2a4a;color:#fff;font:700 12.5px/1 inherit;padding:8px 4px;cursor:pointer}
+.ionbtn:disabled{background:#c9d5e2;color:#6b7c90;cursor:default}
+.iontable{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+.iontable th,.iontable td{border:1px solid #e2eaf4;padding:7px 6px;text-align:center}
+.iontable th{background:#eef4fb;color:#0f2a4a;font-weight:800}
+.iontable td.empty{color:#9aa9bb}
+.ionnote{margin-top:12px;background:#fff8e6;border:1px solid #f4dfa8;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.7;color:#5a4210}
 </style>
 </head>
 <body>
@@ -2280,6 +2303,20 @@ qs:[{q:'ليه كتلة المسحوق أكبر من كتلة الشريط؟',o:
 {q:'إيه الصيغة الأولية الناتجة؟',o:['MgO₂','Mg₂O','MgO'],a:2,w:'النسبة ١ : ١، فالصيغة MgO.'}],
 hints:['الفرق بين الكتلتين هو الأكسجين.','حوّل كل كتلة إلى مولات بالقسمة على الكتلة المولية.','اقسم المولات على أصغرها للوصول لأبسط نسبة.'],
 vid:'OuFqtxZJRvM',vt:'الصيغة الأولية لأكسيد المغنيسيوم — حرق مغنيسيوم في بوتقة وقياس الكتلة (إنجليزي)',vq:'الصيغة الأولية لأكسيد المغنيسيوم',runMsg:'الحرق شغال… راقب المسحوق الأبيض',doneMsg:'تم التفاعل ✔'},
+{id:'ions',s:2,tm:1,ions:1,ic:'🎨',t:'الكشف عن أيونات الفلزات',sub:'قطّر NaOH أو AgNO₃ على ستة محاليل وشوف لون الراسب',type:'كشف الأيونات',en:'—',u:'الوحدة ٤ · الكشف عن الأيونات',tp:'الكشف عن الأيونات',
+why:'كل أيون فلز له راسب بلونه المميز مع هيدروكسيد الصوديوم، وأيون الكلوريد له راسب أبيض مع نترات الفضة. من لون الراسب واختيار الكاشف نقدر نعرف الأيون الموجود في المحلول.',
+aim:'أن يختار الطالب الكاشف المناسب لكل محلول، ويلاحظ لون الراسب، ويستنتج نوع الأيون من اللون والكاشف.',
+safe:'محاليل النترات والفلزات تُتعامل بالقفاز والنظارة؛ نترات الفضة تترك بقعًا سوداء على الجلد والملابس، ولا تُخلط مع مواد أخرى بدون إشراف.',
+tools:[{n:'محاليل أيونية في أنابيب',c:'#cfe3ff',q:1}],
+eq:'Fe²⁺ + 2OH⁻ → Fe(OH)₂ (أخضر)   |   Ag⁺ + Cl⁻ → AgCl (أبيض)',eqn:'مع NaOH: أيونات Fe²⁺ بتدي راسب أخضر، Fe³⁺ بني محمر، Cu²⁺ أزرق، وAl³⁺ وZn²⁺ راسب أبيض يذوب في زيادة الكاشف. أيونات الكلوريد لا تتأثر بـNaOH، لكن مع AgNO₃ بتدي راسب أبيض AgCl يتحول للون الرمادي في الضوء. اللون + الكاشف = بصمة كل أيون.',
+obs:['لكل محلول لون أصلي قبل الإضافة (أخضر فاتح، بني برتقالي، أزرق، أو عديم اللون)','بإضافة NaOH يظهر راسب بلون مميز لكل أيون فلز','الراسب الأبيض لـAl³⁺ وZn²⁺ يذوب لو زاد الكاشف، وراسب AgCl الأبيض يظهر مع الكلوريد فقط'],
+app:'تحليل عينات المياه والمعادن للكشف عن الفلزات الثقيلة، وتحليل الأدوية والسبائك، وأساس التحليل النوعي في المعامل.',
+conc:'الكشف النوعي بيعتمد على كاشف محدد + علامة مشاهدة (لون أو راسب أو غاز). اللون لوحده مش كفاية بدون تحديد الكاشف.',
+qs:[{q:'أي كاشف بيدي راسب أبيض مع أيون الكلوريد؟',o:['هيدروكسيد الصوديوم','نترات الفضة','ماء مقطر'],a:1,w:'Ag⁺ + Cl⁻ → AgCl راسب أبيض.'},
+{q:'محلول أعطى راسبًا أزرق مع NaOH — الأيون إيه؟',o:['Fe³⁺','Cu²⁺','Zn²⁺'],a:1,w:'راسب أزرق = Cu(OH)₂.'},
+{q:'ليه راسب Al³⁺ يختفي لما نزود NaOH؟',o:['لأن الراسب يذوب في الزيادة','لأن الأيون يتبخر','لأن الكاشف فسد'],a:0,w:'هيدروكسيد الألومنيوم أمفوتيري بيذوب في زيادة القاعدة.'}],
+hints:['ابدأ بالكاشف NaOH وجرّبه على كل الأنابيب.','قارن لون الراسب بلون المحلول الأصلي.','الكلوريد مش فلز — جرّب عليه AgNO₃.'],
+vid:'KKJIF-HZrrk',vt:'الكشف عن أيونات الفلزات بالرواسب الملوّنة — تجربة حقيقية في المعمل (إنجليزي)',vq:'الكشف عن أيونات الفلزات',runMsg:'',doneMsg:''},
 
 ];
 
@@ -2482,6 +2519,7 @@ const UNITS=[
  {s:2,t:1,n:'الجدول الدوري ونشاط الفلزات',d:'تدرج النشاط في مجموعة الفلزات القلوية: ليثيوم وصوديوم وبوتاسيوم.',ids:['li']},
  {s:2,t:1,n:'الروابط والقطبية والتوصيل',d:'القطبية والذوبان، والمركبات الأيونية والجزيئية: أيها يوصل الكهرباء؟',ids:['polarity','cond']},
  {s:2,t:1,n:'الحسابات الكيميائية',d:'ماء التبلور والصيغة الأولية: الحساب من قياسات المعمل.',ids:['hydrate','formula']},
+ {s:2,t:1,n:'الكشف عن الأيونات',d:'كشف أيونات الفلزات بالرواسب الملوّنة والكلوريد بنترات الفضة.',ids:['ions']},
  {s:2,t:2,n:'الطاقة وسرعة التفاعل',d:'تفاعلات طاردة وماصة للحرارة، وعوامل زيادة سرعة التفاعل.',ids:['nh4cl','rate']},
  {s:2,t:2,n:'الهيدروكربونات',d:'احتراق الميثان: وقود هيدروكربوني وطاقة.',ids:['ch4']},
  {s:2,t:2,n:'الكيمياء العضوية ومشتقاتها',d:'الإيثانول والألدهيد والحمض والإستر: تحولات العائلة العضوية.',ids:['ester','ethox','naetoh','etohburn']},
@@ -3037,8 +3075,133 @@ function appLabelsHTML(d){
   items.push('🌀 قضيب تحريك');
   return '<b>الأدوات اللي بتستخدمها:</b>'+items.map(x=>'<span>'+x+'</span>').join('');
 }
+
+function openIons(d){
+  clearTimers();
+  const REAGS=[{k:'naoh',n:'هيدروكسيد الصوديوم NaOH'},{k:'agno3',n:'نترات الفضة AgNO₃'}];
+  const IONS=[
+    {id:'fe2',n:'Fe²⁺',sol:'حديد(II)',c:'#cfe3cd'},
+    {id:'fe3',n:'Fe³⁺',sol:'حديد(III)',c:'#e3c9ab'},
+    {id:'cu2',n:'Cu²⁺',sol:'نحاس(II)',c:'#bcd9f6'},
+    {id:'al3',n:'Al³⁺',sol:'ألومنيوم',c:'#eaf1f8'},
+    {id:'zn2',n:'Zn²⁺',sol:'زنك',c:'#eaf1f8'},
+    {id:'cl',n:'Cl⁻',sol:'كلوريد',c:'#eaf1f8'}
+  ];
+  const RES={
+    'fe2|naoh':{c:'#5f9c55',n:'Fe(OH)₂',t:'راسب أخضر'},
+    'fe3|naoh':{c:'#a4552a',n:'Fe(OH)₃',t:'راسب بني محمر'},
+    'cu2|naoh':{c:'#3f8ad4',n:'Cu(OH)₂',t:'راسب أزرق'},
+    'al3|naoh':{c:'#dfe6ee',n:'Al(OH)₃',t:'راسب أبيض هلامي يذوب في الزيادة'},
+    'zn2|naoh':{c:'#dfe6ee',n:'Zn(OH)₂',t:'راسب أبيض يذوب في الزيادة'},
+    'cl|naoh':{c:'',n:'—',t:'لا يحدث تغير'},
+    'fe2|agno3':{c:'',n:'—',t:'لا يحدث تغير'},
+    'fe3|agno3':{c:'',n:'—',t:'لا يحدث تغير'},
+    'cu2|agno3':{c:'',n:'—',t:'لا يحدث تغير'},
+    'al3|agno3':{c:'',n:'—',t:'لا يحدث تغير'},
+    'zn2|agno3':{c:'',n:'—',t:'لا يحدث تغير'},
+    'cl|agno3':{c:'#e6ebf1',n:'AgCl',t:'راسب أبيض'}
+  };
+  let reagent='naoh';
+  const tried={};
+  const cards=IONS.map(function(io){return '<div class="ioncard" data-ion="'+io.id+'"><b>'+io.n+'</b>'+
+    '<div class="iontube"><span class="iondrop"></span><span class="ionliq" style="background:'+io.c+'"></span></div>'+
+    '<div class="ioncap" data-cap="'+io.id+'">محلول '+io.sol+'</div>'+
+    '<button class="ionbtn" data-go="'+io.id+'">قطّر الكاشف</button></div>';}).join('');
+  $('#sheet').innerHTML=`
+  <div class="sheet-head">
+    <div class="sheet-id"><img src="${SCHOOL_LOGO}" alt="مدارس التربية الرقمية"><b>مدارس التربية الرقمية</b><i class="plat">المعمل الافتراضي للكيمياء الرقمية</i></div>
+    <div class="sheet-title"><h2>${d.ic} ${d.t}</h2>
+      <div class="meta">${(SEC.find(s=>s.k===d.s)||{}).name||''} · ${d.u} · ${d.type}</div></div>
+    <button class="x" id="closeSheet" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="ionwrap">
+    <p style="margin:0 0 8px;font-size:14px;line-height:1.8;color:#2b3d52">${d.aim}</p>
+    <div class="ionhead" id="ionhead">${REAGS.map(function(r){return '<button class="ionpick'+(r.k==='naoh'?' on':'')+'" data-r="'+r.k+'">'+r.n+'</button>';}).join('')}</div>
+    <div class="iongrid" id="iongrid">${cards}</div>
+    <table class="iontable" id="iontable">
+      <thead><tr><th>الأيون</th><th>الكاشف</th><th>اللون</th><th>الراسب</th></tr></thead>
+      <tbody><tr><td colspan="4" class="empty">لسه ما جرّبتش — اختار الكاشف واضغط «قطّر الكاشف» على كل محلول</td></tr></tbody>
+    </table>
+    <div class="ionnote" id="ionnote" style="display:none"></div>
+    <div class="panel" style="margin-top:14px;background:#fff8e6;border:1px solid #f4dfa8;border-radius:16px;padding:12px 14px">
+      <h4 style="margin:0 0 6px;color:#7a4a12">استفدت إيه؟</h4>
+      <div style="font-size:13.5px;line-height:1.85;color:#5a4210">${d.eqn}</div>
+      <div style="font-size:13px;line-height:1.8;color:#5a4210;margin-top:8px"><b>الخلاصة:</b> ${d.conc}</div>
+      <div style="font-size:13px;line-height:1.8;color:#5a4210;margin-top:8px"><b>فين تشوفها في الحياة؟</b> ${d.app}</div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h4>جرّب نفسك</h4>
+      ${(d.qs||[]).map(function(q,qi){return '<div class="qbox" data-q="'+qi+'"><p>'+q.q+'</p>'+q.o.map(function(o,oi){return '<button class="opt" data-i="'+oi+'">'+o+'</button>';}).join('')+'<div class="qfb"></div></div>';}).join('')}
+      <div id="ionhint" style="margin-top:10px"></div>
+      <button class="tool" id="ionhintBtn" type="button">💡 تلميح</button>
+    </div>
+    <div id="ionvid" style="display:none;margin-top:14px"></div>
+  </div>`;
+  $('#closeSheet').onclick=closeSheet;
+  document.querySelectorAll('#ionhead .ionpick').forEach(function(b){ b.onclick=function(){
+    reagent=b.getAttribute('data-r');
+    document.querySelectorAll('#ionhead .ionpick').forEach(function(x){x.classList.toggle('on',x===b);});
+  };});
+  function paintTable(){
+    const rows=[];
+    IONS.forEach(function(io){
+      const att=tried[io.id]||[];
+      if(!att.length){ rows.push('<tr><td><b>'+io.n+'</b></td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td></tr>'); return; }
+      att.forEach(function(k){
+        const r=RES[io.id+'|'+k];
+        rows.push('<tr><td><b>'+io.n+'</b></td><td>'+(k==='naoh'?'NaOH':'AgNO₃')+'</td><td>'+(r.c?'<span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #cbd5e1;background:'+r.c+';vertical-align:-2px"></span> '+r.t:'لا لون')+'</td><td>'+r.n+'</td></tr>');
+      });
+    });
+    $('#iontable').querySelector('tbody').innerHTML=rows.join('');
+  }
+  function checkDone(){
+    let n=0; IONS.forEach(function(io){ const a=tried[io.id]||[]; if(a.indexOf('naoh')>-1&&a.indexOf('agno3')>-1)n++; });
+    if(n===IONS.length && !$('#ionvid').innerHTML){
+      $('#ionnote').style.display='block';
+      $('#ionnote').innerHTML='<b>خلاصة:</b> هيدروكسيد الصوديوم بيدي رواسب ملوّنة مع أيونات الفلزات (أخضر Fe²⁺، بني محمر Fe³⁺، أزرق Cu²⁺، وأبيض مع Al³⁺ وZn²⁺ يذوب في الزيادة). نترات الفضة ما بتدي راسب مع الفلزات، لكن بتدي راسب أبيض AgCl مع أيون الكلوريد — وده اللي بيفرّق بينها.';
+      const v=$('#ionvid'); v.style.display='block';
+      v.innerHTML='<div style="background:#fff4e6;border:1px solid #f3d7b0;border-radius:14px;padding:12px"><b style="color:#7a4a12">شوفها على الحقيقة</b><div style="font-size:13px;color:#5b4a33;margin:4px 0 8px">'+d.vt+'</div>'+(d.vid?'<a href="https://www.youtube.com/watch?v='+d.vid+'" target="_blank" rel="noopener" style="display:inline-block;background:#c2410c;color:#fff;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:800">▶ شوفها على الحقيقة</a>':'')+'</div>';
+    }
+  }
+  document.querySelectorAll('.qbox').forEach(function(box){
+    const qi=+box.getAttribute('data-q'), q=(d.qs||[])[qi]; if(!q) return;
+    box.querySelectorAll('.opt').forEach(function(ob){
+      ob.onclick=function(){
+        if(box.dataset.done)return; box.dataset.done='1';
+        const i=+ob.getAttribute('data-i'), fb=box.querySelector('.qfb');
+        if(i===q.a){ ob.classList.add('good'); fb.className='qfb ok'; fb.textContent='صحيح ✔ — '+q.w; }
+        else { ob.classList.add('bad'); box.querySelectorAll('.opt')[q.a].classList.add('good'); fb.className='qfb no'; fb.textContent='الإجابة الصحيحة: '+q.o[q.a]+'. '+q.w; }
+      };
+    });
+  });
+  let ih=0;
+  const ihb=$('#ionhintBtn'); if(ihb){ ihb.onclick=function(){
+    const hs=d.hints||[]; const box=$('#ionhint');
+    if(ih<hs.length){ box.innerHTML+=(ih?'<br>':'')+'💡 '+hs[ih]; ih++; }
+    else box.innerHTML+='<br>مفيش تلميحات أكتر — جرّب كمان.';
+  };}
+  document.querySelectorAll('#iongrid .ionbtn').forEach(function(b){ b.onclick=function(){
+    const id=b.getAttribute('data-go');
+    const io=IONS.filter(function(x){return x.id===id;})[0];
+    const card=b.closest('.ioncard'); const liq=card.querySelector('.ionliq'); const drop=card.querySelector('.iondrop');
+    const r=RES[id+'|'+reagent];
+    if((tried[id]||[]).indexOf(reagent)>-1){
+      card.querySelector('[data-cap]').innerHTML='جرّبت '+ (reagent==='naoh'?'NaOH':'AgNO₃') +' على '+io.n+' خلاص — جرّب الكاشف التاني';
+      return;
+    }
+    drop.classList.remove('go'); void drop.offsetWidth; drop.classList.add('go');
+    later(function(){
+      if(r.c){ liq.style.background=r.c; liq.style.height='58%'; }
+      card.querySelector('[data-cap]').innerHTML=r.c?('<b style="color:#0f2a4a">'+r.t+'</b>'+(r.n!=='—'?' — '+r.n:'')):('لا تغير — '+ (reagent==='naoh'?'NaOH':'AgNO₃'));
+      const arr=tried[id]||[]; if(arr.indexOf(reagent)<0){ arr.push(reagent); } tried[id]=arr;
+      paintTable(); checkDone();
+    },1000);
+  };});
+}
+
 function openDetail(id){
   const d=DATA.find(x=>x.id===id); if(!d)return;
+  if(d.ions){ return openIons(d); }
   clearTimers();
   const sec=SEC.find(s=>s.k===d.s);
   const hasSolid=d.tools.some(t=>/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|فلفل|أمونيوم|نيكروم|حديد|يود/.test(t.n));
