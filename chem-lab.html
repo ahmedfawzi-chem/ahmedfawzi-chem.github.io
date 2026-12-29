@@ -91,6 +91,11 @@ body.in-view .wrap{padding-top:4px}
 .vcap{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;margin:6px auto 2px;max-width:96%;font-size:11px;font-weight:900;color:#0b2545;background:linear-gradient(180deg,#eaf4ff,#dcecfb);border:1px solid #bcd6ee;border-radius:10px;padding:5px 9px;line-height:1.35;text-align:center;box-shadow:0 2px 6px rgba(11,37,69,.08)}
 .vcap .vcap-g{color:#0e7490}
 .bench{position:relative;height:330px;border-radius:14px;overflow:hidden;background:linear-gradient(#f7fbff,#e9f1fb);border:1px solid #e2ecf7}
+.bench .balbox{position:absolute;inset-inline-start:16px;bottom:16px;width:128px;padding:7px 8px 6px;border-radius:12px;background:linear-gradient(#f6fafd,#dde7f1);border:1px solid #b9cbdc;box-shadow:0 8px 16px rgba(4,24,44,.32);text-align:center;z-index:6;font-family:inherit}
+.bench .balbox b{display:block;font-size:15px;font-weight:900;color:#0b3a5c;background:#eaf8f0;border:1px solid #b3d8c4;border-radius:7px;padding:3px 4px;letter-spacing:.4px}
+.bench .balbox small{display:block;margin-top:3px;font-size:9.5px;font-weight:800;color:#3f6280}
+.bench .balbox i{display:block;font-style:normal;font-size:11px;margin-bottom:2px}
+.bench.low-vessel .vessel.flask{bottom:100px}
 .bench .table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#c9a273,#a9825a)}
 .bench.cell-on .vessel{display:none!important}
 .bench.no-heat .burner,.bench.no-heat .flame-bar,.bench.no-heat .b-hint{display:none!important}
@@ -2384,7 +2389,7 @@ vid:'8_o8SnT4lfA',vt:'اتزان كلوريد الكوبالت — وردي وأ
 aim:'أن يتحقق الطالب بنفسه أن كتلة المواد الناتجة تساوي كتلة المواد المتفاعلة داخل نظام مغلق.',
 safe:'نترات الرصاص سامة وملوّثة للبيئة؛ تُستخدم بكميات صغيرة بالقفاز، ولا تُصب في الحوض مباشرة.',
 tools:[{n:'محلول نترات الرصاص',c:'#eef6ff',q:1},{n:'محلول يوديد البوتاسيوم',c:'#f8f8ee',q:1},{n:'دورق مخروطي بسدادة',c:'#eaf6ff',q:1}],
-fx:['precip'],pc:'#f2d64b',resColor:'#f2d64b',rise:55,
+fx:['precip'],pc:'#f2d64b',resColor:'#f2d64b',rise:55,lowvessel:1,balance:['١٠٥٫٠','١٠٥٫٠'],
 eq:'Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)',eqn:'المحلولان شفافان، وبعد خلطهما في الدورق المقفول يتكوّن راسب أصفر من يوديد الرصاص. الوزن الكلي قبل الرج وبعده واحد بالضبط، لأن الذرات أعادت ترتيب نفسها ولم يُفقد شيء خارج الدورق.',
 obs:['الميزان يقرأ ١٠٥٫٠ جم قبل الرج (محلولان + دورق + سدادة)','بعد الرج يتكوّن راسب أصفر داخل الدورق','قراءة الميزان بعد التفاعل ١٠٥٫٠ جم — نفس الكتلة تمامًا'],
 app:'ضبط حسابات المصانع عند تسجيل كتلة المواد الداخلة والخارجة، وفي حساب الانبعاثات الغازية، وفي المعايرة التحليلية.',
@@ -3410,9 +3415,10 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
+              ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
@@ -4671,6 +4677,7 @@ function setupLab(d){
       const gb=$('#gainBox'); if(gb){ gb.classList.add('on'); }
       $('#eqBox').style.display='block';
       if(d.twoLayer) twoLayerPaint();
+      if(d.balance){ var _br=document.querySelector('#balRead'); if(_br){ _br.textContent=d.balance[1]; _br.style.background='#fff6d8'; _br.style.borderColor='#e6cf87'; } }
       const ul=$('#obs'); ul.innerHTML='';
       d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
       if(!ST.done[d.id]){ST.done[d.id]=Date.now();addPts(10);logResult('تجربة',d.t,10);}
