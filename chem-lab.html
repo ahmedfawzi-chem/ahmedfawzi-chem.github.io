@@ -3515,7 +3515,7 @@ function openDetail(id){
                 <div class="cap"></div><div class="body"><div class="fill" style="background:${vividCol(t.n,col)}"></div></div>
                 <div class="lb">${t.n}</div></div>`;}).join('')}
             </div>
-            <div class="gear" id="gearShelf">
+            <div class="gear" id="gearShelf"${d.id==='discharge'?' style="display:none"':''}>
               ${usesHeat(d)?'<div class="gtool" data-gear="burner" title="اضغط لتشغيل الموقد أو إطفائه"><i>🔥</i><span data-i18n="gear.burner">موقد بنزن</span></div>':''}
               <div class="gtool" data-gear="thermo" title="اسحب للمنضدة أو اضغط"><i>🌡️</i><span data-i18n="gear.thermo">مقياس حرارة</span></div>
               ${hasSolid?'<div class="gtool" data-gear="balance" title="اسحب للمنضدة أو اضغط"><i>⚖️</i><span data-i18n="gear.balance">ميزان رقمي</span></div>':''}
