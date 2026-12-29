@@ -96,6 +96,9 @@ body.in-view .wrap{padding-top:4px}
 .bench .balbox small{display:block;margin-top:3px;font-size:9.5px;font-weight:800;color:#3f6280}
 .bench .balbox i{display:block;font-style:normal;font-size:11px;margin-bottom:2px}
 .bench.low-vessel .vessel.flask{bottom:104px!important;transform:translateX(-50%) scale(.94);transform-origin:bottom center}
+.bench.glowtube .vessel.tube .liquid{height:88%!important;background:linear-gradient(to top,rgba(255,127,182,.98),rgba(255,158,198,.86) 45%,rgba(255,205,225,.6))!important;box-shadow:0 0 26px rgba(255,127,182,.8),inset 0 0 18px rgba(255,255,255,.55)!important;border-radius:0 0 46% 46%/0 0 22% 22%}
+.bench.glowtube .vstack .lay{display:none!important}
+.bench.glowtube .vessel.tube{border-color:rgba(255,190,215,.55)}
 .bench .table{position:absolute;inset-inline:0;bottom:0;height:46px;background:linear-gradient(#c9a273,#a9825a)}
 .bench.cell-on .vessel{display:none!important}
 .bench.no-heat .burner,.bench.no-heat .flame-bar,.bench.no-heat .b-hint{display:none!important}
@@ -2389,7 +2392,7 @@ vid:'8_o8SnT4lfA',vt:'اتزان كلوريد الكوبالت — وردي وأ
 aim:'أن يربط الطالب بين نوع الغاز داخل أنبوب التفريغ ولون التوهج، ويفسّره بانتقال الإلكترون بين مستويات الطاقة.',
 safe:'الجهد العالي خطر: الأنبوب يُشغَّل من مصدر معزول ولا يُلمس أثناء التشغيل، ويُشاهد في غرفة مظلمة.',
 tools:[{n:'أنبوب تفريغ مفرّغ من الهواء',c:'#e4edf8',q:1},{n:'غاز النيون',c:'#f9d7e1',q:1},{n:'مصدر جهد عالٍ',c:'#ccd6e2',q:1}],
-fx:['glow'],resColor:'#ff7fb6',rise:93,
+fx:['glow'],resColor:'#ff7fb6',rise:88,glowtube:1,
 eq:'Ne + طاقة كهربائية → Ne* (مثارة) → Ne + ضوء',eqn:'الإلكترونات المعجّلة تصطدم بذرات النيون فترفع إلكتروناتها لمستوى أعلى، وعند رجوعها لمستواها الأصلي يُطلق فرق الطاقة ضوءًا بلون مميز. لون النيون أحمر برتقالي، والأرجون بنفسجي، والهيليوم وردي.',
 obs:['الأنبوب مظلم قبل توصيل الجهد العالي','عند توصيل الجهد يتوهج الغاز داخل الأنبوب بلون وردي برتقالي واضح','اللون يتغير بتغيير الغاز، وهو دليل على نوع الغاز داخل الأنبوب'],
 app:'مصابيح النيون ولافتات الإعلانات، ومصابيح الفلورسنت الموفرة، وتحليل الغازات في المختبرات، ومطياف الانبعاث.',
@@ -3429,7 +3432,7 @@ function openDetail(id){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
               ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
