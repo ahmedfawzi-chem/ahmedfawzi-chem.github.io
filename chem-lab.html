@@ -159,6 +159,7 @@ body.in-view .wrap{padding-top:4px}
 .bench .gvscene svg,.bench .dcscene svg,.bench .hyscene svg{position:absolute;inset:0;width:100%;height:100%}
 .bench .gvscene .fhint,.bench .dcscene .fhint,.bench .hyscene .fhint,.bench .nhscene .fhint,.bench .dfscene .fhint{bottom:auto;top:10px}
 .bench .wtscene .fhint{top:auto;bottom:2px}
+.bench .rsscene .fhint{bottom:auto;top:10px}
 .bench .gv-wire{opacity:.12;transition:opacity .5s}
 .bench .gv-wire.on{opacity:1}
 .bench .gv-glow{opacity:0;transition:opacity .6s}
@@ -207,6 +208,16 @@ body.in-view .wrap{padding-top:4px}
 .bench .wt-wire{stroke:#8d9aa7;transition:stroke .6s ease}
 .bench .wt-wire.on{stroke:#f0b23a}
 .bench .wt-hit{cursor:pointer}
+.bench .rsscene{position:absolute;inset:0;z-index:6;display:none}
+.bench.rs-on .rsscene{display:block}
+.bench.rs-on .vessel,.bench.rs-on #thermo,.bench.rs-on #tBadge,.bench.rs-on #tlegend,.bench.rs-on .stand,.bench.rs-on .rgt,.bench.rs-on .props,.bench.rs-on .app,.bench.rs-on .parts,.bench.rs-on .table:before,.bench.rs-on .tripod,.bench.rs-on .burner,.bench.rs-on .flame-bar,.bench.rs-on .syr{display:none!important}
+.bench .rs-spot{opacity:0;transition:opacity 1.2s ease}
+.bench .rs-spot.on{opacity:.95}
+.bench .rs-tint{opacity:0;transition:opacity 2s ease}
+.bench .rs-tint.on{opacity:.45}
+.bench .rs-ring{opacity:0;transition:opacity .8s ease}
+.bench .rs-ring.on{opacity:1}
+.bench .rs-hit{cursor:pointer}
 .bench.nh-on .nhscene,.bench.df-on .dfscene{display:block}
 .bench.nh-on .vessel,.bench.nh-on #thermo,.bench.nh-on #tBadge,.bench.nh-on #tlegend,.bench.nh-on .stand,.bench.nh-on .rgt,.bench.nh-on .props,.bench.nh-on .app,.bench.nh-on .parts,.bench.nh-on .table:before,.bench.nh-on .tripod,.bench.nh-on .burner,.bench.nh-on .flame-bar,.bench.nh-on .syr,.bench.df-on .vessel,.bench.df-on #thermo,.bench.df-on #tBadge,.bench.df-on #tlegend,.bench.df-on .stand,.bench.df-on .rgt,.bench.df-on .props,.bench.df-on .app,.bench.df-on .parts,.bench.df-on .table:before,.bench.df-on .tripod,.bench.df-on .burner,.bench.df-on .flame-bar,.bench.df-on .syr{display:none!important}
 .bench .nh-wisp{opacity:0}
@@ -3095,7 +3106,7 @@ function waterSceneHTML(d){
     '<rect x="392" y="10" width="34" height="30" rx="4" fill="#586672"/>'+
     '<text x="362" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#eaf6ff">−</text>'+
     '<text x="410" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#eaf6ff">+</text>'+
-    '<text x="438" y="28" text-anchor="start" font-size="11.5" font-weight="800" fill="#cfe3f5">بطارية ٩ فولت</text>'+
+    '<text x="390" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#cfe3f5">بطارية ٩ فولت</text>'+
     '<path class="wt-wire" d="M352 20 L306 20 L306 62" fill="none" stroke-width="4" stroke-linecap="round"/>'+
     '<path class="wt-wire" d="M428 20 L504 20 L504 62" fill="none" stroke-width="4" stroke-linecap="round"/>'+
     '<text x="288" y="58" text-anchor="middle" font-size="15" font-weight="900" fill="#eaf6ff">−</text>'+
@@ -3118,6 +3129,41 @@ function waterSceneHTML(d){
     ''+
     '<rect class="wt-hit" id="wtHit" x="250" y="60" width="312" height="212" fill="transparent"/>'+
     '</svg><div class="fhint" id="wtHint">اضغط الحوض لبدء التحليل الكهربائي</div></div>';
+}
+
+/* ===== مشهد صدأ الحديد ===== */
+function rustSceneHTML(d){
+  var spots='';
+  [[246,236,.2],[262,230,.5],[278,222,.8],[292,216,1.1],[252,226,1.4],[270,218,1.7]].forEach(function(b){
+    spots+='<ellipse class="rs-spot" cx="'+b[0]+'" cy="'+b[1]+'" rx="7" ry="4.5" fill="#8b5a2b" style="transition-delay:'+b[2]+'s"/>'});
+  return '<div class="rsscene" id="rsScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<text x="362" y="108" text-anchor="middle" font-size="12.5" font-weight="800" fill="#eaf6ff">الصدأ يحتاج ماءً وأكسجينًا معًا</text>'+
+    '<text x="250" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">كأس ماء + هواء</text>'+
+    '<text x="470" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">مسمار مغطى بالزيت</text>'+
+    '<ellipse cx="250" cy="278" rx="78" ry="8" fill="rgba(226,240,252,.26)"/>'+
+    '<ellipse cx="470" cy="278" rx="78" ry="8" fill="rgba(226,240,252,.26)"/>'+
+    '<path d="M180 160 L180 262 Q180 274 194 274 L306 274 Q320 274 320 262 L320 160" fill="rgba(226,240,252,.15)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+    '<rect x="186" y="198" width="128" height="72" fill="#cfe9f7"/>'+
+    '<line x1="186" y1="198" x2="314" y2="198" stroke="#a6cfe6" stroke-width="2"/>'+
+    '<path d="M400 160 L400 262 Q400 274 414 274 L526 274 Q540 274 540 262 L540 160" fill="rgba(226,240,252,.15)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+    '<rect x="406" y="198" width="128" height="72" fill="#cfe9f7"/>'+
+    '<line x1="406" y1="198" x2="534" y2="198" stroke="#a6cfe6" stroke-width="2"/>'+
+    '<g transform="rotate(-14 250 232)">'+
+      '<rect x="206" y="228" width="80" height="9" rx="3" fill="#b9c2cc" stroke="#98a4b0" stroke-width="1.5"/>'+
+      '<rect x="284" y="223" width="15" height="18" rx="2" fill="#b9c2cc" stroke="#98a4b0" stroke-width="1.5"/>'+
+      spots+
+    '</g>'+
+    '<g transform="rotate(-14 470 232)">'+
+      '<rect x="426" y="228" width="80" height="9" rx="3" fill="#b9c2cc" stroke="#98a4b0" stroke-width="1.5"/>'+
+      '<rect x="504" y="223" width="15" height="18" rx="2" fill="#b9c2cc" stroke="#98a4b0" stroke-width="1.5"/>'+
+      '<rect x="426" y="226" width="80" height="13" rx="6" fill="#e9d9a8" opacity=".75"/>'+
+    '</g>'+
+    '<rect class="rs-tint" id="rsTint" x="186" y="198" width="128" height="72" fill="#c8a678"/>'+
+    '<circle class="rs-ring" id="rsRing" cx="470" cy="232" r="54" fill="none" stroke="#8fe3b0" stroke-width="3" stroke-dasharray="7 6"/>'+
+    '<text x="250" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">ماء + أكسجين الهواء</text>'+
+    '<text x="470" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">الزيت يمنع وصول الماء والأكسجين</text>'+
+    '<rect class="rs-hit" id="rsHit" x="180" y="150" width="360" height="130" fill="transparent"/>'+
+    '</svg><div class="fhint" id="rsHint">اضغط الكأس واترك المسمار عدة أيام</div></div>';
 }
 
 /* ===== مشهد الترسيب (كلوريد فضة، يوديد رصاص، كبريتات باريوم) ===== */
@@ -3778,6 +3824,7 @@ const CUSTOM_ITEMS={
   nh3:['🧪 أنبوب غاز أمونيا NH₃','🧪 أنبوب غاز حمض HCl مركز','🧤 ماسك معدني'],
   galvanic:['🧪 كأسان (بيشر)','🔩 قطب نحاس + قطب خارصين','🧂 قنطرة ملحية','🔌 مقياس جهد (فولتميتر)','🔗 أسلاك توصيل','🌀 قضيب تحريك'],
   water:['🧪 حوض زجاجي','⚫ قطبَا جرافيت','🔋 بطارية ٩ فولت + أسلاك','💧 ماء مقطر + قطرات حمض','🧪 أنبوبان زجاجيان مقلوبان'],
+  rust:['🔩 مسمار حديد نظيف','💧 ماء + هواء','🛢️ زيت لتغطية المسمار'],
   cond:['🧪 كأس (بيشر)','⚫ قطبَا جرافيت','🔋 بطارية + مصباح','💧 ماصة ٥ mL','⚖️ ميزان رقمي','🌀 قضيب تحريك'],
   discharge:['💡 أنبوب تفريغ مغلق بغاز النيون','⚡ مصدر جهد عالٍ بأسلاك','🟣 غاز نيون'],
   ch4:['🔥 أنبوب غاز الميثان على المنضدة','🧊 كأس زجاجي بارد','🧴 قمع + أنبوب توصيل','🧪 أنبوب ماء الجير']
@@ -3992,7 +4039,7 @@ function openDetail(id,_nav){
               <ol class="steps-l" id="stepList"></ol>
             </div>
             <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
-            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}${d.id==='cuag'?' cg-on':''}${['agcl','baso4','pbi2'].indexOf(d.id)>=0?' pp-on':''}${d.id==='galvanic'?' gv-on':''}${d.id==='discharge'?' dc-on':''}${d.id==='hydro'?' hy-on':''}${d.id==='ch4'?' mh-on':''}${d.id==='nh3'?' nh-on':''}${d.id==='diff'?' df-on':''}${d.id==='water'?' wt-on':''}" id="bench">
+            <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}${d.id==='cuag'?' cg-on':''}${['agcl','baso4','pbi2'].indexOf(d.id)>=0?' pp-on':''}${d.id==='galvanic'?' gv-on':''}${d.id==='discharge'?' dc-on':''}${d.id==='hydro'?' hy-on':''}${d.id==='ch4'?' mh-on':''}${d.id==='nh3'?' nh-on':''}${d.id==='diff'?' df-on':''}${d.id==='water'?' wt-on':''}${d.id==='rust'?' rs-on':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
               ${d.id==='mixsep'?`<div class="filtscene" id="filtScene">
@@ -4048,7 +4095,7 @@ function openDetail(id,_nav){
               ${d.id==='galvanic'?galvanicSceneHTML(d):''}
               ${d.id==='discharge'?dischargeSceneHTML(d):''}
               ${d.id==='hydro'?hydroSceneHTML(d):''}
-              ${d.id==='nh3'?nh3SceneHTML(d):''}${d.id==='diff'?diffSceneHTML(d):''}${d.id==='water'?waterSceneHTML(d):''}
+              ${d.id==='nh3'?nh3SceneHTML(d):''}${d.id==='diff'?diffSceneHTML(d):''}${d.id==='water'?waterSceneHTML(d):''}${d.id==='rust'?rustSceneHTML(d):''}
               ${d.id==='ch4'?methaneSceneHTML(d):''}
               ${d.id==='alloys'?`<div class="alloybar" id="alloyBar" aria-hidden="true"></div>`:''}
               ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-hw l"></div><div class="dt-hw r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
@@ -5375,6 +5422,14 @@ function setupLab(d){
       setTimeout(function(){ if(_ml) _ml.classList.add('milky');
         if(_mh2) _mh2.textContent='ماء الجير يتعكر: ثاني أكسيد كربون'; try{ markStep('s4'); }catch(e){} },7200);
       run(); }); } }
+  if(d.id==='rust'){ var _rs=document.querySelector('#rsHit'),_rsp=document.querySelectorAll('.rs-spot'),_rst=document.querySelector('#rsTint'),_rsr=document.querySelector('#rsRing'),_rs2=document.querySelector('#rsHint');
+    if(_rs){ _rs.addEventListener('click',function(){ if(done) return;
+      try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){}
+      if(_rs2) _rs2.textContent='المسمار نصفه في الماء ونصفه في الهواء: الشرطان متوفران';
+      setTimeout(function(){ _rsp.forEach(function(x){x.classList.add('on')}); try{ markStep('s3'); }catch(e){} if(_rs2) _rs2.textContent='بقع بنية محمرة هشة على السطح: صدأ'; },2200);
+      setTimeout(function(){ if(_rst) _rst.classList.add('on'); },3400);
+      setTimeout(function(){ if(_rsr) _rsr.classList.add('on'); try{ markStep('s4'); }catch(e){} if(_rs2) _rs2.textContent='المسمار المغطى بالزيت لم يصدأ: الزيت عزل الهواء والماء'; },5200);
+      run(); }); } }
   if(d.id==='water'){ var _wt=document.querySelector('#wtHit'),_wc=document.querySelector('#wtCur'),_wh=document.querySelector('#wtGasH'),_wo=document.querySelector('#wtGasO'),_wt2=document.querySelector('#wtHint');
     if(_wt){ _wt.addEventListener('click',function(){ if(done) return;
       document.querySelectorAll('.wt-wire').forEach(function(x){x.classList.add('on')});
@@ -5655,7 +5710,7 @@ window.SFX=(function(){
 /* ================= المؤثرات ================= */
 function runFx(d,parts){
   if(window.SFX)SFX.fx(d.fx||[]);
-  if(document.querySelector('.bench.mg-on')||document.querySelector('.bench.mt-on')||document.querySelector('.bench.ht-on')||document.querySelector('.bench.cg-on')||document.querySelector('.bench.pp-on')||document.querySelector('.bench.gv-on')||document.querySelector('.bench.dc-on')||document.querySelector('.bench.hy-on')||document.querySelector('.bench.mh-on')||document.querySelector('.bench.nh-on')||document.querySelector('.bench.df-on')||document.querySelector('.bench.wt-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
+  if(document.querySelector('.bench.mg-on')||document.querySelector('.bench.mt-on')||document.querySelector('.bench.ht-on')||document.querySelector('.bench.cg-on')||document.querySelector('.bench.pp-on')||document.querySelector('.bench.gv-on')||document.querySelector('.bench.dc-on')||document.querySelector('.bench.hy-on')||document.querySelector('.bench.mh-on')||document.querySelector('.bench.nh-on')||document.querySelector('.bench.df-on')||document.querySelector('.bench.wt-on')||document.querySelector('.bench.rs-on')) return; /* مشهد المغنيسيوم له مؤثراته المرسومة داخل SVG؛ لا جزيئات عامة */
   const pc=d.pc||'#f2f4f7';
   (d.fx||[]).forEach(fx=>{
     if(fx==='bubbles'){ for(let i=0;i<12;i++)bubble(parts,i*90); effervesce(parts,2000,150); }
