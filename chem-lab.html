@@ -3052,7 +3052,7 @@ function nh3SceneHTML(d){
       '<ellipse cx="380" cy="192" rx="24" ry="17" fill="url(#nhG)"/>'+
       '<ellipse cx="362" cy="150" rx="20" ry="14" fill="url(#nhG)"/>'+
     '</g>'+
-    '<text class="nh-lab" id="nhLab" x="362" y="288" text-anchor="middle" font-size="12.5" font-weight="800" fill="#eaf6ff">سحابة بيضاء: دقائق كلوريد أمونيوم صلبة NH₄Cl</text>'+
+    '<text class="nh-lab" id="nhLab" x="362" y="248" text-anchor="middle" font-size="12.5" font-weight="800" fill="#eaf6ff">سحابة بيضاء: دقائق كلوريد أمونيوم صلبة NH₄Cl</text>'+
     '<rect class="nh-hit" id="nhHit" x="118" y="140" width="489" height="80" fill="transparent"/>'+
     '</svg><div class="fhint" id="nhHint">اضغط المنضدة لتفتح طرفي الأنبوبين</div></div>';
 }
@@ -3078,8 +3078,8 @@ function diffSceneHTML(d){
       '<ellipse cx="452" cy="184" rx="26" ry="26" fill="url(#dfG)"/>'+
       '<ellipse cx="452" cy="184" rx="10" ry="17" fill="#ffffff" opacity=".95"/>'+
     '</g>'+
-    '<text x="362" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">حلقة بيضاء من NH₄Cl تتكوّن قريبًا من طرف الحمض</text>'+
-    '<text x="362" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a9c6dc">الأمونيا الأخف تنتشر أسرع من HCl الأثقل</text>'+
+    '<text x="362" y="238" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">حلقة بيضاء من NH₄Cl تتكوّن قريبًا من طرف الحمض</text>'+
+    '<text x="362" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a9c6dc">الأمونيا الأخف تنتشر أسرع من HCl الأثقل</text>'+
     '<rect class="df-hit" id="dfHit" x="110" y="150" width="505" height="70" fill="transparent"/>'+
     '</svg><div class="fhint" id="dfHint">اضغط الأنبوب ثم اتركه ساكنًا</div></div>';
 }
@@ -3087,33 +3087,33 @@ function diffSceneHTML(d){
 /* ===== مشهد التحليل الكهربائي للماء ===== */
 function waterSceneHTML(d){
   var bubL='',bubR='';
-  [[302,206,0],[310,196,.5],[306,216,1]].forEach(function(b){bubL+='<circle class="wt-bub" cx="'+b[0]+'" cy="'+b[1]+'" r="3" fill="#ffffff" style="animation-delay:'+b[2]+'s"/>'});
-  [[500,206,0],[508,196,.6],[504,216,1.1]].forEach(function(b){bubR+='<circle class="wt-bub" cx="'+b[0]+'" cy="'+b[1]+'" r="3" fill="#ffffff" style="animation-delay:'+b[2]+'s"/>'});
+  [[302,214,0],[310,204,.5],[306,224,1]].forEach(function(b){bubL+='<circle class="wt-bub" cx="'+b[0]+'" cy="'+b[1]+'" r="3" fill="#ffffff" style="animation-delay:'+b[2]+'s"/>'});
+  [[500,214,0],[508,204,.6],[504,224,1.1]].forEach(function(b){bubR+='<circle class="wt-bub" cx="'+b[0]+'" cy="'+b[1]+'" r="3" fill="#ffffff" style="animation-delay:'+b[2]+'s"/>'});
   return '<div class="wtscene" id="wtScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<rect x="350" y="30" width="80" height="40" rx="7" fill="#3f4b57" stroke="#2b343c" stroke-width="2"/>'+
-    '<rect x="392" y="34" width="34" height="32" rx="4" fill="#586672"/>'+
-    '<text x="362" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#eaf6ff">−</text>'+
-    '<text x="410" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#eaf6ff">+</text>'+
-    '<text x="390" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#cfe3f5">بطارية</text>'+
-    '<path class="wt-wire" d="M352 44 L306 44 L306 100" fill="none" stroke-width="4" stroke-linecap="round"/>'+
-    '<path class="wt-wire" d="M428 44 L504 44 L504 100" fill="none" stroke-width="4" stroke-linecap="round"/>'+
-    '<ellipse cx="400" cy="312" rx="150" ry="9" fill="rgba(226,240,252,.26)"/>'+
-    '<path d="M250 210 L250 296 Q250 308 264 308 L548 308 Q562 308 562 296 L562 210" fill="rgba(226,240,252,.16)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
-    '<rect x="256" y="232" width="298" height="70" fill="#bfe2f6"/>'+
-    '<line x1="256" y1="232" x2="554" y2="232" stroke="#a6cfe6" stroke-width="2"/>'+
-    '<rect x="300" y="96" width="12" height="112" rx="3" fill="#4b5563"/>'+
-    '<rect x="498" y="96" width="12" height="112" rx="3" fill="#4b5563"/>'+
-    '<rect x="282" y="112" width="48" height="122" rx="8" fill="rgba(226,240,252,.22)" stroke="#9db6cd" stroke-width="3"/>'+
-    '<rect x="480" y="112" width="48" height="122" rx="8" fill="rgba(226,240,252,.22)" stroke="#9db6cd" stroke-width="3"/>'+
-    '<rect class="wt-gas" id="wtGasH" x="286" y="116" width="40" height="102" rx="5" fill="#eaf6ff" opacity=".9"/>'+
-    '<rect class="wt-gas" id="wtGasO" x="484" y="116" width="40" height="50" rx="5" fill="#eaf6ff" opacity=".9"/>'+
+    '<rect x="350" y="6" width="80" height="38" rx="7" fill="#3f4b57" stroke="#2b343c" stroke-width="2"/>'+
+    '<rect x="392" y="10" width="34" height="30" rx="4" fill="#586672"/>'+
+    '<text x="362" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#eaf6ff">−</text>'+
+    '<text x="410" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#eaf6ff">+</text>'+
+    '<text x="440" y="28" text-anchor="start" font-size="11.5" font-weight="800" fill="#cfe3f5">بطارية</text>'+
+    '<path class="wt-wire" d="M352 20 L306 20 L306 64" fill="none" stroke-width="4" stroke-linecap="round"/>'+
+    '<path class="wt-wire" d="M428 20 L504 20 L504 64" fill="none" stroke-width="4" stroke-linecap="round"/>'+
+    '<text x="288" y="62" text-anchor="middle" font-size="15" font-weight="900" fill="#eaf6ff">−</text>'+
+    '<text x="486" y="62" text-anchor="middle" font-size="15" font-weight="900" fill="#eaf6ff">+</text>'+
+    '<ellipse cx="400" cy="272" rx="150" ry="8" fill="rgba(226,240,252,.26)"/>'+
+    '<path d="M250 170 L250 256 Q250 268 264 268 L548 268 Q562 268 562 256 L562 170" fill="rgba(226,240,252,.16)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+    '<rect x="256" y="190" width="298" height="72" fill="#bfe2f6"/>'+
+    '<line x1="256" y1="190" x2="554" y2="190" stroke="#a6cfe6" stroke-width="2"/>'+
+    '<rect x="300" y="62" width="12" height="114" rx="3" fill="#4b5563"/>'+
+    '<rect x="498" y="62" width="12" height="114" rx="3" fill="#4b5563"/>'+
+    '<rect x="282" y="76" width="48" height="112" rx="8" fill="rgba(226,240,252,.22)" stroke="#9db6cd" stroke-width="3"/>'+
+    '<rect x="480" y="76" width="48" height="112" rx="8" fill="rgba(226,240,252,.22)" stroke="#9db6cd" stroke-width="3"/>'+
+    '<rect class="wt-gas" id="wtGasH" x="286" y="80" width="40" height="90" rx="5" fill="#eaf6ff" opacity=".9"/>'+
+    '<rect class="wt-gas" id="wtGasO" x="484" y="80" width="40" height="45" rx="5" fill="#eaf6ff" opacity=".9"/>'+
     '<g class="wt-cur" id="wtCur">'+bubL+bubR+'</g>'+
-    '<text x="306" y="330" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">هيدروجين H₂ (ضعف الحجم)</text>'+
-    '<text x="504" y="330" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">أكسجين O₂</text>'+
-    '<text x="306" y="350" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">القطب السالب (−)</text>'+
-    '<text x="504" y="350" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">القطب الموجب (+)</text>'+
-    '<text x="400" y="292" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f3b57">ماء مقطر + قطرات حمض (للتوصيل)</text>'+
-    '<rect class="wt-hit" id="wtHit" x="250" y="110" width="312" height="200" fill="transparent"/>'+
+    '<text x="306" y="284" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">هيدروجين H₂ (ضعف الحجم)</text>'+
+    '<text x="504" y="284" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">أكسجين O₂</text>'+
+    '<text x="400" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f3b57">ماء مقطر + قطرات حمض (للتوصيل)</text>'+
+    '<rect class="wt-hit" id="wtHit" x="250" y="60" width="312" height="212" fill="transparent"/>'+
     '</svg><div class="fhint" id="wtHint">اضغط الحوض لبدء التحليل الكهربائي</div></div>';
 }
 
