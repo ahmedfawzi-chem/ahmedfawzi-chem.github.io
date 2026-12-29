@@ -96,9 +96,9 @@ body.in-view .wrap{padding-top:4px}
 .bench .balbox small{display:block;margin-top:3px;font-size:9.5px;font-weight:800;color:#3f6280}
 .bench .balbox i{display:block;font-style:normal;font-size:11px;margin-bottom:2px}
 .bench.low-vessel .vessel.flask{bottom:104px!important;transform:translateX(-50%) scale(.94);transform-origin:bottom center}
-.bench .alloybar{position:absolute;left:calc(50% + 108px);bottom:96px;width:96px;height:13px;border-radius:7px;z-index:5;display:none;background:linear-gradient(#f2f6fa,#9aa8b7 55%,#7d8b99);box-shadow:0 3px 8px rgba(3,20,38,.45),inset 0 1px 0 rgba(255,255,255,.7);transform:rotate(-16deg);transition:all .9s ease}
+.bench .alloybar{position:absolute;left:calc(50% - 54px);bottom:66px;width:96px;height:13px;border-radius:7px;z-index:5;display:none;background:linear-gradient(#f2f6fa,#9aa8b7 55%,#7d8b99);box-shadow:0 3px 8px rgba(3,20,38,.45),inset 0 1px 0 rgba(255,255,255,.7);transform:rotate(-16deg);transition:all .9s ease}
 .bench.alloy-on .alloybar{display:block}
-.bench.alloy-on.melted .alloybar{bottom:54px;left:calc(50% + 96px);width:112px;height:8px;border-radius:12px;transform:rotate(0);background:linear-gradient(#eef4fa,#a7b4c2 60%,#8b98a6);box-shadow:0 2px 6px rgba(3,20,38,.4)}
+.bench.alloy-on.melted .alloybar{bottom:58px;left:calc(50% - 58px);width:112px;height:8px;border-radius:12px;transform:rotate(0);background:linear-gradient(#eef4fa,#a7b4c2 60%,#8b98a6);box-shadow:0 2px 6px rgba(3,20,38,.4)}
 .bench.discharge-on .stand,.bench.discharge-on .rgt,.bench.discharge-on .syr,.bench.discharge-on .tripod,.bench.discharge-on .burner{display:none!important}
 .bench.discharge-on .table:before{display:none!important}
 .bench.discharge-on .props,.bench.discharge-on .app{display:none!important}
@@ -2427,7 +2427,7 @@ vid:'scYRQN3ZK44',vt:'ألوان الغازات في أنبوب التفريغ �
 aim:'أن يستنتج الطالب أن السبيكة مخلوط فلزي بخصائص مختلفة عن مكوناته، وأن نسبة المكونات تحدد درجة انصهارها.',
 safe:'سبيكة وود تحتوي رصاص وكادميوم وهما سامّان؛ لا تُلمس باليد ولا تُسخَّن في إناء طعام، ويُستخدم القفاز والماء الساخن بحذر.',
 tools:[{n:'ماء ساخن',c:'#dbeefc',q:1},{n:'شريط سبيكة وود',c:'#c9d3de',q:1}],
-fx:['color'],resColor:'#c3d0dd',rise:60,
+fx:['color'],resColor:'#dbe7f2',rise:60,maxT:100,
 eq:'سبيكة وود (Bi + Pb + Sn + Cd) — درجة انصهار ≈ ٧٠°م',eqn:'نسب الفلزات الأربعة مع بعض بتقلل درجة الانصهار لدرجة أقل من انصهار أي فلز منها لوحده. لما الشريط يوصل ٧٠°م بيتحول لسائل لامع، ولما يبرد يرجع صلب تاني.',
 obs:['الشريط صلب ولامع في ماء بدرجة حرارة الغرفة','عند تسخين الماء فوق ٧٠°م يبدأ الشريط يلين وينحني','بعد دقيقة يصبح سائلًا لامعًا في القاع، وده انصهار مش ذوبان'],
 app:'السبائك في الصناعة: الصلب والفولاذ المقاوم للصدأ، والنحاس الأصفر، وسبائك اللحام، وسبائك الذاكرة الشكلية، وحشو الأسنان.',
@@ -4370,7 +4370,7 @@ function setupLab(d){
         if(!burnerOn){clearInterval(burnT);burnT=null;return;}
         const L=FL[flameLv];
         /* تجربة مش فيها تسخين: المحلول بيغلي عند ١٠٠°م وبيقف عندها، والصلب الجاف بيسخن لحد حد اللهب */
-        const tmax = d.heat ? Math.max(L.max, Math.min(L.max, thr+40)) : 100;
+        const tmax = d.maxT ? Math.min(d.maxT, L.max) : (d.heat ? Math.max(L.max, Math.min(L.max, thr+40)) : 100);
         if(temp<tmax){ temp=Math.min(tmax,temp+L.rate); paint(); if(temp>=100) setBoil(true); }
         else if(temp<thr && completeCount()===total && !done && temp>=tmax-1){ hint.textContent='اللهب '+L.n+' مش كفاية للتفاعل — ارفع قوة اللهب ⬆️'; }
         if(d.heat&&!done&&temp>=thr&&completeCount()===total){ later(run,340); }
