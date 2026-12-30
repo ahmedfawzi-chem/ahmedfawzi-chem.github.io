@@ -467,6 +467,7 @@ body.in-view .wrap{padding-top:4px}
 .bench.lm-on .vessel,.bench.lm-on #thermo,.bench.lm-on #tBadge,.bench.lm-on #tlegend,.bench.lm-on .stand,.bench.lm-on .rgt,.bench.lm-on .props,.bench.lm-on .app,.bench.lm-on .parts,.bench.lm-on .table:before,.bench.lm-on .tripod,.bench.lm-on .burner,.bench.lm-on .flame-bar,.bench.lm-on .syr,.bench.lm-on .galv,.bench.lm-on .cnd,.bench.lm-on .fxlayer,.bench.lm-on #glow,.bench.lm-on .alloybar,.bench.lm-on .cascene,.bench.lm-on .zcscene{display:none!important}
 .bench #lmLiq{transition:fill 1.5s ease}
 .bench #lmCloud{transition:opacity 1.3s ease}
+.bench #lmClear{transition:opacity 1.4s ease}
 .bench #lmBub{transition:opacity .6s ease}
 .bench #lmBub circle{animation:lmRise 1.15s ease-in infinite}
 .bench #lmBub circle:nth-child(2){animation-delay:.2s}
@@ -3846,6 +3847,7 @@ function limeSceneHTML(d){
     '<rect id="lmLiq" x="310" y="180" width="116" height="68" fill="#eef7ff"/>'+
     '<line x1="310" y1="180" x2="426" y2="180" stroke="#ffffff" stroke-width="1.8"/>'+
     '<g id="lmCloud" opacity="0">'+cl+'</g>'+
+    '<rect id="lmClear" x="310" y="180" width="116" height="30" fill="#eef7ff" opacity="0"/>'+
     '<g id="lmBub" opacity="0">'+bub+'</g>'+
     '<text id="lmCap" x="362" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">اضغط: مرّر غاز ثاني أكسيد الكربون في ماء الجير</text>'+
     '<rect class="lm-hit" id="lmHit" x="140" y="120" width="310" height="140" fill="transparent"/>'+
@@ -6972,12 +6974,14 @@ function setupLab(d){
         if(_lmcap) _lmcap.textContent='الماء بقى حليبي: راسب أبيض كربونات كالسيوم';
         if(_lmh) _lmh.textContent='التعكر = دليل على ثاني أكسيد الكربون';
         try{ markStep('s2'); }catch(e){} }
-      else if(_lmn===3){ if(_lmc) _lmc.setAttribute('opacity','0.45');
-        if(_lml) _lml.setAttribute('fill','#f2f8fc');
+      else if(_lmn===3){ if(_lmc) _lmc.setAttribute('opacity','0.5');
+        var _lmcl=document.querySelector('#lmClear'); if(_lmcl) _lmcl.setAttribute('opacity','1');
+        if(_lml) _lml.setAttribute('fill','#f9fcfe');
         if(_lmcap) _lmcap.textContent='كمّل غاز: العكارة بتبدأ تزول من فوق';
         if(_lmh) _lmh.textContent='الغاز الزائد بيذوّب الراسب';
         try{ markStep('s3'); }catch(e){} }
       else { if(_lmc) _lmc.setAttribute('opacity','0');
+        var _lmcl2=document.querySelector('#lmClear'); if(_lmcl2) _lmcl2.setAttribute('opacity','0');
         if(_lml) _lml.setAttribute('fill','#eef7ff');
         if(_lmb) _lmb.setAttribute('opacity','0');
         if(_lmcap) _lmcap.textContent='المحلول رجع صافي: بيكربونات كالسيوم ذائبة';
