@@ -3694,9 +3694,9 @@ function spectrumSceneHTML(d){
         '<rect x="152" y="248" width="5" height="84" fill="#5ef0c0"/>'+
         '<rect x="212" y="248" width="5" height="84" fill="#8f6bff"/>'+
         '<rect x="262" y="248" width="4" height="84" fill="#b79bff" opacity=".85"/>'+
-        '<text x="72" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٦٥٦</text>'+
-        '<text x="154" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٤٨٦</text>'+
-        '<text x="214" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٤٣٤</text>'+
+        '<text x="72" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٦٥٦</text>'+
+        '<text x="154" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٤٨٦</text>'+
+        '<text x="214" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٤٣٤</text>'+
       '</g>'+
       '<g id="spLines2" opacity="0">'+
         '<rect x="62" y="248" width="4" height="84" fill="#ff7a45"/>'+
@@ -3706,7 +3706,7 @@ function spectrumSceneHTML(d){
         '<rect x="240" y="248" width="4" height="84" fill="#7ee787"/>'+
         '<rect x="286" y="248" width="4" height="84" fill="#5ef0c0"/>'+
       '</g>'+
-      '<text id="spCap" x="180" y="382" text-anchor="middle" font-size="12" font-weight="700" fill="#a9c6dc">اضغط: وصّل الأنبوب بمصدر الجهد</text>'+
+      '<text id="spCap" x="180" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="#a9c6dc">اضغط: وصّل الأنبوب بمصدر الجهد</text>'+
       '<rect class="sp-hit" id="spHit" x="40" y="70" width="280" height="150" fill="transparent"/>'+
       '</svg><div class="fhint" id="spHint">اضغط: شغّل الجهد العالي على الأنبوب</div></div>';
   }
@@ -6075,11 +6075,12 @@ function setupLab(d){
       var bb=null; try{ bb=svg.getBBox(); }catch(e){}
       if(!bb||!bb.width||!bb.height) return;
       var pad=8, vw=bb.width+pad*2, vh=bb.height+pad*2;
-      var target=(bb.x-pad)+' '+(bb.y-pad)+' '+vw+' '+vh;
+      var fp=Math.round(vh*0.12);   /* مساحة لأرضية المنضدة في الأسفل */
+      var target=(bb.x-pad)+' '+(bb.y-pad)+' '+vw+' '+(vh+fp);
       if(svg.getAttribute('viewBox')!==target) svg.setAttribute('viewBox',target);
       var w=bench.clientWidth||bench.getBoundingClientRect().width;
       if(w>0){
-        var h=Math.round(w*vh/vw);
+        var h=Math.round(w*(vh+fp)/vw);
         var cap=Math.round(window.innerHeight*0.62);
         h=Math.max(150,Math.min(h,cap));
         bench.style.height=h+'px';
