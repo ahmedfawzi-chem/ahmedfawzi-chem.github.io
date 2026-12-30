@@ -621,6 +621,8 @@ body.in-view .wrap{padding-top:4px}
 .bench.cond-on .burner,.bench.cond-on .tripod,.bench.cond-on .flame-bar,.bench.cond-on .b-hint{display:none!important}
 .bench .galv{position:absolute;inset-inline:0;bottom:44px;height:176px;z-index:5;pointer-events:none}
 .bench .galv svg{position:absolute;inset:0;width:100%;height:100%}
+/* v406b: كل مشاهد المنضدة تملأ صندوقها بدل أن يتجاوزه (كانت تُقتطع على الشاشات القصيرة) */
+.bench > div[class$="scene"] > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bench .galv .gv-cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-32px;background:rgba(6,26,46,.75);color:#eaf6ff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:7px;white-space:nowrap}
 .applabels{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
 .applabels b{font-size:11.5px;font-weight:900;color:#33557d;margin-inline-end:2px}
@@ -1851,10 +1853,22 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
 .srch-empty{background:#fff8e6;border:1px solid #f4dfa8;border-radius:14px;padding:12px;color:#5a4210;font-size:13.5px;line-height:1.7}
 
 /* ===== v403: شاشة الهاتف — شريط تلميح المشهد في سطر واحد وخط أوضح ===== */
-@media(max-width:760px){
-  .bench .fhint{font-size:10.5px!important;line-height:1.35;padding:5px 10px;max-width:calc(100% - 14px);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px}
+/* v406: نفس قواعد الهاتف تنطبق أيضًا على الشاشات القصيرة (هاتف بالعرض، 390px ارتفاعًا) */
+@media(max-width:760px),(max-height:520px){
+  .bench .fhint{font-size:10.5px!important;line-height:1.3;padding:4px 9px;max-width:calc(100% - 18px);
+    white-space:normal;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;border-radius:10px;bottom:20px!important}
+  .bench .spscene .fhint,.bench .mgscene .fhint,.bench .mtscene .fhint{bottom:22px!important;top:auto!important}
+  /* v406: أرضية أنحف على الهاتف وشريط التلميح فوقها لا داخلها */
+  .bench .table{height:16px!important}
+  .bench .mgscene .fhint,.bench .mtscene .fhint,.bench .mhscene .fhint,.bench .gvscene .fhint,
+  .bench .dcscene .fhint,.bench .hyscene .fhint,.bench .nhscene .fhint,.bench .dfscene .fhint,
+  .bench .rsscene .fhint,.bench .esscene .fhint,.bench .nescene .fhint,.bench .ebscene .fhint,
+  .bench .sbscene .fhint,.bench .flscene .fhint,.bench .stscene .fhint,.bench .ppscene .fhint,
+  .bench .cgscene .fhint,.bench .htscene .fhint{top:8px!important;bottom:auto!important}
   .bench .vcap{font-size:10.5px}
+  /* v406b: لمعة الزجاج كانت تبدو كجسم أبيض كبير داخل الكأس على الهاتف */
+  .bench .vessel .gloss{width:8%;opacity:.55}
 }
 </style>
 </head>
@@ -3706,7 +3720,7 @@ function spectrumSceneHTML(d){
         '<rect x="240" y="248" width="4" height="84" fill="#7ee787"/>'+
         '<rect x="286" y="248" width="4" height="84" fill="#5ef0c0"/>'+
       '</g>'+
-      '<text id="spCap" x="180" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="#a9c6dc">اضغط: وصّل الأنبوب بمصدر الجهد</text>'+
+      '<text id="spCap" x="180" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#a9c6dc">اضغط: وصّل الأنبوب بمصدر الجهد</text>'+
       '<rect class="sp-hit" id="spHit" x="40" y="70" width="280" height="150" fill="transparent"/>'+
       '</svg><div class="fhint" id="spHint">اضغط: شغّل الجهد العالي على الأنبوب</div></div>';
   }
@@ -4195,27 +4209,27 @@ function densitySceneHTML(d){
     '<rect x="150" y="214" width="140" height="10" rx="4" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
     '<rect x="112" y="224" width="216" height="34" rx="7" fill="#5c6773" stroke="#3f4854" stroke-width="2"/>'+
     '<rect x="136" y="230" width="120" height="22" rx="4" fill="#0d1f16"/>'+
-    '<text id="dnMass" x="196" y="246" text-anchor="middle" font-size="12.5" font-weight="900" fill="#7dffb0" direction="ltr">0.0 g</text>'+
-    '<text x="220" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">ميزان رقمي</text>'+
+    '<text id="dnMass" x="196" y="246" text-anchor="middle" font-size="11.5" font-weight="900" fill="#7dffb0" direction="ltr">0.0 g</text>'+
+    '<text x="220" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a9c6dc">ميزان رقمي</text>'+
     '<g class="dn-cube" id="dnCube"><rect x="196" y="182" width="30" height="30" rx="3" fill="#9aa7b4" stroke="#6b7885" stroke-width="2"/></g>'+
-    '<rect x="440" y="140" width="72" height="120" rx="6" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
-    '<rect class="dn-water" id="dnWater" x="444" y="200" width="64" height="56" fill="#bfe0f5"/>'+
-    '<g id="dnCubeIn" opacity="0"><rect x="466" y="226" width="24" height="24" rx="3" fill="#9aa7b4" stroke="#6b7885" stroke-width="2"/></g>'+
+    '<rect x="380" y="140" width="72" height="120" rx="6" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
+    '<rect class="dn-water" id="dnWater" x="384" y="200" width="64" height="56" fill="#bfe0f5"/>'+
+    '<g id="dnCubeIn" opacity="0"><rect x="406" y="226" width="24" height="24" rx="3" fill="#9aa7b4" stroke="#6b7885" stroke-width="2"/></g>'+
     '<g id="dnMarks" opacity=".9">'+
-      '<line x1="512" y1="164" x2="524" y2="164" stroke="#a9c6dc" stroke-width="1.6"/>'+
-      '<line x1="512" y1="200" x2="524" y2="200" stroke="#a9c6dc" stroke-width="1.6"/>'+
-      '<line x1="512" y1="236" x2="524" y2="236" stroke="#a9c6dc" stroke-width="1.6"/>'+
-      '<text x="530" y="168" font-size="9.5" font-weight="700" fill="#a9c6dc">60</text>'+
-      '<text x="530" y="204" font-size="9.5" font-weight="700" fill="#a9c6dc">40</text>'+
-      '<text x="530" y="240" font-size="9.5" font-weight="700" fill="#a9c6dc">20</text>'+
+      '<line x1="452" y1="164" x2="464" y2="164" stroke="#a9c6dc" stroke-width="1.6"/>'+
+      '<line x1="452" y1="200" x2="464" y2="200" stroke="#a9c6dc" stroke-width="1.6"/>'+
+      '<line x1="452" y1="236" x2="464" y2="236" stroke="#a9c6dc" stroke-width="1.6"/>'+
+      '<text x="470" y="168" font-size="11.5" font-weight="700" fill="#a9c6dc">60</text>'+
+      '<text x="470" y="204" font-size="11.5" font-weight="700" fill="#a9c6dc">40</text>'+
+      '<text x="470" y="240" font-size="11.5" font-weight="700" fill="#a9c6dc">20</text>'+
     '</g>'+
-    '<text x="476" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">مخبار مدرج</text>'+
+    '<text x="416" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="#a9c6dc">مخبار مدرج</text>'+
     '<g>'+
-      '<rect x="556" y="150" width="150" height="104" rx="12" fill="rgba(9,30,52,.55)" stroke="#3f6d95" stroke-width="2"/>'+
-      '<text x="631" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#cfe3f2">الحساب</text>'+
-      '<text id="dnL1" x="631" y="194" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">الكتلة = — g</text>'+
-      '<text id="dnL2" x="631" y="214" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">الحجم = — cm³</text>'+
-      '<text id="dnL3" x="631" y="238" text-anchor="middle" font-size="11" font-weight="900" fill="#7dffb0">الكثافة = — g/cm³</text>'+
+      '<rect x="140" y="286" width="388" height="104" rx="12" fill="rgba(9,30,52,.55)" stroke="#3f6d95" stroke-width="2"/>'+
+      '<text x="334" y="310" text-anchor="middle" font-size="13" font-weight="800" fill="#cfe3f2">الحساب</text>'+
+      '<text id="dnL1" x="334" y="334" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">الكتلة = — g</text>'+
+      '<text id="dnL2" x="334" y="358" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">الحجم = — cm³</text>'+
+      '<text id="dnL3" x="334" y="382" text-anchor="middle" font-size="14" font-weight="900" fill="#7dffb0">الكثافة = — g/cm³</text>'+
     '</g>'+
     '<rect class="dn-hit" id="dnHit" x="100" y="90" width="300" height="180" fill="transparent"/>'+
     '</svg><div class="fhint" id="dnHint">اضغط الميزان: زِن المكعب المعدني</div></div>';
@@ -4280,7 +4294,7 @@ function condSceneHTML(d){
 /* ===== مشهد قانون بويل ===== */
 function boyleSceneHTML(d){
   var dots='';
-  for(var k=0;k<24;k++){ dots+='<circle class="by-dot" data-k="'+k+'" cx="0" cy="0" r="2.3" fill="#5f8fb8"/>'; }
+  for(var k=0;k<24;k++){ dots+='<circle class="by-dot" data-k="'+k+'" cx="362" cy="200" r="2.3" fill="#5f8fb8"/>'; }
   return '<div class="byscene" id="byScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<text x="362" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">محقنة محكمة: كلما زاد الضغط قلّ حجم الغاز</text>'+
     '<rect x="330" y="140" width="70" height="122" rx="8" fill="rgba(226,240,252,.22)" stroke="#a9c0d6" stroke-width="3.5"/>'+
@@ -4314,8 +4328,8 @@ function boyleLayout(n){
   var top=piston+14, bot=256, h=bot-top, w=56;
   for(var i=0;i<dots.length;i++){
     var dd=dots[i];
-    if(i>=count){ dd.setAttribute('opacity','0'); continue; }
-    dd.setAttribute('opacity','1');
+    if(i>=count){ dd.setAttribute('opacity','0'); dd.setAttribute('display','none'); continue; }
+    dd.removeAttribute('display'); dd.setAttribute('opacity','1');
     var cols=Math.ceil(Math.sqrt(count*w/h))||4, col=i%cols, row=Math.floor(i/cols);
     var rows=Math.ceil(count/cols);
     var x=338+(col+0.5)*(w/cols), y=top+(row+0.5)*(h/rows);
@@ -4327,18 +4341,18 @@ function charlesSceneHTML(d){
   return '<div class="csscene" id="csScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<text x="362" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">بالون على دورق: سخّن الغاز يكبر، برّده ينكمش</text>'+
     '<g>'+
-      '<rect x="118" y="196" width="134" height="66" rx="10" fill="rgba(255,255,255,.16)" stroke="#9db6cd" stroke-width="3"/>'+
-      '<rect x="123" y="212" width="124" height="45" rx="6" fill="#ffd3c8" opacity=".92"/>'+
-      '<text x="118" y="176" text-anchor="start" font-size="10" font-weight="800" fill="#ffd9d0">ماء ساخن ٨٠°س</text>'+
-      '<path d="M150 206c4-8-4-10 0-18M189 204c4-8-4-10 0-18M226 206c4-8-4-10 0-18" stroke="rgba(255,255,255,.7)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+
+      '<rect x="150" y="196" width="134" height="66" rx="10" fill="rgba(255,255,255,.16)" stroke="#9db6cd" stroke-width="3"/>'+
+      '<rect x="155" y="212" width="124" height="45" rx="6" fill="#ffd3c8" opacity=".92"/>'+
+      '<text x="150" y="176" text-anchor="start" font-size="12" font-weight="800" fill="#ffd9d0">ماء ساخن ٨٠°س</text>'+
+      '<path d="M182 206c4-8-4-10 0-18M221 204c4-8-4-10 0-18M258 206c4-8-4-10 0-18" stroke="rgba(255,255,255,.7)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+
     '</g>'+
     '<g>'+
-      '<rect x="472" y="196" width="134" height="66" rx="10" fill="rgba(255,255,255,.16)" stroke="#9db6cd" stroke-width="3"/>'+
-      '<rect x="477" y="212" width="124" height="45" rx="6" fill="#cfe6f7" opacity=".95"/>'+
-      '<text x="604" y="176" text-anchor="end" font-size="10" font-weight="800" fill="#cfe6f7">ماء بارد ٥°س</text>'+
-      '<rect x="486" y="216" width="18" height="18" rx="4" fill="#eaf7ff" stroke="#a9cfe6" stroke-width="2"/>'+
-      '<rect x="516" y="228" width="16" height="16" rx="4" fill="#eaf7ff" stroke="#a9cfe6" stroke-width="2"/>'+
-      '<rect x="556" y="214" width="18" height="18" rx="4" fill="#eaf7ff" stroke="#a9cfe6" stroke-width="2"/>'+
+      '<rect x="440" y="196" width="134" height="66" rx="10" fill="rgba(255,255,255,.16)" stroke="#9db6cd" stroke-width="3"/>'+
+      '<rect x="445" y="212" width="124" height="45" rx="6" fill="#cfe6f7" opacity=".95"/>'+
+      '<text x="574" y="176" text-anchor="end" font-size="12" font-weight="800" fill="#cfe6f7">ماء بارد ٥°س</text>'+
+      '<rect x="454" y="216" width="18" height="18" rx="4" fill="#eaf7ff" stroke="#a9cfe6" stroke-width="2"/>'+
+      '<rect x="484" y="228" width="16" height="16" rx="4" fill="#eaf7ff" stroke="#a9cfe6" stroke-width="2"/>'+
+      '<rect x="524" y="214" width="18" height="18" rx="4" fill="#eaf7ff" stroke="#a9cfe6" stroke-width="2"/>'+
     '</g>'+
     '<g class="cs-flask" id="csFlask">'+
       '<ellipse id="csBall" class="cs-ball" cx="362" cy="140" rx="18" ry="22" fill="#ff9ec4" stroke="#e97aa8" stroke-width="2"/>'+
@@ -5299,9 +5313,9 @@ function openDetail(id,_nav){
 <rect class="f-mix" id="fMix" x="126" y="196" width="98" height="56" rx="7" fill="#e4d7b4"/>
 <rect class="f-mix" id="fMixTop" x="126" y="196" width="98" height="9" fill="#d8c79c"/>
 </g>
-<text x="175" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">كأس به ماء ورمل</text>
-<text x="495" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">قمع + ورقة ترشيح</text>
-<text x="390" y="250" text-anchor="end" font-size="11" font-weight="800" fill="#cfe6f7">دورق</text>
+<text x="175" y="148" text-anchor="middle" font-size="14" font-weight="800" fill="#cfe6f7">كأس به ماء ورمل</text>
+<text x="495" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#cfe6f7">قمع + ورقة ترشيح</text>
+<text x="390" y="250" text-anchor="end" font-size="14" font-weight="800" fill="#cfe6f7">دورق</text>
 <path class="f-stream" id="fStream" d="M405 88 Q448 96 472 114" stroke="#bfe4fb" stroke-width="6" fill="none" stroke-linecap="round"/>
 <circle class="f-drop" cx="495" cy="192" r="4.2" fill="#bfe4fb"/>
 <circle class="f-drop" cx="495" cy="192" r="4.2" fill="#bfe4fb"/>
@@ -6065,28 +6079,65 @@ function setupLab(d){
   function fitSceneBox(){
     try{
       var bench=document.getElementById('bench'); if(!bench) return;
-      var narrow=(window.innerWidth<=760)||window.matchMedia('(max-width:760px)').matches;
+      var narrow=(window.innerWidth<=760)||(window.innerHeight<=520)||window.matchMedia('(max-width:760px)').matches||window.matchMedia('(max-height:520px)').matches;
       if(!narrow){ bench.style.height=''; return; }
       var scene=null, kids=bench.children;
       for(var i=0;i<kids.length;i++){ var el=kids[i];
         if(el.tagName==='DIV' && /scene$/.test(el.className||'') && getComputedStyle(el).display!=='none'){ scene=el; break; } }
       if(!scene){ bench.style.height=''; return; }
       var svg=scene.querySelector('svg'); if(!svg) return;
+      var vb0=svg.getAttribute('data-vb0');
+      if(!vb0){ vb0=svg.getAttribute('viewBox')||'0 0 725 372'; svg.setAttribute('data-vb0',vb0); }
+      var o=vb0.split(/[\s,]+/).map(Number);
       var bb=null; try{ bb=svg.getBBox(); }catch(e){}
       if(!bb||!bb.width||!bb.height) return;
-      var pad=8, vw=bb.width+pad*2, vh=bb.height+pad*2;
-      var fp=Math.round(vh*0.12);   /* مساحة لأرضية المنضدة في الأسفل */
-      var target=(bb.x-pad)+' '+(bb.y-pad)+' '+vw+' '+(vh+fp);
+      var pad=8;
+      /* سقف التكبير: لا نقرّب أكثر من ~٢٫٢ مرة (٤٥٪ من عرض التصميم) حتى لا يتضخم نص المشهد */
+      var minW=o[2]*0.45;
+      var vw=Math.max(bb.width+pad*2, minW);
+      var vh=Math.max(bb.height+pad*2, minW*o[3]/o[2]);
+      var cx=bb.x+bb.width/2, cy=bb.y+bb.height/2;
+      var vx=Math.round(cx-vw/2), vy=Math.round(cy-vh/2);
+      /* مساحة أسفل المحتوى: تكفي الأرضية وشريط التلميح معًا (بالبكسل ثم تُحوَّل لوحدات المشهد) */
+      var wpx=bench.clientWidth||bench.getBoundingClientRect().width||300;
+      var fp=Math.round(Math.max(vh*0.12, 74*vw/wpx));
+      /* إن كان شريط التلميح أعلى المشهد نحجز مساحة أعلى أيضًا حتى لا يغطي العنوان */
+      var tp=0;
+      var hint=scene.querySelector('.fhint');
+      if(hint){
+        /* موضعه الفعلي: إن كان ملتصقًا بأعلى المشهد فهو شريط علوي */
+        var hr0=hint.getBoundingClientRect(), sr0=svg.getBoundingClientRect();
+        if((hr0.top-sr0.top)<44 && (sr0.bottom-hr0.bottom)>60) tp=fp;
+      }
+      var target=vx+' '+(vy-tp)+' '+Math.round(vw)+' '+(Math.round(vh)+fp+tp);
       if(svg.getAttribute('viewBox')!==target) svg.setAttribute('viewBox',target);
+      /* لا نص يتجاوز عرض المشهد */
+      try{
+        var txt=svg.querySelectorAll('text');
+        for(var j=0;j<txt.length;j++){
+          var t=txt[j];
+          if(t.getAttribute('textLength')) continue;
+          var tb=null; try{ tb=t.getBBox(); }catch(e2){ continue; }
+          if(!tb||!tb.width) continue;
+          if(tb.width>vw*0.98){
+            /* نص أوسع من المشهد: نصغّر الحجم بدل ضغط الحروف حتى يبقى شكل الحرف العربي سليمًا */
+            var fs0=parseFloat(t.getAttribute('font-size'))||12;
+            var k=(vw*0.98)/tb.width;
+            var fs1=Math.max(8, fs0*k);
+            if(fs1<fs0-0.2) t.setAttribute('font-size', +fs1.toFixed(2));
+          }
+        }
+      }catch(e3){}
       var w=bench.clientWidth||bench.getBoundingClientRect().width;
       if(w>0){
-        var h=Math.round(w*(vh+fp)/vw);
+        var hh=Math.round(w*(vh+fp+tp)/vw);
         var cap=Math.round(window.innerHeight*0.62);
-        h=Math.max(150,Math.min(h,cap));
-        bench.style.height=h+'px';
+        hh=Math.max(150,Math.min(hh,cap));
+        bench.style.height=hh+'px';
       }
     }catch(e){}
   }
+
   function sceneFX(){
     try{
       const bench=document.getElementById('bench'); if(!bench) return;
