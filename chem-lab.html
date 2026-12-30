@@ -1002,6 +1002,8 @@ footer.site b{color:var(--navy)}
 .bub{background:radial-gradient(circle at 32% 28%,#fff 0%,rgba(255,255,255,.8) 42%,rgba(198,232,255,.35) 72%);border:1px solid rgba(255,255,255,.9)}
 .flame{filter:drop-shadow(0 0 22px rgba(255,140,20,.95)) saturate(1.35);z-index:7}
 .bench .flame{width:60px;height:86px}
+.bench.pr-on .flame{display:none}
+.bench.st-on .flame,.bench.gl-on .flame{bottom:22px;height:50px;width:38px}
 .smoke{filter:blur(.4px)}
 
 /* ===== شوفها على الحقيقة ===== */
@@ -3289,8 +3291,8 @@ function galvanicSceneHTML(d){
     '<g class="gv-bubs" id="gvBubs">'+bubs+'</g>'+
     '<text x="243" y="340" text-anchor="middle" font-size="13" font-weight="800" fill="#dbeaf8">Zn</text>'+
     '<text x="457" y="340" text-anchor="middle" font-size="13" font-weight="800" fill="#dbeaf8">Cu</text>'+
-    '<text x="245" y="356" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe3f5">كبريتات خارصين</text>'+
-    '<text x="465" y="356" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe3f5">كبريتات نحاس</text>'+
+    '<text x="245" y="356" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe3f5">كبريتات الخارصين</text>'+
+    '<text x="465" y="356" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe3f5">كبريتات النحاس</text>'+
     '<text x="365" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe3f5">قنطرة ملحية</text>'+
     '<rect class="gv-hit" id="gvHit" x="232" y="106" width="236" height="70" fill="transparent"/>'+
     '</svg><div class="fhint" id="gvHint">اضغط السلك: صِل اللوحين بالمصباح</div></div>';
@@ -3319,7 +3321,8 @@ function dischargeSceneHTML(d){
 function hydroSceneHTML(d){
   return '<div class="hyscene" id="hyScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<ellipse cx="365" cy="332" rx="96" ry="9" fill="rgba(226,240,252,.35)"/>'+
-    '<g class="hy-layers" id="hyLayers">'+
+    '<g transform="translate(365,320) scale(1.32) translate(-365,-320)">'+
+      '<g class="hy-layers" id="hyLayers">'+
       '<rect x="306" y="252" width="118" height="64" fill="#a9d3ee"/>'+
       '<rect x="306" y="214" width="118" height="38" fill="#f9f4d9"/>'+
       '<line x1="306" y1="252" x2="424" y2="252" stroke="#a9c6dc" stroke-width="2"/>'+
@@ -3329,6 +3332,7 @@ function hydroSceneHTML(d){
     '<text x="365" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5">هكسان</text>'+
     '<text x="365" y="336" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">ماء</text>'+
     '<rect class="hy-hit" id="hyHit" x="300" y="190" width="130" height="132" fill="transparent"/>'+
+    '</g>'+
     '</svg><div class="fhint" id="hyHint">اضغط الكأس لرجّ الخليط</div></div>';
 }
 
@@ -3948,7 +3952,7 @@ function glucoseSceneHTML(d){
     '<rect id="glPpt" x="334" y="234" width="52" height="12" rx="5" fill="#b5432a" opacity="0"/>'+
     '<path id="glFlame" d="M362 258c-10-8-6-22 0-30 6 8 10 22 0 30z" fill="#ffb347"/>'+
     '<text id="glState" x="360" y="216" text-anchor="middle" font-size="10" font-weight="800" fill="#e6f0ff">أزرق</text>'+
-    '<text x="362" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">الأزرق يتحول أخضر ← أصفر ← أحمر طوبي</text>'+
+    '<text x="362" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">الأزرق يتحول إلى أخضر ثم أصفر ثم أحمر طوبي</text>'+
     '<rect class="gl-hit" id="glHit" x="250" y="120" width="230" height="150" fill="transparent"/>'+
     '</svg><div class="fhint" id="glHint">اضغط: أضف كاشف بندكت</div></div>';
 }
