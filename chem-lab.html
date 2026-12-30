@@ -716,37 +716,39 @@ body.in-view .wrap{padding-top:4px}
 .pgbar button{border:0;border-radius:10px;background:#0f766e;color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;padding:7px 12px;cursor:pointer}
 .certwrap{position:fixed;inset:0;background:rgba(6,26,48,.66);display:none;align-items:center;justify-content:center;padding:10px;z-index:9999}
 .certwrap.on{display:flex}
-.cert{position:relative;width:min(96vw,920px);aspect-ratio:1.414/1;background:linear-gradient(150deg,#fffdf6,#fffefb 45%,#fbf5e6);border-radius:14px;box-shadow:0 26px 70px rgba(6,26,48,.5);border:2px solid #c9a227;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:2.6% 4%;text-align:center}
+.cert{position:relative;width:min(96vw,920px);height:calc(min(96vw,920px)*.7065);background:linear-gradient(150deg,#fffdf6,#fffefb 45%,#fbf5e6);border-radius:14px;box-shadow:0 26px 70px rgba(6,26,48,.5);border:2px solid #c9a227;overflow:hidden}
+.certin{position:absolute;left:0;top:0;width:920px;height:650px;transform:scale(var(--s,1));transform-origin:top left;box-sizing:border-box;padding:20px 45px;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .cert:before{content:"";position:absolute;inset:1.4%;border:1px solid rgba(201,162,39,.5);border-radius:9px;pointer-events:none}
 .cert:after{content:"";position:absolute;inset:2.4%;border:3px double rgba(201,162,39,.35);border-radius:7px;pointer-events:none}
 .cert .chem{position:absolute;opacity:.16;pointer-events:none}
 .cert .chem.a{left:2%;top:8%;width:13%}
 .cert .chem.b{right:2%;bottom:6%;width:15%;transform:scaleX(-1)}
-.cert .rib{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;align-self:center;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;font-size:clamp(9px,1.15vw,12px);font-weight:900;padding:.5em 1.2em;border-radius:99px;box-shadow:0 6px 16px rgba(15,118,110,.28)}
-.cert img{height:clamp(28px,4.4vw,46px);margin:.5em auto .2em;display:block;position:relative;z-index:2}
-.cert .cs{position:relative;z-index:2;font-size:clamp(9px,1.1vw,12.5px);color:#5a4a1e;font-weight:900}
-.cert .cp{position:relative;z-index:2;font-size:clamp(8px,.95vw,11px);color:#8a7a4e;margin-top:.15em}
-.cert .ttl{position:relative;z-index:2;margin:.35em 0 .1em;font-size:clamp(20px,3.4vw,38px);font-weight:900;color:#0b2545;letter-spacing:.04em}
+.cert .rib{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;align-self:center;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;font-size:14px;font-weight:900;padding:.5em 1.2em;border-radius:99px;box-shadow:0 6px 16px rgba(15,118,110,.28)}
+.cert img{height:46px;margin:.5em auto .2em;display:block;position:relative;z-index:2}
+.cert .cs{position:relative;z-index:2;font-size:15px;color:#5a4a1e;font-weight:900}
+.cert .cp{position:relative;z-index:2;font-size:13px;color:#8a7a4e;margin-top:.15em}
+.cert .ttl{position:relative;z-index:2;margin:.3em 0 .1em;font-size:40px;font-weight:900;color:#0b2545;letter-spacing:.04em}
 .cert .fl{position:relative;z-index:2;width:min(42%,240px);height:8px;margin:0 auto .5em;background:radial-gradient(ellipse at center,rgba(201,162,39,.85),rgba(201,162,39,0) 72%)}
-.cert .tx{position:relative;z-index:2;font-size:clamp(8.5px,1.05vw,12.5px);color:#4a5b6b}
-.cert .nm{position:relative;z-index:2;font-size:clamp(17px,3vw,32px);font-weight:900;color:#0f766e;margin:.25em auto .2em;padding:0 .3em .12em;border-bottom:1px dashed rgba(201,162,39,.65);display:inline-block;min-width:46%}
-.cert .body{position:relative;z-index:2;font-size:clamp(8.5px,1.05vw,12.5px);color:#3c4d5c;line-height:1.75;max-width:78%;margin:0 auto}
+.cert .tx{position:relative;z-index:2;font-size:14px;color:#4a5b6b}
+.cert .nm{position:relative;z-index:2;font-size:34px;font-weight:900;color:#0f766e;margin:.25em auto .2em;padding:0 .3em .12em;border-bottom:1px dashed rgba(201,162,39,.65);display:inline-block;min-width:46%}
+.cert .body{position:relative;z-index:2;font-size:14.5px;color:#3c4d5c;line-height:1.75;max-width:78%;margin:0 auto}
 .cert .stamps{position:relative;z-index:2;display:flex;gap:.6em;justify-content:center;margin:.7em 0 .1em}
-.cert .stamp{width:clamp(22px,3.2vw,34px);height:clamp(22px,3.2vw,34px);border-radius:50%;border:1.5px dashed #c9a227;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,1.4vw,15px);background:radial-gradient(circle at 35% 30%,#fff6d8,#f3e3ac);color:#7a6413;font-weight:900;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);animation:stmp .5s ease both}
+.cert .stamp svg,.cert .rib svg,.cert .seal svg,.cert .cl button svg{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em;stroke:currentColor;fill:none}
+.cert .stamp{width:34px;height:34px;border-radius:50%;border:1.5px dashed #c9a227;display:flex;align-items:center;justify-content:center;font-size:15px;background:radial-gradient(circle at 35% 30%,#fff6d8,#f3e3ac);color:#7a6413;font-weight:900;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);animation:stmp .5s ease both}
 @keyframes stmp{0%{transform:scale(2.1) rotate(-14deg);opacity:0}70%{transform:scale(.94) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
 .cert .foot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:3%;margin-top:.8em}
-.cert .sign{flex:1 1 0;text-align:center;font-size:clamp(8px,.95vw,11px);color:#5a6b7a;font-weight:800}
-.cert .sign b{display:block;font-size:clamp(9px,1.05vw,12.5px);color:#0b2545;margin-bottom:.2em}
+.cert .sign{flex:1 1 0;text-align:center;font-size:13px;color:#5a6b7a;font-weight:800}
+.cert .sign b{display:block;font-size:15px;color:#0b2545;margin-bottom:.2em}
 .cert .sign i{display:block;border-top:1.2px solid #b9a45e;margin:0 auto .3em}
-.cert .seal{flex:0 0 auto;width:clamp(52px,7.4vw,84px);height:clamp(52px,7.4vw,84px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7e08a,#d9b33c 55%,#b8912a);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4a3a0c;font-weight:900;font-size:clamp(6.5px,.85vw,9.5px);line-height:1.3;box-shadow:0 8px 18px rgba(160,130,40,.35),inset 0 0 0 4px rgba(255,255,255,.45);animation:stmp .8s .25s ease both}
-.cert .seal span{font-size:clamp(12px,1.8vw,19px);line-height:1}
-.cert .meta{position:relative;z-index:2;display:flex;justify-content:space-between;gap:2%;margin-top:.6em;padding-top:.35em;border-top:1px solid rgba(201,162,39,.35);font-size:clamp(6.5px,.8vw,10px);color:#8a7a4e;font-weight:800}
+.cert .seal{flex:0 0 auto;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7e08a,#d9b33c 55%,#b8912a);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4a3a0c;font-weight:900;font-size:9.5px;line-height:1.3;box-shadow:0 8px 18px rgba(160,130,40,.35),inset 0 0 0 4px rgba(255,255,255,.45);animation:stmp .8s .25s ease both}
+.cert .seal span{font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center}
+.cert .meta{position:relative;z-index:2;display:flex;justify-content:space-between;gap:2%;margin-top:.6em;padding-top:.35em;border-top:1px solid rgba(201,162,39,.35);font-size:11.5px;color:#8a7a4e;font-weight:800}
 .cert .cl{position:relative;z-index:2;display:flex;gap:8px;justify-content:center;margin-top:.7em}
-.cert .cl button{border:0;border-radius:10px;padding:.55em 1.1em;font-family:inherit;font-weight:900;font-size:clamp(9px,1vw,12px);cursor:pointer;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.25)}
+.cert .cl button{border:0;border-radius:10px;padding:.55em 1.1em;font-family:inherit;font-weight:900;font-size:12px;cursor:pointer;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.25)}
 .conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .conf i{position:absolute;width:7px;height:11px;border-radius:2px;opacity:0;animation:cf 1.5s ease-out forwards}
 @keyframes cf{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rz))}}
-@media print{@page{size:A4 landscape;margin:0}body>*{display:none!important}.certwrap{position:static!important;background:#fff!important;display:block!important;padding:0!important}.certwrap .cert{width:100%;max-width:100%;height:99vh;box-sizing:border-box;border-radius:0;box-shadow:none;border:0;outline:0;overflow:hidden}.certwrap .cl{display:none!important}.certwrap .conf{display:none!important}}
+@media print{@page{size:A4 landscape;margin:0}html,body{background:#fff!important;margin:0!important;padding:0!important;overflow:hidden!important}html body>*:not(#certWrap){display:none!important}html body>*:not(#certWrap){height:0!important;overflow:hidden!important}#certWrap.certwrap{display:block!important;position:static!important;background:#fff!important;display:block!important;padding:0!important;inset:auto!important}.certwrap .cert{width:1116px!important;max-width:1116px!important;height:786px!important;box-sizing:border-box;border-radius:0!important;box-shadow:none!important;border:2px solid #c9a227!important;overflow:hidden!important}.certwrap .certin{transform:scale(1.21196)!important}.certwrap .stamp,.certwrap .seal{animation:none!important;opacity:1!important;transform:none!important}.certwrap .cl{display:none!important}.certwrap .conf{display:none!important}}
 /* quiz */
 .qbox{border:1px solid var(--line);border-radius:14px;padding:12px;background:linear-gradient(#ffffff,#ffffff);margin-bottom:10px}
 .qbox h5{margin:0 0 8px;font-size:14px;color:var(--navy)}
@@ -7701,15 +7703,15 @@ function pgCert(){var p=pgGet();var nm=(p.name||'').trim();
  var el=document.getElementById('certWrap');
  if(!el){el=document.createElement('div');el.id='certWrap';el.className='certwrap';document.body.appendChild(el);}
  var _done=Object.keys(pgGet().done||{}).length;
- var _st=''; for(var _i=0;_i<5;_i++){ _st+='<div class="stamp" style="animation-delay:'+(0.35+_i*0.12)+'s">'+(['⚗️','🧪','🔥','💧','⚡'][_i])+'</div>'; }
+ var _st=''; for(var _i=0;_i<5;_i++){ _st+='<div class="stamp" style="animation-delay:'+(0.35+_i*0.12)+'s">'+([ '<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-4.2 7.6A3 3 0 0 0 8.4 21h7.2a3 3 0 0 0 2.6-4.4L14 9V3"/><path d="M7.2 15h9.6"/></svg>', '<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M10 3v13a2 2 0 0 0 4 0V3"/><path d="M10 12h4"/></svg>', '<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3s5 4.2 5 9a5 5 0 0 1-10 0c0-2 1-3.6 2-4.6 0 1.6.8 2.6 1.8 2.6C12.8 10 12 6.4 12 3z"/></svg>', '<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5c3.2 3.6 5.5 6.4 5.5 9.2A5.5 5.5 0 0 1 12 18.2a5.5 5.5 0 0 1-5.5-5.5c0-2.8 2.3-5.6 5.5-9.2z"/></svg>', '<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8z"/></svg>' ][_i])+'</div>'; }
  var _cf=''; var _cols=['#14b8a6','#c9a227','#0f766e','#f0b429','#0b2545'];
  for(var _c=0;_c<26;_c++){ var _dx=(Math.random()*2-1)*260, _dy=120+Math.random()*220, _rz=(Math.random()*720-360);
    _cf+='<i style="left:'+(8+Math.random()*84)+'%;top:6%;background:'+_cols[_c%5]+';--dx:'+_dx.toFixed(0)+'px;--dy:'+_dy.toFixed(0)+'px;--rz:'+_rz.toFixed(0)+'deg;animation-delay:'+(0.1+Math.random()*0.5).toFixed(2)+'s"></i>'; }
- el.innerHTML='<div class="cert" id="certCard">'+
+ el.innerHTML='<div class="cert" id="certCard"><div class="certin">'+
   '<div class="conf">'+_cf+'</div>'+
   '<svg class="chem a" viewBox="0 0 100 120" aria-hidden="true"><path d="M38 8h24v26l26 52a12 12 0 0 1-11 18H23a12 12 0 0 1-11-18l26-52z" fill="none" stroke="#0f766e" stroke-width="4"/><path d="M30 74h40l10 20a6 6 0 0 1-5 9H25a6 6 0 0 1-5-9z" fill="#14b8a6" opacity=".35"/><circle cx="42" cy="88" r="4" fill="#0f766e"/><circle cx="58" cy="96" r="3" fill="#0f766e"/></svg>'+
   '<svg class="chem b" viewBox="0 0 100 120" aria-hidden="true"><path d="M20 40h60M30 40v46a10 10 0 0 0 10 10h20a10 10 0 0 0 10-10V40" fill="none" stroke="#c9a227" stroke-width="4"/><circle cx="50" cy="74" r="9" fill="none" stroke="#c9a227" stroke-width="3"/><path d="M50 12v22M40 12h20" stroke="#c9a227" stroke-width="4"/></svg>'+
-  '<div class="rib">🏅 شهادة تقدير</div>'+
+  '<div class="rib"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 3h6l-1.5 5h-3L9 3z"/></svg> شهادة تقدير</div>'+
   ((typeof SCHOOL_LOGO!=='undefined'&&SCHOOL_LOGO)?'<img src="'+SCHOOL_LOGO+'" alt="شعار المدرسة">':'')+
   '<div class="cs">مدارس التربية الرقمية</div><div class="cp">تحت إشراف مدير المدرسة الأستاذ أحمد القرشي</div>'+
   '<div class="ttl">شهادة تقدير</div><div class="fl"></div>'+
@@ -7718,12 +7720,13 @@ function pgCert(){var p=pgGet();var nm=(p.name||'').trim();
   '<div class="body">لإتمامه خمسة اختبارات في «المعمل الافتراضي للكيمياء الرقمية»، وإظهاره فهمًا واضحًا لتفاعلات الكيمياء ومهارات العمل المخبري.</div>'+
   '<div class="stamps">'+_st+'</div>'+
   '<div class="foot"><div class="sign"><b>إعداد الأستاذ: أحمد فوزي</b><i></i>معلم الكيمياء</div>'+
-   '<div class="seal"><span>🏅</span>المعمل<br>الافتراضي</div>'+
+   '<div class="seal"><span><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.2l5.4-.8L12 3.5z"/></svg></span>المعمل<br>الافتراضي</div>'+
    '<div class="sign"><b>'+pgDate()+'</b><i></i>تاريخ الإصدار</div></div>'+
   '<div class="meta"><span>المعمل الافتراضي للكيمياء الرقمية</span><span>سلسلة الاختبارات: '+_done+' / ٥</span><span>رقم الشهادة: '+String(Date.now()).slice(-6)+'-'+_done+'</span></div>'+
-  '<div class="cl"><button type="button" id="certPrint">🖨️ اطبع الشهادة</button><button type="button" id="certClose" style="background:#eef4fa;color:#0b2545;box-shadow:none">إغلاق</button></div></div>';
+  '<div class="cl"><button type="button" id="certPrint"><svg viewBox="0 0 24 24" stroke-width="1.9" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg> اطبع الشهادة</button><button type="button" id="certClose" style="background:#eef4fa;color:#0b2545;box-shadow:none">إغلاق</button></div></div></div>';
  el.classList.add('on');
- document.getElementById('certPrint').onclick=function(){window.print();};
+ window.pgFit=function(){var c=document.getElementById('certCard');if(!c)return;var w=c.clientWidth||920;c.style.setProperty('--s',(w/920).toFixed(5));};pgFit();if(!window._pgR){window._pgR=1;window.addEventListener('resize',function(){window.pgFit&&window.pgFit();});}
+ document.getElementById('certPrint').onclick=function(){window.pgFit();window.print();};
  document.getElementById('certClose').onclick=function(){el.classList.remove('on');};
  el.onclick=function(ev){if(ev.target===el)el.classList.remove('on');};
 }
