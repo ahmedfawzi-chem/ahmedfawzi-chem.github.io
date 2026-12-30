@@ -3173,6 +3173,17 @@ function toast(msg,warn){const t=$('#toast'),x=$('#toastTxt');x.textContent=msg;
 function secColor(k){const s=SEC.find(x=>x.k===k);return s?s.c:'var(--s1)';}
 /* ===== تنظيم الوحدات لكل صف (كيمياء ١ / ٢ / ٣) ===== */
 /* ===== مشهد الفلز مع الماء/الحمض (صوديوم، كالسيوم، خارصين) ===== */
+/* حامل معدني موحد: قاعدة + عمود + ذراع بمشبك */
+function standSVG(o){
+  var r=o.rod,t=o.top,b=o.base,a=o.armY,to=o.to,dir=to>r?1:-1,len=Math.abs(to-r),x0=Math.min(r,to),jx=dir>0?to-9:to+1;
+  return '<g class="mstand" aria-hidden="true">'+
+    '<rect x="'+(r-34)+'" y="'+(b-9)+'" width="68" height="9" rx="3.5" fill="#8d98a4" stroke="#5f6b78" stroke-width="1.4"/>'+
+    '<rect x="'+(r-3.5)+'" y="'+t+'" width="7" height="'+(b-t)+'" rx="2.5" fill="#c6cfd9" stroke="#8d98a4" stroke-width="1.2"/>'+
+    '<rect x="'+x0+'" y="'+(a-3)+'" width="'+len+'" height="6" rx="2.5" fill="#9aa7b4" stroke="#6b7885" stroke-width="1.2"/>'+
+    '<rect x="'+jx+'" y="'+(a-11)+'" width="8" height="8" rx="2" fill="#8d98a4" stroke="#5f6b78" stroke-width="1"/>'+
+    '<rect x="'+jx+'" y="'+(a+3)+'" width="8" height="8" rx="2" fill="#8d98a4" stroke="#5f6b78" stroke-width="1"/>'+
+    '</g>';
+}
 function metalSceneHTML(d){
   const id=d.id;
   const isZn = id==='zn';
@@ -3249,6 +3260,7 @@ function methaneSceneHTML(d){
     '<g class="mh-bubs" id="mhBubs">'+bubs+'</g>'+
     '<text x="539" y="312" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">ماء الجير</text>'+
     '<text x="240" y="338" text-anchor="middle" font-size="12" font-weight="800" fill="#dbeaf8">غاز الميثان</text>'+
+    standSVG({rod:170,top:110,base:314,armY:150,to:198})+
     '<rect class="mh-hit" id="mhHit" x="206" y="166" width="70" height="74" fill="transparent"/>'+
     '</svg><div class="fhint" id="mhHint">اضغط فوهة الأنبوب لإشعال الميثان</div></div>';
 }
@@ -3524,6 +3536,7 @@ function etohburnSceneHTML(d){
     '<line x1="471" y1="182" x2="505" y2="182" stroke="#b6d3e6" stroke-width="2"/>'+
     '<text x="488" y="146" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dbeaf8">ماء الجير</text>'+
     '<text x="488" y="268" text-anchor="middle" font-size="11" font-weight="700" fill="#a9c6dc">يتعكر بثاني أكسيد الكربون</text>'+
+    standSVG({rod:210,top:110,base:264,armY:200,to:242})+
     '<rect class="eb-hit" id="ebHit" x="236" y="150" width="130" height="112" fill="transparent"/>'+
     '</svg><div class="fhint" id="ebHint">اضغط كأس الإيثانول وأشعل اللهب</div></div>';
 }
@@ -3813,6 +3826,7 @@ function mghclSceneHTML(d){
       '<text x="512" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#ffe066">فرقعة!</text>'+
     '</g>'+
     '<text id="mghCap" x="362" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">اضغط: حط شريط المغنيسيوم في الحمض</text>'+
+    standSVG({rod:258,top:128,base:236,armY:180,to:302})+
     '<rect class="mgh-hit" id="mghHit" x="286" y="60" width="300" height="190" fill="transparent"/>'+
     '</svg><div class="fhint" id="mghHint">اضغط: حط شريط المغنيسيوم في الحمض</div></div>';
 }
@@ -3883,6 +3897,7 @@ function limeSceneHTML(d){
     '<rect id="lmClear" x="310" y="180" width="116" height="30" fill="#eef7ff" opacity="0"/>'+
     '<g id="lmBub" opacity="0">'+bub+'</g>'+
     '<text id="lmCap" x="362" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">اضغط: مرّر غاز ثاني أكسيد الكربون في ماء الجير</text>'+
+    standSVG({rod:470,top:140,base:258,armY:200,to:432})+
     '<rect class="lm-hit" id="lmHit" x="140" y="120" width="310" height="140" fill="transparent"/>'+
     '</svg><div class="fhint" id="lmHint">اضغط: مرّر غاز ثاني أكسيد الكربون في ماء الجير</div></div>';
 }
@@ -4239,6 +4254,7 @@ function boyleSceneHTML(d){
       '<text id="byRead2" x="600" y="208" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">الحجم: ٤٠ mL</text>'+
       '<text id="byRead3" x="600" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a9c6dc">P × V = ثابت</text>'+
     '</g>'+
+    standSVG({rod:290,top:120,base:268,armY:190,to:332})+
     '<rect class="by-hit" id="byHit" x="300" y="60" width="130" height="216" fill="transparent"/>'+
     '</svg><div class="fhint" id="byHint">اضغط المحقنة: ضع ثقلًا صغيرًا على المكبس</div></div>';
 }
