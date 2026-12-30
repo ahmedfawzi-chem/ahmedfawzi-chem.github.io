@@ -3201,8 +3201,10 @@ function metalSceneHTML(d){
     [[300,286,0],[318,290,.25],[338,284,.5],[356,289,.75],[326,292,1.0],[348,287,1.25],[310,290,1.5],[364,283,1.75]]
       .map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="4.2" fill="#ffffff" opacity=".9" style="animation-delay:'+b[2]+'s"/>'}).join('')+'</g>';
   return '<div class="mtscene" id="mtScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<defs><linearGradient id="mtGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2f0fc" stop-opacity="0.04"/><stop offset="52%" stop-color="#e2f0fc" stop-opacity="0.09"/><stop offset="100%" stop-color="#e2f0fc" stop-opacity="0.20"/></linearGradient></defs>'+
     '<rect x="256" y="206" width="150" height="88" rx="6" class="mt-water" fill="'+waterFill+'"/>'+
-    '<path d="M250 150 L250 282 Q250 296 266 296 L396 296 Q412 296 412 282 L412 150" fill="rgba(226,240,252,.22)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+    '<path d="M250 150 L250 282 Q250 296 266 296 L396 296 Q412 296 412 282 L412 150" fill="url(#mtGlass)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
+    '<path d="M256 158 L256 276" stroke="#ffffff" stroke-width="1.4" opacity="0.35"/>'+
     '<line x1="250" y1="206" x2="412" y2="206" stroke="#cfe3f2" stroke-width="2"/>'+
     '<ellipse class="mt-flame" id="mtFlame" cx="331" cy="192" rx="13" ry="24" fill="#ffb43d" opacity="0" style="transform-box:fill-box;transform-origin:50% 100%"/>'+
     '<ellipse class="mt-flame" cx="331" cy="196" rx="6" ry="14" fill="#fff2b8" opacity=".9" style="transform-box:fill-box;transform-origin:50% 100%"/>'+
