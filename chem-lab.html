@@ -1916,6 +1916,66 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
   /* v406b: لمعة الزجاج كانت تبدو كجسم أبيض كبير داخل الكأس على الهاتف */
   .bench .vessel .gloss{width:8%;opacity:.55}
 }
+
+/* ===== الجدول الدوري التفاعلي ===== */
+.ptwrap{display:grid;grid-template-columns:1fr;gap:12px}
+.ptbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ptbar input{flex:1 1 200px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13px}
+.ptbar .ptcount{font-size:12px;color:#5b6b7f;font-weight:800}
+.ptscroll{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;direction:ltr}
+.ptgrid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;min-width:640px;direction:ltr}
+.ptc{position:relative;border:1px solid #cfe0f2;border-radius:7px;background:#f7fbff;padding:3px 1px 2px;text-align:center;cursor:pointer;font-family:inherit;line-height:1.05;transition:transform .12s,box-shadow .12s}
+.ptc:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(11,37,69,.12)}
+.ptc .z{display:block;font-size:7.5px;color:#5b6b7f;font-weight:800}
+.ptc .sy{display:block;font-size:12.5px;font-weight:900;color:#0b2545}
+.ptc .ar{display:block;font-size:7px;color:#3c4d5c;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptc.on{outline:2.5px solid #1e6fb8;box-shadow:0 6px 16px rgba(30,111,184,.3);z-index:2}
+.ptc.gap{background:transparent;border:1px dashed #dbe7f3;cursor:default}
+.ptc.gap .ar{font-size:8.5px;color:#8fa3b8;font-weight:800}
+.ptc.dim{opacity:.28}
+.ptc.c0{background:#fff1f1;border-color:#f6c9c9}.ptc.c1{background:#fff6e8;border-color:#f3d9b0}
+.ptc.c2{background:#eef4ff;border-color:#c9d9f5}.ptc.c3{background:#eef7f3;border-color:#c4e2d6}
+.ptc.c4{background:#f3f0ff;border-color:#d6ccf2}.ptc.c5{background:#f1fbf1;border-color:#c6e8c6}
+.ptc.c6{background:#fff0f7;border-color:#f4c6dd}.ptc.c7{background:#eef9fd;border-color:#c2e4f0}
+.ptc.c8{background:#fff8ec;border-color:#efdcb6}.ptc.c9{background:#fdeff5;border-color:#efc8da}
+.ptc.c10{background:#f4f4f6;border-color:#d8d8de}
+.ptlegend{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ptlegend span{font-size:11px;font-weight:800;color:#3c4d5c;border-radius:99px;padding:3px 9px;border:1px solid #dbe7f3;background:#fff}
+.ptcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 26px rgba(11,37,69,.06)}
+.ptcard .ptrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ptbig{width:74px;height:74px;border-radius:14px;background:linear-gradient(150deg,#eef6ff,#dbeafe);border:1.5px solid #c9d9f5;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ptbig b{font-size:24px;color:#0b2545;line-height:1}
+.ptbig i{font-style:normal;font-size:11px;color:#5b6b7f;font-weight:800}
+.ptcard h3{margin:0;font-size:19px;color:var(--navy);font-weight:900}
+.ptcard .en{font-size:12px;color:#5b6b7f;font-weight:800;letter-spacing:.04em}
+.ptfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.ptfact{background:#f7fbff;border:1px solid #e3eefa;border-radius:11px;padding:8px 10px}
+.ptfact b{display:block;font-size:11px;color:#5b6b7f;font-weight:800;margin-bottom:2px}
+.ptfact span{font-size:13.5px;color:#0b2545;font-weight:900}
+.ptnote{margin-top:10px;font-size:12.5px;color:#3c4d5c;line-height:1.75}
+/* ===== ركن السلامة ===== */
+.sfwrap{display:grid;grid-template-columns:1fr;gap:12px}
+.sftools{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:9px;align-items:start}
+.sftool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px}
+.sftool .ic{font-size:20px;line-height:1}
+.sftool b{display:block;font-size:13px;color:var(--navy);font-weight:900;margin:4px 0 2px}
+.sftool span{font-size:11.5px;color:#5b6b7f;line-height:1.6}
+.sfrules{margin:0;padding:0 18px 0 0}
+.sfrules li{font-size:13px;color:#3c4d5c;line-height:1.9;margin-bottom:2px}
+.sfrules li b{color:#0b2545}
+.sfq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:9px}
+.sfq .qt{font-size:13.5px;font-weight:900;color:var(--navy);margin-bottom:7px}
+.sfq .opt{display:block;width:100%;text-align:right;font-family:inherit;font-size:12.5px;color:#243b53;background:#f7fbff;border:1px solid #dbe7f3;border-radius:10px;padding:8px 11px;margin-bottom:6px;cursor:pointer}
+.sfq .opt:hover{border-color:#9dbbdc}
+.sfq .opt.ok{background:#eafaf1;border-color:#7fd0a3;color:#0c5a35;font-weight:900}
+.sfq .opt.no{background:#fdeeee;border-color:#f0b4b4;color:#8d1b1b}
+.sfq .ex{font-size:12px;color:#3c4d5c;line-height:1.75;background:#f7fbff;border-radius:9px;padding:7px 10px;margin-top:4px}
+.sfbadge{display:inline-flex;align-items:center;gap:6px;background:#eafaf1;color:#0c5a35;border:1px solid #7fd0a3;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:900}
+.sfgate{background:linear-gradient(135deg,#eef6ff,#e3eefc);border:1px solid #c9d9f5;border-radius:16px;padding:12px 14px;margin:0 0 12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sfgate .t{font-size:13.5px;color:#0b2545;font-weight:900}
+.sfgate .s{font-size:12px;color:#5b6b7f;margin-top:2px}
+.sfgate button{border:0;border-radius:11px;padding:9px 15px;font-family:inherit;font-weight:900;font-size:13px;background:linear-gradient(135deg,#0b2545,#1e6fb8);color:#fff;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -2079,12 +2139,15 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
     <button class="navbtn on" data-view="home"><span data-i18n="nav.exp">🧪 التجارب</span></button>
     <button class="navbtn" data-view="lib"><span data-i18n="nav.lib">📚 مكتبة المواد</span></button>
     <button class="navbtn" data-view="nb"><span data-i18n="nav.nb">📓 دفتر المختبر</span></button>
+    <button class="navbtn" data-view="pt"><span>⚛️ الجدول الدوري</span></button>
+    <button class="navbtn" data-view="safe"><span>🦺 السلامة والأدوات</span></button>
     <button class="navbtn" data-view="prog"><span data-i18n="nav.prog">🏅 تقدّمي</span></button>
     <button class="navbtn" data-view="data"><span data-i18n="nav.data">📋 بيانات الطلاب</span></button>
     <button class="navbtn langbtn" id="langBtn" title="العربية / English">EN</button>
   </div>
 
   <section class="view on" id="view-home">
+    <div class="sfgate" id="sfGate"><div><div class="t">قبل أول تجربة: ركن السلامة</div><div class="s">راجع أدوات المعمل وقواعده، ثم خُذ اختبار السلامة القصير (٦ أسئلة).</div></div><button type="button" onclick="showView(&quot;safe&quot;)">ابدأ اختبار السلامة</button></div>
     <div class="browsebar" id="browseBar"></div>
     <div id="browseBody"></div>
   </section>
@@ -2220,7 +2283,17 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
     </div>
   </section>
 
-  <section class="view" id="view-lib">
+  <section class="view" id="view-pt">
+      <div class="view-head"><h2>الجدول الدوري التفاعلي</h2>
+        <p>اضغط أي عنصر لتعرف اسمه ورمزه وعدده الذري وكتلته واستخدامه. يمكنك البحث بالاسم أو الرمز أو العدد.</p></div>
+      <div id="ptBody"></div>
+    </section>
+    <section class="view" id="view-safe">
+      <div class="view-head"><h2>ركن السلامة وأدوات المعمل</h2>
+        <p>قواعد السلامة، وأدوات المعمل ووظيفة كل أداة، ثم اختبار قصير قبل أول تجربة.</p></div>
+      <div id="safeBody"></div>
+    </section>
+    <section class="view" id="view-lib">
     <div class="view-head"><h2>مكتبة المواد الكيميائية</h2>
       <p>اضغط على أي مادة تشوف صيغتها وخواصها واستخداماتها واحتياطات التعامل، والتجارب اللي بتدخل فيها.</p></div>
     <div class="searchbar" style="margin:10px 0"><input id="libq" type="search" placeholder="ابحث عن مادة.."><span class="ic">🔍</span></div>
@@ -4550,6 +4623,152 @@ function termExperiments(k,t){return DATA.filter(d=>d.s===k&&d.tm===t);}
 
 
 /* ================= التنقل ================= */
+const PTE=[
+[1, "H", "هيدروجين", "Hydrogen", "1.008", 5, "وقود خلايا الوقود وصناعة الأمونيا"], [2, "He", "هيليوم", "Helium", "4.003", 7, "ملء المناطيد وتبريد المغانط"], [3, "Li", "ليثيوم", "Lithium", "6.94", 0, "بطاريات الهواتف والحواسيب"], [4, "Be", "بيريليوم", "Beryllium", "9.012", 1, "نوافذ أشعة إكس وسبائك خفيفة"], [5, "B", "بورون", "Boron", "10.81", 4, "زجاج مقاوم للحرارة ومنظفات"], [6, "C", "كربون", "Carbon", "12.011", 5, "أساس الكيمياء العضوية والفحم والألماس"], [7, "N", "نيتروجين", "Nitrogen", "14.007", 5, "الأسمدة ووسط خامل في المختبر"], [8, "O", "أكسجين", "Oxygen", "15.999", 5, "التنفس والاحتراق"], [9, "F", "فلور", "Fluorine", "18.998", 6, "معجون الأسنان ومادة التفلون"], [10, "Ne", "نيون", "Neon", "20.180", 7, "لافتات الإضاءة الملوّنة"], [11, "Na", "صوديوم", "Sodium", "22.990", 0, "ملح الطعام ومصابيح الشوارع"], [12, "Mg", "مغنيسيوم", "Magnesium", "24.305", 1, "سبائك خفيفة وألعاب نارية"], [13, "Al", "ألومنيوم", "Aluminium", "26.982", 3, "علب المشروبات وأواني الطهي"], [14, "Si", "سيليكون", "Silicon", "28.085", 4, "رقائق الحاسوب والزجاج"], [15, "P", "فوسفور", "Phosphorus", "30.974", 5, "أعواد الثقاب والأسمدة"], [16, "S", "كبريت", "Sulfur", "32.06", 5, "حمض الكبريتيك والمطاط"], [17, "Cl", "كلور", "Chlorine", "35.45", 6, "تعقيم مياه المسابح"], [18, "Ar", "أرجون", "Argon", "39.948", 7, "غاز حماية في اللحام"], [19, "K", "بوتاسيوم", "Potassium", "39.098", 0, "الأسمدة ووظائف الأعصاب"], [20, "Ca", "كالسيوم", "Calcium", "40.078", 1, "العظام والأسمنت"], [21, "Sc", "سكانديوم", "Scandium", "44.956", 2, "سبائك خفيفة لأدوات الرياضة"], [22, "Ti", "تيتانيوم", "Titanium", "47.867", 2, "الطائرات والمفاصل الصناعية"], [23, "V", "فاناديوم", "Vanadium", "50.942", 2, "سبائك فولاذية قوية"], [24, "Cr", "كروم", "Chromium", "51.996", 2, "الطلاء اللامع والفولاذ المقاوم"], [25, "Mn", "منجنيز", "Manganese", "54.938", 2, "سبائك الفولاذ والبطاريات"], [26, "Fe", "حديد", "Iron", "55.845", 2, "البناء والهيموجلوبين في الدم"], [27, "Co", "كوبالت", "Cobalt", "58.933", 2, "بطاريات الليثيوم والأصباغ الزرقاء"], [28, "Ni", "نيكل", "Nickel", "58.693", 2, "العملات والفولاذ المقاوم"], [29, "Cu", "نحاس", "Copper", "63.546", 2, "الأسلاك الكهربائية والأنابيب"], [30, "Zn", "زنك", "Zinc", "65.38", 2, "طلاء الحديد والبطاريات"], [31, "Ga", "جاليوم", "Gallium", "69.723", 3, "مصابيح LED وأشباه الموصلات"], [32, "Ge", "جرمانيوم", "Germanium", "72.630", 4, "الألياف الضوئية والترانزستورات"], [33, "As", "زرنيخ", "Arsenic", "74.922", 4, "أشباه الموصلات ومبيدات قديمة"], [34, "Se", "سيلينيوم", "Selenium", "78.971", 5, "الزجاج والخلايا الكهروضوئية"], [35, "Br", "بروم", "Bromine", "79.904", 6, "مثبطات الحرق والأدوية"], [36, "Kr", "كريبتون", "Krypton", "83.798", 7, "مصابيح فلاش ومصابيح موفّرة"], [37, "Rb", "روبيديوم", "Rubidium", "85.468", 0, "الساعات الذرية"], [38, "Sr", "سترونشيوم", "Strontium", "87.62", 1, "الألعاب النارية الحمراء"], [39, "Y", "إيتريوم", "Yttrium", "88.906", 2, "شاشات LED والليزر"], [40, "Zr", "زركونيوم", "Zirconium", "91.224", 2, "المفاعلات النووية والمجوهرات"], [41, "Nb", "نيوبيوم", "Niobium", "92.906", 2, "سبائك فائقة التوصيل"], [42, "Mo", "موليبدينوم", "Molybdenum", "95.95", 2, "فولاذ عالي الصلابة"], [43, "Tc", "تكنيشيوم", "Technetium", "98", 2, "التصوير الطبي الإشعاعي"], [44, "Ru", "روثينيوم", "Ruthenium", "101.07", 2, "الحفازات الكهربائية"], [45, "Rh", "روديوم", "Rhodium", "102.91", 2, "محولات العوادم"], [46, "Pd", "بلاديوم", "Palladium", "106.42", 2, "محولات العوادم وطب الأسنان"], [47, "Ag", "فضة", "Silver", "107.87", 2, "المجوهرات والمرايا والتصوير"], [48, "Cd", "كادميوم", "Cadmium", "112.41", 2, "بطاريات قابلة للشحن"], [49, "In", "إنديوم", "Indium", "114.82", 3, "شاشات اللمس"], [50, "Sn", "قصدير", "Tin", "118.71", 3, "اللحام وعلب الطعام"], [51, "Sb", "أنتيمون", "Antimony", "121.76", 4, "مثبطات الحرق والسبائك"], [52, "Te", "تيلوريوم", "Tellurium", "127.60", 4, "الخلايا الشمسية"], [53, "I", "يود", "Iodine", "126.90", 6, "المطهّرات وهرمون الغدة الدرقية"], [54, "Xe", "زينون", "Xenon", "131.29", 7, "مصابيح السيارات والتخدير"], [55, "Cs", "سيزيوم", "Caesium", "132.91", 0, "أدق الساعات الذرية"], [56, "Ba", "باريوم", "Barium", "137.33", 1, "صبغة أشعة إكس"], [57, "La", "لانثانم", "Lanthanum", "138.91", 8, "عدسات الكاميرات"], [58, "Ce", "سيريوم", "Cerium", "140.12", 8, "تلميع الزجاج وأعواد القداحة"], [59, "Pr", "براسيوديميوم", "Praseodymium", "140.91", 8, "مغانط قوية وزجاج اللحام"], [60, "Nd", "نيوديميوم", "Neodymium", "144.24", 8, "المغانط القوية في السماعات"], [61, "Pm", "بروميثيوم", "Promethium", "145", 8, "بطاريات نووية صغيرة"], [62, "Sm", "ساماريوم", "Samarium", "150.36", 8, "مغانط دائمة"], [63, "Eu", "يوروبيوم", "Europium", "151.96", 8, "الأصباغ الفلورية في الشاشات"], [64, "Gd", "جادولينيوم", "Gadolinium", "157.25", 8, "صبغة الرنين المغناطيسي"], [65, "Tb", "تربيوم", "Terbium", "158.93", 8, "الإضاءة الخضراء في الشاشات"], [66, "Dy", "ديسبروسيوم", "Dysprosium", "162.50", 8, "مغانط سيارات كهربائية"], [67, "Ho", "هولميوم", "Holmium", "164.93", 8, "ليزر جراحي"], [68, "Er", "إربيوم", "Erbium", "167.26", 8, "مكبرات الألياف الضوئية"], [69, "Tm", "ثوليوم", "Thulium", "168.93", 8, "أجهزة الأشعة المحمولة"], [70, "Yb", "إيتربيوم", "Ytterbium", "173.05", 8, "الساعات الذرية والليزر"], [71, "Lu", "لوتيشيوم", "Lutetium", "174.97", 8, "كاشفات التصوير المقطعي"], [72, "Hf", "هافنيوم", "Hafnium", "178.49", 2, "قضبان التحكم في المفاعلات"], [73, "Ta", "تانتالم", "Tantalum", "180.95", 2, "مكثفات الهواتف"], [74, "W", "تنجستن", "Tungsten", "183.84", 2, "فتائل المصابيح وأدوات القطع"], [75, "Re", "رينيوم", "Rhenium", "186.21", 2, "محركات الطائرات"], [76, "Os", "أوزميوم", "Osmium", "190.23", 2, "أقلام الحبر وأطراف الأقلام"], [77, "Ir", "إيريديوم", "Iridium", "192.22", 2, "شمعات الاحتراق"], [78, "Pt", "بلاتين", "Platinum", "195.08", 2, "الحلي والحفازات"], [79, "Au", "ذهب", "Gold", "196.97", 2, "الحلي والإلكترونيات"], [80, "Hg", "زئبق", "Mercury", "200.59", 2, "الترمومترات القديمة ومصابيح الفلورسنت"], [81, "Tl", "ثاليوم", "Thallium", "204.38", 3, "كاشفات الأشعة تحت الحمراء"], [82, "Pb", "رصاص", "Lead", "207.2", 3, "بطاريات السيارات والحماية من الإشعاع"], [83, "Bi", "بزموت", "Bismuth", "208.98", 3, "أدوية المعدة والسبائك"], [84, "Po", "بولونيوم", "Polonium", "209", 4, "مصادر حرارة فضائية"], [85, "At", "أستاتين", "Astatine", "210", 6, "أبحاث الطب النووي"], [86, "Rn", "رادون", "Radon", "222", 7, "غاز مشع يُقاس في المباني"], [87, "Fr", "فرانسيوم", "Francium", "223", 0, "أبحاث نووية فقط"], [88, "Ra", "راديوم", "Radium", "226", 1, "كان يُستخدم في الطلاء المضيء"], [89, "Ac", "أكتينيوم", "Actinium", "227", 9, "مصادر نيوترونية"], [90, "Th", "ثوريوم", "Thorium", "232.04", 9, "وقود نووي بديل"], [91, "Pa", "بروتكتينيوم", "Protactinium", "231.04", 9, "أبحاث علمية"], [92, "U", "يورانيوم", "Uranium", "238.03", 9, "وقود المفاعلات النووية"], [93, "Np", "نبتونيوم", "Neptunium", "237", 9, "أبحاث نووية"], [94, "Pu", "بلوتونيوم", "Plutonium", "244", 9, "مصادر طاقة فضائية"], [95, "Am", "أمريسيوم", "Americium", "243", 9, "كاشفات الدخان"], [96, "Cm", "كوريوم", "Curium", "247", 9, "مصادر طاقة للمسابير"], [97, "Bk", "بركيليوم", "Berkelium", "247", 9, "أبحاث العناصر الثقيلة"], [98, "Cf", "كاليفورنيوم", "Californium", "251", 9, "بدء تشغيل المفاعلات"], [99, "Es", "أينشتاينيوم", "Einsteinium", "252", 9, "أبحاث علمية"], [100, "Fm", "فرميوم", "Fermium", "257", 9, "أبحاث علمية"], [101, "Md", "مندليفيوم", "Mendelevium", "258", 9, "أبحاث علمية"], [102, "No", "نوبليوم", "Nobelium", "259", 9, "أبحاث علمية"], [103, "Lr", "لورنسيوم", "Lawrencium", "266", 9, "أبحاث علمية"], [104, "Rf", "رذرفورديوم", "Rutherfordium", "267", 10, "أبحاث نووية"], [105, "Db", "دوبنيوم", "Dubnium", "268", 10, "أبحاث نووية"], [106, "Sg", "سيبورجيوم", "Seaborgium", "269", 10, "أبحاث نووية"], [107, "Bh", "بوريوم", "Bohrium", "270", 10, "أبحاث نووية"], [108, "Hs", "هاسيوم", "Hassium", "269", 10, "أبحاث نووية"], [109, "Mt", "مايتنريوم", "Meitnerium", "278", 10, "أبحاث نووية"], [110, "Ds", "دارمشتاتيوم", "Darmstadtium", "281", 10, "أبحاث نووية"], [111, "Rg", "رونتجينيوم", "Roentgenium", "282", 10, "أبحاث نووية"], [112, "Cn", "كوبرنيسيوم", "Copernicium", "285", 10, "أبحاث نووية"], [113, "Nh", "نيهونيوم", "Nihonium", "286", 10, "أبحاث نووية"], [114, "Fl", "فليروفيوم", "Flerovium", "289", 10, "أبحاث نووية"], [115, "Mc", "موسكوفيوم", "Moscovium", "290", 10, "أبحاث نووية"], [116, "Lv", "ليفرموريوم", "Livermorium", "293", 10, "أبحاث نووية"], [117, "Ts", "تينيسين", "Tennessine", "294", 10, "أبحاث نووية"], [118, "Og", "أوجانيسون", "Oganesson", "294", 10, "أبحاث نووية"]];
+const PTCATS=["فلز قلوي", "فلز قلوي ترابي", "فلز انتقالي", "فلز بعد انتقالي", "شبه فلز", "لا فلز", "هالوجين", "غاز نبيل", "لانثانيد", "أكتينيد", "مشعّ نادر"];
+const PTROWS=[
+[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], [3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 6, 7, 8, 9, 10], [11, 12, 13, 14, 15, 16, 17, 18], [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36], [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54], [55, 56, -1, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86], [87, 88, -2, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118], [0, 0, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71], [0, 0, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]];
+
+
+/* ===== الجدول الدوري التفاعلي + ركن السلامة ===== */
+function ptByNum(){ const m={}; for(const e of PTE){ m[e[0]]={n:e[0],s:e[1],ar:e[2],en:e[3],m:e[4],c:e[5],use:e[6]}; } return m; }
+const PTMAP=ptByNum();
+let ptBuilt=false, ptSel=0;
+function ptFill(n){
+  ptSel=n; const e=PTMAP[n]; if(!e) return;
+  document.querySelectorAll('.ptc').forEach(c=>c.classList.toggle('on', +c.dataset.n===n));
+  const box=document.getElementById('ptInfo'); if(!box) return;
+  box.innerHTML='<div class="ptrow"><div class="ptbig"><b>'+e.s+'</b><i>'+e.n+'</i></div>'+
+    '<div><h3>'+e.ar+'</h3><div class="en">'+e.en+'</div>'+
+    '<div class="ptlegend" style="margin-top:6px"><span class="ptc c'+e.c+'" style="border-radius:99px;padding:3px 10px;cursor:default">'+PTCATS[e.c]+'</span></div></div></div>'+
+    '<div class="ptfacts">'+
+      '<div class="ptfact"><b>العدد الذري</b><span>'+e.n+'</span></div>'+
+      '<div class="ptfact"><b>الكتلة الذرية</b><span>'+e.m+'</span></div>'+
+      '<div class="ptfact"><b>عدد البروتونات</b><span>'+e.n+'</span></div>'+
+      '<div class="ptfact"><b>عدد الإلكترونات (ذرة متعادلة)</b><span>'+e.n+'</span></div>'+
+    '</div>'+
+    '<div class="ptnote"><b>أين يُستخدم؟</b> '+e.use+'.</div>'+
+    '<div class="ptnote" style="color:#5b6b7f">الرمز '+e.s+' اختصار دولي لاسمه، والعدد الذري هو عدد البروتونات في نواته وهو ما يحدّد مكانه في الجدول.</div>';
+}
+function renderPT(){
+  const wrap=document.getElementById('ptBody'); if(!wrap) return;
+  if(!ptBuilt){
+    let cells='';
+    PTROWS.forEach((row,r)=>{ row.forEach((v,c)=>{ if(v===0) return;
+      const col=c+1, rr=r+1;
+      if(v<0){ cells+='<div class="ptc gap" style="grid-row:'+rr+';grid-column:'+col+'"><span class="ar">'+(v===-1?'٥٧–٧١':'٨٩–١٠٣')+'</span></div>'; return; }
+      const e=PTMAP[v]; if(!e) return;
+      cells+='<button class="ptc c'+e.c+'" data-n="'+v+'" style="grid-row:'+rr+';grid-column:'+col+'" title="'+e.ar+'"><span class="z">'+v+'</span><span class="sy">'+e.s+'</span><span class="ar">'+e.ar+'</span></button>';
+    });});
+    wrap.innerHTML='<div class="ptbar"><input id="ptQ" type="text" placeholder="ابحث باسم العنصر أو رمزه أو عدده…" autocomplete="off"><span class="ptcount" id="ptCount">١١٨ عنصرًا</span></div>'+
+      '<div class="ptscroll"><div class="ptgrid" id="ptGrid">'+cells+'</div></div>'+
+      '<div class="ptlegend">'+PTCATS.map((c,i)=>'<span class="ptc c'+i+'" style="cursor:default">'+c+'</span>').join('')+'</div>'+
+      '<div class="ptcard" id="ptInfo"></div>';
+    document.querySelectorAll('#ptGrid .ptc[data-n]').forEach(b=>b.onclick=()=>ptFill(+b.dataset.n));
+    const q=document.getElementById('ptQ');
+    q.oninput=function(){
+      const t=(this.value||'').trim().toLowerCase().replace(/[أإآ]/g,'ا');
+      let n=0;
+      document.querySelectorAll('#ptGrid .ptc[data-n]').forEach(b=>{
+        const e=PTMAP[+b.dataset.n];
+        const hay=(e.ar+' '+e.en+' '+e.s+' '+e.n).toLowerCase().replace(/[أإآ]/g,'ا');
+        const ok=!t||hay.indexOf(t)>=0; b.classList.toggle('dim',!ok); if(ok)n++;
+      });
+      const cc=document.getElementById('ptCount'); if(cc) cc.textContent = t ? (n+' نتيجة') : '١١٨ عنصرًا';
+    };
+    ptBuilt=true;
+    ptFill(8);
+  }
+}
+/* ---------- ركن السلامة ---------- */
+const SFQ=[
+ {q:'ما أول شيء تفعله قبل أن تبدأ أي تجربة في المعمل؟',o:['تلبس النظارة الواقية وتقرأ خطوات التجربة','تبدأ بالصب مباشرة لتوفير الوقت','تفتح النوافذ وتُطفئ الأنوار'],a:0,e:'السلامة تبدأ قبل العمل: نظارة واقية، وقراءة الخطوات كاملة، ومعرفة مواضع أدوات الطوارئ.'},
+ {q:'عند تسخين سائل في أنبوب اختبار، إلى أين توجّه فتحة الأنبوب؟',o:['نحو وجهك لترى ما يحدث','بعيدًا عنك وعن زملائك','نحو الحائط مباشرة'],a:1,e:'الفتحة تُوجّه دائمًا بعيدًا عن الناس، لأن السائل قد يقفز عند الغليان.'},
+ {q:'انسكب حمض مخفّف على يدك، ما التصرف الصحيح؟',o:['تغسلها بماء جارٍ كثيرًا وتُخبر المعلم','تمسحها بمنديل وتكمل','تضع عليها صودا مباشرة'],a:0,e:'الغسل بماء جارٍ كثيرًا أولًا، ثم إخبار المعلم. لا تعادل الحمض على الجلد مباشرة.'},
+ {q:'لسحب كمية صغيرة من حمض بدقة تستخدم:',o:['فمك مع أنبوب قصير','الماصة (القطّارة)','الكأس مباشرة'],a:1,e:'لا يُسحب أي سائل بالفم أبدًا. الماصة أو القطّارة هي الأداة الصحيحة.'},
+ {q:'كيف تشمّ غازًا بأمان؟',o:['تقرّب أنفك من فتحة الدورق','تلوّح بيدك لتجلب جزءًا من الرائحة نحو أنفك','تشمّه بعمق لتتعرف عليه'],a:1,e:'التلويح باليد يجلب كمية صغيرة من البخار، وهذا هو الأسلوب المعتمد في المختبر.'},
+ {q:'أين تضع الزجاج المكسور؟',o:['في سلة المهملات العادية','في وعاء الزجاج المكسور المخصص','في الجيب حتى تنتهي الحصة'],a:1,e:'الزجاج المكسور له وعاء خاص مقاوم، حتى لا يجرح من يجمع القمامة.'}
+];
+const SFTOOLS=[
+ ['🥽','نظارة واقية','تحمي العين من الرشاش والشرر. تُلبس قبل أي خطوة.'],
+ ['🧥','معطف المختبر','يحمي الملابس والجسم، ويُغلق حتى الأعلى.'],
+ ['🧤','قفازات','للمواد الكاوية أو الساخنة. تُخلع قبل لمس مقابض الأجهزة.'],
+ ['💧','ماصة وقطّارة','لسحب حجم دقيق من السائل دون فم.'],
+ ['🧪','أنبوب اختبار','لتجارب صغيرة الحجم. يُمسك من أعلى بحامل.'],
+ ['⚗️','دورق مخروطي','للخلط والمعايرة، ويتحمّل التسخين اللطيف.'],
+ ['🥛','كأس زجاجي','لقياس حجوم تقريبية وسكب السوائل.'],
+ ['📏','مخبار مُدرّج','لقياس حجم دقيق، ويُقرأ عند مستوى العين.'],
+ ['⚖️','ميزان رقمي','لوزن المواد بالجرام بدقة.'],
+ ['🔥','موقد بنزن','للتسخين. يُشعل بعيدًا عن المواد القابلة للاشتعال.'],
+ ['🧯','طفاية الحريق','للطوارئ فقط، وتُستخدم باتجاه قاعدة اللهب.'],
+ ['🚰','مغسلة ورشّاش عين','أول ملجأ عند أي رشاش كيميائي.']
+];
+const SFRULES=[
+ 'اعرف مواضع <b>طفاية الحريق ومغسلة العين ومخرج الطوارئ</b> قبل أن تبدأ.',
+ 'لا تأكل ولا تشرب ولا تضع يدك على وجهك داخل المعمل.',
+ 'اقرأ بطاقة السلامة لكل مادة قبل استعمالها، واسأل المعلم عند أي شك.',
+ 'لا تسخّن أنبوب اختبار وهو مغلق بسدادة محكمة، ولا توجّه فتحته نحو أحد.',
+ 'أضف الحمض إلى الماء ببطء، ولا تضف الماء إلى الحمض أبدًا.',
+ 'ابلغ المعلم فورًا عن أي انسكاب أو كسر أو رائحة غريبة.',
+ 'رتّب طاولتك واغسل يديك بعد كل تجربة، وأعد الأدوات إلى مكانها.'
+];
+function sfGet(){ try{ return JSON.parse(localStorage.getItem('chemLabSafety_v1')||'null'); }catch(e){ return null; } }
+function sfSet(o){ try{ localStorage.setItem('chemLabSafety_v1',JSON.stringify(o)); }catch(e){} }
+function sfPassed(){ const r=sfGet(); return !!(r&&r.pass); }
+let sfAns={};
+function renderSafe(){
+  const box=document.getElementById('safeBody'); if(!box) return;
+  const r=sfGet();
+  const head = r&&r.pass ? '<div class="sfbadge">✅ اجتزت اختبار السلامة — '+r.score+' من '+SFQ.length+' · '+r.date+'</div>'
+                         : '<div class="ptnote" style="margin:0 0 10px">اختبار قصير من '+SFQ.length+' أسئلة. النجاح من ٥ إجابات صحيحة، ويُحفظ على هذا الجهاز.</div>';
+  box.innerHTML='<div class="sfwrap">'+
+    head+
+    '<div class="ptcard"><h3 style="margin:0 0 8px;font-size:16px;color:var(--navy)">قواعد السلامة في المعمل</h3><ol class="sfrules">'+SFRULES.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'+
+    '<div class="ptcard"><h3 style="margin:0 0 8px;font-size:16px;color:var(--navy)">أدوات المعمل ووظيفتها</h3><div class="sftools">'+
+      SFTOOLS.map(t=>'<div class="sftool"><div class="ic">'+t[0]+'</div><b>'+t[1]+'</b><span>'+t[2]+'</span></div>').join('')+'</div></div>'+
+    '<div class="ptcard"><h3 style="margin:0 0 10px;font-size:16px;color:var(--navy)">اختبار السلامة</h3><div id="sfQuiz"></div></div>'+
+  '</div>';
+  sfAns={}; sfRenderQuiz();
+}
+function sfRenderQuiz(){
+  const q=document.getElementById('sfQuiz'); if(!q) return;
+  const done=Object.keys(sfAns).length;
+  q.innerHTML = SFQ.map((item,i)=>{
+    const a=sfAns[i];
+    return '<div class="sfq" data-q="'+i+'"><div class="qt">'+(i+1)+'. '+item.q+'</div>'+
+      item.o.map((o,j)=>{
+        let cls='opt'; if(a!==undefined){ if(j===item.a) cls+=' ok'; else if(j===a) cls+=' no'; }
+        return '<button type="button" class="'+cls+'" data-q="'+i+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';
+      }).join('')+
+      (a!==undefined?'<div class="ex">'+(a===item.a?'✅ ':'✗ ')+item.e+'</div>':'')+
+    '</div>';
+  }).join('') + '<div id="sfScore" style="margin-top:6px">'+sfScoreHTML()+'</div>';
+  q.querySelectorAll('.opt').forEach(b=>b.onclick=function(){
+    if(sfAns[this.dataset.q]!==undefined) return;
+    sfAns[this.dataset.q]=+this.dataset.o; sfRenderQuiz();
+  });
+  const again=document.getElementById('sfAgain');
+  if(again) again.onclick=function(){ sfAns={}; sfRenderQuiz(); };
+}
+function sfScoreHTML(){
+  const done=Object.keys(sfAns).length;
+  if(done<SFQ.length) return '<div class="ptnote" style="margin:0">أجبت '+done+' من '+SFQ.length+'.</div>';
+  let sc=0; SFQ.forEach((it,i)=>{ if(sfAns[i]===it.a) sc++; });
+  const pass = sc>=5;
+  const prev=sfGet();
+  if(pass && !(prev&&prev.pass)) sfSet({score:sc,total:SFQ.length,pass:true,date:pgDate()});
+  if(pass && prev&&prev.pass && prev.score<sc) sfSet({score:sc,total:SFQ.length,pass:true,date:pgDate()});
+  sfGateCheck();
+  return '<div class="'+(pass?'sfbadge':'ptnote')+'" style="margin-top:4px">'+
+    (pass?'✅ ':'✗ ')+'نتيجتك: '+sc+' من '+SFQ.length+(pass?' — اجتزت اختبار السلامة، وفقك الله في تجاربك.':' — تحتاج ٥ إجابات صحيحة. راجع القواعد وأعد المحاولة.')+
+    '</div>'+(pass?'':'<button type="button" id="sfAgain" class="tool go" style="margin-top:8px;border:0;border-radius:11px;padding:9px 15px;font-family:inherit;font-weight:900;font-size:13px;background:linear-gradient(135deg,#0b2545,#1e6fb8);color:#fff;cursor:pointer">أعد المحاولة</button>');
+}
+function sfGateCheck(){
+  const g=document.getElementById('sfGate'); if(!g) return;
+  g.style.display = sfPassed() ? 'none' : 'flex';
+}
+document.addEventListener('DOMContentLoaded',function(){ setTimeout(sfGateCheck,300); });
+
 function showView(name,_nav){
   if(!_nav&&NAV_ON) navPush({ch:'view',v:name});
   $$('#topnav .navbtn').forEach(x=>x.classList.toggle('on', x.dataset.view===name));
@@ -4560,6 +4779,8 @@ function showView(name,_nav){
   if(name==='nb')renderNb();
   if(name==='prog')renderProg();
   if(name==='data')renderData();
+  if(name==='pt')renderPT();
+  if(name==='safe')renderSafe();
   if(name==='tit')TITLAB.init();
   const nav=document.getElementById('topnav');
   if(name!=='home'&&nav) nav.scrollIntoView({block:'start'});
