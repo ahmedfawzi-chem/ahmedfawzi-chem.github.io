@@ -6111,6 +6111,31 @@ function setupLab(d){
       }
       var target=vx+' '+(vy-tp)+' '+Math.round(vw)+' '+(Math.round(vh)+fp+tp);
       if(svg.getAttribute('viewBox')!==target) svg.setAttribute('viewBox',target);
+      /* v407: لا نص أصغر من ~10.5 بكسل على الشاشة: نكبّر حجم الخط داخل المشهد بدل تصغير المشهد */
+      try{
+        var _r=svg.getBoundingClientRect();
+        var _vb=(svg.getAttribute('viewBox')||'0 0 725 372').split(/[\s,]+/).map(Number);
+        var _s=Math.min(_r.width/_vb[2], _r.height/_vb[3])||1;
+        var _need=10.6/_s;
+        var _tx=svg.querySelectorAll('text');
+        for(var q=0;q<_tx.length;q++){
+          var _t=_tx[q];
+          if(_t.getAttribute('data-fs0')===null) _t.setAttribute('data-fs0',_t.getAttribute('font-size')||'12');
+          var _f0=parseFloat(_t.getAttribute('data-fs0'))||12;
+          var _f1=Math.min(_need,_f0*1.8);
+          _t.setAttribute('font-size',(_f1>_f0?_f1:_f0).toFixed(2));
+        }
+        /* بعد التكبير: نوسّع الإطار ليحتوي النص الجديد بدل اقتطاعه */
+        var _b2=svg.getBBox();
+        if(_b2&&_b2.width){
+          var _x1=Math.min(vx,_b2.x-6), _x2=Math.max(vx+vw,_b2.x+_b2.width+6);
+          var _y1=Math.min(vy-tp,_b2.y-6), _y2=Math.max(vy-tp+vh+fp+tp,_b2.y+_b2.height+6);
+          if(_x2-_x1>vw+2||_y2-_y1>vh+fp+tp+2){
+            vx=Math.round(_x1); vy=Math.round(_y1); vw=Math.round(_x2-_x1); vh=Math.round(_y2-_y1-fp-tp);
+            svg.setAttribute('viewBox',vx+' '+vy+' '+Math.round(vw)+' '+(Math.round(vh)+fp+tp));
+          }
+        }
+      }catch(e4){}
       /* لا نص يتجاوز عرض المشهد */
       try{
         var txt=svg.querySelectorAll('text');
