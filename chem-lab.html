@@ -6340,8 +6340,8 @@ function setupLab(d){
       run(); }); } }
   if(d.id==='fes'){ var _fs=document.querySelector('#fsHit'),_fg=document.querySelector('#fsGlow'),_fsm=document.querySelector('#fsSmoke'),_fy=document.querySelector('#fsYellow'),_fgy=document.querySelector('#fsGrey'),_fir=document.querySelector('#fsIron'),_fmg=document.querySelector('#fsMag'),_fcp=document.querySelector('#fsCap'),_fhh=document.querySelector('#fsHint'),_fn2=0;
     if(_fs){ _fs.addEventListener('click',function(){ if(_fn2>=4) return; _fn2++;
-      if(_fn2===1){ if(_fmg) _fmg.setAttribute('transform','translate(-118,0)');
-        if(_fir) { _fir.setAttribute('transform','translate(-58,0)'); _fir.setAttribute('opacity','0.85'); }
+      if(_fn2===1){ if(_fmg) _fmg.setAttribute('transform','translate(-62,0)');
+        if(_fir) { _fir.setAttribute('transform','translate(14,0)'); _fir.setAttribute('opacity','0.9'); }
         if(_fcp) _fcp.textContent='الحديد انجذب للمغناطيس — لسه خليط نقدر نفصل مكوّناته';
         if(_fhh) _fhh.textContent='الحديد بس هو اللي بيتجذب — الكبريت فضل';
         try{ markStep('s0'); markStep('s1'); }catch(e){} }
@@ -6356,7 +6356,7 @@ function setupLab(d){
         if(_fhh) _fhh.textContent='استنى يبرد… وقرّب المغناطيس تاني';
         try{ markStep('s2'); markStep('s3'); }catch(e){} }
       else { if(_fg) _fg.setAttribute('opacity','0'); if(_fsm) _fsm.setAttribute('opacity','0');
-        if(_fmg) _fmg.setAttribute('transform','translate(-118,0)');
+        if(_fmg) _fmg.setAttribute('transform','translate(-62,0)');
         if(_fcp) _fcp.textContent='مافيش حاجة انجذبت: الناتج مركب جديد FeS مش خليط';
         if(_fhh) _fhh.textContent='المركب خواصه مختلفة تمامًا عن الخليط';
         try{ markStep('s4'); }catch(e){} }
