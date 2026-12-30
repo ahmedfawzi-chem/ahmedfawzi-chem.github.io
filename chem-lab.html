@@ -1996,6 +1996,42 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
 body.data-blue{background:linear-gradient(160deg,#123a63,#0b2545 55%,#0f3a66);background-attachment:fixed}
 body.data-blue footer.site{background:transparent;border-top:1px solid rgba(160,200,240,.28);color:#c8dcf3}
 body.data-blue footer.site b{color:#fff}
+/* ===== نموذج الذرة لكل عنصر ===== */
+.ptatom{display:flex;justify-content:center;margin:4px 0 2px}
+.ptatom svg{width:206px;height:206px;max-width:66vw;overflow:visible}
+.ptatom .ring{fill:none;stroke:rgba(30,111,184,.30);stroke-width:1.1}
+.ptatom .el{fill:#1e6fb8}
+.ptatom .p{fill:#e0453f}
+.ptatom .nn{fill:#93a4b8}
+.ptatom .orb{transform-origin:100px 100px;animation:ptOrb 14s linear infinite}
+.ptatom .nuc{transform-origin:100px 100px;animation:ptNuc 3.4s ease-in-out infinite}
+.ptatom .halo{fill:rgba(224,69,63,.13);transform-origin:100px 100px;animation:ptHalo 3.4s ease-in-out infinite}
+.ptatom .lbl{font:700 10.5px Arial,Tahoma;fill:#5b6b7f}
+.ptakey{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:2px 0 6px;font-size:11.5px;color:#5b6b7f}
+.ptakey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
+.ptakey .kp i{background:#e0453f}.ptakey .kn i{background:#93a4b8}.ptakey .ke i{background:#1e6fb8}
+@keyframes ptOrb{to{transform:rotate(360deg)}}
+@keyframes ptNuc{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes ptHalo{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.14)}}
+/* ===== حركة الصفحات ===== */
+@keyframes vIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view.on{animation:vIn .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-26px,0)}}
+body::before{content:'';position:fixed;inset:-12% -10% 0;pointer-events:none;z-index:0;background:radial-gradient(620px 420px at 12% 6%,rgba(30,111,184,.10),transparent 70%),radial-gradient(560px 400px at 88% 10%,rgba(23,168,150,.10),transparent 70%),radial-gradient(520px 420px at 50% 96%,rgba(30,111,184,.08),transparent 70%);animation:drift 20s ease-in-out infinite alternate}
+.wrap{position:relative;z-index:1}
+.lib-item,.ptcard,.nb-entry,.sftool,.ptfact{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.lib-item:hover,.ptcard:hover,.sftool:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,37,69,.13)}
+.ptc[data-n]{transition:transform .18s ease,box-shadow .18s ease,filter .18s}
+.ptc[data-n]:hover{transform:translateY(-3px) scale(1.07);box-shadow:0 10px 20px rgba(11,37,69,.20)}
+.navbtn,.tab{transition:transform .2s ease,box-shadow .2s ease,background .2s}
+.navbtn.on{box-shadow:0 8px 20px rgba(30,111,184,.30)}
+@keyframes sheen{to{background-position:200% center}}
+.view-head h2{position:relative;display:inline-block}
+.view-head h2::after{content:'';position:absolute;inset-inline-start:0;bottom:-6px;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,#1e6fb8,rgba(30,111,184,0),#1e6fb8);background-size:200% auto;animation:sheen 4s linear infinite;opacity:.75}
+#view-data .view-head h2::after{background:linear-gradient(90deg,#9fd0ff,rgba(159,208,255,0),#9fd0ff);background-size:200% auto}
+body.data-blue::before{opacity:.55}
+@media print{body::before{display:none!important}}
+@media (prefers-reduced-motion:reduce){.view.on,.ptatom .orb,.ptatom .nuc,.ptatom .halo,body::before,.view-head h2::after{animation:none!important}}
 
 #reg .sheet-head{background:transparent;border-bottom:1px solid rgba(160,200,240,.3);color:#fff}
 #reg .sheet-head h2{color:#fff}
@@ -4665,6 +4701,36 @@ const PTROWS=[
 function ptByNum(){ const m={}; for(const e of PTE){ m[e[0]]={n:e[0],s:e[1],ar:e[2],en:e[3],m:e[4],c:e[5],use:e[6]}; } return m; }
 const PTMAP=ptByNum();
 let ptBuilt=false, ptSel=0;
+function atomShells(z){
+  const order=[[1,2],[2,2],[2,6],[3,2],[3,6],[4,2],[3,10],[4,6],[5,2],[4,10],[5,6],[6,2],[4,14],[5,10],[6,6],[7,2],[5,14],[6,10],[7,6]];
+  const sh=[0,0,0,0,0,0,0]; let left=z;
+  for(const o of order){ if(left<=0) break; const put=Math.min(o[1],left); sh[o[0]-1]+=put; left-=put; }
+  return sh.filter(v=>v>0);
+}
+function atomSVG(e){
+  const z=e.n, m=Math.round(parseFloat(e.m)||z), neu=Math.max(0,m-z), sh=atomShells(z), nS=sh.length;
+  let rings='',dots='';
+  sh.forEach(function(cnt,si){
+    const r=(nS===1?46:30+si*(52/(nS-1)));
+    rings+='<circle class="ring" cx="100" cy="100" r="'+r.toFixed(1)+'"/>';
+    let g='';
+    for(let k=0;k<cnt;k++){
+      const a=(360/cnt)*k*Math.PI/180;
+      g+='<circle class="el" cx="'+(100+r*Math.cos(a)).toFixed(1)+'" cy="'+(100+r*Math.sin(a)).toFixed(1)+'" r="'+(cnt>18?1.9:2.3)+'"/>';
+    }
+    dots+='<g class="orb" style="animation-duration:'+(6+si*2.2).toFixed(1)+'s;animation-direction:'+(si%2?'reverse':'normal')+'">'+g+'</g>';
+  });
+  const pn=Math.min(z,10), nn=Math.min(neu,10), all=pn+nn;
+  let nuc='';
+  for(let k=0;k<all;k++){
+    const a=k*2.399963, rr=k===0?0:4.2*Math.sqrt(k);
+    nuc+='<circle class="'+(k<pn?'p':'nn')+'" cx="'+(100+rr*Math.cos(a)).toFixed(1)+'" cy="'+(100+rr*Math.sin(a)).toFixed(1)+'" r="3.6"/>';
+  }
+  return '<svg viewBox="0 0 200 200" role="img" aria-label="نموذج ذرة '+e.ar+'">'+
+    '<circle class="halo" cx="100" cy="100" r="22"/>'+rings+
+    '<g class="nuc">'+nuc+'</g>'+dots+
+    '<text class="lbl" x="100" y="197" text-anchor="middle">بروتونات: '+z+' · نيوترونات: '+neu+' · إلكترونات: '+z+'</text></svg>';
+}
 function ptFill(n){
   ptSel=n; const e=PTMAP[n]; if(!e) return;
   document.querySelectorAll('.ptc').forEach(c=>c.classList.toggle('on', +c.dataset.n===n));
@@ -4678,6 +4744,9 @@ function ptFill(n){
       '<div class="ptfact"><b>عدد البروتونات</b><span>'+e.n+'</span></div>'+
       '<div class="ptfact"><b>عدد الإلكترونات (ذرة متعادلة)</b><span>'+e.n+'</span></div>'+
     '</div>'+
+    '<div class="ptatom">'+atomSVG(e)+'</div>'+
+    '<div class="ptakey"><span class="kp"><i></i>بروتون</span><span class="kn"><i></i>نيوترون</span><span class="ke"><i></i>إلكترون</span></div>'+
+    '<div class="ptnote" style="margin-top:0">نموذج مبسّط للذرة: النواة في المركز، والإلكترونات موزّعة على مستويات الطاقة وتدور حولها.</div>'+
     '<div class="ptnote"><b>أين يُستخدم؟</b> '+e.use+'.</div>'+
     '<div class="ptnote" style="color:#5b6b7f">الرمز '+e.s+' اختصار دولي لاسمه، والعدد الذري هو عدد البروتونات في نواته وهو ما يحدّد مكانه في الجدول.</div>';
 }
