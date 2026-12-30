@@ -3798,7 +3798,7 @@ function zncuso4SceneHTML(d){
   var g='',dep='';
   var gx=[318,336,354,372,390,326,364], gy=[204,212,202,210,204,216,218];
   for(var i=0;i<gx.length;i++){ g+='<polygon points="'+(gx[i]-7)+','+(gy[i]+4)+' '+gx[i]+','+(gy[i]-5)+' '+(gx[i]+7)+','+(gy[i]+4)+' '+(gx[i]+4)+','+(gy[i]+8)+' '+(gx[i]-4)+','+(gy[i]+8)+'" fill="#c3ccd6" stroke="#8d97a2" stroke-width="1"/>'; }
-  for(var j=0;j<gx.length;j++){ dep+='<ellipse cx="'+gx[j]+'" cy="'+(gy[j]+2)+'" rx="8" ry="6" fill="#b87333" opacity="0.9"/>'; }
+  for(var j=0;j<gx.length;j++){ dep+='<ellipse cx="'+gx[j]+'" cy="'+(gy[j]+4)+'" rx="5.6" ry="3.6" fill="#b87333" opacity="0.95"/>'; }
   return '<div class="zcscene" id="zcScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<text x="362" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">الأزرق بيروح… والنحاس بيترسب</text>'+
     '<text x="362" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">حبيبات خارصين في محلول كبريتات نحاس</text>'+
@@ -6527,11 +6527,11 @@ function setupLab(d){
         if(_zch) _zch.textContent='استنى شوية وشوف اللي بيحصل';
         try{ markStep('s0'); markStep('s1'); }catch(e){} }
       else if(_zcn===2){ if(_zcd) _zcd.setAttribute('opacity','0.95');
-        if(_zcl) _zcl.setAttribute('fill','#3b8fd0');
+        if(_zcl) _zcl.setAttribute('fill','#6fb8e8');
         if(_zcc) _zcc.textContent='طبقة إسفنجية داكنة على الحبيبات: نحاس اترسب';
         if(_zch) _zch.textContent='النحاس البني المحمر بقى على سطح الخارصين';
         try{ markStep('s2'); }catch(e){} }
-      else if(_zcn===3){ if(_zcl) _zcl.setAttribute('fill','#8dc6e6');
+      else if(_zcn===3){ if(_zcl) _zcl.setAttribute('fill','#a8d5ee');
         if(_zcc) _zcc.textContent='اللون الأزرق بيخف: أيونات النحاس بتقل في المحلول';
         if(_zch) _zch.textContent='كمّل لحد ما اللون يكاد يزول';
         try{ markStep('s3'); }catch(e){} }
