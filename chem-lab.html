@@ -445,7 +445,7 @@ body.in-view .wrap{padding-top:4px}
 .bench .cascene{position:absolute;inset:0;z-index:6;display:none}
 .bench.cas-on .cascene{display:block}
 .bench.cas-on .vessel,.bench.cas-on #thermo,.bench.cas-on #tBadge,.bench.cas-on #tlegend,.bench.cas-on .stand,.bench.cas-on .rgt,.bench.cas-on .props,.bench.cas-on .app,.bench.cas-on .parts,.bench.cas-on .table:before,.bench.cas-on .tripod,.bench.cas-on .burner,.bench.cas-on .flame-bar,.bench.cas-on .syr,.bench.cas-on .galv,.bench.cas-on .cnd,.bench.cas-on .fxlayer,.bench.cas-on #glow,.bench.cas-on .alloybar,.bench.cas-on .ppscene,.bench.cas-on .htscene{display:none!important}
-.bench #casMarble{transition:transform .9s ease,opacity .9s ease;transform-origin:314px 214px}
+.bench #casMarble{transition:opacity .9s ease}
 .bench #casAcid{transition:opacity .9s ease}
 .bench #casBub circle{animation:casRise 1.2s ease-in infinite}
 .bench #casBub circle:nth-child(2){animation-delay:.24s}
@@ -6493,18 +6493,18 @@ function setupLab(d){
       setTimeout(function(){ if(_ml) _ml.classList.add('milky');
         if(_mh2) _mh2.textContent='ماء الجير يتعكر: ثاني أكسيد كربون'; try{ markStep('s4'); }catch(e){} },7200);
       run(); }); } }
-  if(d.id==='caco3'){ var _ca=document.querySelector('#casHit'),_cm=document.querySelector('#casMarble'),_cl=document.querySelector('#casAcid'),_cb=document.querySelector('#casBub'),_cli=document.querySelector('#casLime'),_cc=document.querySelector('#casCap'),_ch=document.querySelector('#casHint'),_cn=0;
+  if(d.id==='caco3'){ var _casBase=[[292,212],[300,196],[318,192],[334,200],[338,214],[322,222],[300,220]]; var _casPts=function(f){var cx=315,cy=214,o=[];for(var i=0;i<_casBase.length;i++){o.push((cx+(_casBase[i][0]-cx)*f).toFixed(1)+','+(cy+(_casBase[i][1]-cy)*f).toFixed(1));}return o.join(' ');}; var _ca=document.querySelector('#casHit'),_cm=document.querySelector('#casMarble'),_cl=document.querySelector('#casAcid'),_cb=document.querySelector('#casBub'),_cli=document.querySelector('#casLime'),_cc=document.querySelector('#casCap'),_ch=document.querySelector('#casHint'),_cn=0;
     if(_ca){ _ca.addEventListener('click',function(){ if(_cn>=4) return; _cn++;
       if(_cn===1){ if(_cl) _cl.setAttribute('opacity','0.75');
         if(_cb) _cb.setAttribute('opacity','0.95');
         if(_cc) _cc.textContent='الحمض غطّى الرخام والفقاعات بتطلع من سطحه';
         if(_ch) _ch.textContent='فوران على سطح الرخام';
         try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
-      else if(_cn===2){ if(_cm){ _cm.setAttribute('transform','translate(314,214) scale(.74) translate(-314,-214)'); }
+      else if(_cn===2){ if(_cm){ _cm.setAttribute('points',_casPts(0.72)); }
         if(_cc) _cc.textContent='الرخام بيتآكل ويصغر حجمه';
         if(_ch) _ch.textContent='CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂';
         try{ markStep('s3'); }catch(e){} }
-      else if(_cn===3){ if(_cm){ _cm.setAttribute('transform','translate(314,214) scale(.45) translate(-314,-214)'); }
+      else if(_cn===3){ if(_cm){ _cm.setAttribute('points',_casPts(0.42)); }
         if(_cc) _cc.textContent='الرخام كاد يختفي — الغاز بيمر في الأنبوب لماء الجير';
         if(_ch) _ch.textContent='مرّر الغاز في ماء الجير';
         try{ }catch(e){} }
