@@ -3669,7 +3669,7 @@ function spectrumSceneHTML(d){
       '<stop offset="0" stop-color="#8a2be2"/><stop offset=".2" stop-color="#3f6bff"/><stop offset=".4" stop-color="#37e0c0"/>'+
       '<stop offset=".6" stop-color="#ffe066"/><stop offset=".8" stop-color="#ff8a3c"/><stop offset="1" stop-color="#ff3b3b"/>'+
     '</linearGradient></defs>'+
-    '<text x="362" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">طيف الانبعاث: خطوط… مش شريط متصل</text>'+
+    '<text x="362" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">طيف الانبعاث: خطوط… لا شريط متصل</text>'+
     '<text x="362" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">أنبوب هيدروجين + محزوز طيف</text>'+
     '<rect x="120" y="168" width="150" height="40" rx="19" fill="rgba(226,240,252,.18)" stroke="#9db6cd" stroke-width="3"/>'+
     '<rect id="spGlow" x="126" y="174" width="138" height="28" rx="14" fill="#ff8fc0" opacity="0"/>'+
@@ -4061,7 +4061,7 @@ function catalystSceneHTML(d){
 /* ===== مشهد أثر التركيز ===== */
 function concSceneHTML(d){
   return '<div class="ccscene" id="ccScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">نفس الحمض… تركيز مختلف — مين يعكّر الأول؟</text>'+
+    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">نفس الحمض… تركيز مختلف — أيّهما يعكّر أولًا؟</text>'+
     '<text x="215" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">ثيوكبريتات مخففة</text>'+
     '<text x="470" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">ثيوكبريتات مركّزة</text>'+
     '<rect x="160" y="160" width="110" height="98" rx="7" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
@@ -4073,14 +4073,14 @@ function concSceneHTML(d){
     '<text id="ccT1" x="215" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc"></text>'+
     '<text id="ccT2" x="470" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc"></text>'+
     '<rect class="cc-hit" id="ccHit" x="140" y="110" width="450" height="160" fill="transparent"/>'+
-    '</svg><div class="fhint" id="ccHint">اضغط: أضف الحمض للكأس المخففة</div></div>';
+    '</svg><div class="fhint" id="ccHint">اضغط: أضف الحمض إلى الكأس المخفّفة</div></div>';
 }
 
 /* ===== مشهد أثر درجة الحرارة على السرعة ===== */
 function rateSceneHTML(d){
   var bub=function(cx,n,sp,col){var o='';for(var i=0;i<n;i++){o+='<circle class="rt-bub" cx="'+(cx-18+i*9)+'" cy="'+(228-i*4)+'" r="'+(2.4+(i%3)*0.9)+'" fill="'+col+'" style="--d:'+sp+'s;animation-delay:'+(i*sp/6).toFixed(2)+'s"/>';}return o;};
   return '<div class="rtscene" id="rtScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">نفس القرص… نفس الماء… الحرارة بس اللي اتغيرت</text>'+
+    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">نفس القرص… نفس الماء… الحرارة وحدها تغيّرت</text>'+
     '<text x="215" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">ماء بارد ٢٠°س</text>'+
     '<text x="470" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#ffd9d0">ماء ساخن ٦٠°س</text>'+
     '<rect x="160" y="160" width="110" height="98" rx="7" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
@@ -4099,7 +4099,7 @@ function rateSceneHTML(d){
 /* ===== مشهد الفيزيائي والكيميائي ===== */
 function physchemSceneHTML(d){
   return '<div class="pcscene" id="pcScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">تغير فيزيائي يرجع… وتغير كيميائي ما يرجعش</text>'+
+    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">تغيّر فيزيائي يعود… وتغيّر كيميائي لا يعود</text>'+
     '<rect x="176" y="168" width="104" height="94" rx="7" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
     '<rect id="pcWater" x="180" y="192" width="96" height="66" fill="#cfe6f7" style="transition:all 1.6s ease"/>'+
     '<rect class="pc-sug" id="pcSug" x="206" y="236" width="44" height="20" rx="4" fill="#ffffff" stroke="#cfd8e2" stroke-width="1.6"/>'+
@@ -4123,7 +4123,7 @@ function physchemSceneHTML(d){
     '</g>'+
     '<text x="480" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">سكر على اللهب مباشرة</text>'+
     '<rect class="pc-hit" id="pcHit" x="150" y="110" width="420" height="160" fill="transparent"/>'+
-    '</svg><div class="fhint" id="pcHint">اضغط: أضف السكر للماء</div></div>';
+    '</svg><div class="fhint" id="pcHint">اضغط: أضف السكر إلى الماء</div></div>';
 }
 
 /* ===== مشهد الذوبانية ===== */
@@ -4352,7 +4352,7 @@ function precipSceneHTML(d){
       '<path d="M365 186 L371 196 L359 196 Z" fill="#9db6cd"/>'+
     '</g>'+
     drops+
-    '<text x="365" y="348" text-anchor="middle" font-size="13" font-weight="800" fill="#d3e6f7">'+conf.a+' + '+conf.b+'</text>'+
+    '<text x="365" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#eaf6ff">'+conf.a+' + '+conf.b+'</text>'+
     '<text x="640" y="200" text-anchor="middle" font-size="12" font-weight="800" fill="#cfe3f5" opacity=".9">'+conf.lab+'</text>'+
     '</svg><div class="fhint" id="ppHint">اضغط القطارة لإضافة '+conf.b+' قطرة قطرة</div></div>';
 }
@@ -6696,7 +6696,7 @@ function setupLab(d){
         if(_vh) _vh.textContent='انظر إلى اللهب حين يصل إليه الغاز';
         try{ markStep('s3'); }catch(e){} }
       else if(_vnn===3){ if(_vfl) _vfl.setAttribute('opacity','0');
-        if(_vcp) _vcp.textContent='اللهب انطفأ: الغاز مش بيدعم الاحتراق — ده CO₂';
+        if(_vcp) _vcp.textContent='اللهب انطفأ: الغاز لا يدعم الاحتراق — هذا CO₂';
         if(_vh) _vh.textContent='CO₂ أطفأ العود المشتعل';
         try{ markStep('s4'); }catch(e){} }
       else { if(_vbu) _vbu.setAttribute('opacity','0'); if(_vfo) _vfo.setAttribute('opacity','0');
@@ -6751,13 +6751,13 @@ function setupLab(d){
   if(d.id==='spectrum'){ var _sp=document.querySelector('#spHit'),_sg=document.querySelector('#spGlow'),_sgr=document.querySelector('#spGrat'),_sgrl=document.querySelector('#spGratLbl'),_sbd=document.querySelector('#spBand'),_sct=document.querySelector('#spCont'),_sl=document.querySelector('#spLines'),_sl2=document.querySelector('#spLines2'),_sgas=document.querySelector('#spGas'),_stl=document.querySelector('#spTubeLbl'),_scp=document.querySelector('#spCap'),_sh=document.querySelector('#spHint'),_sn=0;
     if(_sp){ _sp.addEventListener('click',function(){ if(_sn>=4) return; _sn++;
       if(_sn===1){ if(_sg) _sg.setAttribute('opacity','1');
-        if(_scp) _scp.textContent='الغاز المتأيّن بيشع ضوء وردي محمر';
-        if(_sh) _sh.textContent='الضوء ده مش لون واحد — اضغط: حط المحزوز قدامه';
+        if(_scp) _scp.textContent='الغاز المتأيّن يشع ضوءًا ورديًا محمرًا';
+        if(_sh) _sh.textContent='الضوء ليس لونًا واحدًا — اضغط: ضع المحزوز أمامه';
         try{ markStep('s0'); }catch(e){} }
       else if(_sn===2){ if(_sgr) _sgr.setAttribute('opacity','1'); if(_sgrl) _sgrl.setAttribute('opacity','1');
         if(_sbd) _sbd.setAttribute('opacity','1'); if(_sct) _sct.setAttribute('opacity','1');
-        if(_scp) _scp.textContent='ده طيف متصل (كل الألوان) — الهيدروجين مش بيعمل كده';
-        if(_sh) _sh.textContent='طيف متصل؟ لا… استنى الخطوط';
+        if(_scp) _scp.textContent='هذا طيف متصل (كل الألوان) — والهيدروجين لا يعطي ذلك';
+        if(_sh) _sh.textContent='طيف متصل؟ لا… انتظر الخطوط';
         try{ markStep('s1'); }catch(e){} }
       else if(_sn===3){ if(_sct) _sct.setAttribute('opacity','0');
         if(_sl) _sl.setAttribute('opacity','1'); if(_sgas) _sgas.setAttribute('opacity','1');
