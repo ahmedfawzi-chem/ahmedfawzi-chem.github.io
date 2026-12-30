@@ -437,8 +437,10 @@ body.in-view .wrap{padding-top:4px}
 .bench #mghBub circle:nth-child(5){animation-delay:.88s}
 .bench #mghBub circle:nth-child(6){animation-delay:1.05s}
 @keyframes mghRise{0%{transform:translateY(10px);opacity:0}25%{opacity:.95}100%{transform:translateY(-52px);opacity:0}}
-.bench #mghPop{animation:mghPop .7s ease-out infinite}
-@keyframes mghPop{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.bench #mghPop{opacity:0;transition:opacity .25s ease}
+.bench #mghPop.on{opacity:1}
+.bench #mghPop.on path{animation:mghPop .8s ease-out infinite}
+@keyframes mghPop{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .bench .mgh-hit{cursor:pointer}
 .bench #spGlow,.bench #spGrat,.bench #spBand,.bench #spCont,.bench #spLines,.bench #spLines2{transition:opacity .8s ease}
 @keyframes plShake{0%{transform:rotate(0)}20%{transform:rotate(-6deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
@@ -6471,7 +6473,7 @@ function setupLab(d){
         if(_mgc) _mgc.textContent='الشريط كاد يختفي — قرّب عود مشتعل من الفوهة';
         if(_mgh) _mgh.textContent='اختبر الغاز: عود مشتعل';
         try{ }catch(e){} }
-      else { if(_mgp) _mgp.setAttribute('opacity','1');
+      else { if(_mgp) _mgp.classList.add('on');
         if(_mgr) _mgr.setAttribute('opacity','0');
         if(_mgc) _mgc.textContent='صوت فرقعة: الغاز هيدروجين — MgCl₂ بقى مذاب';
         if(_mgh) _mgh.textContent='الفرقعة دليل على الهيدروجين';
