@@ -2184,7 +2184,7 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
 
 <div class="detail" id="detail"><div class="sheet" id="sheet"></div></div>
 <div class="detail" id="reg" style="z-index:120"><div class="sheet" style="max-width:460px">
-  <div class="sheet-head"><div><h2>👋 أهلًا بيك في المعمل</h2><div class="meta">اكتب اسمك مرة واحدة بس، وبعد كده كل تجربة تنجحها بتضيف لك نجمة في لوحة التميّز</div></div></div>
+  <div class="sheet-head"><div><h2>👋 أهلًا بك في المعمل</h2><div class="meta">اكتب اسمك مرة واحدة فقط، وبعد ذلك تُضاف لك نجمة في لوحة التميّز عند كل تجربة تنجح فيها</div></div></div>
   <div class="sheet-body">
     <span class="welcome-ic">🧪</span>
     <label class="note">اسمك الكامل</label><input class="nb-input" style="min-height:0" id="regName" placeholder="اكتب اسمك هنا">
@@ -2192,7 +2192,7 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
     <select class="nb-input" style="min-height:0" id="regClass">
       <option value="">اختر الصف</option><option>أول ثانوي</option><option>ثاني ثانوي</option><option>ثالث ثانوي</option>
     </select>
-    <div class="note" style="margin-top:10px">اسمك ونجومك بيتحفظوا على جهازك أنت بس، ومش بيتبعتوا لأي حد.</div>
+    <div class="note" style="margin-top:10px">يُحفظ اسمك ونجومك على جهازك فقط، ولا يُرسلان إلى أي جهة.</div>
     <div class="tools" style="margin-top:10px"><button class="tool go" id="regSave">يلا نبدأ 🚀</button></div>
     <div class="tsep"><span>أو ادخل كمعلم</span></div>
     <label class="note">اسم المعلم</label><input class="nb-input" style="min-height:0" id="regTeacher" placeholder="اكتب اسم المعلم">
@@ -5000,7 +5000,7 @@ const CUSTOM_ITEMS={
   ch4:['🔥 أنبوب غاز الميثان على المنضدة','🧊 كأس زجاجي بارد','🧴 قمع + أنبوب توصيل','🧪 أنبوب ماء الجير']
 };
 function appLabelsHTML(d){
-  if(CUSTOM_ITEMS[d.id]) return '<b>الأدوات اللي بتستخدمها:</b>'+CUSTOM_ITEMS[d.id].map(x=>'<span>'+x+'</span>').join('');
+  if(CUSTOM_ITEMS[d.id]) return '<b>الأدوات المستخدمة:</b>'+CUSTOM_ITEMS[d.id].map(x=>'<span>'+x+'</span>').join('');
   const v=VESSELNAME[(d.glass||'beaker')]||'كأس (بيشر)';
   const hasSolid=(d.tools||[]).some(t=>/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|أمونيوم|نيكروم|حديد/.test(t.n));
   const hasLiq=(d.tools||[]).some(t=>/محلول|حمض|ماء|خل|إيثانول|هيدروكسيد/.test(t.n));
@@ -5011,7 +5011,7 @@ function appLabelsHTML(d){
   if(hasSolid) items.push('⚖️ ميزان رقمي');
   if(hasLiq) items.push('💧 ماصة ٥ mL');
   items.push('🌀 قضيب تحريك');
-  return '<b>الأدوات اللي بتستخدمها:</b>'+items.map(x=>'<span>'+x+'</span>').join('');
+  return '<b>الأدوات المستخدمة:</b>'+items.map(x=>'<span>'+x+'</span>').join('');
 }
 
 function openIons(d){
@@ -5062,7 +5062,7 @@ function openIons(d){
     </table>
     <div class="ionnote" id="ionnote" style="display:none"></div>
     <div class="panel" style="margin-top:14px;background:#fff8e6;border:1px solid #f4dfa8;border-radius:16px;padding:12px 14px">
-      <h4 style="margin:0 0 6px;color:#7a4a12">استفدت إيه؟</h4>
+      <h4 style="margin:0 0 6px;color:#7a4a12">ماذا استفدت؟</h4>
       <div style="font-size:13.5px;line-height:1.85;color:#5a4210">${d.eqn}</div>
       <div style="font-size:13px;line-height:1.8;color:#5a4210;margin-top:8px"><b>الخلاصة:</b> ${d.conc}</div>
       <div style="font-size:13px;line-height:1.8;color:#5a4210;margin-top:8px"><b>فين تشوفها في الحياة؟</b> ${d.app}</div>
@@ -5099,7 +5099,7 @@ function openIons(d){
       $('#ionnote').style.display='block';
       $('#ionnote').innerHTML='<b>خلاصة:</b> هيدروكسيد الصوديوم بيدي رواسب ملوّنة مع أيونات الفلزات (أخضر Fe²⁺، بني محمر Fe³⁺، أزرق Cu²⁺، وأبيض مع Al³⁺ وZn²⁺ يذوب في الزيادة). نترات الفضة ما بتدي راسب مع الفلزات، لكن بتدي راسب أبيض AgCl مع أيون الكلوريد — وده اللي بيفرّق بينها.';
       const v=$('#ionvid'); v.style.display='block';
-      v.innerHTML='<div style="background:#fff4e6;border:1px solid #f3d7b0;border-radius:14px;padding:12px"><b style="color:#7a4a12">شوفها على الحقيقة</b><div style="font-size:13px;color:#5b4a33;margin:4px 0 8px">'+d.vt+'</div>'+(d.vid?'<a href="https://www.youtube.com/watch?v='+d.vid+'" target="_blank" rel="noopener" style="display:inline-block;background:#c2410c;color:#fff;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:800">▶ شوفها على الحقيقة</a>':'')+'</div>';
+      v.innerHTML='<div style="background:#fff4e6;border:1px solid #f3d7b0;border-radius:14px;padding:12px"><b style="color:#7a4a12">شاهدها على الحقيقة</b><div style="font-size:13px;color:#5b4a33;margin:4px 0 8px">'+d.vt+'</div>'+(d.vid?'<a href="https://www.youtube.com/watch?v='+d.vid+'" target="_blank" rel="noopener" style="display:inline-block;background:#c2410c;color:#fff;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:800">▶ شوفها على الحقيقة</a>':'')+'</div>';
     }
   }
   document.querySelectorAll('.qbox').forEach(function(box){
@@ -5330,7 +5330,7 @@ function openDetail(id,_nav){
               <div class="props" aria-hidden="true"><span class="p-rod"></span></div>
             </div>
             <div class="applabels" id="appLabels">${appLabelsHTML(d)}</div>
-            <div class="gain" id="gainBox"><span class="ln-ic">💡</span><div><b>استفدت إيه؟</b><p>${LIFE[d.id]||d.why||''}</p></div></div>
+            <div class="gain" id="gainBox"><span class="ln-ic">💡</span><div><b>ماذا استفدت؟</b><p>${LIFE[d.id]||d.why||''}</p></div></div>
             <div class="shelf" id="shelf"${(d.id==='discharge'||d.id==='mixsep')?' style="display:none"':''}>
               ${d.tools.map((t,i)=>{
                 const isGas=/أكسجين|غاز|ثاني أكسيد الكربون|نشادر|هواء|بخار/.test(t.n);
@@ -6483,10 +6483,10 @@ function setupLab(d){
       if(box){ box.remove(); }
       box=document.createElement('div'); box.className='realvid'; box.id='realVidBox';
       const txt=document.createElement('div');
-      const b=document.createElement('b'); b.textContent='خلصت التجربة؟ شوفها على الحقيقة';
+      const b=document.createElement('b'); b.textContent='أنهيت التجربة؟ شاهدها على الحقيقة';
       const sm=document.createElement('small'); sm.textContent=dd.vt||'فيديو حقيقي لنفس التجربة';
       txt.appendChild(b); txt.appendChild(sm);
-      const btn=document.createElement('button'); btn.type='button'; btn.className='rvbtn'; btn.textContent='▶ شوفها على الحقيقة';
+      const btn=document.createElement('button'); btn.type='button'; btn.className='rvbtn'; btn.textContent='▶ شاهدها على الحقيقة';
       btn.onclick=function(){ openRealVideo(dd); };
       box.appendChild(txt); box.appendChild(btn);
       gb.parentNode.insertBefore(box, gb.nextSibling);
@@ -6555,8 +6555,8 @@ function setupLab(d){
       d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
       if(!ST.done[d.id]){ST.done[d.id]=Date.now();addPts(10);logResult('تجربة',d.t,10);}
       showRealVideo(d);
-      if(stepsAllOk()){ if(!awardStar(d)) toast('التجربة اتحفظت في تقدّمك ✔'); }
-      else { toast('أحسنت! التجربة اتحفظت في تقدّمك +10 نقاط'); }
+      if(stepsAllOk()){ if(!awardStar(d)) toast('حُفظت التجربة في تقدّمك ✔'); }
+      else { toast('أحسنت! حُفظت التجربة في تقدّمك +10 نقاط'); }
       save();
     },4400);
   }
