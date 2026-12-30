@@ -3955,7 +3955,7 @@ function starchSceneHTML(d){
 /* ===== مشهد حفظ الكتلة ===== */
 function massconsSceneHTML(d){
   return '<div class="mcscene" id="mcScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">دورق مقفول: الوزن قبل الرج = الوزن بعده</text>'+
+    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">دورق مقفل: الوزن قبل الرجّ = الوزن بعده</text>'+
     '<g id="mcFlask">'+
       '<rect x="336" y="132" width="52" height="14" rx="4" fill="#b9c0c8" stroke="#8d97a2" stroke-width="1.6"/>'+
       '<path d="M344 146 h36 l30 88 a10 10 0 0 1 -10 12 h-76 a10 10 0 0 1 -10 -12 z" fill="rgba(226,240,252,.28)" stroke="#a9c0d6" stroke-width="3.5"/>'+
@@ -3965,7 +3965,7 @@ function massconsSceneHTML(d){
     '<text x="500" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">محلولا نترات الرصاص ويوديد البوتاسيوم</text>'+
     '<rect x="240" y="248" width="245" height="22" rx="5" fill="#cfd8e2" stroke="#a9b6c4" stroke-width="1.4"/>'+
     '<rect x="252" y="253" width="221" height="13" rx="3" fill="#0f2536"/>'+
-    '<text id="mcRead" x="362" y="263" text-anchor="middle" font-size="10" font-weight="800" fill="#c8f5c0">قبل الرج ١٠٥٫٠ جم</text>'+
+    '<text id="mcRead" x="362" y="263" text-anchor="middle" font-size="10" font-weight="800" fill="#c8f5c0">قبل الرجّ ١٠٥٫٠ جم</text>'+
     '<rect class="mc-hit" id="mcHit" x="230" y="110" width="270" height="160" fill="transparent"/>'+
     '</svg><div class="fhint" id="mcHint">اضغط: رجّ الدورق المقفول</div></div>';
 }
@@ -4110,16 +4110,16 @@ function physchemSceneHTML(d){
 /* ===== مشهد الذوبانية ===== */
 function solubSceneHTML(d){
   return '<div class="slscene" id="slScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">الذوبانية: الحرارة بتخلي المادة تذوب أكتر وأسرع</text>'+
+    '<text x="362" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">الذوبانية: الحرارة تجعل المادة تذوب أكثر وأسرع</text>'+
     '<rect x="196" y="160" width="108" height="102" rx="7" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
     '<rect x="200" y="186" width="100" height="72" fill="#cfe6f7"/>'+
     '<rect class="sl-sug" id="slSugC" x="228" y="238" width="44" height="20" rx="4" fill="#ffffff" stroke="#cfd8e2" stroke-width="1.6" opacity="0"/>'+
     '<text x="250" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#cfe6f7">ماء بارد ٢٠°س</text>'+
     '<rect x="416" y="160" width="108" height="102" rx="7" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
-    '<rect x="420" y="186" width="100" height="72" fill="#ffd9d0"/>'+
+    '<rect x="420" y="186" width="100" height="72" fill="#cfe6f7"/>'+
     '<rect class="sl-sug" id="slSugH" x="448" y="238" width="44" height="20" rx="4" fill="#ffffff" stroke="#cfd8e2" stroke-width="1.6" opacity="0"/>'+
     '<path d="M440 178c4-8-4-10 0-18M470 176c4-8-4-10 0-18M500 178c4-8-4-10 0-18" stroke="rgba(255,255,255,.7)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+
-    '<text x="470" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#ffd9d0">ماء ساخن ٦٠°س</text>'+
+    '<text x="470" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#cfe6f7">ماء ساخن ٦٠°س</text>'+
     
     '<rect class="sl-hit" id="slHit" x="180" y="130" width="360" height="150" fill="transparent"/>'+
     '</svg><div class="fhint" id="slHint">اضغط: ضع ملعقة سكر في الكأسين</div></div>';
@@ -4128,7 +4128,7 @@ function solubSceneHTML(d){
 /* ===== مشهد الكثافة ===== */
 function densitySceneHTML(d){
   return '<div class="dnscene" id="dnScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">الكثافة = الكتلة ÷ الحجم — نقيس الاتنين بنفسا</text>'+
+    '<text x="362" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">الكثافة = الكتلة ÷ الحجم — نقيس الاثنين للقطعة نفسها</text>'+
     '<rect x="150" y="214" width="140" height="10" rx="4" fill="#b9c2cc" stroke="#8d98a4" stroke-width="2"/>'+
     '<rect x="112" y="224" width="216" height="34" rx="7" fill="#5c6773" stroke="#3f4854" stroke-width="2"/>'+
     '<rect x="136" y="230" width="120" height="22" rx="4" fill="#0d1f16"/>'+
@@ -4136,11 +4136,13 @@ function densitySceneHTML(d){
     '<text x="220" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">ميزان رقمي</text>'+
     '<g class="dn-cube" id="dnCube"><rect x="196" y="182" width="30" height="30" rx="3" fill="#9aa7b4" stroke="#6b7885" stroke-width="2"/></g>'+
     '<rect x="440" y="140" width="72" height="120" rx="6" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
-    '<rect class="dn-water" id="dnWater" x="444" y="196" width="64" height="60" fill="#bfe0f5"/>'+
+    '<rect class="dn-water" id="dnWater" x="444" y="200" width="64" height="56" fill="#bfe0f5"/>'+
     '<g id="dnCubeIn" opacity="0"><rect x="466" y="226" width="24" height="24" rx="3" fill="#9aa7b4" stroke="#6b7885" stroke-width="2"/></g>'+
     '<g id="dnMarks" opacity=".9">'+
+      '<line x1="512" y1="164" x2="524" y2="164" stroke="#a9c6dc" stroke-width="1.6"/>'+
       '<line x1="512" y1="200" x2="524" y2="200" stroke="#a9c6dc" stroke-width="1.6"/>'+
       '<line x1="512" y1="236" x2="524" y2="236" stroke="#a9c6dc" stroke-width="1.6"/>'+
+      '<text x="530" y="168" font-size="9.5" font-weight="700" fill="#a9c6dc">60</text>'+
       '<text x="530" y="204" font-size="9.5" font-weight="700" fill="#a9c6dc">40</text>'+
       '<text x="530" y="240" font-size="9.5" font-weight="700" fill="#a9c6dc">20</text>'+
     '</g>'+
@@ -5275,7 +5277,7 @@ function openDetail(id,_nav){
               ${d.id==='ch4'?methaneSceneHTML(d):''}
               ${d.id==='alloys'?`<div class="alloybar" id="alloyBar" aria-hidden="true"></div>`:''}
               ${d.id==='discharge'?`<div class="dtube"><div class="dt-lbl">أنبوب تفريغ مغلق — غاز نيون</div><div class="dt-glass"></div><div class="dt-glow" id="dtGlow"></div><div class="dt-e left"></div><div class="dt-e right"></div><div class="dt-wire l"></div><div class="dt-wire r"></div><div class="dt-hw l"></div><div class="dt-hw r"></div><div class="dt-src">مصدر جهد عالٍ<small>HV</small></div></div><button type="button" class="dtbtn" id="dtPower">⚡ وصّل الجهد العالي</button>`:''}
-              ${d.balance?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
+              ${d.balance&&d.id!=='masscons'?`<div class="balbox" id="balBox"><i>⚖️ الميزان الرقمي</i><b id="balRead">${d.balance[0]}</b><small>الكتلة بالجرام (g)</small></div>`:''}
               <canvas id="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
               <div class="stand" aria-hidden="true"><span class="rod"></span><span class="arm"></span><span class="base"></span></div>
               <div class="rgt" id="rgt" aria-hidden="true"><span class="rgt-cap"></span><span class="rgt-body"><i id="rgtFill"></i></span><span class="rgt-lbl" id="rgtLbl">—</span></div>
@@ -6845,10 +6847,10 @@ function setupLab(d){
       if(_mn===1){ if(_mf){ _mf.classList.remove('mc-shake'); void _mf.getBoundingClientRect(); _mf.classList.add('mc-shake'); }
         if(_ml) _ml.setAttribute('fill','#f6f4d8');
         if(_mp) _mp.setAttribute('opacity','1');
-        if(_mh) _mh.textContent='راسب أصفر (يوديد رصاص) اتكوّن جوه الدورق المقفول';
+        if(_mh) _mh.textContent='تكوّن راسب أصفر (يوديد رصاص) داخل الدورق المقفل';
         try{ markStep('s0'); markStep('s1'); markStep('s2'); markStep('s3'); }catch(e){} }
-      else { if(_mr) _mr.textContent='بعد الرج ١٠٥٫٠ جم — نفس الكتلة';
-        if(_mh) _mh.textContent='الوزن ما اتغيرش: مفيش مادة دخلت ولا خرجت';
+      else { if(_mr) _mr.textContent='بعد الرجّ ١٠٥٫٠ جم — نفس الكتلة';
+        if(_mh) _mh.textContent='لم يتغير الوزن: لم تدخل مادة ولم تخرج';
         try{ markStep('s4'); }catch(e){} }
       run(); }); } }
   if(d.id==='equilibrium'){ var _eq=document.querySelector('#eqHit'),_el=document.querySelector('#eqLiq'),_es=document.querySelector('#eqState'),_eh=document.querySelector('#eqHint'),_en=0;
@@ -6934,24 +6936,24 @@ function setupLab(d){
   if(d.id==='solub'){ var _sl=document.querySelector('#slHit'),_sc=document.querySelector('#slSugC'),_sh=document.querySelector('#slSugH'),_sh2=document.querySelector('#slHint'),_slN=0;
     if(_sl){ _sl.addEventListener('click',function(){ if(_slN>=2) return; _slN++;
       if(_slN===1){ if(_sc) _sc.setAttribute('opacity','1'); if(_sh) _sh.setAttribute('opacity','1');
-        if(_sh2) _sh2.textContent='نفس كمية السكر في الكأسين — اضغط تاني وحرّك';
+        if(_sh2) _sh2.textContent='كمية السكر نفسها في الكأسين — اضغط مرة أخرى';
         try{ markStep('s0'); markStep('s1'); }catch(e){} }
       else { if(_sh){ _sh.setAttribute('opacity','0'); }
         if(_sc){ _sc.setAttribute('height','12'); _sc.setAttribute('y','246'); }
-        if(_sh2) _sh2.textContent='الساخن ذاب بالكامل — البارد فضل فيه سكر مش مذاب';
+        if(_sh2) _sh2.textContent='ذاب السكر في الماء الساخن بالكامل، وبقي في الماء البارد سكر غير مذاب';
         try{ markStep('s2'); markStep('s3'); markStep('s4'); }catch(e){} }
       run(); }); } }
   if(d.id==='density'){ var _dn=document.querySelector('#dnHit'),_dm=document.querySelector('#dnMass'),_dc=document.querySelector('#dnCube'),_dw=document.querySelector('#dnWater'),_dl1=document.querySelector('#dnL1'),_dl2=document.querySelector('#dnL2'),_dl3=document.querySelector('#dnL3'),_dh=document.querySelector('#dnHint'),_dnN=0;
     if(_dn){ _dn.addEventListener('click',function(){ if(_dnN>=2) return; _dnN++;
       if(_dnN===1){ if(_dm) _dm.textContent='54.0 g';
         if(_dl1) _dl1.textContent='الكتلة = 54.0 g';
-        if(_dh) _dh.textContent='وزنّا المكعب: ٥٤ جرام — اضغط تاني وانزّله في المخبار';
+        if(_dh) _dh.textContent='وزنّا المكعب: ٥٤ جرامًا — اضغط مرة أخرى وأنزل المكعب في المخبار';
         try{ markStep('s0'); markStep('s1'); }catch(e){} }
       else { if(_dc){ _dc.style.transform='translate(248px,0)'; _dc.style.opacity='0'; } var _dci=document.querySelector('#dnCubeIn'); if(_dci) _dci.setAttribute('opacity','1');
-        if(_dw){ _dw.setAttribute('y','176'); _dw.setAttribute('height','80'); }
+        if(_dw){ _dw.setAttribute('y','164'); _dw.setAttribute('height','92'); }
         if(_dl2) _dl2.textContent='الحجم = 20 cm³';
         if(_dl3) _dl3.textContent='الكثافة = 2.7 g/cm³';
-        if(_dh) _dh.textContent='الماء ارتفع ٢٠ سم³ والحجم = ٢٠ سم³ — ٥٤ ÷ ٢٠ = ٢٫٧ (ألومنيوم)';
+        if(_dh) _dh.textContent='ارتفع الماء ٢٠ سم³، والحجم = ٢٠ سم³ — ٥٤ ÷ ٢٠ = ٢٫٧ (ألومنيوم)';
         try{ markStep('s2'); markStep('s3'); markStep('s4'); }catch(e){} }
       run(); }); } }
   if(d.id==='mole'){ var _ml=document.querySelector('#mlHit'),_mm=document.querySelector('#mlMass'),_ms=document.querySelector('#mlSalt'),_msp=document.querySelector('#mlSpoon'),_mo=document.querySelector('#mlMol'),_mh=document.querySelector('#mlHint'),_mn=0;
