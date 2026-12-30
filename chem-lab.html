@@ -1015,7 +1015,7 @@ footer.site b{color:var(--navy)}
 .rvbox .rvhead{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e6f0fa;font:800 12.5px/1.3 system-ui;padding:2px 4px 8px}
 .rvbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;display:block}
 .rvx{appearance:none;border:0;border-radius:10px;background:#1e3a5f;color:#fff;font:800 12px/1 system-ui;padding:8px 12px;cursor:pointer}
-/* ===== هتتعلم إيه؟ / استفدت إيه؟ ===== */
+/* ===== ماذا ستتعلم؟ / ماذا استفدت؟ ===== */
 .learn,.gain{display:flex;gap:9px;align-items:flex-start;border-radius:14px;padding:10px 12px;margin:8px 0 10px;text-align:start}
 .learn{background:linear-gradient(135deg,#eef7ff,#e6f3ff);border:1px solid #c9e4f8}
 .gain{background:linear-gradient(135deg,#fff8e1 0%,#ffeaa9 55%,#ffe08a 100%);border:1px solid #e6b91e;display:none;
@@ -5230,7 +5230,7 @@ function openDetail(id,_nav){
               <div class="steps-h">📋 <span data-i18n="steps.t">خطوات التجربة</span> <em data-i18n="steps.h">اقرأها أولًا ثم نفّذها</em></div>
               <ol class="steps-l" id="stepList"></ol>
             </div>
-            <div class="learn"><span class="ln-ic">🎯</span><div><b>هتتعلم إيه؟</b><p>${d.aim}</p></div></div>
+            <div class="learn"><span class="ln-ic">🎯</span><div><b>ماذا ستتعلم؟</b><p>${d.aim}</p></div></div>
             <div class="bench${(d.id==='galvanic')?' cell-on':''}${(d.id==='cond')?' cond-on':''}${(d.id==='solub')?' solub-on':''}${(d.id==='mole')?' mole-on':''}${usesHeat(d)?' has-burner':' no-heat'}${(d.glass||'')==='tube'?' tube-hold':''}${(d.glass||'')==='syringe'?' syr-on':''}${d.id==='charles'?' balloon-on':''}${d.lowvessel?' low-vessel':''}${d.glowtube?' glowtube':''}${d.id==='discharge'?' discharge-on':''}${d.id==='alloys'?' alloy-on':''}${d.id==='mixsep'?' filt-on':''}${d.id==='mg'?' mg-on':''}${['na','zn','ca'].indexOf(d.id)>=0?' mt-on mt-'+d.id:''}${['sulfur','cuco3'].indexOf(d.id)>=0?' ht-on':''}${d.id==='cuag'?' cg-on':''}${['agcl','baso4','pbi2'].indexOf(d.id)>=0?' pp-on':''}${d.id==='galvanic'?' gv-on':''}${d.id==='discharge'?' dc-on':''}${d.id==='hydro'?' hy-on':''}${d.id==='ch4'?' mh-on':''}${d.id==='nh3'?' nh-on':''}${d.id==='diff'?' df-on':''}${d.id==='water'?' wt-on':''}${d.id==='rust'?' rs-on':''}${d.id==='ester'?' es-on':''}${d.id==='naetoh'?' ne-on':''}${d.id==='etohburn'?' eb-on':''}${d.id==='sublim'?' sb-on':''}${d.id==='flame'?' fl-on':''}${d.id==='stens'?' st-on':''}${d.id==='charles'?' cs-on':''}${d.id==='boyle'?' by-on':''}${d.id==='cond'?' cd-on':''}${d.id==='mole'?' ml-on':''}${d.id==='density'?' dn-on':''}${d.id==='solub'?' sl-on':''}${d.id==='physchem'?' pc-on':''}${d.id==='rate'?' rt-on':''}${d.id==='conc'?' cc-on':''}${d.id==='surface'?' sf-on':''}${d.id==='catalyst'?' cat-on':''}${d.id==='equilibrium'?' eq-on':''}${d.id==='alloys'?' al-on':''}${d.id==='masscons'?' mc-on':''}${d.id==='starch'?' st-on2':''}${d.id==='protein'?' pr-on':''}${d.id==='glucose'?' gl-on':''}${d.id==='ions'?' io-on':''}${d.id==='formula'?' fm-on':''}${d.id==='hydrate'?' hd-on':''}${d.id==='polarity'?' pl-on':''}${d.id==='spectrum'?' sp-on':''}${d.id==='fes'?' fs-on':''}${d.id==='neut'?' ntm-on':''}${d.id==='vinegar'?' vin-on':''}${d.id==='mghcl'?' mgh-on':''}${d.id==='caco3'?' cas-on':''}${d.id==='zncuso4'?' zc-on':''}${d.id==='lime'?' lm-on':''}" id="bench">
               <div class="tlegend" id="tlegend" aria-hidden="true"></div>
               <div class="glow" id="glow"></div>
@@ -5366,7 +5366,7 @@ function openDetail(id,_nav){
               <div class="gtool" data-gear="stirrer" title="اسحب للمنضدة أو اضغط"><i>🌀</i><span data-i18n="gear.stirrer">قضيب تحريك</span></div>
               ${hasLiquid?'<div class="gtool" data-gear="pipette" title="اسحب للمنضدة أو اضغط"><i>💧</i><span data-i18n="gear.pipette">ماصة ٥ mL</span></div>':''}
             </div>
-            <div class="dock" id="dock"><span class="ph" data-i18n="lab.dock">اسحب أداة من فوق إلى المنضدة (أو اضغط عليها) لتستخدمها في التجربة</span></div>
+            <div class="dock" id="dock"><span class="ph" data-i18n="lab.dock">اسحب الأداة من الأعلى إلى المنضدة (أو اضغط عليها) لاستخدامها في التجربة</span></div>
             <div class="tools">
               ${d.heat?'<button class="tool heat" id="heatBtn" disabled>🔥 <span data-i18n="lab.heat">سخّن</span></button>':''}
               ${d.elec?'<button class="tool heat" id="heatBtn" disabled>⚡ شغّل التيار</button>':''}
@@ -5476,7 +5476,7 @@ function openDetail(id,_nav){
 const I18N={
  ar:{'nav.exp':'🧪 التجارب','nav.lib':'📚 مكتبة المواد','nav.nb':'📓 دفتر المختبر','nav.prog':'🏅 تقدّمي','nav.data':'📋 بيانات الطلاب',
    'lab.heat':'سخّن','lab.bur':'أضف 1.0 mL بالسحاحة','lab.part':'مستوى الجزيئات','lab.reset':'إعادة من البداية',
-   'lab.dock':'اسحب أداة من فوق إلى المنضدة (أو اضغط عليها) لتستخدمها في التجربة',
+   'lab.dock':'اسحب الأداة من الأعلى إلى المنضدة (أو اضغط عليها) لاستخدامها في التجربة',
    'meter.vol':'الحجم mL','meter.tmp':'الحرارة °C','meter.steps':'خطوات','meter.mass':'الميزان g','meter.bur':'السحاحة mL',
    'gear.burner':'موقد بنزن','gear.thermo':'مقياس حرارة','gear.balance':'ميزان رقمي','gear.stirrer':'قضيب تحريك','gear.pipette':'ماصة ٥ mL',
    'rd.ph':'pH المحلول','rd.precip':'الراسب','rd.gas':'الغاز','rd.dt':'ΔT °C','rd.ions':'أيونات','instr.t':'الأجهزة والقراءات','steps.t':'خطوات التجربة','steps.h':'اقرأها أولًا ثم نفّذها','steps.ph':'أضف أول مادة لتبدأ…'},
