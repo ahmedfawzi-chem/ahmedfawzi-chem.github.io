@@ -3601,7 +3601,7 @@ function flameSceneHTML(d){
 /* ===== مشهد الصيغة الأولية ===== */
 function formulaSceneHTML(d){
   return '<div class="fmscene" id="fmScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">من كتلتين نقيسها… نطلع الصيغة</text>'+
+    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">من كتلتين نقيسهما… نستنتج الصيغة</text>'+
     '<text x="362" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">بوتقة فيها شريط مغنيسيوم</text>'+
     '<circle id="fmGlow" cx="362" cy="196" r="34" fill="#ffffff" opacity="0"/>'+
     '<path d="M312 186 h100 l-12 46 a10 10 0 0 1 -10 8 h-56 a10 10 0 0 1 -10 -8 z" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
@@ -3609,8 +3609,8 @@ function formulaSceneHTML(d){
     '<path id="fmPowder" d="M320 224 q42 -14 84 0 q-8 10 -42 10 q-34 0 -42 -10 z" fill="#ffffff" stroke="#d7dee6" stroke-width="1.4"/>'+
     '<rect x="240" y="248" width="245" height="22" rx="5" fill="#cfd8e2" stroke="#a9b6c4" stroke-width="1.4"/>'+
     '<rect x="252" y="253" width="221" height="13" rx="3" fill="#0f2536"/>'+
-    '<text id="fmRead" x="362" y="263" text-anchor="middle" font-size="10" font-weight="800" fill="#c8f5c0">قبل الحرق ٢٤٫٤٨ جم</text>'+
-    '<text id="fmCap" x="362" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">الزيادة في الكتلة = أكسجين اتحد بالمغنيسيوم</text>'+
+    '<text id="fmRead" x="362" y="263" text-anchor="middle" font-size="10" font-weight="800" fill="#c8f5c0">قبل الحرق ٠٫٤٨ جم</text>'+
+    '<text id="fmCap" x="362" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">الزيادة في الكتلة = الأكسجين الذي اتحد بالمغنيسيوم</text>'+
     '<rect class="fm-hit" id="fmHit" x="230" y="120" width="270" height="160" fill="transparent"/>'+
     '</svg><div class="fhint" id="fmHint">البوتقة الفاضية ٢٤٫٠٠ جم — اضغط: أشعل الشريط</div></div>';
 }
@@ -3992,7 +3992,7 @@ function massconsSceneHTML(d){
 /* ===== مشهد الاتزان الكيميائي ===== */
 function equilibriumSceneHTML(d){
   return '<div class="eqscene" id="eqScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">اللون بيقولنا الاتزان راح فين</text>'+
+    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">اللون يدلّنا على موضع الاتزان</text>'+
     '<text x="362" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">محلول كلوريد الكوبالت</text>'+
     '<path d="M330 160 h70 v78 a35 35 0 0 1 -70 0 z" fill="rgba(226,240,252,.28)" stroke="#a9c0d6" stroke-width="3.5"/>'+
     '<path id="eqLiq" d="M334 186 h62 v52 a31 31 0 0 1 -62 0 z" fill="#e8a7c4"/>'+
@@ -4023,7 +4023,7 @@ function surfaceSceneHTML(d){
   var bub=function(cx,n,sp,col){var o='';for(var i=0;i<n;i++){o+='<circle class="sf-bub" cx="'+(cx-20+i*8)+'" cy="'+(230-i*3)+'" r="'+(2.2+(i%3)*0.8)+'" fill="'+col+'" style="--d:'+sp+'s;animation-delay:'+(i*sp/7).toFixed(2)+'s"/>';}return o;};
   var pw='';for(var k=0;k<9;k++){pw+='<circle cx="'+(430+k*9+((k%2)?3:0))+'" cy="'+(244-(k%3)*3)+'" r="3" fill="#b9c0c8"/>';}
   return '<div class="sfcscene" id="sfScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">نفس الكتلة… شكل مختلف — مين يتفاعل أسرع؟</text>'+
+    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">نفس الكتلة… شكل مختلف — أيهما يتفاعل أسرع؟</text>'+
     '<text x="215" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">قطعة رخام واحدة</text>'+
     '<text x="470" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">مسحوق رخام بنفس الكتلة</text>'+
     '<rect x="160" y="160" width="110" height="98" rx="7" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
@@ -4044,7 +4044,7 @@ function catalystSceneHTML(d){
   var foam='';
   for(var j=0;j<9;j++){foam+='<circle cx="'+(294+j*16)+'" cy="'+(180+((j%2)?5:0))+'" r="10" fill="#f8fcff"/>';}
   return '<div class="catscene" id="catScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">حفاز بيغيّر السرعة… ومن غير ما يُستهلك</text>'+
+    '<text x="362" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">المحفّز يغيّر السرعة… ولا يُستهلك</text>'+
     '<text x="362" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">فوق أكسيد الهيدروجين + ثاني أكسيد المنجنيز</text>'+
     '<rect x="275" y="150" width="175" height="108" rx="8" fill="rgba(226,240,252,.3)" stroke="#a9c0d6" stroke-width="3.5"/>'+
     '<rect id="catLiq" x="279" y="176" width="167" height="78" fill="#e3f0fb"/>'+
@@ -6815,8 +6815,8 @@ function setupLab(d){
   if(d.id==='formula'){ var _fm=document.querySelector('#fmHit'),_fr=document.querySelector('#fmRibbon'),_fp=document.querySelector('#fmPowder'),_fg=document.querySelector('#fmGlow'),_frd=document.querySelector('#fmRead'),_fh=document.querySelector('#fmHint'),_fc=document.querySelector('#fmCap'),_fn=0;
     if(_fm){ _fm.addEventListener('click',function(){ if(_fn>=2) return; _fn++;
       if(_fn===1){ if(_fg) _fg.style.opacity='0.95'; if(_fr) _fr.style.opacity='0'; if(_fp) _fp.style.opacity='1';
-        if(_frd) _frd.textContent='بعد الحرق ٢٤٫٨٠ جم';
-        if(_fh) _fh.textContent='ضوء أبيض ساطع، وبقى مسحوق أبيض — أكسيد مغنيسيوم';
+        if(_frd) _frd.textContent='بعد الحرق ٠٫٨٠ جم';
+        if(_fh) _fh.textContent='ضوء أبيض ساطع، وبقي مسحوق أبيض — أكسيد المغنيسيوم';
         try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
       else { if(_fg) _fg.style.opacity='0';
         if(_fh) _fh.textContent='النسبة ١ : ١ ← الصيغة MgO';
