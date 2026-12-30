@@ -4861,7 +4861,7 @@ function renderBrowse(){
   /* ---- مستوى التجارب ---- */
   const list=termExperiments(browse.g,browse.t).filter(d=>d.u===browse.u);
   body.innerHTML=selStrip()+'<div class="browse-h">'+browse.u+' · تجارب الوحدة</div><div class="grid">'+
-    (list.length? list.map(cardHTML).join('') : '<div class="empty">لا توجد تجارب في الوحدة دي</div>')+'</div>';
+    (list.length? list.map(cardHTML).join('') : '<div class="empty">لا توجد تجارب في هذه الوحدة</div>')+'</div>';
   bindCards();
 }
 
@@ -5119,7 +5119,7 @@ function openIons(d){
     let n=0; IONS.forEach(function(io){ const a=tried[io.id]||[]; if(a.indexOf('naoh')>-1&&a.indexOf('agno3')>-1)n++; });
     if(n===IONS.length && !$('#ionvid').innerHTML){
       $('#ionnote').style.display='block';
-      $('#ionnote').innerHTML='<b>خلاصة:</b> هيدروكسيد الصوديوم يعطي رواسب ملوّنة مع أيونات الفلزات (أخضر Fe²⁺، بني محمر Fe³⁺، أزرق Cu²⁺، وأبيض مع Al³⁺ وZn²⁺ يذوب في الزيادة). نترات الفضة ما بتدي راسب مع الفلزات، لكن بتدي راسب أبيض AgCl مع أيون الكلوريد — وده اللي بيفرّق بينها.';
+      $('#ionnote').innerHTML='<b>خلاصة:</b> هيدروكسيد الصوديوم يعطي رواسب ملوّنة مع أيونات الفلزات (أخضر Fe²⁺، بني محمر Fe³⁺، أزرق Cu²⁺، وأبيض مع Al³⁺ وZn²⁺ يذوب في الزيادة). نترات الفضة لا تعطي راسبًا مع الفلزات، لكن بتدي راسب أبيض AgCl مع أيون الكلوريد — وده اللي بيفرّق بينها.';
       const v=$('#ionvid'); v.style.display='block';
       v.innerHTML='<div style="background:#fff4e6;border:1px solid #f3d7b0;border-radius:14px;padding:12px"><b style="color:#7a4a12">شاهدها على الحقيقة</b><div style="font-size:13px;color:#5b4a33;margin:4px 0 8px">'+d.vt+'</div>'+(d.vid?'<a href="https://www.youtube.com/watch?v='+d.vid+'" target="_blank" rel="noopener" style="display:inline-block;background:#c2410c;color:#fff;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:800">▶ شوفها على الحقيقة</a>':'')+'</div>';
     }
@@ -6554,7 +6554,7 @@ function setupLab(d){
           var _fl=document.querySelector('#fFill'); if(_fl)_fl.setAttribute('height','44');
           var _mx=document.querySelector('#fMix'),_mt=document.querySelector('#fMixTop'); if(_mx){_mx.setAttribute('y','228');_mx.setAttribute('height','24');} if(_mt){_mt.setAttribute('y','228');_mt.setAttribute('height','7');}
           try{ markStep('s3'); markStep('s4'); }catch(e){}
-          setTimeout(function(){ try{ var _fh2=document.querySelector('#fHint'); if(_fh2) _fh2.textContent='خلص الترشيح: الرمل على الورق والماء الصافي في الدورق'; }catch(e){} },900); },3900); } }
+          setTimeout(function(){ try{ var _fh2=document.querySelector('#fHint'); if(_fh2) _fh2.textContent='انتهى الترشيح: الرمل على الورق والماء الصافي في الدورق'; }catch(e){} },900); },3900); } }
     const pwEl=$('#powder');
     if(liqVol){ diffuseLiquid(d.resColor||'#eaf2fb', !!(d.heat||d.elec));
       if(d.twoLayer){ setTimeout(twoLayerPaint,900); } }
@@ -6632,14 +6632,14 @@ function setupLab(d){
       else if(_zcn===2){ if(_zcd) _zcd.setAttribute('opacity','0.95');
         if(_zcl) _zcl.setAttribute('fill','#6fb8e8');
         if(_zcc) _zcc.textContent='طبقة إسفنجية داكنة على الحبيبات: نحاس اترسب';
-        if(_zch) _zch.textContent='النحاس البني المحمر بقى على سطح الخارصين';
+        if(_zch) _zch.textContent='النحاس البني المحمر أصبح على سطح الخارصين';
         try{ markStep('s2'); }catch(e){} }
       else if(_zcn===3){ if(_zcl) _zcl.setAttribute('fill','#a8d5ee');
         if(_zcc) _zcc.textContent='اللون الأزرق بيخف: أيونات النحاس بتقل في المحلول';
         if(_zch) _zch.textContent='كمّل لحد ما اللون يكاد يزول';
         try{ markStep('s3'); }catch(e){} }
       else { if(_zcl) _zcl.setAttribute('fill','#e6f4fb');
-        if(_zcc) _zcc.textContent='المحلول بقى شبه عديم اللون: كبريتات خارصين';
+        if(_zcc) _zcc.textContent='المحلول أصبح شبه عديم اللون: كبريتات خارصين';
         if(_zch) _zch.textContent='الخارصين حلّ محل النحاس';
         try{ markStep('s4'); }catch(e){} }
       run(); }); } }
@@ -6683,7 +6683,7 @@ function setupLab(d){
         try{ }catch(e){} }
       else { if(_mgp) _mgp.classList.add('on');
         if(_mgr) _mgr.setAttribute('opacity','0');
-        if(_mgc) _mgc.textContent='صوت فرقعة: الغاز هيدروجين — MgCl₂ بقى مذاب';
+        if(_mgc) _mgc.textContent='صوت فرقعة: الغاز هيدروجين — MgCl₂ أصبح مذابًا';
         if(_mgh) _mgh.textContent='الفرقعة دليل على الهيدروجين';
         try{ markStep('s4'); }catch(e){} }
       run(); }); } }
@@ -6715,7 +6715,7 @@ function setupLab(d){
         if(_nh) _nh.textContent='قطرة قطرة… واللون يهدأ';
         try{ markStep('s0'); markStep('s1'); }catch(e){} }
       else if(_nn===2){ if(_nl){ _nl.setAttribute('fill','#f7b8d2'); }
-        if(_ncp) _ncp.textContent='اللون بقى وردي فاتح — قربنا من نقطة التعادل';
+        if(_ncp) _ncp.textContent='اللون أصبح ورديًا فاتحًا — اقتربنا من نقطة التعادل';
         if(_nh) _nh.textContent='كمّل قطرات لحد ما اللون يزول';
         try{ markStep('s2'); }catch(e){} }
       else if(_nn===3){ if(_nl){ _nl.setAttribute('fill','#f3e3ec'); }
@@ -6792,7 +6792,7 @@ function setupLab(d){
         setTimeout(function(){
           if(_ph) _ph.setAttribute('fill','#8b4fc0');
           if(_pw) _pw.setAttribute('fill','#e6f2fb');
-          if(_plb){ _plb.textContent='ماء (بقى فاتح)'; _plb.setAttribute('fill','#5f7d94'); }
+          if(_plb){ _plb.textContent='ماء (أصبح فاتحًا)'; _plb.setAttribute('fill','#5f7d94'); }
           if(_plc) _plc.textContent='اليود غير قطبي، فانتقل لطبقة الهكسان البنفسجية';
           if(_plh) _plh.textContent='الطبقة العليا بقت بنفسجية — اليود انتقل';
           run(); },900);
@@ -6805,7 +6805,7 @@ function setupLab(d){
       else if(_hn===2){ if(_hg) _hg.style.opacity='0.95';
         for(var q=0;q<_hcry.length;q++){ _hcry[q].setAttribute('fill','#eef2f6'); }
         if(_hs) _hs.style.opacity='0.95';
-        if(_hcp) _hcp.textContent='سخّنا: الماء طار بخارًا، والملح بقى أبيض بلا لون';
+        if(_hcp) _hcp.textContent='سخّنا: تبخر الماء، وأصبح الملح أبيض بلا لون';
         if(_hh) _hh.textContent='بخار ماء يتصاعد واللون يزول';
         try{ markStep('s2'); markStep('s3'); }catch(e){} }
       else { if(_hg) _hg.style.opacity='0'; if(_hs) _hs.style.opacity='0';
@@ -6894,7 +6894,7 @@ function setupLab(d){
         if(_ah) _ah.textContent='الشريط بدأ يلين ويتني — نقطة انصهاره ٧٠°س';
         try{ markStep('s3'); }catch(e){} }
       else { if(_ab) _ab.setAttribute('opacity','0'); if(_ap) _ap.setAttribute('opacity','1');
-        if(_ah) _ah.textContent='بقى بركة لامعة في القاع — سبيكة تنصهر في الماء الساخن';
+        if(_ah) _ah.textContent='أصبح بركة لامعة في القاع — سبيكة تنصهر في الماء الساخن';
         try{ markStep('s4'); }catch(e){} }
       run(); }); } }
   if(d.id==='surface'){ var _sf=document.querySelector('#sfHit'),_s1=document.querySelector('#sfB1'),_s2=document.querySelector('#sfB2'),_sh=document.querySelector('#sfHint'),_sn=0;
@@ -7033,7 +7033,7 @@ function setupLab(d){
         try{ markStep('s0'); markStep('s1'); }catch(e){} }
       else if(_lmn===2){ if(_lmc) _lmc.setAttribute('opacity','0.95');
         if(_lml) _lml.setAttribute('fill','#f6f9fc');
-        if(_lmcap) _lmcap.textContent='الماء بقى حليبي: راسب أبيض كربونات كالسيوم';
+        if(_lmcap) _lmcap.textContent='الماء أصبح حليبيًا: راسب أبيض كربونات كالسيوم';
         if(_lmh) _lmh.textContent='التعكر = دليل على ثاني أكسيد الكربون';
         try{ markStep('s2'); }catch(e){} }
       else if(_lmn===3){ if(_lmc) _lmc.setAttribute('opacity','0.5');
@@ -7843,7 +7843,7 @@ const TITLAB=(function(){
   }
 
   function drop(vol){
-    if(S.closed){ toastMsg('التجربة مسجّلة خلاص — اضغط «إعادة» لو عايز تعيد المعايرة.',true); return; }
+    if(S.closed){ toastMsg('التجربة مسجّلة بالفعل — اضغط «إعادة» إذا أردت إعادة المعايرة.',true); return; }
     if(!(S.filled&&S.acid&&S.indAdded)){ toastMsg('كمّل تجهيز الأجهزة الأول (السحاحة، الحمض، الدليل).',true); return; }
     if(S.vb>=2*veq()+5){ toastMsg('تجاوزت نقطة التعادل بكتير — اضغط «إعادة».',true); return; }
     const before=phNow();
