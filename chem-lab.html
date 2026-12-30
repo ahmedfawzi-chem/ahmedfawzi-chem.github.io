@@ -1849,6 +1849,13 @@ body.present #sheet .learn p,body.present #sheet .gain p{font-size:14.5px;line-h
 .srch-item b{display:block;color:#0f2a4a;font-size:15px}
 .srch-item i{display:block;color:#5b7085;font-size:12.5px;font-style:normal;margin-top:3px}
 .srch-empty{background:#fff8e6;border:1px solid #f4dfa8;border-radius:14px;padding:12px;color:#5a4210;font-size:13.5px;line-height:1.7}
+
+/* ===== v403: شاشة الهاتف — شريط تلميح المشهد في سطر واحد وخط أوضح ===== */
+@media(max-width:760px){
+  .bench .fhint{font-size:10.5px!important;line-height:1.35;padding:5px 10px;max-width:calc(100% - 14px);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px}
+  .bench .vcap{font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -6016,6 +6023,32 @@ function setupLab(d){
     benchFX(); sceneFX();
   }
   /* ===== v112: طبقة SVG واحدة فوق كل شيء داخل المنضدة ===== */
+
+  /* ===== v403: ملاءمة مشهد المنضدة لعرض شاشة الهاتف ===== */
+  function fitSceneBox(){
+    try{
+      var bench=document.getElementById('bench'); if(!bench) return;
+      var narrow=(window.innerWidth<=760)||window.matchMedia('(max-width:760px)').matches;
+      if(!narrow){ bench.style.height=''; return; }
+      var scene=null, kids=bench.children;
+      for(var i=0;i<kids.length;i++){ var el=kids[i];
+        if(el.tagName==='DIV' && /scene$/.test(el.className||'') && getComputedStyle(el).display!=='none'){ scene=el; break; } }
+      if(!scene){ bench.style.height=''; return; }
+      var svg=scene.querySelector('svg'); if(!svg) return;
+      var bb=null; try{ bb=svg.getBBox(); }catch(e){}
+      if(!bb||!bb.width||!bb.height) return;
+      var pad=8, vw=bb.width+pad*2, vh=bb.height+pad*2;
+      var target=(bb.x-pad)+' '+(bb.y-pad)+' '+vw+' '+vh;
+      if(svg.getAttribute('viewBox')!==target) svg.setAttribute('viewBox',target);
+      var w=bench.clientWidth||bench.getBoundingClientRect().width;
+      if(w>0){
+        var h=Math.round(w*vh/vw);
+        var cap=Math.round(window.innerHeight*0.62);
+        h=Math.max(150,Math.min(h,cap));
+        bench.style.height=h+'px';
+      }
+    }catch(e){}
+  }
   function sceneFX(){
     try{
       const bench=document.getElementById('bench'); if(!bench) return;
@@ -7214,9 +7247,9 @@ function setupLab(d){
   if(d.id==='discharge'){ var _bp=document.querySelector('#dtPower');
     if(_bp){ _bp.onclick=function(){ if(done) return; try{ markStep('add0'); markStep('heat'); }catch(e){} run(); }; } }
   paint(); updateSim();
-  try{ requestAnimationFrame(function(){ try{ sceneFX(); }catch(e){} }); }catch(e){}
-  setTimeout(function(){ try{ sceneFX(); }catch(e){} },240);
-  if(!window.__fxR){ window.__fxR=1; window.addEventListener('resize',function(){ try{ if(document.getElementById('bench')) sceneFX(); }catch(e){} }); }
+  try{ requestAnimationFrame(function(){ try{ fitSceneBox(); sceneFX(); }catch(e){} }); }catch(e){}
+  setTimeout(function(){ try{ fitSceneBox(); sceneFX(); }catch(e){} },240);
+  if(!window.__fxR){ window.__fxR=1; window.addEventListener('resize',function(){ try{ if(document.getElementById('bench')){ fitSceneBox(); sceneFX(); } }catch(e){} }); }
 }
 
 
