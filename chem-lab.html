@@ -9316,6 +9316,29 @@ const TITLAB=(function(){
     return out;
   }
 
+  /* عيّنات داخل مخروط حول اتجاه الفصّ: يضمن أن كل فصّ منفصل عن الآخر بفراغ واضح */
+  function sampleHybCone(d,a,b,rmax,n,cosCone,sign){
+    var dx=d[0],dy=d[1],dz=d[2],i,r,u,c,psi,w,wmax=0,out=[],tries=0,lim=n*500;
+    for(i=0;i<4000;i++){
+      r=rmax*Math.cbrt(Math.random()); u=randDir();
+      c=u[0]*dx+u[1]*dy+u[2]*dz;
+      if(sign*c<cosCone) continue;
+      psi=Math.exp(-r/2)*(a+b*r*c); w=psi*psi;
+      if(w>wmax) wmax=w;
+    }
+    wmax=(wmax*1.15)||1;
+    while(out.length<n && tries<lim){
+      tries++;
+      r=rmax*Math.cbrt(Math.random()); u=randDir();
+      c=u[0]*dx+u[1]*dy+u[2]*dz;
+      if(sign*c<cosCone) continue;
+      psi=Math.exp(-r/2)*(a+b*r*c); w=psi*psi;
+      if(Math.random()*wmax>w) continue;
+      out.push([u[0]*r,u[1]*r,u[2]*r, psi<0?-1:1, Math.abs(psi), 0, 0]);
+    }
+    return out;
+  }
+
   /* نصف قطر بلا عقدة (كما في رسم المدارات المهجنة المعتاد) حتى يبقى الفصّ الأمامي هو الأكبر */
   function hybWave(d,a,b){
     var dx=d[0],dy=d[1],dz=d[2];
@@ -9506,21 +9529,21 @@ const TITLAB=(function(){
         out=out.concat(sampleProd(o.R,o.A,o.rmax,per));
       });
     }else if(S.hyb){
-      var hb=S.hyb, perLobe=Math.max(2600,Math.round(n/hb.dirs.length));
-      var cut=hb.rmax*0.10;
+      var hb=S.hyb, perLobe=Math.max(2400,Math.round(n/hb.dirs.length));
+      var cone=Math.cos(42*Math.PI/180);
+      var backN=Math.max(380,Math.round(perLobe*0.20));
       hb.dirs.forEach(function(d,li){
-        var cl=samplePsi(hybWave(d,hb.a,hb.b),hb.rmax,Math.round(perLobe*1.25));
-        for(var q=0;q<cl.length;q++){
-          var rr=Math.sqrt(cl[q][0]*cl[q][0]+cl[q][1]*cl[q][1]+cl[q][2]*cl[q][2]);
-          if(rr<cut) continue;
-          cl[q][5]=li; out.push(cl[q]);
-        }
+        var fr=sampleHybCone(d,hb.a,hb.b,hb.rmax,perLobe,cone,1),q;
+        for(q=0;q<fr.length;q++){ fr[q][5]=li; out.push(fr[q]); }
+        var bk=sampleHybCone(d,hb.a,hb.b,hb.rmax*0.70,backN,cone,-1);
+        for(q=0;q<bk.length;q++){ bk[q][5]=li; bk[q][6]=1; out.push(bk[q]); }
       });
     }
     var wmax=0,i2;
     for(i2=0;i2<out.length;i2++) if(out[i2][4]>wmax) wmax=out[i2][4];
     if(wmax>0) for(i2=0;i2<out.length;i2++) out[i2][4]=out[i2][4]/wmax;
     pts=normalize(out);
+    if(S.hyb) for(var q3=0;q3<pts.length;q3++){ pts[q3][0]*=0.86; pts[q3][1]*=0.86; pts[q3][2]*=0.86; }
     renderLegend();
   }
 
@@ -9596,7 +9619,7 @@ const TITLAB=(function(){
         ctx.globalAlpha=lvl?0.26:0.085;
         for(i=0;i<pts.length;i++){
           p=pts[i];
-          if(SETS[key].hyb){ if((p[5]||0)!==pass) continue; }
+          if(SETS[key].hyb){ if((p[5]||0)!==pass) continue; if(p[6]) continue; }
           else if((p[3]<0)!==(pass===1)) continue;
           if((p[4]>0.42)!==(lvl===1)) continue;
           s=proj(p[0],p[1],p[2]);
@@ -9604,6 +9627,17 @@ const TITLAB=(function(){
           sz=(lvl?1.6:1.1)+1.2*((s[2]+1)/2);
           ctx.fillRect(s[0],s[1],sz,sz);
         }
+      }
+    }
+    /* الفصّ الخلفي الصغير */
+    if(SETS[key].hyb){
+      ctx.fillStyle='#a9c2d8'; ctx.globalAlpha=0.12;
+      for(i=0;i<pts.length;i++){
+        p=pts[i]; if(!p[6]) continue;
+        s=proj(p[0],p[1],p[2]);
+        if(s[0]<-6||s[1]<-6||s[0]>w+6||s[1]>h+6) continue;
+        sz=1.1+1.1*((s[2]+1)/2);
+        ctx.fillRect(s[0],s[1],sz,sz);
       }
     }
     /* توهج خفيف */
