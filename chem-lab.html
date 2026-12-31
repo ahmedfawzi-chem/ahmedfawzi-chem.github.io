@@ -5276,9 +5276,9 @@ function cardHTML(d){
       <div class="goal">🎯 ${d.aim.split('،')[0].split('.')[0].slice(0,64)}</div>
       <div class="chips">
         <span class="chip">${d.type}</span>
-        <span class="chip tmc">${d.tm===2?'الترم الثاني':(d.tm===1?'الترم الأول':'')}</span>
+        <span class="chip tmc"${d.tm?'':' style="display:none"'}>${d.tm===2?'الترم الثاني':'الترم الأول'}</span>
         <span class="chip ${d.en==='طارد'?'exo':(d.en==='ماص'?'endo':'')}">${d.en==='—'?'طاقة متعادلة':d.en+' للحرارة'}</span>
-        <span class="chip">${d.vid?'🎬 فيديو توضيحي':'🧪 محاكاة تفاعلية'}</span>
+        <span class="chip">${(d.vid||d.vurl)?'🎬 فيديو توضيحي':'🧪 محاكاة تفاعلية'}</span>
       </div>
     </div>`;
 }
@@ -5382,7 +5382,7 @@ function renderBrowse(){
       return '<button class="sec" style="--c:'+sg.c+'" data-g="'+sg.k+'">'+
         '<span class="g-badge">'+arN(sg.k)+'</span>'+
         '<div class="t">'+sg.name+'</div>'+
-        '<div class="meta-row"><i>'+arN(un)+' وحدات</i><i>'+arN(n)+' تجربة</i><i class="ok">'+arN(dn)+' منجزة</i></div>'+
+        '<div class="meta-row"><i>'+(un===1?'وحدة واحدة':arN(un)+' وحدات')+'</i><i>'+arN(n)+' تجربة</i><i class="ok">'+arN(dn)+' منجزة</i></div>'+
         '<div class="sec-note">'+sg.desc+'</div>'+
         '<div class="sec-go">ادخل الصف ›</div></button>';
     }).join('')+'</div>';
