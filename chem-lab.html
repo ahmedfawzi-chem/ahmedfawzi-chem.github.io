@@ -2240,6 +2240,7 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
   .orbq button{border:1px solid rgba(180,215,250,.36);background:rgba(255,255,255,.10);color:#dceaf9;border-radius:9px;padding:5px 11px;font:600 12px/1.2 inherit;cursor:pointer}
   .orbq button:hover{background:rgba(255,255,255,.18)}
   .orbq .qa{margin-top:7px;font-size:13px;line-height:1.85;color:#bdf3e9;background:rgba(20,184,166,.14);border:1px solid rgba(94,234,212,.32);border-radius:10px;padding:7px 10px}
+  body.in-view #topnav{margin-bottom:44px}
   @media(max-width:860px){
     .orbgrid{grid-template-columns:1fr}
     .orbstage{height:min(46vh,340px);min-height:240px}
@@ -9324,9 +9325,13 @@ const TITLAB=(function(){
     pts=out;
     var lg=document.getElementById('orbLegend');
     if(lg){
-      lg.innerHTML=defs.map(function(d){
-        return '<span class="orbkey"><i style="background:'+d.c+'"></i>'+pretty(d.t)+'</span>';
-      }).join('');
+      var seen={},lh='';
+      defs.forEach(function(d){
+        var lb=pretty(d.t),kk=lb+'|'+d.c;
+        if(seen[kk]) return; seen[kk]=1;
+        lh+='<span class="orbkey"><i style="background:'+d.c+'"></i>'+lb+'</span>';
+      });
+      lg.innerHTML=lh;
     }
   }
   function pretty(t){
