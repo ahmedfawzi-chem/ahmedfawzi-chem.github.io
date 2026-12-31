@@ -2200,6 +2200,51 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 #reg .tool{background:rgba(255,255,255,.14);border:1px solid rgba(180,215,250,.45);color:#fff}
 #reg hr{border-color:rgba(160,200,240,.3)}
 
+<style id="orbCss">
+  /* ===== المدارات والتهجين ===== */
+  .orbwrap{display:grid;gap:12px}
+  .orbchips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .orbchip{border:1px solid rgba(180,215,250,.34);background:rgba(255,255,255,.10);color:#eaf3ff;border-radius:999px;padding:7px 16px;font:600 14px/1 inherit;cursor:pointer;transition:.18s}
+  .orbchip:hover{background:rgba(255,255,255,.18)}
+  .orbchip.on{background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;border-color:transparent}
+  .orbsep{width:1px;height:20px;background:rgba(180,215,250,.3);margin:0 3px}
+  .orbsubs{display:flex;flex-wrap:wrap;gap:6px}
+  .orbsubs[hidden]{display:none}
+  .orbsub{border:1px solid rgba(180,215,250,.24);background:rgba(255,255,255,.06);color:#cfe3f7;border-radius:9px;padding:5px 11px;font:600 12px/1.2 inherit;cursor:pointer;direction:ltr}
+  .orbsub:hover{background:rgba(255,255,255,.14)}
+  .orbsub.on{background:rgba(94,234,212,.20);border-color:rgba(94,234,212,.6);color:#eafffb}
+  .orbgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:12px;align-items:stretch}
+  .orbstage{position:relative;background:radial-gradient(125% 125% at 50% 32%,#0f2f52 0%,#08192c 62%,#050f1b 100%);border:1px solid rgba(160,200,240,.22);border-radius:16px;overflow:hidden;height:min(58vh,470px);min-height:300px;box-shadow:0 14px 32px rgba(2,10,20,.45)}
+  #orbCv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  #orbCv:active{cursor:grabbing}
+  .orblegend{position:absolute;top:10px;inset-inline-start:12px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#cfe3f7;pointer-events:none;direction:ltr;text-align:left}
+  .orbkey{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(160,200,240,.2);border-radius:8px;padding:2px 8px}
+  .orbkey i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .orbkey sub{font-size:9px}
+  .orbctl{position:absolute;bottom:10px;inset-inline-end:10px;display:flex;gap:6px}
+  .orbctl button{border:1px solid rgba(180,215,250,.3);background:rgba(255,255,255,.12);color:#eaf3ff;border-radius:10px;padding:6px 11px;font:600 11.5px/1.2 inherit;cursor:pointer}
+  .orbctl button:hover{background:rgba(255,255,255,.2)}
+  .orbinfo{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.055));border:1px solid rgba(160,200,240,.26);border-radius:16px;padding:14px 15px;box-shadow:0 12px 30px rgba(4,18,36,.35)}
+  .orbinfo h3{margin:0 0 9px;font-size:16px;color:#fff}
+  .orbrow{display:grid;gap:2px;padding:7px 0;border-top:1px dashed rgba(160,200,240,.24);font-size:13px;line-height:1.85}
+  .orbrow:first-of-type{border-top:0}
+  .orbrow b{font-size:11.5px;color:#5eead4;font-weight:700}
+  .orbrow span{color:#dbeafe}
+  .orbnote{margin-top:9px;background:rgba(20,184,166,.14);border:1px solid rgba(94,234,212,.34);border-radius:11px;padding:8px 10px;font-size:12.5px;line-height:1.8;color:#bdf3e9}
+  .orbhintline{font-size:12.5px;line-height:1.9;color:#c8dcf3;background:rgba(255,255,255,.06);border:1px solid rgba(160,200,240,.22);border-radius:12px;padding:9px 12px}
+  .orbquizbox{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.05));border:1px solid rgba(160,200,240,.24);border-radius:16px;padding:13px 15px}
+  .orbquizbox .t{font-weight:700;color:#fff;margin-bottom:8px;font-size:14px}
+  .orbq{padding:8px 0;border-top:1px dashed rgba(160,200,240,.22)}
+  .orbq:first-child{border-top:0}
+  .orbq .qq{font-size:13.5px;line-height:1.85;color:#dbeafe;margin-bottom:6px}
+  .orbq button{border:1px solid rgba(180,215,250,.36);background:rgba(255,255,255,.10);color:#dceaf9;border-radius:9px;padding:5px 11px;font:600 12px/1.2 inherit;cursor:pointer}
+  .orbq button:hover{background:rgba(255,255,255,.18)}
+  .orbq .qa{margin-top:7px;font-size:13px;line-height:1.85;color:#bdf3e9;background:rgba(20,184,166,.14);border:1px solid rgba(94,234,212,.32);border-radius:10px;padding:7px 10px}
+  @media(max-width:860px){
+    .orbgrid{grid-template-columns:1fr}
+    .orbstage{height:min(46vh,340px);min-height:240px}
+    .orblegend{font-size:10.5px}
+  }
 </style>
 </head>
 <body>
@@ -2364,6 +2409,7 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
     <button class="navbtn" data-view="lib"><span data-i18n="nav.lib">📚 مكتبة المواد</span></button>
     <button class="navbtn" data-view="nb"><span data-i18n="nav.nb">📓 دفتر المختبر</span></button>
     <button class="navbtn" data-view="pt"><span>⚛️ الجدول الدوري</span></button>
+    <button class="navbtn" data-view="orb"><span>🧬 المدارات والتهجين</span></button>
     <button class="navbtn" data-view="safe"><span>🦺 السلامة والأدوات</span></button>
     <button class="navbtn" data-view="prog"><span data-i18n="nav.prog">🏅 تقدّمي</span></button>
     <button class="navbtn" data-view="data"><span data-i18n="nav.data">📋 بيانات الطلاب</span></button>
@@ -2512,6 +2558,37 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
         <p>اضغط أي عنصر لتعرف اسمه ورمزه وعدده الذري وكتلته واستخدامه. يمكنك البحث بالاسم أو الرمز أو العدد.</p></div>
       <div id="ptBody"></div>
     </section>
+  <section class="view" id="view-orb">
+    <div class="view-head"><h2>أشكال المدارات الذرية والتهجين</h2>
+      <p>هذه أشكال سحابات الإلكترون في الذرة، محسوبة من الدالة الموجية للمدار لا مرسومة بالتقريب. اختر المدار الذي تريد مشاهدته، واسحب الشكل بإصبعك أو بالفأرة لتدوّره.</p></div>
+    <div class="orbwrap">
+      <div class="orbchips" id="orbChips">
+        <button type="button" class="orbchip on" data-k="s">s</button>
+        <button type="button" class="orbchip" data-k="p">p</button>
+        <button type="button" class="orbchip" data-k="d">d</button>
+        <button type="button" class="orbchip" data-k="f">f</button>
+        <span class="orbsep"></span>
+        <button type="button" class="orbchip" data-k="sp">sp</button>
+        <button type="button" class="orbchip" data-k="sp2">sp²</button>
+        <button type="button" class="orbchip" data-k="sp3">sp³</button>
+      </div>
+      <div class="orbsubs" id="orbSubs" hidden></div>
+      <div class="orbgrid">
+        <div class="orbstage">
+          <canvas id="orbCv"></canvas>
+          <div class="orblegend" id="orbLegend"></div>
+          <div class="orbctl">
+            <button id="orbSpin" type="button" class="on">⏸ إيقاف الدوران</button>
+            <button id="orbReset" type="button">↺ إعادة الزاوية</button>
+          </div>
+        </div>
+        <div class="orbinfo" id="orbInfo"></div>
+      </div>
+      <div class="orbhintline">النقاط المضيئة سحابة احتمال وليست سطحًا صلبًا: حيث تكثر النقاط يزيد احتمال وجود الإلكترون، وحيث تقل يقترب من العقدة.</div>
+      <div class="orbquizbox"><div class="t">تحقق من فهمك</div><div id="orbQuiz"></div></div>
+    </div>
+  </section>
+
     <section class="view" id="view-safe">
       <div class="view-head"><h2>ركن السلامة وأدوات المعمل</h2>
         <p>قواعد السلامة، وأدوات المعمل ووظيفة كل أداة، ثم اختبار قصير قبل أول تجربة.</p></div>
@@ -5103,6 +5180,7 @@ function showView(name,_nav){
   if(name==='pt')renderPT();
   if(name==='safe')renderSafe();
   if(name==='tit')TITLAB.init();
+  if(name==='orb')ORBLAB.init();
   const nav=document.getElementById('topnav');
   if(name!=='home'&&nav) nav.scrollIntoView({block:'start'});
   else window.scrollTo({top:0,behavior:'smooth'});
@@ -9091,6 +9169,303 @@ const TITLAB=(function(){
     render();
   }
   return {init, reset:()=>reset(true)};
+})();
+
+/* ===== أشكال المدارات الذرية والتهجين ===== */
+(function(){
+  var TAU=Math.PI*2;
+  var sphereCache={};
+  function sphere(n){
+    if(sphereCache[n]) return sphereCache[n];
+    var a=[], ga=Math.PI*(3-Math.sqrt(5));
+    for(var i=0;i<n;i++){
+      var y=1-(i/(n-1))*2, r=Math.sqrt(Math.max(0,1-y*y)), t=ga*i;
+      a.push([Math.cos(t)*r,y,Math.sin(t)*r]);
+    }
+    return sphereCache[n]=a;
+  }
+  function hyb(ax,ay,az){
+    var m=Math.sqrt(ax*ax+ay*ay+az*az); ax/=m; ay/=m; az/=m;
+    return function(x,y,z){ return Math.abs(1+Math.sqrt(3)*(x*ax+y*ay+z*az)); };
+  }
+  var T=1/Math.sqrt(3);
+  var F={
+    s:function(){return 1;},
+    px:function(x){return Math.abs(x);},
+    py:function(x,y){return Math.abs(y);},
+    pz:function(x,y,z){return Math.abs(z);},
+    dxy:function(x,y){return Math.abs(x*y);},
+    dyz:function(x,y,z){return Math.abs(y*z);},
+    dxz:function(x,y,z){return Math.abs(x*z);},
+    dx2y2:function(x,y){return Math.abs(x*x-y*y);},
+    dz2:function(x,y,z){return Math.abs(3*z*z-1);},
+    fz3:function(x,y,z){return Math.abs(z*(5*z*z-3));},
+    fxz2:function(x,y,z){return Math.abs(x*(5*z*z-1));},
+    fyz2:function(x,y,z){return Math.abs(y*(5*z*z-1));},
+    fxyz:function(x,y,z){return Math.abs(x*y*z);},
+    fzx2y2:function(x,y,z){return Math.abs(z*(x*x-y*y));},
+    fx3:function(x,y,z){return Math.abs(x*(x*x-3*y*y));},
+    fy3:function(x,y,z){return Math.abs(y*(3*x*x-y*y));}
+  };
+
+  var SETS={
+    s:{label:'s',title:'المدار s',
+      orbs:[{f:F.s,c:'#3ec8ff',t:'s'}]},
+    p:{label:'p',title:'مدارات p',subs:['px','py','pz'],
+      orbs:[{id:'px',f:F.px,c:'#ff9a3c',t:'pₓ'},{id:'py',f:F.py,c:'#38d6e6',t:'p_y'},{id:'pz',f:F.pz,c:'#7ce07a',t:'p_z'}]},
+    d:{label:'d',title:'مدارات d',subs:['dxy','dyz','dxz','dz2','dx2y2'],
+      orbs:[{id:'dxy',f:F.dxy,c:'#ff4fd8',t:'d_xy'},{id:'dyz',f:F.dyz,c:'#46e37a',t:'d_yz'},{id:'dxz',f:F.dxz,c:'#35e0d0',t:'d_xz'},
+            {id:'dz2',f:F.dz2,c:'#ffe14a',t:'d_z²'},{id:'dx2y2',f:F.dx2y2,c:'#b07cff',t:'d_x²−y²'}]},
+    f:{label:'f',title:'مدارات f',subs:['fz3','fxz2','fyz2','fxyz','fzx2y2','fx3','fy3'],
+      orbs:[{id:'fz3',f:F.fz3,c:'#ff6b6b',t:'f_z³'},{id:'fxz2',f:F.fxz2,c:'#ffa94d',t:'f_xz²'},{id:'fyz2',f:F.fyz2,c:'#ffe066',t:'f_yz²'},
+            {id:'fxyz',f:F.fxyz,c:'#69db7c',t:'f_xyz'},{id:'fzx2y2',f:F.fzx2y2,c:'#38d9a9',t:'f_z(x²−y²)'},
+            {id:'fx3',f:F.fx3,c:'#4dabf7',t:'f_x(x²−3y²)'},{id:'fy3',f:F.fy3,c:'#b197fc',t:'f_y(3x²−y²)'}]},
+    sp:{label:'sp',title:'تهجين sp',
+      as:0.55,orbs:[{f:hyb(0,0,1),c:'#ffd166',t:'sp',rmin:0.2},{f:hyb(0,0,-1),c:'#ffd166',t:'sp',rmin:0.2}]},
+    sp2:{label:'sp²',title:'تهجين sp²',
+      as:0.5,orbs:[{f:hyb(1,0,0),c:'#ffd166',t:'sp²',rmin:0.2},{f:hyb(-0.5,0.866,0),c:'#ffd166',t:'sp²',rmin:0.2},{f:hyb(-0.5,-0.866,0),c:'#ffd166',t:'sp²',rmin:0.2},
+            {f:F.pz,c:'#4dabf7',a:0.22,t:'p_z غير مهجن'}]},
+    sp3:{label:'sp³',title:'تهجين sp³',
+      as:0.5,orbs:[{f:hyb(T,T,T),c:'#ffd166',t:'sp³',rmin:0.2},{f:hyb(T,-T,-T),c:'#ffd166',t:'sp³',rmin:0.2},
+            {f:hyb(-T,T,-T),c:'#ffd166',t:'sp³',rmin:0.2},{f:hyb(-T,-T,T),c:'#ffd166',t:'sp³',rmin:0.2}]}
+  };
+
+  var INFO={
+    s:{rows:[
+        ['الشكل','كروي متماثل حول النواة: احتمال وجود الإلكترون متساوٍ في كل الاتجاهات.'],
+        ['العدد','مدار واحد في كل مستوى فرعي s.'],
+        ['السعة','إلكترونان، وبعد أن يمتلئ يصبح المستوى الفرعي تاليًا.'],
+        ['أمثلة','1s في الهيدروجين، و2s في الليثيوم والصوديوم.']],
+      note:'لهذا لا يُقال إن للمدار s اتجاهًا، ولا يُشار إليه بمحور.'},
+    p:{rows:[
+        ['الشكل','ثلاثة مدارات متعامدة pₓ وp_y وp_z، كل واحد فصّان على جانبي النواة بينهما عقدة عندها.'],
+        ['العدد','ثلاثة مدارات في المستوى الفرعي p.'],
+        ['السعة','ستة إلكترونات، إلكترونان في كل مدار.'],
+        ['أمثلة','2p في الكربون والأكسجين والفلور.']],
+      note:'الفصّان ليسا مكانين منفصلين للإلكترون، بل سحابة واحدة تحيط بالنواة على المحور.'},
+    d:{rows:[
+        ['الشكل','خمسة مدارات: ثلاثة بين المحاور (d_xy وd_yz وd_xz)، ومداران على المحاور (d_x²−y² وd_z²). ومدار d_z² وحده له حلقة حول الوسط.'],
+        ['العدد','خمسة مدارات في المستوى الفرعي d.'],
+        ['السعة','عشرة إلكترونات.'],
+        ['أمثلة','3d في عناصر السلسلة الانتقالية من السكانديوم إلى الزنك.']],
+      note:'المدارات الخمسة متساوية في الطاقة قبل أن يرتبط الذرّ، ثم تختلف طاقتها بحسب اتجاه الروابط.'},
+    f:{rows:[
+        ['الشكل','سبعة مدارات بأشكال أكثر تعقيدًا، لكل واحد ستة فصوص أو ثمانية، وبعضها له حلقتان.'],
+        ['العدد','سبعة مدارات في المستوى الفرعي f.'],
+        ['السعة','أربعة عشر إلكترونًا.'],
+        ['أمثلة','4f في اللانثانيدات، و5f في الأكتينيدات.']],
+      note:'أسماء المدارات السبعة مكتوبة هنا بصيغتها الرياضية لتعرف أيها تشاهد.'},
+    sp:{rows:[
+        ['الشكل','مداران مهجنان على خط مستقيم، بينهما زاوية 180°، ولكل واحد فصّ كبير وفصّ صغير.'],
+        ['كيف ينشأ','مدار s واحد + مدار p واحد.'],
+        ['أمثلة','كلوريد البيريليوم BeCl₂، والأسيتيلين C₂H₂.']],
+      note:'الفصّ الكبير هو الذي يكوّن الرابطة، والفصّ الصغير المقابل يظهر في الصورة.'},
+    sp2:{rows:[
+        ['الشكل','ثلاثة مدارات في مستوى واحد بزوايا 120°، ويبقى مدار p واحد غير مهجن عموديًا على المستوى.'],
+        ['كيف ينشأ','مدار s واحد + مداران p.'],
+        ['أمثلة','ثلاثي فلوريد البورون BF₃، والإيثيلين C₂H₄.']],
+      note:'مدار p غير المهجن (الأزرق الباهت) هو الذي يكوّن الرابطة المزدوجة في الإيثيلين.'},
+    sp3:{rows:[
+        ['الشكل','أربعة مدارات مهجنة تتجه إلى رؤوس رباعي أوجه، والزاوية بين أي اثنين 109.5°.'],
+        ['كيف ينشأ','مدار s واحد + ثلاثة مدارات p.'],
+        ['أمثلة','الميثان CH₄، والماء H₂O، والأمونيا NH₃.']],
+      note:'هذه الزاوية هي التي تفسّر شكل جزيء الميثان، وليست اختيارًا من الرسّام.'}
+  };
+
+  var QUIZ=[
+    {q:'كم مدارًا في المستوى الفرعي d، وكم إلكترونًا يتسع؟',a:'خمسة مدارات، وتتسع لعشرة إلكترونات (إلكترونان في كل مدار).'},
+    {q:'ما الزاوية بين مدارين في تهجين sp³، وبأي جزيء تُرى؟',a:'109.5°، ويُرى في الميثان CH₄ والماء H₂O.'},
+    {q:'لماذا لا يُنسب للمدار s اتجاه؟',a:'لأنه كروي متماثل حول النواة، فاحتمال وجود الإلكترون متساوٍ في كل الاتجاهات.'}
+  ];
+
+  var built=false, key='s', subKey='', pts=[], ax=0.35, ay=0.6, spin=true, drag=null, raf=0, last=0;
+  var cv, ctx, dpr=1, sprite={};
+
+  function spriteFor(col){
+    if(sprite[col]) return sprite[col];
+    var S=64, c=document.createElement('canvas'); c.width=c.height=S;
+    var g=c.getContext('2d');
+    var gr=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
+    g.globalAlpha=1;
+    gr.addColorStop(0,'rgba(255,255,255,1)');
+    gr.addColorStop(0.22,'rgba(255,255,255,.62)');
+    gr.addColorStop(0.55,'rgba(255,255,255,.18)');
+    gr.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=gr; g.beginPath(); g.arc(S/2,S/2,S/2,0,TAU); g.fill();
+    g.globalCompositeOperation='source-in';
+    g.fillStyle=col; g.fillRect(0,0,S,S);
+    return sprite[col]=c;
+  }
+
+  function build(k,sub){
+    key=k;
+    sub=(sub===undefined)?(SETS[k].subs?SETS[k].subs[0]:''):sub;
+    subKey=sub;
+    var all=SETS[k].orbs;
+    var defs=all;
+    if(SETS[k].subs && sub && sub!=='all'){
+      defs=all.filter(function(o){return o.id===sub;});
+      if(!defs.length) defs=all;
+    }
+    var out=[];
+    var n = (k==='f'||k==='d')?(defs.length>1?520:1900):(k==='p'?1400:1400);
+    var S=sphere(n);
+    defs.forEach(function(d){
+      var m=0,i,v;
+      for(i=0;i<S.length;i++){ v=d.f(Math.abs(S[i][0]),S[i][1],S[i][2]); if(v>m)m=v; }
+      if(!m) m=1;
+      var al=(d.a===undefined?1:d.a);
+      for(i=0;i<S.length;i++){
+        var p=S[i], r=d.f(Math.abs(p[0]),p[1],p[2])/m;
+        if(r<(d.rmin||0.10)) continue;
+        out.push({x:p[0]*r,y:p[1]*r,z:p[2]*r,c:d.c,a:al,r:r});
+      }
+    });
+    pts=out;
+    var lg=document.getElementById('orbLegend');
+    if(lg){
+      lg.innerHTML=defs.map(function(d){
+        return '<span class="orbkey"><i style="background:'+d.c+'"></i>'+pretty(d.t)+'</span>';
+      }).join('');
+    }
+  }
+  function pretty(t){
+    if(!t) return '';
+    return t.replace(/_([a-z0-9²³ₓ]+)/g,'<sub>$1</sub>').replace(/y(?=z)/,'y');
+  }
+
+  function resize(){
+    if(!cv) return;
+    var r=cv.parentNode.getBoundingClientRect();
+    dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.max(1,Math.round(r.width*dpr));
+    cv.height=Math.max(1,Math.round(r.height*dpr));
+    cv.style.width=r.width+'px'; cv.style.height=r.height+'px';
+  }
+
+  function draw(){
+    if(!ctx) return;
+    var w=cv.width/dpr, h=cv.height/dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    var cx=w/2, cy=h/2, R=Math.min(w*0.42,h*0.46);
+    var ca=Math.cos(ax),sa=Math.sin(ax),cb=Math.cos(ay),sb=Math.sin(ay);
+    ctx.globalCompositeOperation='lighter';
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      var x1=p.x*cb-p.z*sb, z1=p.x*sb+p.z*cb;
+      var y2=p.y*ca-z1*sa, z2=p.y*sa+z1*ca;
+      var persp=1/(1-z2*0.30);
+      var sx=cx+x1*R*persp, sy=cy-y2*R*persp;
+      if(sx<-30||sy<-30||sx>w+30||sy>h+30) continue;
+      var depth=(z2+1)/2;
+      var spec=Math.max(0,x1*0.42+y2*0.78+z2*0.46);
+      var a=(SETS[key].as||1)*p.a*(0.13+0.15*depth)*(0.45+0.95*spec)*(0.35+0.65*Math.min(1,p.r/((key==='sp'||key==='sp2'||key==='sp3')?0.45:0.30)));
+      if(a<=0.002) continue;
+      var sz=R*0.125*(0.85+0.35*persp);
+      ctx.globalAlpha=Math.min(0.30,a);
+      ctx.drawImage(spriteFor(p.c), sx-sz/2, sy-sz/2, sz, sz);
+    }
+    /* النواة */
+    ctx.globalAlpha=0.35;
+    ctx.drawImage(spriteFor('#ffffff'), cx-14, cy-14, 28, 28);
+    ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=1;
+    ctx.fillStyle='#ffffff';
+    ctx.beginPath(); ctx.arc(cx,cy,3.4,0,TAU); ctx.fill();
+  }
+
+  function loop(t){
+    raf=requestAnimationFrame(loop);
+    if(!cv) return;
+    var vis=document.getElementById('view-orb');
+    if(vis && !vis.classList.contains('on')) return;
+    if(t-last<33) return;
+    last=t;
+    if(spin&&!drag) ay+=0.0085;
+    draw();
+  }
+
+  function renderInfo(){
+    var box=document.getElementById('orbInfo'); if(!box) return;
+    var d=SETS[key], inf=INFO[key];
+    box.innerHTML='<h3>'+d.title+'</h3>'+
+      inf.rows.map(function(r){return '<div class="orbrow"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('')+
+      '<div class="orbnote">'+inf.note+'</div>';
+    document.querySelectorAll('#orbChips .orbchip').forEach(function(b){
+      b.classList.toggle('on',b.dataset.k===key);
+    });
+    var sb=document.getElementById('orbSubs');
+    if(sb){
+      var subs=SETS[key].subs;
+      if(!subs){ sb.innerHTML=''; sb.hidden=true; }
+      else{
+        sb.hidden=false;
+        var all=SETS[key].orbs;
+        var html='';
+        if(all.length>1) html+='<button type="button" class="orbsub'+(subKey==='all'?' on':'')+'" data-s="all">الكل</button>';
+        html+=subs.map(function(id){
+          var o=all.filter(function(x){return x.id===id;})[0]||{};
+          return '<button type="button" class="orbsub'+(subKey===id?' on':'')+'" data-s="'+id+'">'+pretty(o.t)+'</button>';
+        }).join('');
+        sb.innerHTML=html;
+        sb.querySelectorAll('.orbsub').forEach(function(b){
+          b.onclick=function(){ build(key,b.dataset.s); renderInfo(); };
+        });
+      }
+    }
+  }
+
+  function init(){
+    if(built){ renderInfo(); return; }
+    cv=document.getElementById('orbCv');
+    if(!cv) return;
+    ctx=cv.getContext('2d');
+    built=true;
+    resize();
+    build('s','');
+    renderInfo();
+
+    document.querySelectorAll('#orbChips .orbchip').forEach(function(b){
+      b.onclick=function(){ build(b.dataset.k); renderInfo(); };
+    });
+    var sp=document.getElementById('orbSpin');
+    if(sp) sp.onclick=function(){ spin=!spin; sp.classList.toggle('on',spin); sp.textContent=spin?'⏸ إيقاف الدوران':'▶ تشغيل الدوران'; };
+    var rs=document.getElementById('orbReset');
+    if(rs) rs.onclick=function(){ ax=0.35; ay=0.6; };
+
+    var quiz=document.getElementById('orbQuiz');
+    if(quiz && !quiz.dataset.built){
+      quiz.dataset.built='1';
+      quiz.innerHTML=QUIZ.map(function(q,i){
+        return '<div class="orbq"><div class="qq">'+arNum(i+1)+'. '+q.q+'</div>'+
+          '<button type="button" data-i="'+i+'">أظهر الإجابة</button><div class="qa" hidden>'+q.a+'</div></div>';
+      }).join('');
+      quiz.querySelectorAll('button').forEach(function(b){
+        b.onclick=function(){
+          var a=quiz.querySelectorAll('.qa')[b.dataset.i];
+          a.hidden=!a.hidden;
+          b.textContent=a.hidden?'أظهر الإجابة':'أخفِ الإجابة';
+        };
+      });
+    }
+
+    cv.addEventListener('pointerdown',function(e){ drag={x:e.clientX,y:e.clientY}; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      ay+=(e.clientX-drag.x)*0.012;
+      ax=Math.max(-1.35,Math.min(1.35,ax+(e.clientY-drag.y)*0.010));
+      drag={x:e.clientX,y:e.clientY};
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+      cv.addEventListener(ev,function(){ drag=null; });
+    });
+    window.addEventListener('resize',function(){ resize(); });
+    if(!raf) raf=requestAnimationFrame(loop);
+  }
+  function arNum(n){ return ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'].map?String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):n; }
+
+  window.ORBLAB={init:init};
 })();
 
 </script>
