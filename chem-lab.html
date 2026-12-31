@@ -9417,21 +9417,21 @@ const TITLAB=(function(){
     sp2:[
       {n:'الإيثيلين C₂H₄',sh:'مثلث مستوٍ',ang:'١٢٠°',angn:120,note:'كل كربون بتهجين sp²، والرابطة المزدوجة من مدار p غير مهجن.',
        at:[['C',-0.67,0,0],['C',0.67,0,0],['H',-1.21,0.94,0],['H',-1.21,-0.94,0],['H',1.21,0.94,0],['H',1.21,-0.94,0]],
-       bd:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+       bd:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]],view:{ax:0.0,ay:3.40}},
       {n:'ثلاثي فلوريد البورون BF₃',sh:'مثلث مستوٍ',ang:'١٢٠°',angn:120,note:'ثلاثة مدارات sp² في مستوى واحد حول البورون.',
        at:[['B',0,0,0],['F',1.35,0,0],['F',-0.675,1.169,0],['F',-0.675,-1.169,0]],
-       bd:[[0,1,1],[0,2,1],[0,3,1]]}
+       bd:[[0,1,1],[0,2,1],[0,3,1]],view:{ax:0.0,ay:3.00}}
     ],
     sp3:[
       {n:'الميثان CH₄',sh:'رباعي الأوجه',ang:'١٠٩٫٥°',angn:109.5,note:'أربعة مدارات sp³ إلى رؤوس رباعي أوجه منتظم.',
        at:[['C',0,0,0],['H',0.63,0.63,0.63],['H',0.63,-0.63,-0.63],['H',-0.63,0.63,-0.63],['H',-0.63,-0.63,0.63]],
-       bd:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],view:{ax:0.30,ay:0.15}},
+       bd:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],view:{ax:6.15,ay:1.95}},
       {n:'الأمونيا NH₃',sh:'هرم ثلاثي',ang:'١٠٧°',angn:107,note:'ثلاث روابط، والزوج غير الرابط يشغل الرأس الرابع.',
        at:[['N',0,0,0.18],['H',1.0,0,-0.22],['H',-0.5,0.866,-0.22],['H',-0.5,-0.866,-0.22]],
-       bd:[[0,1,1],[0,2,1],[0,3,1]],view:{ax:0.0,ay:3.45}},
+       bd:[[0,1,1],[0,2,1],[0,3,1]],view:{ax:5.85,ay:2.90}},
       {n:'الماء H₂O',sh:'مقوّس',ang:'١٠٤٫٥°',angn:104.5,note:'زاويتها أقل من ١٠٩٫٥° لأن الزوجين غير الرابطين يضغطان على الروابط.',
        at:[['O',0,0,0.12],['H',0.76,0,-0.48],['H',-0.76,0,-0.48]],
-       bd:[[0,1,1],[0,2,1]],view:{ax:1.30,ay:0.0}}
+       bd:[[0,1,1],[0,2,1]],view:{ax:1.30,ay:3.75}}
     ]
   };
 
@@ -9684,9 +9684,13 @@ const TITLAB=(function(){
     ctx2.clearRect(0,0,w,h);
     var cx=w/2, cy=h/2, Rr=Math.min(w,h)*0.40;
     var ca=Math.cos(st.ax),sa=Math.sin(st.ax),cb=Math.cos(st.ay),sb=Math.sin(st.ay);
+    var cen=[0,0,0],ci;
+    for(ci=0;ci<st.m.at.length;ci++){ cen[0]+=st.m.at[ci][1]; cen[1]+=st.m.at[ci][2]; cen[2]+=st.m.at[ci][3]; }
+    cen[0]/=st.m.at.length; cen[1]/=st.m.at.length; cen[2]/=st.m.at.length;
     function pr(p){
-      var x1=p[1]*cb-p[2]*sb, z1=p[1]*sb+p[2]*cb;
-      var y2=p[2]*ca-z1*sa, z2=p[2]*sa+z1*ca;
+      var mx=p[1]-cen[0],my=p[2]-cen[1],mz=p[3]-cen[2];
+      var x1=mx*cb-mz*sb, z1=mx*sb+mz*cb;
+      var y2=my*ca-z1*sa, z2=my*sa+z1*ca;
       var pe=1/(1-z2*0.22);
       return [cx+x1*Rr*pe, cy-y2*Rr*pe, z2];
     }
@@ -9700,6 +9704,13 @@ const TITLAB=(function(){
     if(fx>0&&fy>0){
       scale=Math.min(1,(w*0.47)/fx,(h*0.47)/fy);
       if(scale<0.999){ Rr=Rr*scale; P=st.m.at.map(pr); }
+      var bminx=1e9,bmaxx=-1e9,bminy=1e9,bmaxy=-1e9;
+      for(fi=0;fi<P.length;fi++){
+        bminx=Math.min(bminx,P[fi][0]); bmaxx=Math.max(bmaxx,P[fi][0]);
+        bminy=Math.min(bminy,P[fi][1]); bmaxy=Math.max(bmaxy,P[fi][1]);
+      }
+      var ox=cx-(bminx+bmaxx)/2, oy=cy-(bminy+bmaxy)/2;
+      P=P.map(function(pp){ return [pp[0]+ox, pp[1]+oy, pp[2]]; });
     }
     ctx2.lineCap='round';
     st.m.bd.forEach(function(b){
@@ -9768,7 +9779,7 @@ const TITLAB=(function(){
     Object.keys(molState).forEach(function(k){
       var st=molState[k];
       if(!st.canvas||!st.canvas.isConnected) return;
-      if(!st.drag&&!st.hold) st.ay+=0.0018;
+      if(!st.drag&&!st.hold){ st.ay=st.ay0+0.13*Math.sin(t*0.00045); st.ax=st.ax0+0.05*Math.sin(t*0.00031+1); }
       drawMol(st.canvas,st);
     });
   }
@@ -9792,7 +9803,7 @@ const TITLAB=(function(){
       }).join('')+'</div>';
     box.querySelectorAll('.orbmolcv').forEach(function(c){
       var i=+c.dataset.i, m=ms[i];
-      var mv=m.view||{ax:0.30,ay:0.62}; molState['m'+i]={canvas:c,m:m,ax:mv.ax,ay:mv.ay,drag:null};
+      var mv=m.view||{ax:0.30,ay:0.62}; molState['m'+i]={canvas:c,m:m,ax:mv.ax,ay:mv.ay,ax0:mv.ax,ay0:mv.ay,drag:null};
       var st=molState['m'+i];
       c.addEventListener('pointerdown',function(e){ st.drag={x:e.clientX,y:e.clientY}; c.setPointerCapture(e.pointerId); });
       c.addEventListener('pointermove',function(e){
