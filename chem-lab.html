@@ -2240,7 +2240,6 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
   .orbq button{border:1px solid rgba(180,215,250,.36);background:rgba(255,255,255,.10);color:#dceaf9;border-radius:9px;padding:5px 11px;font:600 12px/1.2 inherit;cursor:pointer}
   .orbq button:hover{background:rgba(255,255,255,.18)}
   .orbq .qa{margin-top:7px;font-size:13px;line-height:1.85;color:#bdf3e9;background:rgba(20,184,166,.14);border:1px solid rgba(94,234,212,.32);border-radius:10px;padding:7px 10px}
-  body.in-view .view.on{padding-top:34px}
   @media(max-width:860px){
     .orbgrid{grid-template-columns:1fr}
     .orbstage{height:min(46vh,340px);min-height:240px}
@@ -5183,7 +5182,8 @@ function showView(name,_nav){
   if(name==='tit')TITLAB.init();
   if(name==='orb')ORBLAB.init();
   const nav=document.getElementById('topnav');
-  if(name!=='home'&&nav) nav.scrollIntoView({block:'start'});
+  if(name!=='home'&&nav){ nav.scrollIntoView({block:'start'});
+    setTimeout(function(){var vv=document.getElementById('view-'+name); if(!vv) return; var t=vv.getBoundingClientRect().top+window.scrollY; var hh=vv.querySelector('.view-head')||vv.firstElementChild||vv; var hd=hh.getBoundingClientRect().top+window.scrollY; var nh=nav.getBoundingClientRect().height||54; window.scrollTo({top:Math.max(0,hd-nh-14),behavior:'auto'});},120); }
   else window.scrollTo({top:0,behavior:'smooth'});
 }
 $$('#topnav .navbtn').forEach(b=>b.onclick=()=>showView(b.dataset.view));
