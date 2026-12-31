@@ -9316,6 +9316,16 @@ const TITLAB=(function(){
     return out;
   }
 
+  /* نصف قطر بلا عقدة (كما في رسم المدارات المهجنة المعتاد) حتى يبقى الفصّ الأمامي هو الأكبر */
+  function hybWave(d,a,b){
+    var dx=d[0],dy=d[1],dz=d[2];
+    return function(x,y,z){
+      var r=Math.sqrt(x*x+y*y+z*z)||1e-6;
+      var c=(x*dx+y*dy+z*dz)/r;
+      return Math.exp(-r/2)*(a+b*r*c);
+    };
+  }
+
   function sampleCone(Rf,d,cosA,rmax,n){
     var i,best=0,N=300,r,v;
     for(i=1;i<=N;i++){ r=rmax*i/N; v=r*r*Rf(r)*Rf(r); if(v>best) best=v; }
@@ -9349,17 +9359,17 @@ const TITLAB=(function(){
     s:{title:'المدار s',single:{R:R.s1,A:A.s,rmax:9},
       sub:null},
     p:{title:'مدارات p',subs:['px','py','pz'],
-      orbs:{px:{R:R.p2,A:A.px,rmax:15,t:'pₓ'},py:{R:R.p2,A:A.py,rmax:15,t:'p_y'},pz:{R:R.p2,A:A.pz,rmax:15,t:'p_z'}}},
+      orbs:{px:{R:R.p2,A:A.px,rmax:15,t:'p<sub>x</sub>'},py:{R:R.p2,A:A.py,rmax:15,t:'p<sub>y</sub>'},pz:{R:R.p2,A:A.pz,rmax:15,t:'p<sub>z</sub>'}}},
     d:{title:'مدارات d',subs:['dxy','dyz','dxz','dz2','dx2y2'],
-      orbs:{dxy:{R:R.d3,A:A.dxy,rmax:22,t:'d_xy'},dyz:{R:R.d3,A:A.dyz,rmax:22,t:'d_yz'},dxz:{R:R.d3,A:A.dxz,rmax:22,t:'d_xz'},
-            dz2:{R:R.d3,A:A.dz2,rmax:22,t:'d_z²'},dx2y2:{R:R.d3,A:A.dx2y2,rmax:22,t:'d_x²−y²'}}},
+      orbs:{dxy:{R:R.d3,A:A.dxy,rmax:22,t:'d<sub>xy</sub>'},dyz:{R:R.d3,A:A.dyz,rmax:22,t:'d<sub>yz</sub>'},dxz:{R:R.d3,A:A.dxz,rmax:22,t:'d<sub>xz</sub>'},
+            dz2:{R:R.d3,A:A.dz2,rmax:22,t:'d<sub>z²</sub>'},dx2y2:{R:R.d3,A:A.dx2y2,rmax:22,t:'d<sub>x²−y²</sub>'}}},
     f:{title:'مدارات f',subs:['fz3','fxz2','fyz2','fxyz','fzx2y2','fx3','fy3'],
-      orbs:{fz3:{R:R.f4,A:A.fz3,rmax:30,t:'f_z³'},fxz2:{R:R.f4,A:A.fxz2,rmax:30,t:'f_xz²'},fyz2:{R:R.f4,A:A.fyz2,rmax:30,t:'f_yz²'},
-            fxyz:{R:R.f4,A:A.fxyz,rmax:30,t:'f_xyz'},fzx2y2:{R:R.f4,A:A.fzx2y2,rmax:30,t:'f_z(x²−y²)'},
-            fx3:{R:R.f4,A:A.fx3,rmax:30,t:'f_x(x²−3y²)'},fy3:{R:R.f4,A:A.fy3,rmax:30,t:'f_y(3x²−y²)'}}},
-    sp:{title:'تهجين sp',hyb:{dirs:[[0,0,1],[0,0,-1]],a:0.7071,b:0.7071,rmax:15}},
-    sp2:{title:'تهجين sp²',hyb:{dirs:[[1,0,0],[-0.5,H,0],[-0.5,-H,0]],a:0.5774,b:0.8165,rmax:15}},
-    sp3:{title:'تهجين sp³',hyb:{dirs:[[T,T,T],[T,-T,-T],[-T,T,-T],[-T,-T,T]],a:0.5,b:H,rmax:15}}
+      orbs:{fz3:{R:R.f4,A:A.fz3,rmax:30,t:'f<sub>z³</sub>'},fxz2:{R:R.f4,A:A.fxz2,rmax:30,t:'f<sub>xz²</sub>'},fyz2:{R:R.f4,A:A.fyz2,rmax:30,t:'f<sub>yz²</sub>'},
+            fxyz:{R:R.f4,A:A.fxyz,rmax:30,t:'f<sub>xyz</sub>'},fzx2y2:{R:R.f4,A:A.fzx2y2,rmax:30,t:'f<sub>z(x²−y²)</sub>'},
+            fx3:{R:R.f4,A:A.fx3,rmax:30,t:'f<sub>x(x²−3y²)</sub>'},fy3:{R:R.f4,A:A.fy3,rmax:30,t:'f<sub>y(3x²−y²)</sub>'}}},
+    sp:{title:'تهجين sp',view:{ax:0.16,ay:0.45},hyb:{dirs:[[0,0,1],[0,0,-1]],a:0.7071,b:0.7071,rmax:15}},
+    sp2:{title:'تهجين sp²',view:{ax:0.95,ay:0.10},hyb:{dirs:[[1,0,0],[-0.5,H,0],[-0.5,-H,0]],a:0.5774,b:0.8165,rmax:15}},
+    sp3:{title:'تهجين sp³',view:{ax:0.92,ay:0.35},hyb:{dirs:[[T,T,T],[T,-T,-T],[-T,T,-T],[-T,-T,T]],a:0.5,b:H,rmax:15}}
   };
 
   /* ---------- أمثلة العناصر ---------- */
@@ -9447,7 +9457,7 @@ const TITLAB=(function(){
     {q:'ما شكل جزيء الماء وزاويته، ولماذا تختلف عن الميثان؟',a:'مقوّس، وزاويته ١٠٤٫٥°، لأن الزوجين غير الرابطين على الأكسجين يضغطان على الرابطتين فيقلّان الزاوية.'}
   ];
 
-  var CP='#5ad2ff', CN='#ff7ab8';
+  var CP='#5ad2ff', CN='#ff7ab8', LOBC=['#5ad2ff','#ffd166','#7ce07a','#ff7ab8'];
   var built=false, key='s', subKey='', pts=[], ax=0.34, ay=0.6, spin=true, drag=null, raf=0, last=0;
   var cv, ctx, dpr=1, sprite=null, mraf=0;
 
@@ -9482,6 +9492,7 @@ const TITLAB=(function(){
   function build(k,sub){
     key=k;
     var S=SETS[k], n=budget(), out=[];
+    if(S.view){ ax=S.view.ax; ay=S.view.ay; }
     sub=(sub===undefined)?(S.subs?S.subs[0]:''):sub;
     subKey=sub;
     if(S.single){
@@ -9496,8 +9507,14 @@ const TITLAB=(function(){
       });
     }else if(S.hyb){
       var hb=S.hyb, perLobe=Math.max(2600,Math.round(n/hb.dirs.length));
-      hb.dirs.forEach(function(d){
-        out=out.concat(sampleCone(R.p2,d,0.80,hb.rmax,perLobe));
+      var cut=hb.rmax*0.10;
+      hb.dirs.forEach(function(d,li){
+        var cl=samplePsi(hybWave(d,hb.a,hb.b),hb.rmax,Math.round(perLobe*1.25));
+        for(var q=0;q<cl.length;q++){
+          var rr=Math.sqrt(cl[q][0]*cl[q][0]+cl[q][1]*cl[q][1]+cl[q][2]*cl[q][2]);
+          if(rr<cut) continue;
+          cl[q][5]=li; out.push(cl[q]);
+        }
       });
     }
     var wmax=0,i2;
@@ -9509,7 +9526,7 @@ const TITLAB=(function(){
 
   function pretty(t){
     if(!t) return '';
-    return t.replace(/_([a-z0-9²³ₓ]+)/g,'<sub>$1</sub>');
+    return String(t).replace(/_([a-z0-9²³]+)/g,'<sub>$1</sub>');
   }
 
   function renderLegend(){
@@ -9520,12 +9537,16 @@ const TITLAB=(function(){
     else if(S.orbs){
       if(subKey&&subKey!=='all'&&S.orbs[subKey]) names=pretty(S.orbs[subKey].t);
       else names=Object.keys(S.orbs).map(function(id){return pretty(S.orbs[id].t);}).join(' · ');
-    }else if(S.hyb){
-      names=S.hyb.dirs.length+(S.hyb.dirs.length===2?' مدارين مهجنين':' مدارات مهجنة');
     }
-    lg.innerHTML='<span class="orbkey2">'+names+'</span>'+
-      '<span class="orbkey"><i style="background:'+CP+'"></i>موجب ψ</span>'+
-      '<span class="orbkey"><i style="background:'+CN+'"></i>سالب ψ</span>';
+    var keys='';
+    if(S.hyb){
+      names=S.hyb.dirs.length+(S.hyb.dirs.length===2?' مدارين مهجنين':' مدارات مهجنة');
+      keys=S.hyb.dirs.map(function(d,i){return '<span class="orbkey"><i style="background:'+LOBC[i]+'"></i>فصّ '+(i+1)+'</span>';}).join('');
+    }else{
+      keys='<span class="orbkey"><i style="background:'+CP+'"></i>موجب ψ</span>'+
+           '<span class="orbkey"><i style="background:'+CN+'"></i>سالب ψ</span>';
+    }
+    lg.innerHTML='<span class="orbkey2">'+names+'</span>'+keys;
   }
 
   function resize(){
@@ -9566,18 +9587,21 @@ const TITLAB=(function(){
     }
     /* السحابة */
     ctx.globalCompositeOperation='lighter';
-    var pass,lvl,i,p,s,al,sz;
-    for(pass=0;pass<2;pass++){
-      ctx.fillStyle=pass?CN:CP;
+    var pass,lvl,i,p,s,al,sz,ci;
+    var lob=SETS[key].hyb?LOBC.length:2;
+    for(pass=0;pass<lob;pass++){
+      if(SETS[key].hyb){ ctx.fillStyle=LOBC[pass]; }
+      else ctx.fillStyle=pass?CN:CP;
       for(lvl=0;lvl<2;lvl++){
-        ctx.globalAlpha=lvl?0.24:0.075;
+        ctx.globalAlpha=lvl?0.26:0.085;
         for(i=0;i<pts.length;i++){
           p=pts[i];
-          if((p[3]<0)!==(pass===1)) continue;
+          if(SETS[key].hyb){ if((p[5]||0)!==pass) continue; }
+          else if((p[3]<0)!==(pass===1)) continue;
           if((p[4]>0.42)!==(lvl===1)) continue;
           s=proj(p[0],p[1],p[2]);
           if(s[0]<-6||s[1]<-6||s[0]>w+6||s[1]>h+6) continue;
-          sz=(lvl?1.5:1.05)+1.15*((s[2]+1)/2);
+          sz=(lvl?1.6:1.1)+1.2*((s[2]+1)/2);
           ctx.fillRect(s[0],s[1],sz,sz);
         }
       }
@@ -9623,7 +9647,7 @@ const TITLAB=(function(){
     if(canvas.width!==Math.round(w*d)){ canvas.width=Math.round(w*d); canvas.height=Math.round(h*d); }
     ctx2.setTransform(d,0,0,d,0,0);
     ctx2.clearRect(0,0,w,h);
-    var cx=w/2, cy=h/2, Rr=Math.min(w,h)*0.33;
+    var cx=w/2, cy=h/2, Rr=Math.min(w,h)*0.40;
     var ca=Math.cos(st.ax),sa=Math.sin(st.ax),cb=Math.cos(st.ay),sb=Math.sin(st.ay);
     function pr(p){
       var x1=p[1]*cb-p[2]*sb, z1=p[1]*sb+p[2]*cb;
@@ -9647,10 +9671,25 @@ const TITLAB=(function(){
         ctx2.stroke();
       }
     });
+    var bb=st.m.bd.filter(function(b){return b[0]===0;});
+    if(bb.length>1){
+      var A0=P[0],B1=P[bb[0][1]],B2=P[bb[1][1]];
+      var a1=Math.atan2(B1[1]-A0[1],B1[0]-A0[0]);
+      var a2=Math.atan2(B2[1]-A0[1],B2[0]-A0[0]);
+      var dd=a2-a1;
+      while(dd>Math.PI) dd-=TAU; while(dd<-Math.PI) dd+=TAU;
+      var rr=Rr*0.46;
+      ctx2.strokeStyle='rgba(255,209,102,.9)'; ctx2.lineWidth=1.7;
+      ctx2.beginPath(); ctx2.arc(A0[0],A0[1],rr,a1,a1+dd,dd<0); ctx2.stroke();
+      var am=a1+dd/2;
+      ctx2.fillStyle='#ffd166'; ctx2.font='700 12.5px system-ui,sans-serif';
+      ctx2.textAlign='center'; ctx2.textBaseline='middle';
+      ctx2.fillText(st.m.ang, A0[0]+Math.cos(am)*(rr+17), A0[1]+Math.sin(am)*(rr+17));
+    }
     var order=st.m.at.map(function(a,i){return i;}).sort(function(i,j){return P[i][2]-P[j][2];});
     order.forEach(function(i){
       var p=P[i], el=st.m.at[i][0], col=ELC[el]||'#94a3b8';
-      var r=Rr*0.19*(0.82+0.34*((p[2]+1)/2));
+      var r=Rr*0.255*(0.84+0.30*((p[2]+1)/2));
       var gr=ctx2.createRadialGradient(p[0]-r*0.35,p[1]-r*0.35,r*0.15,p[0],p[1],r);
       gr.addColorStop(0,'#ffffff');
       gr.addColorStop(0.35,col);
@@ -9672,7 +9711,7 @@ const TITLAB=(function(){
     Object.keys(molState).forEach(function(k){
       var st=molState[k];
       if(!st.canvas||!st.canvas.isConnected) return;
-      if(!st.drag&&!st.hold) st.ay+=0.006;
+      if(!st.drag&&!st.hold) st.ay+=0.0045;
       drawMol(st.canvas,st);
     });
   }
@@ -9696,7 +9735,7 @@ const TITLAB=(function(){
       }).join('')+'</div>';
     box.querySelectorAll('.orbmolcv').forEach(function(c){
       var i=+c.dataset.i, m=ms[i];
-      molState['m'+i]={canvas:c,m:m,ax:0.42,ay:0.7,drag:null};
+      molState['m'+i]={canvas:c,m:m,ax:0.30,ay:0.62,drag:null};
       var st=molState['m'+i];
       c.addEventListener('pointerdown',function(e){ st.drag={x:e.clientX,y:e.clientY}; c.setPointerCapture(e.pointerId); });
       c.addEventListener('pointermove',function(e){
@@ -9753,13 +9792,13 @@ const TITLAB=(function(){
       '.orbelel span{color:#9fe8ff;font-size:12.5px;font-weight:700;letter-spacing:.2px}'+
       '.orbex-mol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}'+
       '.orbmolcard{background:rgba(255,255,255,.07);border:1px solid rgba(160,200,240,.24);border-radius:14px;padding:9px 10px 11px;display:flex;flex-direction:column;align-items:center}'+
-      '.orbmolcv{width:100%;height:170px;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 45%,rgba(40,120,190,.20),rgba(6,20,36,.05));border-radius:10px}'+
+      '.orbmolcv{width:100%;height:236px;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 45%,rgba(40,120,190,.20),rgba(6,20,36,.05));border-radius:10px}'+
       '.orbmolinfo{text-align:center;margin-top:6px}'+
       '.orbmolinfo b{display:block;color:#eaf3ff;font-size:13.5px;margin-bottom:3px}'+
       '.orbmolinfo span{display:block;color:#9fe8ff;font-size:12.5px;font-weight:700}'+
       '.orbmolinfo i{display:block;color:#c8dcf3;font-size:12px;line-height:1.75;font-style:normal;margin-top:4px}'+
       '.orbkey2{color:#eaf3ff;font-weight:700;margin-left:2px}'+
-      '@media(max-width:700px){.orbmolcv{height:150px}}';
+      '@media(max-width:700px){.orbmolcv{height:196px}}';
     document.head.appendChild(st);
   }
 
