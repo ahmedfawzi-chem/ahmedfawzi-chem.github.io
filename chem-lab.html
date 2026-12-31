@@ -9537,7 +9537,12 @@ const TITLAB=(function(){
 /* ===== v433: محرّك التجارب اليومية الجديدة (صدأ، بناء ضوئي، تبخر) ===== */
 var NV2={};
 var NV2CSS=''+
-'#nv2S{position:relative;background:linear-gradient(160deg,#f7fbff,#e8f2fc);border:1px solid #cfe0f0;border-radius:16px;overflow:hidden}'+
+'#nv2S{position:relative;background:#0b0f14;border:1px solid #1e2c3d;border-radius:16px;overflow:hidden;max-width:min(100%,1100px,calc((100vh - 405px) * 1.7778));margin:0 auto}'+
+'#nv2S img.nv2im{display:block;width:100%;height:auto;transition:opacity .5s ease}'+
+'#nv2S img.nv2im+img.nv2im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'+
+'.nv2lab{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;max-width:min(100%,1100px,calc((100vh - 405px) * 1.7778));margin:7px auto 0}'+
+'.nv2lab span{background:#fff;border:1px solid #dbe4ee;border-radius:10px;padding:6px 8px;font-size:12.5px;font-weight:800;color:#12324f;text-align:center;line-height:1.5}'+
+'@media(max-width:700px){.nv2lab span{font-size:11px;padding:5px 4px}}'+
 '#nv2S svg{display:block;width:100%;height:auto}'+
 '#nv2S [data-when]{opacity:0;transition:opacity .5s ease}'+
 '#nv2Cap{margin-top:8px;background:#0b2545;color:#eaf3ff;border-radius:12px;padding:9px 13px;font-size:13.5px;line-height:1.85}'+
@@ -9604,7 +9609,8 @@ function openEveryday2(d){
   var steps=C.steps.map(function(s,i){return '<div class="nv2step" data-st="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+s+'</span></div>';}).join('');
   $('#sheet').innerHTML=SCH+'<style>'+NV2CSS+'</style><div style="padding:0 2px">'+
     '<p class="nv2aim">'+d.aim+'</p>'+
-    '<div id="nv2S">'+C.scene+'</div>'+
+    '<div id="nv2S">'+(C.imgs?C.imgs.map(function(im,i){return '<img class="nv2im" data-from="'+im.from+'" src="'+im.src+'" alt="'+(im.alt||'')+'"'+(i===0?'':' style="opacity:0"')+'>';}).join(''):C.scene)+'</div>'+
+    (C.labels?'<div class="nv2lab">'+C.labels+'</div>':'')+
     '<div id="nv2Cap"></div>'+
     '<div id="nv2Eq">'+d.eq+'</div>'+(d.eqNote?'<div id="nv2EqN" style="margin-top:6px;background:#f8fafc;border:1px solid #dbe4ee;border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.85;color:#334155">'+d.eqNote+'</div>':'')+
     '<div class="nv2btns">'+
@@ -9628,6 +9634,12 @@ function openEveryday2(d){
   function paint(){
     var box=document.getElementById('nv2S');
     box.className=(!C.lit||flags.on)?'lit':'';
+    var ims=box.querySelectorAll('img.nv2im');
+    if(ims.length){
+      var best=0;
+      for(var q=0;q<ims.length;q++){ if(stage>=+ims[q].getAttribute('data-from')) best=q; }
+      for(var q2=0;q2<ims.length;q2++) ims[q2].style.opacity=(q2===best)?1:0;
+    }
     box.querySelectorAll('[data-when]').forEach(function(g){
       var ns=(g.getAttribute('data-when')||'').split(/\s+/).map(Number);
       var vis=ns.some(function(n){return stage>=n;});
@@ -9652,7 +9664,8 @@ function openEveryday2(d){
       v.innerHTML='<div class="nv2vid"><b>شاهدها على الحقيقة</b><div class="t">'+d.vt+'</div>'+
         (d.vurl?'<a href="'+d.vurl+'" target="_blank" rel="noopener">▶ شوفها على الحقيقة</a>':'')+
         '<div class="c">'+d.vsrc+' · المحاكاة هنا من إعداد المعمل، والفيديو منشور أصحابه ونُسب إليهم.</div></div>';
-      if(!ST.done[d.id]){ ST.done[d.id]=Date.now(); addPts(10); logResult('تجربة',d.t,10); toast('أحسنت! حُفظت التجربة في تقدّمك +10 نقاط'); save(); }
+      var won=false; if(!ST.done[d.id]){ ST.done[d.id]=Date.now(); addPts(10); logResult('تجربة',d.t,10); save(); won=true; }
+      if(won){ var nb=document.querySelector('#sheet .nv2note'); if(nb){ var rw=document.createElement('div'); rw.setAttribute('data-reward','1'); rw.style.cssText='margin-top:8px;color:#0b6b3a;font-weight:800'; rw.textContent='✔ حُفظت التجربة في تقدّمك +10 نقاط'; nb.appendChild(rw); } }
     }
   }
   function go(n){ stage=Math.max(0,Math.min(N,n)); paint(); }
@@ -9694,73 +9707,36 @@ function openEveryday2(d){
 }
 
 /* ---------------- 1) صدأ الحديد ---------------- */
-function nv2Nail(cx,cy,cls){
-  return '<g class="'+cls+'"><rect x="'+(cx-3)+'" y="'+(cy-58)+'" width="6" height="96" rx="3" fill="#9aa7b4"/>'+
-    '<ellipse cx="'+cx+'" cy="'+(cy-58)+'" rx="11" ry="4.5" fill="#8b98a6"/><path d="M'+(cx-2)+' '+(cy+38)+' l2 10 l2 -10 z" fill="#8b98a6"/></g>';
-}
-function nv2Tube(cx,label){
-  return '<rect x="'+(cx-58)+'" y="58" width="116" height="252" rx="16" fill="#ffffff" fill-opacity=".62" stroke="#9fb6cc" stroke-width="3"/>'+
-    '<rect x="'+(cx-52)+'" y="64" width="18" height="240" rx="9" fill="#ffffff" fill-opacity=".55"/>'+
-    '<text x="'+cx+'" y="342" text-anchor="middle" font-size="15" font-weight="800" fill="#0b2545" font-family="system-ui,Segoe UI,sans-serif">'+label+'</text>';
-}
 NV2.rust={
-  toggle:null,
-  scene:(function(){
-    var s='<svg viewBox="0 0 900 370" role="img" aria-label="ثلاثة أنابيب اختبار فيها مسامير حديد: الأول هواء جاف، الثاني ماء مقطر، الثالث ماء مالح">';
-    s+='<defs><linearGradient id="nv2W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f7"/><stop offset="1" stop-color="#7db8e8"/></linearGradient></defs>';
-    // tubes
-    s+=nv2Tube(200,'هواء جاف')+nv2Tube(450,'ماء مقطر')+nv2Tube(700,'ماء مالح');
-    // tube A stopper + drying agent
-    s+='<rect x="146" y="44" width="108" height="22" rx="9" fill="#8b7355"/><text x="200" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#5a4210" font-family="system-ui">سدادة محكمة</text>';
-    s+='<g data-when="2"><rect x="176" y="250" width="48" height="26" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="200" y="268" text-anchor="middle" font-size="11" font-weight="800" fill="#334155" font-family="system-ui">CaCl₂</text><text x="200" y="300" text-anchor="middle" font-size="12" fill="#334155" font-family="system-ui">يمتص الرطوبة</text></g>';
-    // tube B water
-    s+='<g data-when="3"><rect x="396" y="170" width="108" height="134" rx="10" fill="url(#nv2W)" opacity=".92"/><line x1="396" y1="170" x2="504" y2="170" stroke="#4a9ed6" stroke-width="3"/></g>';
-    // tube C salt water
-    s+='<g data-when="4"><rect x="646" y="170" width="108" height="134" rx="10" fill="url(#nv2W)" opacity=".92"/><line x1="646" y1="170" x2="754" y2="170" stroke="#4a9ed6" stroke-width="3"/>';
-    for(var i=0;i<18;i++){ var x=652+((i*37)%96), y=182+((i*53)%114); s+='<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="#ffffff" opacity=".9"/>'; }
-    s+='<text x="700" y="200" text-anchor="middle" font-size="12" font-weight="800" fill="#0b3a5c" font-family="system-ui">NaCl</text></g>';
-    // nails
-    s+='<g data-when="1">'+nv2Nail(200,190,'nailA')+nv2Nail(450,190,'nailB')+nv2Nail(700,190,'nailC')+'</g>';
-    // rust light
-    s+='<g data-when="4" class="rustL">';
-    [[450,'B'],[700,'C']].forEach(function(p){ var cx=p[0];
-      for(var i=0;i<9;i++){ var y=146+((i*23)%86), dx=((i%3)-1)*4; s+='<ellipse cx="'+(cx+dx)+'" cy="'+y+'" rx="'+(4+(i%3))+'" ry="'+(2.5+(i%2))+'" transform="rotate('+((i*37)%70-35)+' '+(cx+dx)+' '+y+')" fill="'+(i%2?'#a4501c':'#7c3a12')+'" opacity="'+(0.55+((i%4)*0.1)).toFixed(2)+'"/>'; }
-    });
-    s+='</g>';
-    // rust heavy
-    s+='<g data-when="5" class="rustH">';
-    [[450,9],[700,16]].forEach(function(p){ var cx=p[0],n=p[1];
-      for(var i=0;i<n+6;i++){ var y=138+((i*19)%96), dx=((i%5)-2)*5; s+='<ellipse cx="'+(cx+dx)+'" cy="'+y+'" rx="'+(4+(i%4))+'" ry="'+(2.5+(i%3))+'" transform="rotate('+((i*53)%90-45)+' '+(cx+dx)+' '+y+')" fill="'+(i%3?'#8a3d12':'#6b2f0c')+'" opacity="'+(0.6+((i%3)*0.12)).toFixed(2)+'"/>'; }
-      s+='<circle cx="'+cx+'" cy="300" r="'+(p[1]>10?14:8)+'" fill="#a4501c" opacity=".7"/>';
-    });
-    s+='</g>';
-    s+='<text x="450" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#0b2545" font-family="system-ui">ثلاثة مسامير حديد نظيفة في ثلاثة أنابيب</text>';
-    s+='</svg>';
-    return s;
-  })(),
+  imgs:[
+    {src:'rust-base.jpg',from:0,alt:'ثلاثة أنابيب اختبار في حامل خشبي: أنبوب جاف مغلق بسدادة مع مادة ماصة للرطوبة، وأنبوب ماء مقطر، وأنبوب ماء مالح، وفي كل أنبوب مسمار حديد لامع'},
+    {src:'rust-mid.jpg',from:4,alt:'ظهرت بقع صدأ بنية على المسمارين في الماء المقطر والماء المالح'},
+    {src:'rust-heavy.jpg',from:5,alt:'المسمار في الماء المالح تأكله طبقة صدأ كثيفة، وفي الماء المقطر صدأ أقل، ومسمار الهواء الجاف لامع'}
+  ],
+  labels:'<span>ماء مالح NaCl</span><span>ماء مقطر</span><span>هواء جاف + CaCl₂</span>',
   steps:[
-    'خذ ثلاثة مسامير حديد نظيفة، ونظّفها بورق صنفرة حتى يلمع سطحها.',
+    'نظّف ثلاثة مسامير حديد بورق صنفرة حتى يلمع سطحها.',
     'الأنبوب الأول: ضع المسمار مع كلوريد الكالسيوم (مادة تمتص الرطوبة) وأغلق الأنبوب بسدادة محكمة.',
-    'الأنبوب الثاني: ضع المسمار في ماء مقطر، وأغلق الأنبوب.',
-    'الأنبوب الثالث: ضع المسمار في ماء مالح (ماء + ملح طعام)، وأغلق الأنبوب.',
-    'اترك الأنابيب ثلاثة أيام، ثم أسبوعًا، وراقب سطح المسامير.',
-    'سجّل ما تراه: أين ظهر الصدأ؟ وما لونه؟ وأي مسمار صدأ أسرع؟'
+    'الأنبوب الثاني: ضع المسمار في ماء مقطر. والثالث: ضع المسمار في ماء مالح.',
+    'سجّل شكل المسامير الثلاثة قبل البدء، فهي لامعة الآن.',
+    'راقب بعد يوم ثم بعد ثلاثة أيام، وسجّل ما يظهر على كل مسمار.',
+    'قارن بعد أسبوع، واكتب الاستنتاج: متى صدأ الحديد؟ ومتى لم يصدأ؟'
   ],
   caps:[
-    'ثلاثة مسامير حديد نظيفة، كل واحد في أنبوب اختبار.',
-    'الأنبوب الأول: هواء جاف فقط، مع مادة تمتص الرطوبة، والسدادة محكمة. لا ماء هنا.',
-    'الأنبوب الثاني: مسمار في ماء مقطر، وفوق الماء هواء. الماء والأكسجين معًا.',
-    'الأنبوب الثالث: مسمار في ماء مالح. الملح لا يمنع الصدأ، بل يسرّعه.',
-    'بعد ثلاثة أيام: ظهرت بقع بنية محمرة على المسمارين اللذين معهما ماء.',
-    'بعد أسبوع: المسمار في الماء المالح تأكله طبقة الصدأ، وفي الماء المقطر صدأ أقل. أما المسمار في الهواء الجاف فبقي لامعًا.'
+    'ثلاثة أنابيب: الأول جاف مغلق بسدادة ومعه مادة تمتص الرطوبة، والثاني ماء مقطر، والثالث ماء مالح. المسامير لامعة كلها.',
+    'الآن اتركها. الأنبوب الأول فيه أكسجين لكن لا ماء فيه، فشرط الصدأ ناقص.',
+    'بعد يوم: لا شيء في الأنبوب الجاف، وبداية بقع بنية رقيقة على المسمارين اللذين في الماء.',
+    'الملح لا يمنع الصدأ بل يسرّعه، لأن الماء المالح موصل جيد للكهرباء.',
+    'بعد ثلاثة أيام: الصدأ واضح على المسمارين، وأشد في الماء المالح.',
+    'بعد أسبوع: المسمار في الماء المالح تأكله طبقة صدأ كثيفة متقشرة، وفي الماء المقطر صدأ أقل، ومسمار الهواء الجاف ما زال لامعًا.'
   ],
   reads:[
     {k:'الأنبوب الأول: الوسط',v:['هواء جاف','هواء جاف','هواء جاف','هواء جاف','هواء جاف','هواء جاف']},
     {k:'وجود الماء',v:['لا','لا','لا','لا','لا','لا']},
     {k:'وجود الأكسجين',v:['نعم','نعم','نعم','نعم','نعم','نعم']},
-    {k:'الصدأ بعد ثلاثة أيام',v:['—','—','—','—','ظهر','ظهر']},
-    {k:'الصدأ بعد أسبوع',v:['لا يوجد','لا يوجد','لا يوجد','لا يوجد','خفيف','كثيف في الماء المالح']},
-    {k:'سطح المسمار',v:['لامع','لامع','لامع','لامع','بنّي محمر','متقشّر وبنّي']}
+    {k:'الصدأ بعد يوم',v:['لا','لا','بداية','بداية','بداية','بداية']},
+    {k:'الصدأ بعد ثلاثة أيام',v:['لا','لا','ظهر','ظهر','واضح','واضح']},
+    {k:'الصدأ بعد أسبوع',v:['لا يوجد','لا يوجد','خفيف','خفيف','أشد','كثيف ومتقشر']}
   ]
 };
 
