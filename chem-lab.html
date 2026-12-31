@@ -9233,171 +9233,299 @@ const TITLAB=(function(){
   return {init, reset:()=>reset(true)};
 })();
 
-/* ===== أشكال المدارات الذرية والتهجين ===== */
+/* ===== v436: سحابة إلكترونية محسوبة من دالة الموجة + أمثلة ===== */
 (function(){
   var TAU=Math.PI*2;
-  var sphereCache={};
-  function sphere(n){
-    if(sphereCache[n]) return sphereCache[n];
-    var a=[], ga=Math.PI*(3-Math.sqrt(5));
-    for(var i=0;i<n;i++){
-      var y=1-(i/(n-1))*2, r=Math.sqrt(Math.max(0,1-y*y)), t=ga*i;
-      a.push([Math.cos(t)*r,y,Math.sin(t)*r]);
-    }
-    return sphereCache[n]=a;
+
+  function randDir(){
+    var z=2*Math.random()-1, t=TAU*Math.random(), s=Math.sqrt(Math.max(0,1-z*z));
+    return [s*Math.cos(t), z, s*Math.sin(t)];
   }
-  function hyb(ax,ay,az){
-    var m=Math.sqrt(ax*ax+ay*ay+az*az); ax/=m; ay/=m; az/=m;
-    return function(x,y,z){ return Math.abs(1+Math.sqrt(3)*(x*ax+y*ay+z*az)); };
-  }
-  var T=1/Math.sqrt(3);
-  var F={
+
+  /* ---------- الدالة الشعاعية (وحدات بور) ---------- */
+  var R={
+    s1:function(r){return Math.exp(-r);},
+    s2:function(r){return (2-r)*Math.exp(-r/2);},
+    p2:function(r){return r*Math.exp(-r/2);},
+    d3:function(r){return r*r*Math.exp(-r/3);},
+    f4:function(r){return r*r*r*Math.exp(-r/4);}
+  };
+  /* ---------- الجزء الزاوي (على اتجاه واحد) ---------- */
+  var A={
     s:function(){return 1;},
-    px:function(x){return Math.abs(x);},
-    py:function(x,y){return Math.abs(y);},
-    pz:function(x,y,z){return Math.abs(z);},
-    dxy:function(x,y){return Math.abs(x*y);},
-    dyz:function(x,y,z){return Math.abs(y*z);},
-    dxz:function(x,y,z){return Math.abs(x*z);},
-    dx2y2:function(x,y){return Math.abs(x*x-y*y);},
-    dz2:function(x,y,z){return Math.abs(3*z*z-1);},
-    fz3:function(x,y,z){return Math.abs(z*(5*z*z-3));},
-    fxz2:function(x,y,z){return Math.abs(x*(5*z*z-1));},
-    fyz2:function(x,y,z){return Math.abs(y*(5*z*z-1));},
-    fxyz:function(x,y,z){return Math.abs(x*y*z);},
-    fzx2y2:function(x,y,z){return Math.abs(z*(x*x-y*y));},
-    fx3:function(x,y,z){return Math.abs(x*(x*x-3*y*y));},
-    fy3:function(x,y,z){return Math.abs(y*(3*x*x-y*y));}
+    px:function(x){return x;},
+    py:function(x,y){return y;},
+    pz:function(x,y,z){return z;},
+    dxy:function(x,y){return x*y;},
+    dyz:function(x,y,z){return y*z;},
+    dxz:function(x,y,z){return x*z;},
+    dx2y2:function(x,y){return x*x-y*y;},
+    dz2:function(x,y,z){return 3*z*z-1;},
+    fz3:function(x,y,z){return z*(5*z*z-3);},
+    fxz2:function(x,y,z){return x*(5*z*z-1);},
+    fyz2:function(x,y,z){return y*(5*z*z-1);},
+    fxyz:function(x,y,z){return x*y*z;},
+    fzx2y2:function(x,y,z){return z*(x*x-y*y);},
+    fx3:function(x,y,z){return x*(x*x-3*y*y);},
+    fy3:function(x,y,z){return y*(3*x*x-y*y);}
   };
 
+  /* ---------- عينات من |ψ|² ---------- */
+  function sampleProd(Rf,Af,rmax,n){
+    var i,k,best=0,N=400,r,v,u,a;
+    for(i=1;i<=N;i++){ r=rmax*i/N; v=r*r*Rf(r)*Rf(r); if(v>best) best=v; }
+    if(best<=0) best=1;
+    var amax=0;
+    for(i=0;i<1200;i++){ u=randDir(); a=Af(u[0],u[1],u[2]); if(a*a>amax) amax=a*a; }
+    amax=(amax*1.08)||1;
+    var out=[],tries=0,lim=n*400;
+    while(out.length<n && tries<lim){
+      tries++;
+      var r2=rmax*Math.random();
+      for(k=0;k<50;k++){
+        var Rv=Rf(r2);
+        if(Math.random()*best<=r2*r2*Rv*Rv) break;
+        r2=rmax*Math.random();
+      }
+      var u2=randDir(), av=Af(u2[0],u2[1],u2[2]);
+      if(Math.random()*amax>av*av) continue;
+      var psi=av*Rf(r2);
+      out.push([u2[0]*r2,u2[1]*r2,u2[2]*r2, psi<0?-1:1, Math.abs(psi)]);
+    }
+    return out;
+  }
+
+  function samplePsi(psi,rmax,n,rmin){
+    var i,maxv=0,r,u,v;
+    for(i=0;i<8000;i++){
+      r=rmax*Math.cbrt(Math.random()); u=randDir();
+      v=psi(u[0]*r,u[1]*r,u[2]*r);
+      if(v*v>maxv) maxv=v*v;
+    }
+    maxv=(maxv*1.45)||1;
+    var out=[],tries=0,lim=n*900;
+    while(out.length<n && tries<lim){
+      tries++;
+      var r2=rmax*Math.cbrt(Math.random()), u2=randDir();
+      if(rmin && r2<rmin) continue;
+      var x=u2[0]*r2,y=u2[1]*r2,z=u2[2]*r2;
+      var v2=psi(x,y,z);
+      if(Math.random()*maxv>v2*v2) continue;
+      out.push([x,y,z, v2<0?-1:1, Math.abs(v2)]);
+    }
+    return out;
+  }
+
+  function sampleCone(Rf,d,cosA,rmax,n){
+    var i,best=0,N=300,r,v;
+    for(i=1;i<=N;i++){ r=rmax*i/N; v=r*r*Rf(r)*Rf(r); if(v>best) best=v; }
+    if(best<=0) best=1;
+    var out=[],tries=0,lim=n*400;
+    while(out.length<n && tries<lim){
+      tries++;
+      var u=randDir();
+      if(u[0]*d[0]+u[1]*d[1]+u[2]*d[2]<cosA) continue;
+      var r2=rmax*Math.random();
+      for(var k=0;k<50;k++){
+        var Rv=Rf(r2);
+        if(Math.random()*best<=r2*r2*Rv*Rv) break;
+        r2=rmax*Math.random();
+      }
+      out.push([u[0]*r2,u[1]*r2,u[2]*r2,1,Math.abs(Rf(r2))]);
+    }
+    return out;
+  }
+
+  function hybAng(d,a,b){
+    var dx=d[0],dy=d[1],dz=d[2];
+    return function(x,y,z){
+      var v=a+b*(x*dx+y*dy+z*dz);
+      return (v<0?-1:1)*Math.pow(Math.abs(v),1.75);
+    };
+  }
+  var T=1/Math.sqrt(3), H=0.8660254;
+
   var SETS={
-    s:{label:'s',title:'المدار s',
-      orbs:[{f:F.s,c:'#3ec8ff',t:'s'}]},
-    p:{label:'p',title:'مدارات p',subs:['px','py','pz'],
-      orbs:[{id:'px',f:F.px,c:'#ff9a3c',t:'pₓ'},{id:'py',f:F.py,c:'#38d6e6',t:'p_y'},{id:'pz',f:F.pz,c:'#7ce07a',t:'p_z'}]},
-    d:{label:'d',title:'مدارات d',subs:['dxy','dyz','dxz','dz2','dx2y2'],
-      orbs:[{id:'dxy',f:F.dxy,c:'#ff4fd8',t:'d_xy'},{id:'dyz',f:F.dyz,c:'#46e37a',t:'d_yz'},{id:'dxz',f:F.dxz,c:'#35e0d0',t:'d_xz'},
-            {id:'dz2',f:F.dz2,c:'#ffe14a',t:'d_z²'},{id:'dx2y2',f:F.dx2y2,c:'#b07cff',t:'d_x²−y²'}]},
-    f:{label:'f',title:'مدارات f',subs:['fz3','fxz2','fyz2','fxyz','fzx2y2','fx3','fy3'],
-      orbs:[{id:'fz3',f:F.fz3,c:'#ff6b6b',t:'f_z³'},{id:'fxz2',f:F.fxz2,c:'#ffa94d',t:'f_xz²'},{id:'fyz2',f:F.fyz2,c:'#ffe066',t:'f_yz²'},
-            {id:'fxyz',f:F.fxyz,c:'#69db7c',t:'f_xyz'},{id:'fzx2y2',f:F.fzx2y2,c:'#38d9a9',t:'f_z(x²−y²)'},
-            {id:'fx3',f:F.fx3,c:'#4dabf7',t:'f_x(x²−3y²)'},{id:'fy3',f:F.fy3,c:'#b197fc',t:'f_y(3x²−y²)'}]},
-    sp:{label:'sp',title:'تهجين sp',
-      as:0.55,orbs:[{f:hyb(0,0,1),c:'#ffd166',t:'sp',rmin:0.2},{f:hyb(0,0,-1),c:'#ffd166',t:'sp',rmin:0.2}]},
-    sp2:{label:'sp²',title:'تهجين sp²',
-      as:0.5,orbs:[{f:hyb(1,0,0),c:'#ffd166',t:'sp²',rmin:0.2},{f:hyb(-0.5,0.866,0),c:'#ffd166',t:'sp²',rmin:0.2},{f:hyb(-0.5,-0.866,0),c:'#ffd166',t:'sp²',rmin:0.2},
-            {f:F.pz,c:'#4dabf7',a:0.22,t:'p_z غير مهجن'}]},
-    sp3:{label:'sp³',title:'تهجين sp³',
-      as:0.5,orbs:[{f:hyb(T,T,T),c:'#ffd166',t:'sp³',rmin:0.2},{f:hyb(T,-T,-T),c:'#ffd166',t:'sp³',rmin:0.2},
-            {f:hyb(-T,T,-T),c:'#ffd166',t:'sp³',rmin:0.2},{f:hyb(-T,-T,T),c:'#ffd166',t:'sp³',rmin:0.2}]}
+    s:{title:'المدار s',single:{R:R.s1,A:A.s,rmax:9},
+      sub:null},
+    p:{title:'مدارات p',subs:['px','py','pz'],
+      orbs:{px:{R:R.p2,A:A.px,rmax:15,t:'pₓ'},py:{R:R.p2,A:A.py,rmax:15,t:'p_y'},pz:{R:R.p2,A:A.pz,rmax:15,t:'p_z'}}},
+    d:{title:'مدارات d',subs:['dxy','dyz','dxz','dz2','dx2y2'],
+      orbs:{dxy:{R:R.d3,A:A.dxy,rmax:22,t:'d_xy'},dyz:{R:R.d3,A:A.dyz,rmax:22,t:'d_yz'},dxz:{R:R.d3,A:A.dxz,rmax:22,t:'d_xz'},
+            dz2:{R:R.d3,A:A.dz2,rmax:22,t:'d_z²'},dx2y2:{R:R.d3,A:A.dx2y2,rmax:22,t:'d_x²−y²'}}},
+    f:{title:'مدارات f',subs:['fz3','fxz2','fyz2','fxyz','fzx2y2','fx3','fy3'],
+      orbs:{fz3:{R:R.f4,A:A.fz3,rmax:30,t:'f_z³'},fxz2:{R:R.f4,A:A.fxz2,rmax:30,t:'f_xz²'},fyz2:{R:R.f4,A:A.fyz2,rmax:30,t:'f_yz²'},
+            fxyz:{R:R.f4,A:A.fxyz,rmax:30,t:'f_xyz'},fzx2y2:{R:R.f4,A:A.fzx2y2,rmax:30,t:'f_z(x²−y²)'},
+            fx3:{R:R.f4,A:A.fx3,rmax:30,t:'f_x(x²−3y²)'},fy3:{R:R.f4,A:A.fy3,rmax:30,t:'f_y(3x²−y²)'}}},
+    sp:{title:'تهجين sp',hyb:{dirs:[[0,0,1],[0,0,-1]],a:0.7071,b:0.7071,rmax:15}},
+    sp2:{title:'تهجين sp²',hyb:{dirs:[[1,0,0],[-0.5,H,0],[-0.5,-H,0]],a:0.5774,b:0.8165,rmax:15}},
+    sp3:{title:'تهجين sp³',hyb:{dirs:[[T,T,T],[T,-T,-T],[-T,T,-T],[-T,-T,T]],a:0.5,b:H,rmax:15}}
+  };
+
+  /* ---------- أمثلة العناصر ---------- */
+  var ELEM={
+    s:[['الهيدروجين H','1s¹'],['الليثيوم Li','1s² 2s¹'],['الصوديوم Na','[Ne] 3s¹']],
+    p:[['الكربون C','[He] 2s² 2p²'],['الأكسجين O','[He] 2s² 2p⁴'],['الفلور F','[He] 2s² 2p⁵']],
+    d:[['الحديد Fe','[Ar] 3d⁶ 4s²'],['النحاس Cu','[Ar] 3d¹⁰ 4s¹'],['الزنك Zn','[Ar] 3d¹⁰ 4s²']],
+    f:[['السيريوم Ce','[Xe] 4f¹ 5d¹ 6s²'],['الجادولينيوم Gd','[Xe] 4f⁷ 5d¹ 6s²'],['اليورانيوم U','[Rn] 5f³ 6d¹ 7s²']]
+  };
+
+  /* ---------- أمثلة الجزيئات ---------- */
+  function v3(x,y,z){return [x,y,z];}
+  var MOL={
+    sp:[
+      {n:'الأسيتيلين C₂H₂',sh:'خطّي',ang:'١٨٠°',note:'ذرتا كربون بتهجين sp، والرابطة الثلاثية بينهما.',
+       at:[['C',-0.62,0,0],['C',0.62,0,0],['H',-1.62,0,0],['H',1.62,0,0]],
+       bd:[[0,1,3],[0,2,1],[1,3,1]]},
+      {n:'كلوريد البيريليوم BeCl₂',sh:'خطّي',ang:'١٨٠°',note:'البريليوم في الوسط بمدارين مهجنين sp على خط واحد.',
+       at:[['Be',0,0,0],['Cl',-1.85,0,0],['Cl',1.85,0,0]],
+       bd:[[0,1,1],[0,2,1]]}
+    ],
+    sp2:[
+      {n:'الإيثيلين C₂H₄',sh:'مثلث مستوٍ',ang:'١٢٠°',note:'كل كربون بتهجين sp²، والرابطة المزدوجة من مدار p غير مهجن.',
+       at:[['C',-0.67,0,0],['C',0.67,0,0],['H',-1.21,0.94,0],['H',-1.21,-0.94,0],['H',1.21,0.94,0],['H',1.21,-0.94,0]],
+       bd:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+      {n:'ثلاثي فلوريد البورون BF₃',sh:'مثلث مستوٍ',ang:'١٢٠°',note:'ثلاثة مدارات sp² في مستوى واحد حول البورون.',
+       at:[['B',0,0,0],['F',1.35,0,0],['F',-0.675,1.169,0],['F',-0.675,-1.169,0]],
+       bd:[[0,1,1],[0,2,1],[0,3,1]]}
+    ],
+    sp3:[
+      {n:'الميثان CH₄',sh:'رباعي الأوجه',ang:'١٠٩٫٥°',note:'أربعة مدارات sp³ إلى رؤوس رباعي أوجه منتظم.',
+       at:[['C',0,0,0],['H',0.63,0.63,0.63],['H',0.63,-0.63,-0.63],['H',-0.63,0.63,-0.63],['H',-0.63,-0.63,0.63]],
+       bd:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+      {n:'الأمونيا NH₃',sh:'هرم ثلاثي',ang:'١٠٧°',note:'ثلاث روابط، والزوج غير الرابط يشغل الرأس الرابع.',
+       at:[['N',0,0,0.18],['H',1.0,0,-0.22],['H',-0.5,0.866,-0.22],['H',-0.5,-0.866,-0.22]],
+       bd:[[0,1,1],[0,2,1],[0,3,1]]},
+      {n:'الماء H₂O',sh:'مقوّس',ang:'١٠٤٫٥°',note:'زاويتها أقل من ١٠٩٫٥° لأن الزوجين غير الرابطين يضغطان على الروابط.',
+       at:[['O',0,0,0.12],['H',0.76,0,-0.48],['H',-0.76,0,-0.48]],
+       bd:[[0,1,1],[0,2,1]]}
+    ]
   };
 
   var INFO={
     s:{rows:[
-        ['الشكل','كروي متماثل حول النواة: احتمال وجود الإلكترون متساوٍ في كل الاتجاهات.'],
-        ['العدد','مدار واحد في كل مستوى فرعي s.'],
-        ['السعة','إلكترونان، وبعد أن يمتلئ يصبح المستوى الفرعي تاليًا.'],
-        ['أمثلة','1s في الهيدروجين، و2s في الليثيوم والصوديوم.']],
-      note:'لهذا لا يُقال إن للمدار s اتجاهًا، ولا يُشار إليه بمحور.'},
+        ['الشكل','كروي متماثل حول النواة: احتمال وجود الإلكترون متساوٍ في كل الاتجاهات، ولا عقدة زاويّة فيه.'],
+        ['العدد والسعة','مدار واحد في كل مستوى فرعي s، ويتسع لإلكترونين.'],
+        ['العقد','لا عقدة زاويّة. وفي 2s عقدة كروية واحدة يقل عندها الاحتمال، وتظهر في السحابة كفراغ دائري.']],
+      note:'لهذا لا يُنسب للمدار s اتجاه، ولا يُشار إليه بمحور.'},
     p:{rows:[
         ['الشكل','ثلاثة مدارات متعامدة pₓ وp_y وp_z، كل واحد فصّان على جانبي النواة بينهما عقدة عندها.'],
-        ['العدد','ثلاثة مدارات في المستوى الفرعي p.'],
-        ['السعة','ستة إلكترونات، إلكترونان في كل مدار.'],
-        ['أمثلة','2p في الكربون والأكسجين والفلور.']],
-      note:'الفصّان ليسا مكانين منفصلين للإلكترون، بل سحابة واحدة تحيط بالنواة على المحور.'},
+        ['العدد والسعة','ثلاثة مدارات، وتتسع لستة إلكترونات.'],
+        ['العقد','مستوٍ عقدي واحد يمر بالنواة عموديًا على محور المدار.']],
+      note:'الفصّان ليسا مكانين منفصلين للإلكترون، بل سحابة واحدة تحيط بالنواة على المحور، واللونان يبيّنان إشارة الدالة الموجية.'},
     d:{rows:[
-        ['الشكل','خمسة مدارات: ثلاثة بين المحاور (d_xy وd_yz وd_xz)، ومداران على المحاور (d_x²−y² وd_z²). ومدار d_z² وحده له حلقة حول الوسط.'],
-        ['العدد','خمسة مدارات في المستوى الفرعي d.'],
-        ['السعة','عشرة إلكترونات.'],
-        ['أمثلة','3d في عناصر السلسلة الانتقالية من السكانديوم إلى الزنك.']],
+        ['الشكل','خمسة مدارات: ثلاثة بين المحاور، ومداران على المحاور، ولـ d_z² حلقة حول الوسط.'],
+        ['العدد والسعة','خمسة مدارات، وتتسع لعشرة إلكترونات.'],
+        ['العقد','مستويان عقديان في الأربعة الأولى، ومخروط عقدي في d_z².']],
       note:'المدارات الخمسة متساوية في الطاقة قبل أن يرتبط الذرّ، ثم تختلف طاقتها بحسب اتجاه الروابط.'},
     f:{rows:[
-        ['الشكل','سبعة مدارات بأشكال أكثر تعقيدًا، لكل واحد ستة فصوص أو ثمانية، وبعضها له حلقتان.'],
-        ['العدد','سبعة مدارات في المستوى الفرعي f.'],
-        ['السعة','أربعة عشر إلكترونًا.'],
-        ['أمثلة','4f في اللانثانيدات، و5f في الأكتينيدات.']],
+        ['الشكل','سبعة مدارات بستة فصوص أو ثمانية، وبعضها له حلقات حول المحور.'],
+        ['العدد والسعة','سبعة مدارات، وتتسع لأربعة عشر إلكترونًا.'],
+        ['العقد','ثلاثة مستويات عقدية في أكثرها، ولهذا يبدو شكلها أكثر تعقيدًا.']],
       note:'أسماء المدارات السبعة مكتوبة هنا بصيغتها الرياضية لتعرف أيها تشاهد.'},
     sp:{rows:[
-        ['الشكل','مداران مهجنان على خط مستقيم، بينهما زاوية 180°، ولكل واحد فصّ كبير وفصّ صغير.'],
+        ['الشكل','مداران مهجنان على خط مستقيم بزاوية ١٨٠°، لكل واحد فصّ كبير وفصّ صغير.'],
         ['كيف ينشأ','مدار s واحد + مدار p واحد.'],
-        ['أمثلة','كلوريد البيريليوم BeCl₂، والأسيتيلين C₂H₂.']],
+        ['الفرق عن المدار الأصلي','الفصّ الكبير أطول من فصّ p وحده، فيكوّن رابطة أقوى.']],
       note:'الفصّ الكبير هو الذي يكوّن الرابطة، والفصّ الصغير المقابل يظهر في الصورة.'},
     sp2:{rows:[
-        ['الشكل','ثلاثة مدارات في مستوى واحد بزوايا 120°، ويبقى مدار p واحد غير مهجن عموديًا على المستوى.'],
+        ['الشكل','ثلاثة مدارات في مستوى واحد بزوايا ١٢٠°، ويبقى مدار p واحد غير مهجن عموديًا على المستوى.'],
         ['كيف ينشأ','مدار s واحد + مداران p.'],
-        ['أمثلة','ثلاثي فلوريد البورون BF₃، والإيثيلين C₂H₄.']],
-      note:'مدار p غير المهجن (الأزرق الباهت) هو الذي يكوّن الرابطة المزدوجة في الإيثيلين.'},
+        ['الفرق عن المدار الأصلي','المستوى مستوٍ تمامًا، ولهذا تكون جزيئات sp² مسطّحة.']],
+      note:'مدار p غير المهجن هو الذي يكوّن الرابطة المزدوجة في الإيثيلين.'},
     sp3:{rows:[
-        ['الشكل','أربعة مدارات مهجنة تتجه إلى رؤوس رباعي أوجه، والزاوية بين أي اثنين 109.5°.'],
+        ['الشكل','أربعة مدارات مهجنة تتجه إلى رؤوس رباعي أوجه، والزاوية بين أي اثنين ١٠٩٫٥°.'],
         ['كيف ينشأ','مدار s واحد + ثلاثة مدارات p.'],
-        ['أمثلة','الميثان CH₄، والماء H₂O، والأمونيا NH₃.']],
+        ['الفرق عن المدار الأصلي','أربعة اتجاهات متساوية، ولهذا كان الميثان رباعي الأوجه.']],
       note:'هذه الزاوية هي التي تفسّر شكل جزيء الميثان، وليست اختيارًا من الرسّام.'}
   };
 
   var QUIZ=[
     {q:'كم مدارًا في المستوى الفرعي d، وكم إلكترونًا يتسع؟',a:'خمسة مدارات، وتتسع لعشرة إلكترونات (إلكترونان في كل مدار).'},
-    {q:'ما الزاوية بين مدارين في تهجين sp³، وبأي جزيء تُرى؟',a:'109.5°، ويُرى في الميثان CH₄ والماء H₂O.'},
-    {q:'لماذا لا يُنسب للمدار s اتجاه؟',a:'لأنه كروي متماثل حول النواة، فاحتمال وجود الإلكترون متساوٍ في كل الاتجاهات.'}
+    {q:'ما الزاوية بين مدارين في تهجين sp³، وبأي جزيء تُرى؟',a:'١٠٩٫٥°، وتُرى في الميثان CH₄.'},
+    {q:'لماذا لا يُنسب للمدار s اتجاه؟',a:'لأنه كروي متماثل حول النواة، فاحتمال وجود الإلكترون متساوٍ في كل الاتجاهات.'},
+    {q:'ما شكل جزيء الماء وزاويته، ولماذا تختلف عن الميثان؟',a:'مقوّس، وزاويته ١٠٤٫٥°، لأن الزوجين غير الرابطين على الأكسجين يضغطان على الرابطتين فيقلّان الزاوية.'}
   ];
 
-  var built=false, key='s', subKey='', pts=[], ax=0.35, ay=0.6, spin=true, drag=null, raf=0, last=0;
-  var cv, ctx, dpr=1, sprite={};
+  var CP='#5ad2ff', CN='#ff7ab8';
+  var built=false, key='s', subKey='', pts=[], ax=0.34, ay=0.6, spin=true, drag=null, raf=0, last=0;
+  var cv, ctx, dpr=1, sprite=null, mraf=0;
 
-  function spriteFor(col){
-    if(sprite[col]) return sprite[col];
-    var S=64, c=document.createElement('canvas'); c.width=c.height=S;
+  function glowSprite(){
+    if(sprite) return sprite;
+    var S=64,c=document.createElement('canvas'); c.width=c.height=S;
     var g=c.getContext('2d');
     var gr=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
-    g.globalAlpha=1;
     gr.addColorStop(0,'rgba(255,255,255,1)');
-    gr.addColorStop(0.22,'rgba(255,255,255,.62)');
-    gr.addColorStop(0.55,'rgba(255,255,255,.18)');
+    gr.addColorStop(0.25,'rgba(255,255,255,.55)');
+    gr.addColorStop(0.6,'rgba(255,255,255,.14)');
     gr.addColorStop(1,'rgba(255,255,255,0)');
     g.fillStyle=gr; g.beginPath(); g.arc(S/2,S/2,S/2,0,TAU); g.fill();
-    g.globalCompositeOperation='source-in';
-    g.fillStyle=col; g.fillRect(0,0,S,S);
-    return sprite[col]=c;
+    return sprite=c;
+  }
+
+  function budget(){
+    var w=window.innerWidth||1200;
+    return w<700?9000:(w<1100?15000:22000);
+  }
+
+  function normalize(list){
+    var m=0,i,r,rs=[];
+    for(i=0;i<list.length;i++){ r=Math.sqrt(list[i][0]*list[i][0]+list[i][1]*list[i][1]+list[i][2]*list[i][2]); rs.push(r); }
+    rs.sort(function(a,b){return a-b;});
+    m=rs[Math.floor(rs.length*0.97)]||rs[rs.length-1]||0;
+    if(!m) return list;
+    for(i=0;i<list.length;i++){ list[i][0]/=m; list[i][1]/=m; list[i][2]/=m; }
+    return list;
   }
 
   function build(k,sub){
     key=k;
-    sub=(sub===undefined)?(SETS[k].subs?SETS[k].subs[0]:''):sub;
+    var S=SETS[k], n=budget(), out=[];
+    sub=(sub===undefined)?(S.subs?S.subs[0]:''):sub;
     subKey=sub;
-    var all=SETS[k].orbs;
-    var defs=all;
-    if(SETS[k].subs && sub && sub!=='all'){
-      defs=all.filter(function(o){return o.id===sub;});
-      if(!defs.length) defs=all;
-    }
-    var out=[];
-    var n = (k==='f'||k==='d')?(defs.length>1?520:1900):(k==='p'?1400:1400);
-    var S=sphere(n);
-    defs.forEach(function(d){
-      var m=0,i,v;
-      for(i=0;i<S.length;i++){ v=d.f(Math.abs(S[i][0]),S[i][1],S[i][2]); if(v>m)m=v; }
-      if(!m) m=1;
-      var al=(d.a===undefined?1:d.a);
-      for(i=0;i<S.length;i++){
-        var p=S[i], r=d.f(Math.abs(p[0]),p[1],p[2])/m;
-        if(r<(d.rmin||0.10)) continue;
-        out.push({x:p[0]*r,y:p[1]*r,z:p[2]*r,c:d.c,a:al,r:r});
-      }
-    });
-    pts=out;
-    var lg=document.getElementById('orbLegend');
-    if(lg){
-      var seen={},lh='';
-      defs.forEach(function(d){
-        var lb=pretty(d.t),kk=lb+'|'+d.c;
-        if(seen[kk]) return; seen[kk]=1;
-        lh+='<span class="orbkey"><i style="background:'+d.c+'"></i>'+lb+'</span>';
+    if(S.single){
+      out=sampleProd(S.single.R,S.single.A,S.single.rmax,n);
+    }else if(S.orbs){
+      var ids=(sub&&sub!=='all')?[sub]:Object.keys(S.orbs);
+      if(!S.orbs[ids[0]]) ids=[S.subs[0]];
+      var per=Math.max(2500,Math.round(n/ids.length));
+      ids.forEach(function(id){
+        var o=S.orbs[id];
+        out=out.concat(sampleProd(o.R,o.A,o.rmax,per));
       });
-      lg.innerHTML=lh;
+    }else if(S.hyb){
+      var hb=S.hyb, perLobe=Math.max(2600,Math.round(n/hb.dirs.length));
+      hb.dirs.forEach(function(d){
+        out=out.concat(sampleCone(R.p2,d,0.80,hb.rmax,perLobe));
+      });
     }
+    var wmax=0,i2;
+    for(i2=0;i2<out.length;i2++) if(out[i2][4]>wmax) wmax=out[i2][4];
+    if(wmax>0) for(i2=0;i2<out.length;i2++) out[i2][4]=out[i2][4]/wmax;
+    pts=normalize(out);
+    renderLegend();
   }
+
   function pretty(t){
     if(!t) return '';
-    return t.replace(/_([a-z0-9²³ₓ]+)/g,'<sub>$1</sub>').replace(/y(?=z)/,'y');
+    return t.replace(/_([a-z0-9²³ₓ]+)/g,'<sub>$1</sub>');
+  }
+
+  function renderLegend(){
+    var lg=document.getElementById('orbLegend');
+    if(!lg) return;
+    var S=SETS[key], names='';
+    if(S.single) names='المدار s';
+    else if(S.orbs){
+      if(subKey&&subKey!=='all'&&S.orbs[subKey]) names=pretty(S.orbs[subKey].t);
+      else names=Object.keys(S.orbs).map(function(id){return pretty(S.orbs[id].t);}).join(' · ');
+    }else if(S.hyb){
+      names=S.hyb.dirs.length+(S.hyb.dirs.length===2?' مدارين مهجنين':' مدارات مهجنة');
+    }
+    lg.innerHTML='<span class="orbkey2">'+names+'</span>'+
+      '<span class="orbkey"><i style="background:'+CP+'"></i>موجب ψ</span>'+
+      '<span class="orbkey"><i style="background:'+CN+'"></i>سالب ψ</span>';
   }
 
   function resize(){
@@ -9410,35 +9538,68 @@ const TITLAB=(function(){
   }
 
   function draw(){
-    if(!ctx) return;
+    if(!ctx||!pts.length) return;
     var w=cv.width/dpr, h=cv.height/dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,w,h);
-    var cx=w/2, cy=h/2, R=Math.min(w*0.42,h*0.46);
+    var cx=w/2, cy=h/2, Rr=Math.min(w*0.44,h*0.44);
     var ca=Math.cos(ax),sa=Math.sin(ax),cb=Math.cos(ay),sb=Math.sin(ay);
+    function proj(x,y,z){
+      var x1=x*cb-z*sb, z1=x*sb+z*cb;
+      var y2=y*ca-z1*sa, z2=y*sa+z1*ca;
+      var pe=1/(1-z2*0.26);
+      return [cx+x1*Rr*pe, cy-y2*Rr*pe, z2, pe];
+    }
+    /* المحاور */
+    ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=1;
+    ctx.lineWidth=1;
+    ctx.strokeStyle='rgba(170,205,240,.28)';
+    var axes=[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']], ai, a0, a1;
+    ctx.font='600 11px system-ui,sans-serif';
+    ctx.fillStyle='rgba(190,215,240,.62)';
+    for(ai=0;ai<3;ai++){
+      a0=proj(-1.18*axes[ai][0],-1.18*axes[ai][1],-1.18*axes[ai][2]);
+      a1=proj(1.18*axes[ai][0],1.18*axes[ai][1],1.18*axes[ai][2]);
+      ctx.beginPath(); ctx.moveTo(a0[0],a0[1]); ctx.lineTo(a1[0],a1[1]); ctx.stroke();
+      ctx.fillText(axes[ai][3], a1[0]+4, a1[1]-3);
+    }
+    /* السحابة */
     ctx.globalCompositeOperation='lighter';
-    for(var i=0;i<pts.length;i++){
-      var p=pts[i];
-      var x1=p.x*cb-p.z*sb, z1=p.x*sb+p.z*cb;
-      var y2=p.y*ca-z1*sa, z2=p.y*sa+z1*ca;
-      var persp=1/(1-z2*0.30);
-      var sx=cx+x1*R*persp, sy=cy-y2*R*persp;
-      if(sx<-30||sy<-30||sx>w+30||sy>h+30) continue;
-      var depth=(z2+1)/2;
-      var spec=Math.max(0,x1*0.42+y2*0.78+z2*0.46);
-      var a=(SETS[key].as||1)*p.a*(0.13+0.15*depth)*(0.45+0.95*spec)*(0.35+0.65*Math.min(1,p.r/((key==='sp'||key==='sp2'||key==='sp3')?0.45:0.30)));
-      if(a<=0.002) continue;
-      var sz=R*0.125*(0.85+0.35*persp);
-      ctx.globalAlpha=Math.min(0.30,a);
-      ctx.drawImage(spriteFor(p.c), sx-sz/2, sy-sz/2, sz, sz);
+    var pass,lvl,i,p,s,al,sz;
+    for(pass=0;pass<2;pass++){
+      ctx.fillStyle=pass?CN:CP;
+      for(lvl=0;lvl<2;lvl++){
+        ctx.globalAlpha=lvl?0.24:0.075;
+        for(i=0;i<pts.length;i++){
+          p=pts[i];
+          if((p[3]<0)!==(pass===1)) continue;
+          if((p[4]>0.42)!==(lvl===1)) continue;
+          s=proj(p[0],p[1],p[2]);
+          if(s[0]<-6||s[1]<-6||s[0]>w+6||s[1]>h+6) continue;
+          sz=(lvl?1.5:1.05)+1.15*((s[2]+1)/2);
+          ctx.fillRect(s[0],s[1],sz,sz);
+        }
+      }
+    }
+    /* توهج خفيف */
+    var g=glowSprite();
+    ctx.globalAlpha=0.035;
+    for(i=0;i<pts.length;i+=12){
+      p=pts[i];
+      s=proj(p[0],p[1],p[2]);
+      if(s[0]<-20||s[1]<-20||s[0]>w+20||s[1]>h+20) continue;
+      al=Rr*0.13*s[3];
+      ctx.drawImage(g, s[0]-al/2, s[1]-al/2, al, al);
     }
     /* النواة */
-    ctx.globalAlpha=0.35;
-    ctx.drawImage(spriteFor('#ffffff'), cx-14, cy-14, 28, 28);
+    ctx.globalAlpha=0.42;
+    al=Rr*0.10;
+    ctx.drawImage(g, cx-al/2, cy-al/2, al, al);
     ctx.globalCompositeOperation='source-over';
     ctx.globalAlpha=1;
     ctx.fillStyle='#ffffff';
-    ctx.beginPath(); ctx.arc(cx,cy,3.4,0,TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx,cy,3.2,0,TAU); ctx.fill();
   }
 
   function loop(t){
@@ -9448,8 +9609,105 @@ const TITLAB=(function(){
     if(vis && !vis.classList.contains('on')) return;
     if(t-last<33) return;
     last=t;
-    if(spin&&!drag) ay+=0.0085;
+    if(spin&&!drag) ay+=0.008;
     draw();
+  }
+
+  /* ---------- أمثلة الجزيئات ثلاثية الأبعاد ---------- */
+  var ELC={'C':'#33414f','H':'#e9eff7','O':'#e5484d','N':'#3b82f6','B':'#f59e0b','F':'#22c55e','Cl':'#84cc16','Be':'#9aa8b8'};
+  var molState={};
+
+  function drawMol(canvas,st){
+    var ctx2=canvas.getContext('2d'), d=Math.min(2,window.devicePixelRatio||1);
+    var w=canvas.clientWidth||220, h=canvas.clientHeight||180;
+    if(canvas.width!==Math.round(w*d)){ canvas.width=Math.round(w*d); canvas.height=Math.round(h*d); }
+    ctx2.setTransform(d,0,0,d,0,0);
+    ctx2.clearRect(0,0,w,h);
+    var cx=w/2, cy=h/2, Rr=Math.min(w,h)*0.33;
+    var ca=Math.cos(st.ax),sa=Math.sin(st.ax),cb=Math.cos(st.ay),sb=Math.sin(st.ay);
+    function pr(p){
+      var x1=p[1]*cb-p[2]*sb, z1=p[1]*sb+p[2]*cb;
+      var y2=p[2]*ca-z1*sa, z2=p[2]*sa+z1*ca;
+      var pe=1/(1-z2*0.22);
+      return [cx+x1*Rr*pe, cy-y2*Rr*pe, z2];
+    }
+    var P=st.m.at.map(pr);
+    ctx2.lineCap='round';
+    st.m.bd.forEach(function(b){
+      var A0=P[b[0]],B0=P[b[1]],ord=b[2]||1;
+      var dx=B0[0]-A0[0], dy=B0[1]-A0[1], L=Math.sqrt(dx*dx+dy*dy)||1;
+      var nx=-dy/L, ny=dx/L;
+      for(var k=0;k<ord;k++){
+        var off=(k-(ord-1)/2)*4.2;
+        ctx2.strokeStyle='rgba(196,214,232,.85)';
+        ctx2.lineWidth=ord>1?2.6:4.4;
+        ctx2.beginPath();
+        ctx2.moveTo(A0[0]+nx*off, A0[1]+ny*off);
+        ctx2.lineTo(B0[0]+nx*off, B0[1]+ny*off);
+        ctx2.stroke();
+      }
+    });
+    var order=st.m.at.map(function(a,i){return i;}).sort(function(i,j){return P[i][2]-P[j][2];});
+    order.forEach(function(i){
+      var p=P[i], el=st.m.at[i][0], col=ELC[el]||'#94a3b8';
+      var r=Rr*0.19*(0.82+0.34*((p[2]+1)/2));
+      var gr=ctx2.createRadialGradient(p[0]-r*0.35,p[1]-r*0.35,r*0.15,p[0],p[1],r);
+      gr.addColorStop(0,'#ffffff');
+      gr.addColorStop(0.35,col);
+      gr.addColorStop(1,col);
+      ctx2.fillStyle=gr;
+      ctx2.beginPath(); ctx2.arc(p[0],p[1],r,0,TAU); ctx2.fill();
+      ctx2.strokeStyle='rgba(8,20,34,.55)'; ctx2.lineWidth=1; ctx2.stroke();
+      ctx2.fillStyle=(el==='H'||el==='Be')?'#0b2545':'#ffffff';
+      ctx2.font='700 '+Math.round(r*0.95)+'px system-ui,sans-serif';
+      ctx2.textAlign='center'; ctx2.textBaseline='middle';
+      ctx2.fillText(el,p[0],p[1]+0.5);
+    });
+  }
+
+  function molLoop(t){
+    mraf=requestAnimationFrame(molLoop);
+    var vis=document.getElementById('view-orb');
+    if(vis && !vis.classList.contains('on')) return;
+    Object.keys(molState).forEach(function(k){
+      var st=molState[k];
+      if(!st.canvas||!st.canvas.isConnected) return;
+      if(!st.drag&&!st.hold) st.ay+=0.006;
+      drawMol(st.canvas,st);
+    });
+  }
+
+  function renderExamples(){
+    var box=document.getElementById('orbEx');
+    if(!box) return;
+    var el=ELEM[key];
+    if(el){
+      box.innerHTML='<div class="orbex-h">أمثلة عناصر على هذا المستوى</div><div class="orbex-el">'+
+        el.map(function(e){return '<div class="orbelel"><b>'+e[0]+'</b><span dir="ltr">'+e[1]+'</span></div>';}).join('')+
+        '</div>';
+      return;
+    }
+    var ms=MOL[key]||[];
+    molState={};
+    box.innerHTML='<div class="orbex-h">جزيئات هذا التهجين في ثلاث أبعاد</div><div class="orbex-mol">'+
+      ms.map(function(m,i){
+        return '<div class="orbmolcard"><canvas class="orbmolcv" data-i="'+i+'"></canvas>'+
+          '<div class="orbmolinfo"><b>'+m.n+'</b><span>الشكل: '+m.sh+' · زاوية الرابطة: '+m.ang+'</span><i>'+m.note+'</i></div></div>';
+      }).join('')+'</div>';
+    box.querySelectorAll('.orbmolcv').forEach(function(c){
+      var i=+c.dataset.i, m=ms[i];
+      molState['m'+i]={canvas:c,m:m,ax:0.42,ay:0.7,drag:null};
+      var st=molState['m'+i];
+      c.addEventListener('pointerdown',function(e){ st.drag={x:e.clientX,y:e.clientY}; c.setPointerCapture(e.pointerId); });
+      c.addEventListener('pointermove',function(e){
+        if(!st.drag) return;
+        st.ay+=(e.clientX-st.drag.x)*0.012;
+        st.ax=Math.max(-1.2,Math.min(1.2,st.ax+(e.clientY-st.drag.y)*0.010));
+        st.drag={x:e.clientX,y:e.clientY};
+      });
+      ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ c.addEventListener(ev,function(){ st.drag=null; }); });
+    });
+    if(!mraf) mraf=requestAnimationFrame(molLoop);
   }
 
   function renderInfo(){
@@ -9469,9 +9727,9 @@ const TITLAB=(function(){
         sb.hidden=false;
         var all=SETS[key].orbs;
         var html='';
-        if(all.length>1) html+='<button type="button" class="orbsub'+(subKey==='all'?' on':'')+'" data-s="all">الكل</button>';
+        if(Object.keys(all).length>1) html+='<button type="button" class="orbsub'+(subKey==='all'?' on':'')+'" data-s="all">الكل</button>';
         html+=subs.map(function(id){
-          var o=all.filter(function(x){return x.id===id;})[0]||{};
+          var o=all[id]||{};
           return '<button type="button" class="orbsub'+(subKey===id?' on':'')+'" data-s="'+id+'">'+pretty(o.t)+'</button>';
         }).join('');
         sb.innerHTML=html;
@@ -9480,9 +9738,41 @@ const TITLAB=(function(){
         });
       }
     }
+    renderExamples();
+  }
+
+  function addStyle(){
+    if(document.getElementById('orbCss2')) return;
+    var st=document.createElement('style'); st.id='orbCss2';
+    st.textContent=
+      '.orbex{margin-top:12px}'+
+      '.orbex-h{font-weight:700;color:#fff;font-size:14px;margin:0 0 8px}'+
+      '.orbex-el{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}'+
+      '.orbelel{background:rgba(255,255,255,.09);border:1px solid rgba(160,200,240,.24);border-radius:11px;padding:8px 10px}'+
+      '.orbelel b{display:block;color:#eaf3ff;font-size:13px;margin-bottom:3px}'+
+      '.orbelel span{color:#9fe8ff;font-size:12.5px;font-weight:700;letter-spacing:.2px}'+
+      '.orbex-mol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}'+
+      '.orbmolcard{background:rgba(255,255,255,.07);border:1px solid rgba(160,200,240,.24);border-radius:14px;padding:9px 10px 11px;display:flex;flex-direction:column;align-items:center}'+
+      '.orbmolcv{width:100%;height:170px;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 45%,rgba(40,120,190,.20),rgba(6,20,36,.05));border-radius:10px}'+
+      '.orbmolinfo{text-align:center;margin-top:6px}'+
+      '.orbmolinfo b{display:block;color:#eaf3ff;font-size:13.5px;margin-bottom:3px}'+
+      '.orbmolinfo span{display:block;color:#9fe8ff;font-size:12.5px;font-weight:700}'+
+      '.orbmolinfo i{display:block;color:#c8dcf3;font-size:12px;line-height:1.75;font-style:normal;margin-top:4px}'+
+      '.orbkey2{color:#eaf3ff;font-weight:700;margin-left:2px}'+
+      '@media(max-width:700px){.orbmolcv{height:150px}}';
+    document.head.appendChild(st);
+  }
+
+  function addBox(){
+    if(document.getElementById('orbEx')) return;
+    var hint=document.querySelector('#view-orb .orbhintline');
+    if(!hint) return;
+    var d=document.createElement('div'); d.id='orbEx'; d.className='orbex';
+    hint.parentNode.insertBefore(d,hint.nextSibling);
   }
 
   function init(){
+    addStyle(); addBox();
     if(built){ renderInfo(); return; }
     cv=document.getElementById('orbCv');
     if(!cv) return;
@@ -9498,13 +9788,13 @@ const TITLAB=(function(){
     var sp=document.getElementById('orbSpin');
     if(sp) sp.onclick=function(){ spin=!spin; sp.classList.toggle('on',spin); sp.textContent=spin?'⏸ إيقاف الدوران':'▶ تشغيل الدوران'; };
     var rs=document.getElementById('orbReset');
-    if(rs) rs.onclick=function(){ ax=0.35; ay=0.6; };
+    if(rs) rs.onclick=function(){ ax=0.34; ay=0.6; };
 
     var quiz=document.getElementById('orbQuiz');
     if(quiz && !quiz.dataset.built){
       quiz.dataset.built='1';
       quiz.innerHTML=QUIZ.map(function(q,i){
-        return '<div class="orbq"><div class="qq">'+arNum(i+1)+'. '+q.q+'</div>'+
+        return '<div class="orbq"><div class="qq">'+(i+1)+'. '+q.q+'</div>'+
           '<button type="button" data-i="'+i+'">أظهر الإجابة</button><div class="qa" hidden>'+q.a+'</div></div>';
       }).join('');
       quiz.querySelectorAll('button').forEach(function(b){
@@ -9528,10 +9818,10 @@ const TITLAB=(function(){
     });
     window.addEventListener('resize',function(){ resize(); });
     if(!raf) raf=requestAnimationFrame(loop);
+    if(!mraf) mraf=requestAnimationFrame(molLoop);
   }
-  function arNum(n){ return ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'].map?String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):n; }
 
-  window.ORBLAB={init:init};
+  window.ORBLAB={init:init,stats:function(){return {points:pts.length,key:key};},drawNow:function(){draw();}};
 })();
 
 /* ===== v433: محرّك التجارب اليومية الجديدة (صدأ، بناء ضوئي، تبخر) ===== */
