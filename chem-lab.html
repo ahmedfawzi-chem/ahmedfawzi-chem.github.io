@@ -9690,7 +9690,17 @@ const TITLAB=(function(){
       var pe=1/(1-z2*0.22);
       return [cx+x1*Rr*pe, cy-y2*Rr*pe, z2];
     }
-    var P=st.m.at.map(pr);
+    var arf=st.m.at.length>=5?0.200:(st.m.at.length===4?0.215:0.245);
+    var P=st.m.at.map(pr),fi,fx=0,fy=0,fr,scale=1;
+    for(fi=0;fi<P.length;fi++){
+      fr=Rr*arf*(0.74+0.50*((P[fi][2]+1)/2));
+      fx=Math.max(fx,Math.abs(P[fi][0]-cx)+fr);
+      fy=Math.max(fy,Math.abs(P[fi][1]-cy)+fr+16);
+    }
+    if(fx>0&&fy>0){
+      scale=Math.min(1,(w*0.47)/fx,(h*0.47)/fy);
+      if(scale<0.999){ Rr=Rr*scale; P=st.m.at.map(pr); }
+    }
     ctx2.lineCap='round';
     st.m.bd.forEach(function(b){
       var A0=P[b[0]],B0=P[b[1]],ord=b[2]||1;
@@ -9736,8 +9746,7 @@ const TITLAB=(function(){
     var order=st.m.at.map(function(a,i){return i;}).sort(function(i,j){return P[i][2]-P[j][2];});
     order.forEach(function(i){
       var p=P[i], el=st.m.at[i][0], col=ELC[el]||'#94a3b8';
-      var arf=st.m.at.length>=5?0.200:(st.m.at.length===4?0.215:0.245);
-      var r=Rr*arf*(0.74+0.50*((p[2]+1)/2));
+        var r=Rr*arf*(0.74+0.50*((p[2]+1)/2));
       var gr=ctx2.createRadialGradient(p[0]-r*0.35,p[1]-r*0.35,r*0.15,p[0],p[1],r);
       gr.addColorStop(0,'#ffffff');
       gr.addColorStop(0.35,col);
