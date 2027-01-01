@@ -7734,17 +7734,18 @@ function setupLab(d){
   let _mkQ=[],_mkT=null;
   function _mkApply(keys){
     if(!stepList) return;
-    let target=null;
+    const all=[].slice.call(stepList.querySelectorAll('li[data-k]'));
+    const next=all.filter(function(li){return !li.classList.contains('ok');})[0];
+    if(!next) return;
+    let ok=false;
     for(let i=0;i<keys.length;i++){
       const k=keys[i];
-      let el=stepList.querySelector('li[data-k="'+k+'"]');
-      if(!el){
-        const re=(k==='heat') ? /سخّن|أشعل|الموقد|اللهب/ : /لاحِظ/;
-        el=[].slice.call(stepList.querySelectorAll('li[data-k]')).filter(function(li){return !li.classList.contains('ok')&&re.test(li.textContent);})[0]||null;
-      }
-      if(el&&!el.classList.contains('ok')){ target=el; break; }
+      if(stepList.querySelector('li[data-k="'+k+'"]')){ ok=true; break; }
+      const re=(k==='heat') ? /سخّن|أشعل|الموقد|اللهب/ : /لاحِظ/;
+      if(all.some(function(li){return !li.classList.contains('ok')&&re.test(li.textContent);})){ ok=true; break; }
     }
-    if(target){ target.classList.add('ok'); const m=target.querySelector('.ok-mark'); if(m) m.textContent='✓'; }
+    if(!ok) return;
+    next.classList.add('ok'); const m=next.querySelector('.ok-mark'); if(m) m.textContent='✓';
   }
   function markStep(k){
     if(!stepList) return;
