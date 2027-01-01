@@ -7737,14 +7737,7 @@ function setupLab(d){
     const all=[].slice.call(stepList.querySelectorAll('li[data-k]'));
     const next=all.filter(function(li){return !li.classList.contains('ok');})[0];
     if(!next) return;
-    let ok=false;
-    for(let i=0;i<keys.length;i++){
-      const k=keys[i];
-      if(stepList.querySelector('li[data-k="'+k+'"]')){ ok=true; break; }
-      const re=(k==='heat') ? /سخّن|أشعل|الموقد|اللهب/ : /لاحِظ/;
-      if(all.some(function(li){return !li.classList.contains('ok')&&re.test(li.textContent);})){ ok=true; break; }
-    }
-    if(!ok) return;
+    if(!keys.length) return;
     next.classList.add('ok'); const m=next.querySelector('.ok-mark'); if(m) m.textContent='✓';
     /* ملاحظة الفعل: تُكتب الملاحظات مع الأفعال بالترتيب لا في نهاية التفاعل */
     try{
@@ -8210,7 +8203,7 @@ function setupLab(d){
         if(_mgc) _mgc.textContent='الشريط يذوب تدريجيًا والكأس يسخن';
         if(_mgh) _mgh.textContent='Mg + 2HCl → MgCl₂ + H₂';
         try{ markStep('s3'); }catch(e){} }
-      else if(_mgn===3){ if(_mgr){ _mgr.setAttribute('height','12'); _mgr.setAttribute('y','186'); }
+      else if(_mgn===3){ try{ markStep('s3'); }catch(e){} if(_mgr){ _mgr.setAttribute('height','12'); _mgr.setAttribute('y','186'); }
         var _mgt=document.querySelector('#mghTube'),_mgtl=document.querySelector('#mghTubeLbl');
         if(_mgt) _mgt.setAttribute('opacity','1'); if(_mgtl) _mgtl.setAttribute('opacity','1');
         if(_mgs) _mgs.setAttribute('opacity','1');
