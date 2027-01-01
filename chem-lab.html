@@ -4345,7 +4345,7 @@ function polaritySceneHTML(d){
       '<path d="M322 140 L322 232 Q322 248 340 248 L384 248 Q402 248 402 232 L402 140" fill="rgba(226,240,252,.16)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
     '</g>'+
     '<text id="plLblTop" x="362" y="178" text-anchor="middle" font-size="10" font-weight="800" fill="#f4ecff" opacity="0">هكسان</text>'+
-    '<text id="plLblBot" x="362" y="226" text-anchor="middle" font-size="10" font-weight="800" fill="#123047" opacity="0">ماء + يود</text>'+
+    '<text id="plLblBot" x="362" y="226" text-anchor="middle" font-size="11" font-weight="800" fill="#fff6ea" stroke="#5a3410" stroke-width="0.6" paint-order="stroke" opacity="0">ماء + يود</text>'+
     '<text id="plCap" x="362" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">ابدأ: أضِف ماءً ويودًا إلى الأنبوب</text>'+
     '<rect class="pl-hit" id="plHit" x="300" y="130" width="125" height="128" fill="transparent"/>'+
     '</svg><div class="fhint" id="plHint">اضغط: أضِف ماءً ويودًا بنيًا</div></div>';
@@ -8270,7 +8270,7 @@ function setupLab(d){
         setTimeout(function(){
           if(_ph) _ph.setAttribute('fill','#8b4fc0');
           if(_pw) _pw.setAttribute('fill','#e6f2fb');
-          if(_plb){ _plb.textContent='ماء (أصبح فاتحًا)'; _plb.setAttribute('fill','#5f7d94'); }
+          if(_plb){ _plb.textContent='ماء (أصبح فاتحًا)'; _plb.setAttribute('fill','#0f3d57'); _plb.removeAttribute('stroke'); }
           if(_plc) _plc.textContent='اليود غير قطبي، فانتقل لطبقة الهكسان البنفسجية';
           if(_plh) _plh.textContent='الطبقة العليا بقت بنفسجية — اليود انتقل';
           run(); },900);
