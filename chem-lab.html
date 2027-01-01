@@ -6774,7 +6774,7 @@ function openDetail(id,_nav){
         <div>
           <div class="panel" style="margin-top:12px">
             <h4>الملاحظات أثناء التنفيذ</h4>
-            <ul class="obs" id="obs"><li style="color:#5b6b7f"><span class="b" style="background:#c9d6e6"></span>لسه ما بدأتش — نفّذ الخطوات في المعمل.</li></ul>
+            <ul class="obs" id="obs"></ul>
             <div id="eqBox" style="display:none">
               ${eqBoxHTML(d)}
               ${String(d.eqn||'').trim()?'<div class="note">'+d.eqn+'</div>':''}
@@ -7735,10 +7735,20 @@ function setupLab(d){
   function _mkApply(keys){
     if(!stepList) return;
     const all=[].slice.call(stepList.querySelectorAll('li[data-k]'));
-    const next=all.filter(function(li){return !li.classList.contains('ok');})[0];
-    if(!next) return;
     if(!keys.length) return;
-    next.classList.add('ok'); const m=next.querySelector('.ok-mark'); if(m) m.textContent='✓';
+    /* لا تُعلَّم خطوة إلا بفعلها هي: يُطابَق مفتاح الفعل مع مفتاح الخطوة، فلا يعلّم مقياس الحرارة أو المحرّك أو الموقد غير المطلوب أي خطوة */
+    const hits=[];
+    keys.forEach(function(k){
+      const li=all.filter(function(x){ return x.getAttribute('data-k')===k && !x.classList.contains('ok'); })[0];
+      if(li && hits.indexOf(li)<0) hits.push(li);
+    });
+    if(!hits.length){
+      const hasObs=all.some(function(x){return x.getAttribute('data-k')==='obs';});
+      if(keys.indexOf('obs')>=0 && !hasObs){ const un=all.filter(function(x){return !x.classList.contains('ok');}); if(un.length) hits.push(un[un.length-1]); }
+    }
+    if(!hits.length) return;
+    const next=hits[0];
+    hits.forEach(function(li){ li.classList.add('ok'); const m=li.querySelector('.ok-mark'); if(m) m.textContent='✓'; });
     /* ملاحظة الفعل: تُكتب الملاحظات مع الأفعال بالترتيب لا في نهاية التفاعل */
     try{
       if(d.obs&&d.obs.length){
