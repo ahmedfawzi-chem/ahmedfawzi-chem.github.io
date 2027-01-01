@@ -5983,7 +5983,7 @@ function renderProg(){
 
 /* ================= صفحة التجربة ================= */
 let timers=[];function clearTimers(){timers.forEach(clearTimeout);timers=[];}function later(fn,ms){timers.push(setTimeout(fn,ms));}
-function closeSheetNow(){clearTimers();$('#detail').classList.remove('on');$('#sheet').innerHTML='';document.body.style.overflow='';document.body.classList.remove('present');const pe=$('#presentExit');if(pe)pe.remove();}
+function closeSheetNow(){clearTimers();window.SHEET_GEN=(window.SHEET_GEN||0)+1;$('#detail').classList.remove('on');$('#sheet').innerHTML='';document.body.style.overflow='';document.body.classList.remove('present');const pe=$('#presentExit');if(pe)pe.remove();}
 let NAV_ON=false; setTimeout(function(){NAV_ON=true;},0);
 function navPush(st){ try{ history.pushState(st,''); }catch(e){} }
 function navBack(){ try{ const s=history.state; if(s&&s.ch&&s.ch!=='base'){ history.back(); return; } }catch(e){} closeSheetNow(); }
@@ -6461,6 +6461,7 @@ function openDetail(id,_nav){
   if(d.ions){ return openIons(d); }
   if(d.everyday){ return d.ev2?openEveryday2(d):openEveryday(d); }
   clearTimers();
+  window.SHEET_GEN=(window.SHEET_GEN||0)+1;
   const sec=SEC.find(s=>s.k===d.s);
   const hasSolid=d.tools.some(t=>/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|فلفل|أمونيوم|نيكروم|حديد|يود/.test(t.n));
   const hasLiquid=d.tools.some(t=>/محلول|حمض|ماء|خل|إيثانول|هيدروكسيد/.test(t.n));
@@ -7954,6 +7955,7 @@ function setupLab(d){
     L.style.boxShadow='inset 0 0 0 1px rgba(12,40,66,.10), inset 0 -6px 10px rgba(0,0,0,.06)';
   }catch(e){} }
   function run(){
+    const GEN=(window.SHEET_GEN=(window.SHEET_GEN||0)+1);
     if(done)return; done=true;
     hint.textContent=d.runMsg||'التفاعل جارٍ…';
     if(d.heat||d.elec) markStep('heat');
@@ -7981,8 +7983,9 @@ function setupLab(d){
     try{ var _stE=updateSim(); var _dTE=(_stE&&_stE.dT)||0; temp=Math.max(2,Math.min(600,Math.round((temp0+_dTE)*10)/10)); }catch(e){}
     paint();
     startMix(3000);
-    setTimeout(()=>{ stopMix(); mergeStack(); runFx(d,parts); },3000);
+    setTimeout(()=>{ if(GEN!==window.SHEET_GEN) return; stopMix(); mergeStack(); runFx(d,parts); },3000);
     setTimeout(()=>{
+      if(GEN!==window.SHEET_GEN) return;
       hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs');
       const gb=$('#gainBox'); if(gb){ gb.classList.add('on'); }
       if(String(d.eq||'').trim()||String(d.eqn||'').trim()) $('#eqBox').style.display='block';
