@@ -7730,15 +7730,27 @@ function setupLab(d){
       return '<li data-k="'+p.k+'"><b>'+(i+1)+'.</b><span>'+p.t+'</span><i class="ok-mark">○</i></li>';
     }).join('') + '<li class="eq">'+String(d.eq||'').split('::')[0]+'</li>';
   }
+  /* كل فعل يعلّم خطوة واحدة فقط: تُجمَّع الطلبات داخل الفعل الواحد ثم تُعلَّم أقدم خطوة مطلوبة */
+  let _mkQ=[],_mkT=null;
+  function _mkApply(keys){
+    if(!stepList) return;
+    let target=null;
+    for(let i=0;i<keys.length;i++){
+      const k=keys[i];
+      let el=stepList.querySelector('li[data-k="'+k+'"]');
+      if(!el){
+        const re=(k==='heat') ? /سخّن|أشعل|الموقد|اللهب/ : /لاحِظ/;
+        el=[].slice.call(stepList.querySelectorAll('li[data-k]')).filter(function(li){return !li.classList.contains('ok')&&re.test(li.textContent);})[0]||null;
+      }
+      if(el&&!el.classList.contains('ok')){ target=el; break; }
+    }
+    if(target){ target.classList.add('ok'); const m=target.querySelector('.ok-mark'); if(m) m.textContent='✓'; }
+  }
   function markStep(k){
     if(!stepList) return;
-    const el=stepList.querySelector('li[data-k="'+k+'"]');
-    if(el&&!el.classList.contains('ok')){ el.classList.add('ok'); const m=el.querySelector('.ok-mark'); if(m) m.textContent='✓'; return; }
-    if(el) return;
-    /* مفتاح مركّب (heat / obs) غير موجود في خطوات هذه التجربة: نعلّم الخطوة المطابقة بالمعنى */
-    const re = (k==='heat') ? /سخّن|أشعل|الموقد|اللهب/ : /لاحِظ/;
-    const alt=[].slice.call(stepList.querySelectorAll('li[data-k]')).filter(function(li){return !li.classList.contains('ok')&&re.test(li.textContent);});
-    if(alt.length){ const li=alt[0]; li.classList.add('ok'); const m=li.querySelector('.ok-mark'); if(m) m.textContent='✓'; }
+    _mkQ.push(k);
+    if(_mkT) return;
+    _mkT=setTimeout(function(){ const q=_mkQ; _mkQ=[]; _mkT=null; _mkApply(q); },0);
   }
   function markAllSteps(){
     if(!stepList) return;
@@ -8076,7 +8088,7 @@ function setupLab(d){
     setTimeout(()=>{ if(GEN!==window.SHEET_GEN) return; stopMix(); mergeStack(); runFx(d,parts); },3000);
     setTimeout(()=>{
       if(GEN!==window.SHEET_GEN) return;
-      hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs'); markAllSteps();
+      hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs');
       const gb=$('#gainBox'); if(gb){ gb.classList.add('on'); }
       if(String(d.eq||'').trim()||String(d.eqn||'').trim()) $('#eqBox').style.display='block';
       if(d.twoLayer) twoLayerPaint();
