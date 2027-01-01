@@ -3854,7 +3854,7 @@ function standSVG(o){
 function metalSceneHTML(d){
   const id=d.id;
   const isZn = id==='zn';
-  const waterFill = isZn ? '#eaf4ff' : '#dbeefb';
+  const waterFill = isZn ? '#cfe7fb' : '#c6e2f8';
   const label = id==='na' ? 'اضغط قطعة الصوديوم لإضافتها إلى الماء'
               : id==='ca' ? 'اضغط قطعة الكالسيوم لإضافتها إلى الماء'
               : 'اضغط حبيبات الخارصين لإضافتها إلى الحمض';
@@ -3880,7 +3880,8 @@ function metalSceneHTML(d){
       .map(function(b){return '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="4.2" fill="#ffffff" opacity=".9" style="animation-delay:'+b[2]+'s"/>'}).join('')+'</g>';
   return '<div class="mtscene" id="mtScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<defs><linearGradient id="mtGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2f0fc" stop-opacity="0.04"/><stop offset="52%" stop-color="#e2f0fc" stop-opacity="0.09"/><stop offset="100%" stop-color="#e2f0fc" stop-opacity="0.20"/></linearGradient></defs>'+
-    '<rect x="256" y="206" width="150" height="88" rx="6" class="mt-water" fill="'+waterFill+'"/>'+
+    '<rect x="256" y="206" width="150" height="88" rx="6" class="mt-water" fill="'+waterFill+'" fill-opacity=".42"/>'+
+    '<rect x="256" y="206" width="150" height="3.2" rx="1.6" fill="#ffffff" opacity=".85"/>'+
     '<path d="M250 150 L250 282 Q250 296 266 296 L396 296 Q412 296 412 282 L412 150" fill="url(#mtGlass)" stroke="#9db6cd" stroke-width="3" stroke-linejoin="round"/>'+
     '<path d="M256 158 L256 276" stroke="#ffffff" stroke-width="1.4" opacity="0.35"/>'+
     '<line x1="250" y1="206" x2="412" y2="206" stroke="#cfe3f2" stroke-width="2"/>'+
@@ -6727,7 +6728,7 @@ function openDetail(id,_nav){
           <div class="panel"><h4>الهدف من التجربة</h4><div class="note" style="margin:0">${d.aim}</div></div>
           <div class="panel" style="margin-top:12px"><h4>الشرح العلمي</h4><div class="note" style="margin:0">${d.why||""}</div>${d.ion?`<div class="eq" style="margin-top:8px;font-size:clamp(13px,2.3vw,16px)">${d.ion}</div><div style="font-size:11px;color:#7b8ea3;text-align:center;margin-top:4px">المعادلة الأيونية</div>`:''}</div>
           <div class="panel" style="margin-top:12px"><h4>الأدوات والمواد</h4>
-            <div class="chips">${d.tools.map(t=>`<span class="chip">${t.n}</span>`).join('')}</div>
+            <div class="chips">${d.tools.filter(t=>!(/ميزان/.test(t.n)&&!M.m)).map(t=>`<span class="chip">${t.n}</span>`).join('')}</div>
           </div>
           <div class="panel" style="margin-top:12px"><h4>احتياطات الأمن والسلامة</h4>
             <div class="${/خطر|سام|حارق|خانق/.test(d.safe)?'safebox':'warnbox'}">${d.safe}</div>
