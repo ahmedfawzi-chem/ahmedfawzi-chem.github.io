@@ -4093,10 +4093,10 @@ function waterSceneHTML(d){
       '<line x1="282" y1="120" x2="294" y2="120" stroke="#7ea6c4" stroke-width="1.6"/><line x1="282" y1="160" x2="294" y2="160" stroke="#7ea6c4" stroke-width="1.6"/><line x1="282" y1="200" x2="294" y2="200" stroke="#7ea6c4" stroke-width="1.6"/>'+
       '<line x1="516" y1="120" x2="528" y2="120" stroke="#7ea6c4" stroke-width="1.6"/><line x1="516" y1="160" x2="528" y2="160" stroke="#7ea6c4" stroke-width="1.6"/><line x1="516" y1="200" x2="528" y2="200" stroke="#7ea6c4" stroke-width="1.6"/>'+
     '</g>'+
-    '<text id="wtVolH" x="256" y="206" text-anchor="end" font-size="14" font-weight="800" fill="#0d2f4a" opacity="0">٢٠</text>'+
-    '<text id="wtVolO" x="558" y="206" text-anchor="start" font-size="14" font-weight="800" fill="#0d2f4a" opacity="0">١٠</text>'+
-    '<text id="wtVolU" x="256" y="222" text-anchor="end" font-size="9.5" font-weight="700" fill="#2b5573" opacity="0">mL</text>'+
-    '<text id="wtVolU2" x="558" y="222" text-anchor="start" font-size="9.5" font-weight="700" fill="#2b5573" opacity="0">mL</text>'+
+    '<text id="wtVolH" x="272" y="206" text-anchor="middle" font-size="14" font-weight="800" fill="#0d2f4a" opacity="0">٢٠</text>'+
+    '<text id="wtVolO" x="542" y="206" text-anchor="middle" font-size="14" font-weight="800" fill="#0d2f4a" opacity="0">١٠</text>'+
+    '<text id="wtVolU" x="272" y="222" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5573" opacity="0">mL</text>'+
+    '<text id="wtVolU2" x="542" y="222" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5573" opacity="0">mL</text>'+
     '<rect class="wt-gas" id="wtGasH" x="286" y="80" width="40" height="100" rx="5" fill="#f2f9ff"/>'+
     '<rect class="wt-gas" id="wtGasO" x="484" y="80" width="40" height="50" rx="5" fill="#f2f9ff"/>'+
     '<rect x="300" y="176" width="12" height="60" rx="3" fill="#4b5563"/>'+
@@ -5059,7 +5059,7 @@ function stensSceneHTML(d){
     '<ellipse cx="362" cy="216" rx="106" ry="28" fill="#cfe9f7"/>'+
     '<ellipse cx="362" cy="216" rx="106" ry="28" fill="none" stroke="#8fc3e2" stroke-width="2.5"/>'+
     '<g id="stPep">'+pep+'</g>'+
-    '<g class="st-clip" id="stClip">'+
+    '<g class="st-clip" id="stClip" style="transform-box:fill-box;transform-origin:50% 50%">'+
       '<ellipse cx="362" cy="222" rx="26" ry="5" fill="rgba(40,70,100,.18)"/>'+
       '<rect x="332" y="200" width="60" height="20" rx="10" fill="none" stroke="#7b8794" stroke-width="3.4"/>'+
       '<rect x="341" y="205" width="42" height="10" rx="5" fill="none" stroke="#9aa7b4" stroke-width="2.6"/>'+
@@ -8537,7 +8537,7 @@ function setupLab(d){
     if(_st){ _st.addEventListener('click',function(){ if(_stN>=2) return; _stN++;
       if(_stN===1){ try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} if(_st2) _st2.textContent='المشبك والفلفل يستقران على السطح: غشاء التوتر السطحي يحملهما'; }
       else { if(_sts) _sts.classList.add('on');
-        if(_stc){ _stc.style.transition='transform .9s ease, opacity .9s ease'; _stc.style.transform='translateY(17px) scale(.8) rotate(12deg)'; _stc.style.opacity='.45'; }
+        if(_stc){ _stc.style.transition='transform .9s ease, opacity .9s ease'; _stc.style.transform='translateY(15px) scale(.6) rotate(-9deg)'; _stc.style.opacity='.45'; }
         document.querySelectorAll('.st-pep').forEach(function(x){
           var cx=+x.getAttribute('cx'), cy=+x.getAttribute('cy');
           var dx=(cx-362)/106, dy=(cy-216)/28, m=Math.max(Math.abs(dx),Math.abs(dy))||1;
