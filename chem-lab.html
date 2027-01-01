@@ -8783,7 +8783,7 @@ function setupLab(d){
   if(d.id==='mixsep'){ var _fk=document.querySelector('#fBeaker'),_fh=document.querySelector('#fHint');
     if(_fk){ _fk.addEventListener('click',function(){ if(done) return; if(_fh) _fh.textContent='رفعنا الكأس… بنصب ببطء في القمع'; try{ markStep('s0'); setTimeout(function(){ try{ markStep('s1'); }catch(e){} },700); }catch(e){} run(); }); } }
   if(d.id==='discharge'){ var _bp=document.querySelector('#dtPower');
-    if(_bp){ _bp.onclick=function(){ if(done) return; try{ markStep('add0'); markStep('heat'); }catch(e){} run(); }; } }
+    if(_bp){ _bp.onclick=function(){ if(done) return; try{ markStep('s0'); }catch(e){} run(); }; } }
   paint(); updateSim();
   try{ requestAnimationFrame(function(){ try{ fitSceneBox(); sceneFX(); }catch(e){} }); }catch(e){}
   setTimeout(function(){ try{ fitSceneBox(); sceneFX(); }catch(e){} },240);
