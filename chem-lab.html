@@ -7709,7 +7709,7 @@ function setupLab(d){
       liquid.style.background=st.precip
         ? 'linear-gradient(180deg,rgba(255,255,255,.92) 0%,'+st.precip[1]+' 42%,'+st.precip[1]+' 100%)'
         : (st.clear
-            ? 'linear-gradient(180deg,#ffffff 0 2px,#d9ebfa 3px,#cfe5f7 55%,#bfd9f1 100%)'
+            ? 'linear-gradient(180deg,rgba(255,255,255,.88) 0 2px,rgba(196,230,252,.14) 3px,rgba(168,214,246,.06) 55%,rgba(150,204,242,.12) 100%)'
             : 'linear-gradient(180deg,rgba(255,255,255,.95) 0 3px,rgba(120,190,235,.55) 4px,rgba(96,170,225,.42) 60%,rgba(58,138,200,.48) 100%),'+st.color);
       liquid.style.opacity=st.precip?'.96':'1';
       const bench=document.querySelector('.bench');
@@ -8903,7 +8903,7 @@ function diffuseLiquid(color,fromBottom){
     if(m){ var r=parseInt(m[1].slice(0,2),16),g=parseInt(m[1].slice(2,4),16),b=parseInt(m[1].slice(4,6),16);
       light=((0.2126*r+0.7152*g+0.0722*b)/255)>0.72; }
     L.style.background=light
-      ? 'linear-gradient(180deg,#ffffff 0 2px,#d9ebfa 3px,#cfe5f7 55%,#bfd9f1 100%)'
+      ? 'linear-gradient(180deg,rgba(255,255,255,.88) 0 2px,rgba(196,230,252,.14) 3px,rgba(168,214,246,.06) 55%,rgba(150,204,242,.12) 100%)'
       : color;
     if(s&&s.parentNode) s.remove();
   },1720);
