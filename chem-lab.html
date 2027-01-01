@@ -10425,7 +10425,7 @@ function markTable(){
 function boxesHtml(sub,cap,k){
   var h='',half=cap/2,pairs=Math.max(0,k-half),singles=Math.min(k,half),i;
   for(i=0;i<cap;i++){
-    var up=(i<half)?(i<singles):((i-half)<pairs);
+    var up=(i<pairs)||(i<singles);
     var dn=i<pairs;
     h+='<span class="fbox'+(up?' f':'')+'">'+(up?('↑'+(dn?'↓':'')):'')+'</span>';
   }
