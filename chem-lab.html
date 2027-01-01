@@ -2322,6 +2322,44 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 #sheet select option,#detail select option{background:#fff!important;color:#0b2545!important}
 #sheet input::placeholder,#sheet textarea::placeholder{color:#7d97b5!important}
 #sheet select:disabled{background:#eef4fb!important;color:#4a6a8c!important}
+/* v449: تباين النصوص — عناصر بقيت داكنة على خلفية داكنة داخل بطاقة المعمل */
+.applabels .lb,.applabels .lb b,.applabels .lb i,.applabels b{color:#dcebf9!important}
+#sheet .shelf .lb,#sheet .shelf .lb b,#sheet .shelf .lb i{color:#dcebf9!important}
+#sheet .shelf .bottle .cap,#sheet .shelf .bottle .body{border-color:rgba(180,215,250,.45)!important}
+#sheet .gear,#sheet .gear i,#sheet .gear span,#sheet .gear b{color:#cfe3f6!important}
+#sheet .gear .on,#sheet .gear .on *{color:#0b2545!important}
+#sheet .instr .m,#sheet .instr .rd{background:rgba(255,255,255,.10)!important;border-color:rgba(160,200,240,.26)!important}
+#sheet .titpanel b,#sheet .titread b{color:#fff!important}
+#sheet .titpanel,#sheet .titpanel *{color:#dbeaf8!important}
+#sheet .qbox[style*="#f8fbff"],#sheet .qbox[style*="#f8fbff"] *{color:#12324f!important}
+#sheet .qbox[style*="#f8fbff"] h5{color:#0b2545!important}
+#sheet .qbox[style*="#f8fbff"] .tool{background:#e6f1fc!important;border-color:#bcd8ef!important;color:#0b2545!important}
+#sheet .qbox .tool{background:rgba(255,255,255,.12)!important;border-color:rgba(160,200,240,.30)!important;color:#eaf3ff!important}
+#sheet .cnt,#sheet .dots+.cnt{color:#dbeaf8!important}
+#sheet .tool.heat,#sheet .tool.heat *{color:#ffe6a8!important}
+#sheet .tool.tit-open{color:#bfe3fb!important}
+#ionnote,#ionnote *{color:#3d2c06!important}
+#ionnote b,#ionnote strong{color:#0b2545!important}
+#sheet .titread b{color:#fff!important}
+#sheet .titpanel span{color:#dbeaf8!important}
+#sheet .titbox .titread b,#sheet .titbox .titread div b{color:#fff!important}
+#sheet .titbox .titread div{color:#bcd8f0!important}
+#sheet [style*="color:#5a4210"],#sheet [style*="color:#5a4210"] *{color:#ffe6a8!important}
+#sheet [style*="background:#fff8e6"],#sheet [style*="background:#fff8e6"] *{color:#4a3508!important}
+#sheet [style*="background:#fff8e6"] b,#sheet [style*="background:#fff8e6"] strong{color:#0b2545!important}
+#sheet [style*="color:#2b3d52"],#sheet [style*="color:#2b3d52"] *{color:#d6e6f6!important}
+#sheet .panel .tool{background:rgba(255,255,255,.12)!important;border-color:rgba(160,200,240,.30)!important;color:#eaf3ff!important}
+.instr .m span,.instr .rd span,.instr .instr-t,.instr small{color:#bcd8f0!important}
+.instr .m b,.instr .rd b{color:#fff!important}
+.titpanel,.titpanel b,.titpanel div,.titpanel span{color:#dbeaf8!important}
+.titread b{color:#fff!important}
+.titread div{color:#bcd8f0!important}
+.sheet [style*="color:#274a6d"],.detail [style*="color:#274a6d"]{color:#dbeaf8!important}
+.sheet [style*="color:#3a2600"],.detail [style*="color:#3a2600"]{color:#ffe6a8!important}
+.sheet [style*="color:#12406b"],.detail [style*="color:#12406b"]{color:#e6f0fb!important}
+#pane-info p,#pane-info .note p{color:#d6e6f6!important}
+#ionnote{background:#fff8e6!important;color:#3d2c06!important;border-color:#e6cf87!important}
+#ionnote b,#ionnote strong{color:#0b2545!important}
 /* v446: زر EN مخفي — الترجمة الكاملة غير جاهزة، فلا نعرض ترجمة جزئية */
 #langBtn,.langbtn{display:none!important}
 /* v447: صيغ المكتبة على خلفية داكنة + عزل اتجاه الأيونات */
@@ -6426,6 +6464,7 @@ function openDetail(id,_nav){
   const sec=SEC.find(s=>s.k===d.s);
   const hasSolid=d.tools.some(t=>/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|فلفل|أمونيوم|نيكروم|حديد|يود/.test(t.n));
   const hasLiquid=d.tools.some(t=>/محلول|حمض|ماء|خل|إيثانول|هيدروكسيد/.test(t.n));
+  const M=MEAS[d.id]||{v:1,t:1,m:1,b:0,p:1,pr:1,g:1,io:1};
   $('#sheet').innerHTML=`
   <div class="sheet-head">
     <div class="sheet-id"><img src="${SCHOOL_LOGO}" alt="مدارس التربية الرقمية"><b>مدارس التربية الرقمية</b><i class="plat">المعمل الافتراضي للكيمياء الرقمية</i></div>
@@ -6436,7 +6475,7 @@ function openDetail(id,_nav){
   <div class="tabs" id="tabs">
     <button class="tab on" data-p="lab">١. الخطوات والمعمل</button>
     <button class="tab" data-p="info">٢. الشرح والنتائج</button>
-    <button class="tab" data-p="mol">٣. الجزيء 3D</button>
+    ${MOLMAP[d.id]?`<button class="tab" data-p="mol">٣. الجزيء 3D</button>`:''}
     <button class="tab" data-p="ch">٤. التحديات</button>
     <button class="tab" data-p="nb">٥. دفتر المختبر</button>
   </div>
@@ -6642,18 +6681,18 @@ function openDetail(id,_nav){
             <div class="instr" id="instr">
               <div class="instr-t" data-i18n="instr.t">لوحة الأجهزة والقراءات</div>
             <div class="meter">
-              <div class="m"><b id="mVol">0</b><span data-i18n="meter.vol">الحجم mL</span></div>
-              <div class="m"><b id="mTmp">25</b><span data-i18n="meter.tmp">الحرارة °C</span></div>
               <div class="m"><b id="mSteps">0</b><span data-i18n="meter.steps">خطوات</span></div>
-              <div class="m"><b id="mMass">0.0</b><span data-i18n="meter.mass">الميزان g</span></div>
-              <div class="m"><b id="mBur">0.0</b><span data-i18n="meter.bur">السحاحة mL</span></div>
+              ${M.v?`<div class="m"><b id="mVol">0</b><span data-i18n="meter.vol">الحجم mL</span></div>`:''}
+              ${M.t?`<div class="m"><b id="mTmp">25</b><span data-i18n="meter.tmp">الحرارة °C</span></div>`:''}
+              ${M.m?`<div class="m"><b id="mMass">0.0</b><span data-i18n="meter.mass">الميزان g</span></div>`:''}
+              ${M.b?`<div class="m"><b id="mBur">0.0</b><span data-i18n="meter.bur">السحاحة mL</span></div>`:''}
             </div>
             <div class="readings" id="readings">
-              <div class="rd ph"><b id="rdPH">7.0</b><span data-i18n="rd.ph">pH المحلول</span></div>
-              <div class="rd"><b id="rdPrecip">—</b><span data-i18n="rd.precip">الراسب</span></div>
-              <div class="rd"><b id="rdGas">—</b><span data-i18n="rd.gas">الغاز</span></div>
-              <div class="rd"><b id="rdDH">0</b><span data-i18n="rd.dt">ΔT °C</span></div>
-              <div class="rd"><b id="rdIons">0</b><span data-i18n="rd.ions">أيونات</span></div>
+              ${M.p?`<div class="rd ph"><b id="rdPH">7.0</b><span data-i18n="rd.ph">pH المحلول</span></div>`:''}
+              ${M.pr?`<div class="rd"><b id="rdPrecip">—</b><span data-i18n="rd.precip">الراسب</span></div>`:''}
+              ${M.g?`<div class="rd"><b id="rdGas">—</b><span data-i18n="rd.gas">الغاز</span></div>`:''}
+              ${M.t?`<div class="rd"><b id="rdDH">0</b><span data-i18n="rd.dt">ΔT °C</span></div>`:''}
+              ${M.io?`<div class="rd"><b id="rdIons">0</b><span data-i18n="rd.ions">أيونات</span></div>`:''}
             </div>
             </div>
             <div class="hint" id="hint">اسحب الزجاجة إلى الكأس (أو اضغط عليها) لتبدأ.</div>
@@ -6810,9 +6849,26 @@ const MOLMAP={mg:'MgO',na:'NaOH',zn:'H2',agcl:'AgCl',cuco3:'CuO',ch4:'CH4',ca:'C
  water:'H2O',nh3:'NH4Cl',ester:'C4H8O2',ethox:'CH3CHO',naetoh:'C2H5OH',etohburn:'CO2',galvanic:'Cu',
  diff:'NH4Cl',boyle:'O2',stens:'H2O',cond:'NaCl',charles:'O2',sublim:'I2',flame:'NaCl',rate:'CO2'};
 let MOLVIEW=null;
+/* v449: لوحة القياسات لكل تجربة على حدة — الجهاز يظهر فقط إن كان يُقاس فيها فعلًا */
+const MEAS=(function(){var M={};DATA.forEach(function(d){
+  var tn=(d.tools||[]).map(function(x){return x.n;}).join(' ');
+  var t=tn+' '+((d.obs||[]).join(' '))+' '+(d.eqn||'')+' '+(d.aim||'')+' '+(d.why||'');
+  var has=function(k){return t.indexOf(k)>-1;};
+  M[d.id]={
+    v: has('حجم')||has('mL')||/ماصة|مخبار|سحاحة|ماء|محلول|حمض|خل/.test(tn),
+    t: !!d.heat || has('حرارة')||has('سخونة')||has('بارد')||has('درجة الحرارة')||has('ΔT')||/موقد|لهب|تسخين|حمام/.test(t),
+    m: !!d.balance || has('كتلة')||has('ميزان')||has('وزن'),
+    b: !!d.tit,
+    p: ['na','zn','ca','mghcl','neut','vinegar','caco3','nh4cl','lime','water','ester','ethox','li','conc','surface','catalyst','equilibrium','ions','protein','starch','glucose','naetoh','cuag','zncuso4'].indexOf(d.id)>-1,
+    pr: has('راسب')||/تبادل مزدوج/.test(String(d.type||'')),
+    g: has('غاز')||has('فقاعات')||has('يتصاعد'),
+    io: has('أيون')||/تبادل مزدوج|تعادل|كشف الأيونات|توصيل/.test(String(d.type||''))
+  };
+});return M;})();
 function initMol(d){
   const cv=document.getElementById('molCanvas'); if(!cv)return;
-  const key=MOLMAP[d.id]||'H2O', mol=MOL[key]||MOL.H2O;
+  const key=MOLMAP[d.id]; if(!key){ const nm=document.getElementById('molName'); if(nm) nm.textContent='لا يوجد نموذج جزيئي لهذه التجربة'; return; }
+  const mol=MOL[key]||MOL.H2O;
   const nameEl=document.getElementById('molName'); if(nameEl) nameEl.textContent=mol.name;
   const leg=document.getElementById('molLegend');
   if(leg){ const seen={}; mol.atoms.forEach(a=>seen[a[0]]=1);
@@ -6969,6 +7025,7 @@ function vividRGB(c){
     if(t<2/3) return pp+(q-pp)*(2/3-t)*6; return pp; }
   return [Math.round(hue(h+1/3)*255),Math.round(hue(h)*255),Math.round(hue(h-1/3)*255)];
 }
+const PH0={neut:12.9,lime:12.4,vinegar:2.4,water:2.9,zn:1.2,mghcl:1.2,caco3:1.4,surface:1.4,conc:1.5,catalyst:6.8,ethox:5.6,starch:6.2,protein:12.6,glucose:7.0,ions:12.5,cond:7.0,nh4cl:5.2,ester:3.2,equilibrium:3.6,na:12.8,ca:12.6,li:12.6,naetoh:12.6,cuag:6.4,galvanic:6.0,agcl:7.0,baso4:7.0,pbi2:7.0,rust:7.0,polarity:7.0,hydro:7.0,alloys:7.0,charles:7.0,boyle:7.0,masscons:7.0,mole:7.0,density:7.0,mixsep:7.0,stens:7.0,solub:7.0,rate:7.0,physchem:7.0,spectrum:7.0,discharge:7.0,flame:7.0,sublim:7.0,hydrate:7.0,formula:7.0,mg:7.0,ch4:7.0,sulfur:7.0,fes:7.0,etohburn:7.0,zncuso4:4.6,vinegar:2.4};
 const METALSOLID=/شريط|سلك|قطع|معدن|فلز|خارصين|زنك|مغنيسيوم|كالسيوم|صوديوم|حديد|نحاس/;
 const NOTSOLID=/محلول|هيدروكسيد|كلوريد|كبريتات|نترات|بيكربونات|كربونات|أكسيد|ماء الجير/;
 const CARBONATE=/كربونات|رخام|بيكربونات/;
@@ -6991,6 +7048,11 @@ const CHEM={
       if(METALSOLID.test(a.name)&&!NOTSOLID.test(a.name)) metalSolid=true;
       if(CARBONATE.test(a.name)) carbSolid=true;
     });
+    /* هل كل ما في الكأس محاليل شفافة عديمة اللون؟ */
+    var CLEARV=/حمض|هيدروكلوريك|إيثانويك|خل|ماء|هكسان|إيثانول|هيدروكسيد|كلوريد الصوديوم|نترات|يوديد|بيكربونات|كبريتات الصوديوم|كبريتات خارصين|ثيوكبريتات|أمونيا|بروتين|فوق أكسيد/;
+    var COLORV=/نحاس|برمنجنات|يود|فينولفثالين|دليل|بندكت|كوبالت|كبريت|حديد/;
+    var clearAll=added.length>0;
+    added.forEach(function(a){ if(!CLEARV.test(a.name)||COLORV.test(a.name)) clearAll=false; });
     /* راسب من الأيونات الموجودة في المحلول */
     var precip=null;
     for(var k in SOLUB){
@@ -7006,24 +7068,26 @@ const CHEM={
     else if(acidVol && metalSolid) gas='H₂';
     else if(ions['NH3'] && acidVol) gas='دخان NH₄Cl';
     else if(metalSolid && ions['H2O'] && !acidVol && !slowOx) gas='H₂';
-    /* pH تقديري من نسب الحمض والقاعدة */
-    var ph=7;
-    if(acidVol||baseVol){
-      var r=(acidVol-baseVol)/Math.max(1,acidVol+baseVol);
-      ph=7 + (r<0 ? Math.min(5,-r*6) : -Math.min(5,r*6));
-      ph=Math.max(1,Math.min(13,ph));
-    }
-    /* فلز نشط + ماء → محلول قاعدي (هيدروكسيد) */
-    if(metalSolid && ions['H2O'] && !acidVol && !slowOx) ph=Math.min(13, 11+(ions['Na+']||ions['Ca2+']?1:0));
+    /* pH واقعي: قيمة المحلول الأصلي، وتغيّرها بما يُضاف فعلًا */
+    var ph=PH0[d.id]!==undefined? PH0[d.id] : 7;
+    if(acidVol&&baseVol){ var r=(acidVol-baseVol)/Math.max(1,acidVol+baseVol); ph=7-5.85*Math.tanh(3.2*r); }
+    else if(acidVol){ ph=PH0[d.id]!==undefined? PH0[d.id] : 1.3; }
+    else if(baseVol){ ph=PH0[d.id]!==undefined? PH0[d.id] : 12.6; }
+    if(d.id==='vinegar' && added.length>1) ph=6.4;
+    if(d.id==='lime' && precip) ph=8.6;
+    if(metalSolid && ions['H2O'] && !acidVol && !slowOx) ph=PH0[d.id]!==undefined? PH0[d.id] : 12.6;
+    ph=Math.max(0.6,Math.min(13.4,ph));
     if(d.id==='water' && added.length>=2) gas='H₂ + O₂';
     if(d.id==='lime' && added.length>=2 && !precip) precip=['راسب أبيض كربونات الكالسيوم CaCO3','#f4f8fb'];
-    var dT = added.length ? (d.en==='طارد'?18:(d.en==='ماص'?-11:0)) : 0;
-    rgb=vividRGB(rgb);
-    var color='rgb('+Math.round(rgb[0])+','+Math.round(rgb[1])+','+Math.round(rgb[2])+')';
-    if(precip) color=precip[1];
+    /* ΔT من فرق الحرارة بين البداية والنهاية (قيم واقعية لكل تفاعل) */
+    var DT={nh4cl:-6.2,cuco3:-4.5,hydrate:-5.0,equilibrium:-2.5,photod:-1.5,evapd:-2.0,vinegar:-2.2,sublim:-3.0,water:-1.2,glucose:3.5,na:9.5,ca:8.0,li:9.0,mg:14.0,mghcl:11.0,zn:9.0,catalyst:6.5,neut:5.2,rust:0.6,alloys:2.5,rate:0,charles:0,boyle:0,masscons:0.2};
+    var dT = added.length ? (DT[d.id]!==undefined? DT[d.id] : (d.en==='طارد'? 7.5 : d.en==='ماص'? -5.5 : 0)) : 0;
+    var color;
+    if(clearAll && !precip){ color='rgba(228,243,255,.18)'; }
+    else { rgb=vividRGB(rgb); color='rgb('+Math.round(rgb[0])+','+Math.round(rgb[1])+','+Math.round(rgb[2])+')'; if(precip) color=precip[1]; }
     /* إزاحة فلز: خارصين في محلول نحاس → المحلول الأزرق يبهت */
     if(ions['Zn2+'] && ions['Cu2+'] && !precip) color='rgb(150,205,232)';
-    return {ions:ions,vol:vol,precip:precip,gas:gas,ph:ph,dT:dT,color:color};
+    return {ions:ions,vol:vol,precip:precip,gas:gas,ph:ph,dT:dT,color:color,clear:!!(clearAll&&!precip)};
   }
 };
 function hex2rgb(hx){
@@ -7034,7 +7098,7 @@ function hex2rgb(hx){
 }
 /* ================= المعمل ================= */
 function setupLab(d){
-  let pours={},done=false,temp=25,vol=0,steps=0,particlesOn=false,lastReagent=null,gearUsed={},stirred=false;
+  let pours={},done=false,temp=25,temp0=25,vol=0,steps=0,particlesOn=false,lastReagent=null,gearUsed={},stirred=false;
   let liqVol=0,powderAmt=0;
   const vessel=$('#vessel'),liquid=$('#liquid'),parts=$('#parts'),hint=$('#hint');
 
@@ -7602,7 +7666,8 @@ function setupLab(d){
       const bEl=document.querySelector('#bench'); if(bEl) bEl.classList.toggle('lit', lit);
       const gl=document.querySelector('.cn-glow'); if(gl) gl.style.opacity=lit?'1':'0';
       const bl=document.querySelector('.cn-bulb'); if(bl) bl.style.fill=lit?'#ffe89a':'#dfe8f2'; }
-    $('#mVol').textContent=vol; $('#mTmp').textContent=temp; $('#mSteps').textContent=steps; $('#mMass').textContent=mass.toFixed(1);
+    const _mv=$('#mVol'),_mt=$('#mTmp'),_ms=$('#mSteps'),_mm=$('#mMass');
+    if(_mv) _mv.textContent=vol; if(_mt) _mt.textContent=Math.round(temp*10)/10; if(_ms) _ms.textContent=steps; if(_mm) _mm.textContent=mass.toFixed(1);
     const thF=$('#thFill'),thV=$('#thermoV'),thW=$('#thermo');
     if(thF) thF.style.height=Math.max(2,Math.min(100,temp/600*100))+'%';
     if(thV) thV.textContent=temp+'°';
@@ -7626,7 +7691,9 @@ function setupLab(d){
     if(added.length){
       liquid.style.background=st.precip
         ? 'linear-gradient(180deg,rgba(255,255,255,.92) 0%,'+st.precip[1]+' 42%,'+st.precip[1]+' 100%)'
-        : 'linear-gradient(180deg,rgba(255,255,255,.95) 0 3px,rgba(120,190,235,.55) 4px,rgba(96,170,225,.42) 60%,rgba(58,138,200,.48) 100%),'+st.color;
+        : (st.clear
+            ? 'linear-gradient(180deg,rgba(255,255,255,.95) 0 3px,rgba(232,246,255,.34) 4px,rgba(214,238,252,.22) 60%,rgba(196,228,248,.26) 100%)'
+            : 'linear-gradient(180deg,rgba(255,255,255,.95) 0 3px,rgba(120,190,235,.55) 4px,rgba(96,170,225,.42) 60%,rgba(58,138,200,.48) 100%),'+st.color);
       liquid.style.opacity=st.precip?'.96':'1';
       const bench=document.querySelector('.bench');
       if(bench){ bench.classList.remove('react'); void bench.offsetWidth; bench.classList.add('react'); }
@@ -7910,8 +7977,8 @@ function setupLab(d){
     },1800); }catch(e){} }
     else if(pwEl){ spreadFx(pwEl, d.resColor||'#2b2b2b', 100, 2000, 'up'); if(d.resColor){ pwEl.style.transition='background 1.4s ease'; pwEl.style.setProperty('--pwc', d.resColor); } pwEl.style.boxShadow='inset 0 -8px 14px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,255,255,.18)'; }
     if(d.rise){ if(liqVol) liquid.style.height=Math.min(92,d.rise)+'%'; else if(powderAmt&&pwEl) pwEl.style.height=Math.min(34,d.rise*0.4)+'%'; }
-    if(d.en==='طارد'){temp=Math.min(600,temp+22);}
-    if(d.en==='ماص'&&!burnerOn){temp=Math.max(5,temp-14);}
+    /* الحرارة النهائية = حرارة البداية + ΔT المحسوب من التفاعل نفسه */
+    try{ var _stE=updateSim(); var _dTE=(_stE&&_stE.dT)||0; temp=Math.max(2,Math.min(600,Math.round((temp0+_dTE)*10)/10)); }catch(e){}
     paint();
     startMix(3000);
     setTimeout(()=>{ stopMix(); mergeStack(); runFx(d,parts); },3000);
@@ -7923,10 +7990,14 @@ function setupLab(d){
       if(d.balance){ var _br=document.querySelector('#balRead'); if(_br){ _br.textContent=d.balance[1]; _br.style.background='#fff6d8'; _br.style.borderColor='#e6cf87'; } }
       const ul=$('#obs'); ul.innerHTML='';
       d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
-      if(!ST.done[d.id]){ST.done[d.id]=Date.now();addPts(10);logResult('تجربة',d.t,10);}
       showRealVideo(d);
-      if(stepsAllOk()){ if(!awardStar(d)) toast('حُفظت التجربة في تقدّمك ✔'); }
-      else { toast('أحسنت! حُفظت التجربة في تقدّمك +10 نقاط'); }
+      /* الجائزة بعد آخر خطوة فقط: لا نقاط ولا «أحسنت» قبل إكمال الخطوات */
+      if(stepsAllOk()){
+        if(!ST.done[d.id]){ST.done[d.id]=Date.now();addPts(10);logResult('تجربة',d.t,10);}
+        if(!awardStar(d)) toast('أحسنت! أتممت الخطوات وحُفظت التجربة في تقدّمك +10 نقاط');
+      } else {
+        toast('لاحِظ النتيجة — أكمل بقية الخطوات لتُحفظ التجربة وتُضاف نقاطها');
+      }
       save();
     },4400);
   }
