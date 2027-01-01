@@ -2327,6 +2327,7 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 #sheet:not(.done) .reswait{display:block}
 #sheet:not(.done) .resgate{display:none}
 #sheet:not(.done) #appLabels{display:none}
+#sheet:not(.done) #gainBox{display:none}
 /* v449: تباين النصوص — عناصر بقيت داكنة على خلفية داكنة داخل بطاقة المعمل */
 .applabels .lb,.applabels .lb b,.applabels .lb i,.applabels b{color:#dcebf9!important}
 #sheet .shelf .lb,#sheet .shelf .lb b,#sheet .shelf .lb i{color:#dcebf9!important}
@@ -6065,16 +6066,20 @@ const CUSTOM_ITEMS={
 };
 function appLabelsHTML(d){
   if(CUSTOM_ITEMS[d.id]) return '<b>الأدوات المستخدمة:</b>'+CUSTOM_ITEMS[d.id].map(x=>'<span>'+x+'</span>').join('');
-  const v=VESSELNAME[(d.glass||'beaker')]||'كأس (بيشر)';
-  const hasSolid=(d.tools||[]).some(t=>/مسحوق|حبيبات|قطع|بلورات|ملح|سكر|بيكربونات|كربونات|مسمار|سلك|شريط|لوح|قطب|قرص|رخام|ثقل|أمونيوم|نيكروم|حديد/.test(t.n));
+  /* v455: الأدوات المعروضة = ما تستخدمه التجربة فعلًا (نفس قاعدة لوحة القياسات) */
+  const Mt=MEAS[d.id]||{v:1,t:1,m:1,b:0,p:1,pr:1,g:1,io:1};
+  const mtScene=['na','zn','ca'].indexOf(d.id)>=0;
+  const v=mtScene?'كأس (بيشر)':(VESSELNAME[(d.glass||'beaker')]||'كأس (بيشر)');
   const hasLiq=(d.tools||[]).some(t=>/محلول|حمض|ماء|خل|إيثانول|هيدروكسيد/.test(t.n));
   const needsHeat=usesHeat(d);
   const items=['🧪 '+v];
   if(needsHeat) items.push('🔥 موقد بنزن','🧱 حامل ثلاثي + شبكة سلكية');
-  items.push('🌡️ مقياس حرارة','🪜 حامل معدني');
-  if(hasSolid) items.push('⚖️ ميزان رقمي');
-  if(hasLiq) items.push('💧 ماصة ٥ mL');
-  items.push('🌀 قضيب تحريك');
+  if(Mt.t) items.push('🌡️ مقياس حرارة');
+  if(needsHeat||Mt.m) items.push('🪜 حامل معدني');
+  if(Mt.m) items.push('⚖️ ميزان رقمي');
+  if(Mt.b) items.push('🧪 سحاحة 50 mL');
+  if(Mt.v&&hasLiq) items.push('💧 ماصة ٥ mL');
+  if(hasLiq) items.push('🌀 قضيب تحريك');
   return '<b>الأدوات المستخدمة:</b>'+items.map(x=>'<span>'+x+'</span>').join('');
 }
 
@@ -7678,7 +7683,7 @@ function setupLab(d){
     if(rl&&t0) rl.textContent=t0.n;})();
   let mass=0;
   function paint(){
-    try{var _sh=document.getElementById('sheet'); if(_sh){ var _std=!!document.getElementById('stepList'); var _ok=true; if(_std){ _ok=false; try{_ok=stepsAllOk();}catch(e){} } _sh.classList.toggle('done', _ok); }}catch(e){}
+    try{var _sh=document.getElementById('sheet'); if(_sh){ var _std=!!document.getElementById('stepList'); var _ok=true; if(_std){ _ok=false; try{_ok=stepsAllOk();}catch(e){} if(!_ok&&d&&d.doneP){ _ok=true; for(var _k in need){ if((pours[_k]||0)<need[_k]){ _ok=false; break; } } } } _sh.classList.toggle('done', _ok); }}catch(e){}
     if(d.id==='cond'){ const nm=(stackItems||[]).map(function(x){return x.n;}).join(' ');
       const lit=/ملح/.test(nm);
       const bEl=document.querySelector('#bench'); if(bEl) bEl.classList.toggle('lit', lit);
@@ -8003,7 +8008,7 @@ function setupLab(d){
     setTimeout(()=>{ if(GEN!==window.SHEET_GEN) return; stopMix(); mergeStack(); runFx(d,parts); },3000);
     setTimeout(()=>{
       if(GEN!==window.SHEET_GEN) return;
-      hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs'); try{document.getElementById('sheet').classList.add('done');}catch(e){}
+      hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs');
       const gb=$('#gainBox'); if(gb){ gb.classList.add('on'); }
       if(String(d.eq||'').trim()||String(d.eqn||'').trim()) $('#eqBox').style.display='block';
       if(d.twoLayer) twoLayerPaint();
