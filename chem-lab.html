@@ -2405,6 +2405,7 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 .view select:disabled{background:#eef4fb!important;color:#4a6a8c!important}
 </style>
 <style>
+  #bench, #shelf, #bench *, #shelf *, .bench, .bench *{user-select:none;-webkit-user-select:none;-ms-user-select:none}
   #stepList li .recBtn{margin-inline-start:8px;border:1px solid #6fc8ff;background:#0e2b45;color:#dff1ff;border-radius:9px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
   #stepList li .recBtn:hover{background:#16405f}
   #stepList li.ok .recBtn{display:none}
@@ -7736,7 +7737,7 @@ function setupLab(d){
   const stepList=$('#stepList');
   const plan=[];
   if(d.steps&&d.steps.length){ d.steps.forEach(function(t,i){ if(t&&typeof t==='object') plan.push({k:t.k||('s'+i), t:t.t}); else plan.push({k:'s'+i, t:t}); }); }
-  else { d.tools.forEach(function(t,i){ plan.push({k:'add'+i, t:'أضف '+(t.q&&t.q>1? t.q+' × ':'')+t.n+' إلى الكأس'}); }); }
+  else { d.tools.forEach(function(t,i){ plan.push({k:'add'+i, t:'أضف '+t.n+' إلى الكأس'+((t.q&&t.q>1)?' ('+(t.q===2?'مرتين':t.q+' مرات')+')':'')}); }); }
   if(!(d.steps&&d.steps.length)){
     if(d.heat||d.elec) plan.push({k:'heat', t:(d.elec?'وصّل التيار الكهربائي':'أشعل الموقد، اضبط قوة اللهب (هادي/متوسط/قوي) وسخّن بلطف')});
     plan.push({k:'rec', t:'سجّل ما لاحظته: '+((d.obs&&d.obs[0])?d.obs[0]:'تغيّر اللون أو تكوّن راسب أو تصاعد غاز')});
