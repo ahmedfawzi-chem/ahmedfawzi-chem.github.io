@@ -7747,8 +7747,8 @@ function setupLab(d){
       if(keys.indexOf('obs')>=0 && !hasObs){ const un=all.filter(function(x){return !x.classList.contains('ok');}); if(un.length) hits.push(un[un.length-1]); }
     }
     if(!hits.length) return;
-    const next=hits[0];
-    hits.forEach(function(li){ li.classList.add('ok'); const m=li.querySelector('.ok-mark'); if(m) m.textContent='✓'; });
+    hits.forEach(function(li){
+      li.classList.add('ok'); const m=li.querySelector('.ok-mark'); if(m) m.textContent='✓';
     /* ملاحظة الفعل: تُكتب الملاحظات مع الأفعال بالترتيب لا في نهاية التفاعل */
     try{
       if(d.obs&&d.obs.length){
@@ -7756,13 +7756,14 @@ function setupLab(d){
         if(ul){
           if(!d.keepObs){ d.keepObs=true; ul.innerHTML=''; }
           if(_noteIx<d.obs.length){
-            const li=document.createElement('li');
-            li.innerHTML='<span class="b"></span><span>'+d.obs[_noteIx]+'</span>';
-            ul.appendChild(li); _noteIx++;
+            const liN=document.createElement('li');
+            liN.innerHTML='<span class="b"></span><span>'+d.obs[_noteIx]+'</span>';
+            ul.appendChild(liN); _noteIx++;
           }
         }
       }
     }catch(e){}
+    });
   }
   function markStep(k){
     if(!stepList) return;
