@@ -7731,7 +7731,7 @@ function setupLab(d){
     }).join('') + '<li class="eq">'+String(d.eq||'').split('::')[0]+'</li>';
   }
   /* كل فعل يعلّم خطوة واحدة فقط: تُجمَّع الطلبات داخل الفعل الواحد ثم تُعلَّم أقدم خطوة مطلوبة */
-  let _mkQ=[],_mkT=null;
+  let _mkQ=[],_mkT=null,_noteIx=0;
   function _mkApply(keys){
     if(!stepList) return;
     const all=[].slice.call(stepList.querySelectorAll('li[data-k]'));
@@ -7746,6 +7746,20 @@ function setupLab(d){
     }
     if(!ok) return;
     next.classList.add('ok'); const m=next.querySelector('.ok-mark'); if(m) m.textContent='✓';
+    /* ملاحظة الفعل: تُكتب الملاحظات مع الأفعال بالترتيب لا في نهاية التفاعل */
+    try{
+      if(d.obs&&d.obs.length){
+        const ul=$('#obs');
+        if(ul){
+          if(!d.keepObs){ d.keepObs=true; ul.innerHTML=''; }
+          if(_noteIx<d.obs.length){
+            const li=document.createElement('li');
+            li.innerHTML='<span class="b"></span><span>'+d.obs[_noteIx]+'</span>';
+            ul.appendChild(li); _noteIx++;
+          }
+        }
+      }
+    }catch(e){}
   }
   function markStep(k){
     if(!stepList) return;
@@ -8094,8 +8108,8 @@ function setupLab(d){
       if(String(d.eq||'').trim()||String(d.eqn||'').trim()) $('#eqBox').style.display='block';
       if(d.twoLayer) twoLayerPaint();
       if(d.balance){ var _br=document.querySelector('#balRead'); if(_br){ _br.textContent=d.balance[1]; _br.style.background='#fff6d8'; _br.style.borderColor='#e6cf87'; } }
-      const ul=$('#obs'); if(!d.keepObs) ul.innerHTML='';
-      d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
+      const ul=$('#obs'); if(!d.keepObs){ ul.innerHTML='';
+      d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750)); }
       showRealVideo(d);
       /* الجائزة بعد آخر خطوة فقط: لا نقاط ولا «أحسنت» قبل إكمال الخطوات */
       if(stepsAllOk()){
