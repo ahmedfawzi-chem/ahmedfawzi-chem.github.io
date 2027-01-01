@@ -2324,6 +2324,9 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 #sheet select:disabled{background:#eef4fb!important;color:#4a6a8c!important}
 /* v446: زر EN مخفي — الترجمة الكاملة غير جاهزة، فلا نعرض ترجمة جزئية */
 #langBtn,.langbtn{display:none!important}
+/* v447: صيغ المكتبة على خلفية داكنة + عزل اتجاه الأيونات */
+#libList .lib-item .h .f{color:#7fe0ff!important;background:rgba(127,224,255,.12);border-radius:6px;padding:1px 6px}
+.tl-legend bdi,.tl-note bdi,.tl-reads bdi{direction:ltr;unicode-bidi:isolate}
 /* v446: أرقام تدريج السحاحة في مختبر المعايرة (٠ أعلى و٥٠ أسفل) */
 .tl-bur .tl-scale{position:absolute;left:-32px;top:0;height:146px;width:24px;pointer-events:none}
 .tl-bur .tl-scale span{position:absolute;right:0;transform:translateY(-50%);font:700 7.5px/1 system-ui;color:#d6e8f8}
@@ -2611,13 +2614,13 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
           <h3>٦. الرؤية الجزيئية <i>قبل / أثناء / بعد</i></h3>
           <canvas id="tlParticles"></canvas>
           <div class="tl-legend">
-            <span><i style="background:#f87171"></i>H⁺</span>
-            <span><i style="background:#38bdf8"></i>OH⁻</span>
-            <span><i style="background:#a78bfa"></i>Na⁺</span>
-            <span><i style="background:#34d399"></i>Cl⁻</span>
+            <span><i style="background:#f87171"></i><bdi dir="ltr">H⁺</bdi></span>
+            <span><i style="background:#38bdf8"></i><bdi dir="ltr">OH⁻</bdi></span>
+            <span><i style="background:#a78bfa"></i><bdi dir="ltr">Na⁺</bdi></span>
+            <span><i style="background:#34d399"></i><bdi dir="ltr">Cl⁻</bdi></span>
             <span><i style="background:#fbbf24"></i>الدليل</span>
           </div>
-          <div class="tl-note">قبل التعادل: H⁺ زائدة. عند التعادل: H⁺ و OH⁻ يتلاشيان. بعد التعادل: OH⁻ زائدة.</div>
+          <div class="tl-note">قبل التعادل: <bdi dir="ltr">H⁺</bdi> زائدة. عند التعادل: <bdi dir="ltr">H⁺</bdi> و<bdi dir="ltr">OH⁻</bdi> يتلاشيان. بعد التعادل: <bdi dir="ltr">OH⁻</bdi> زائدة.</div>
         </div>
       </div>
 
@@ -9202,7 +9205,8 @@ const TITLAB=(function(){
     if(bur) bur.classList.toggle('on', !!S.mount.burette);
     if(fl) fl.classList.toggle('on', !!S.mount.flask);
     const fill=$s('#tlBurFill');
-    if(fill) fill.style.height = S.filled? '100%' : '0%';
+    /* السائل يبدأ عند ٠ وينزل بمقدار الحجم المضاف: سطح السائل = قراءة السحاحة */
+    if(fill) fill.style.height = S.filled? (Math.max(0,(50-S.vb)/50*100)).toFixed(1)+'%' : '0%';
     const liq=$s('#tlFlaskLiq');
     const ph=phNow();
     if(liq){
@@ -9369,7 +9373,7 @@ const TITLAB=(function(){
         if(p.y<26){p.y=26;p.vy=Math.abs(p.vy);} else if(p.y>H-26){p.y=H-26;p.vy=-Math.abs(p.vy);}
         g.beginPath(); g.arc(p.x,p.y,11,0,7);
         g.fillStyle=PCOL[p.t]; g.globalAlpha=.9; g.fill(); g.globalAlpha=1;
-        g.fillStyle='#04202f'; g.font='700 9.5px system-ui'; g.textAlign='center'; g.textBaseline='middle';
+        g.fillStyle='#04202f'; g.font='700 9.5px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.direction='ltr';
         g.fillText(PLBL[p.t], p.x, p.y);
       });
       g.textAlign='start'; g.textBaseline='alphabetic';
