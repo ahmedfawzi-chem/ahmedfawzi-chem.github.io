@@ -7728,7 +7728,7 @@ function setupLab(d){
   else { plan.push({k:'prep', t:'اسحب الكأس إلى المنضدة وتأكد إنه نظيف وجاف'}); d.tools.forEach(function(t,i){ plan.push({k:'add'+i, t:'أضف '+(t.q&&t.q>1? t.q+' × ':'')+t.n+' إلى الكأس'}); }); }
   if(!(d.steps&&d.steps.length)){
     if(d.heat||d.elec) plan.push({k:'heat', t:(d.elec?'وصّل التيار الكهربائي':'أشعل الموقد، اضبط قوة اللهب (هادي/متوسط/قوي) وسخّن بلطف')});
-    plan.push({k:'obs', t:'لاحِظ: '+((d.obs&&d.obs[0])?d.obs[0]:'تغيّر اللون أو تكوّن راسب أو تصاعد غاز')});
+    plan.push({k:'rec', t:'سجّل ما لاحظته: '+((d.obs&&d.obs[0])?d.obs[0]:'تغيّر اللون أو تكوّن راسب أو تصاعد غاز')});
   }
   if(stepList){
     stepList.innerHTML = plan.map(function(p,i){
