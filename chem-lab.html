@@ -3485,7 +3485,7 @@ safe:'مركبات الكوبالت تُتعامل بالقفاز، ولا تُ�
 tools:[{n:'محلول كلوريد كوبالت وردي',c:'#e8a7c4',q:1},{n:'ماء مقطر',c:'#d8efff',q:1}],
 fx:['color'],resColor:'#2f6fd0',rise:45,
 eq:'[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O :: الوردي مع الماء · الأزرق مع حمض الهيدروكلوريك — التفاعل ماص للحرارة',eqn:'التسخين يسحب التفاعل نحو الشكل الأزرق [CoCl₄]²⁻، والتبريد أو إضافة الماء يعيده نحو [Co(H₂O)₆]²⁺ الوردي. والاتزان يتحرك، لكنه لا يختفي: النظام يقاوم التغير ويصل إلى اتزان جديد.',
-obs:['المحلول وردي في درجة حرارة الغرفة','بالتسخين يتحول تدريجيًا إلى أزرق','بالتبريد أو إضافة ماء يعود ورديًا مرة أخرى: التفاعل عكسي'],
+obs:['الاستنتاج: التفاعل عكوس، وموضع الاتزان يتحدد بإضافة الماء أو الحمض'],
 app:'ضبط ظروف التفاعلات في الصناعة (حرارة وضغط وماء) للحصول على أكبر ناتج، وفهم السخانات الكيميائية والمواد الحساسة للحرارة.',
 conc:'الاتزان تفاعل عكسي، سرعته الأمامية = العكسية. تغيير الحرارة أو التركيز بيحرّك موضع الاتزان حسب قاعدة لوشاتلييه.',
 qs:[{q:'لون المحلول بعد التسخين؟',o:['وردي','أزرق','أخضر'],a:1,w:'فقد الماء بيحوّل الشكل للمركب الأزرق.'},
@@ -8081,7 +8081,7 @@ function setupLab(d){
       if(String(d.eq||'').trim()||String(d.eqn||'').trim()) $('#eqBox').style.display='block';
       if(d.twoLayer) twoLayerPaint();
       if(d.balance){ var _br=document.querySelector('#balRead'); if(_br){ _br.textContent=d.balance[1]; _br.style.background='#fff6d8'; _br.style.borderColor='#e6cf87'; } }
-      const ul=$('#obs'); ul.innerHTML='';
+      const ul=$('#obs'); if(!d.keepObs) ul.innerHTML='';
       d.obs.forEach((o,k)=>later(()=>{const li=document.createElement('li');li.innerHTML=`<span class="b"></span><span>${o}</span>`;ul.appendChild(li);},k*750));
       showRealVideo(d);
       /* الجائزة بعد آخر خطوة فقط: لا نقاط ولا «أحسنت» قبل إكمال الخطوات */
@@ -8387,17 +8387,32 @@ function setupLab(d){
         if(_mh) _mh.textContent='لم يتغير الوزن: لم تدخل مادة ولم تخرج';
         try{ markStep('s4'); }catch(e){} }
       run(); }); } }
-  if(d.id==='equilibrium'){ var _eq=document.querySelector('#eqHit'),_el=document.querySelector('#eqLiq'),_es=document.querySelector('#eqState'),_eh=document.querySelector('#eqHint'),_en=0;
+  if(d.id==='equilibrium'){ var _eq=document.querySelector('#eqHit'),_el=document.querySelector('#eqLiq'),_es=document.querySelector('#eqState'),_eh=document.querySelector('#eqHint'),_n=0;
     var _ea=document.querySelector('#eqAddAcid'),_ew=document.querySelector('#eqAddWater');
-    var _toBlue=function(){ if(_el) _el.setAttribute('fill','#2f6fd0'); if(_es){ _es.textContent='أزرق'; _es.setAttribute('fill','#eaf2ff'); }
-      if(_eh) _eh.textContent='زيادة أيون Cl⁻ بالحمض تحرّك الاتزان نحو CoCl₄²⁻ الأزرق';
-      try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} try{run();}catch(e){} };
-    var _toPink=function(){ if(_el) _el.setAttribute('fill','#e8a7c4'); if(_es){ _es.textContent='وردي'; _es.setAttribute('fill','#5b3f52'); }
-      if(_eh) _eh.textContent='إضافة الماء تعيد الاتزان نحو [Co(H₂O)₆]²⁺ الوردي — التفاعل عكوس';
-      try{ markStep('s3'); markStep('s4'); }catch(e){} try{run();}catch(e){} };
-    if(_ea) _ea.addEventListener('click',_toBlue);
-    if(_ew) _ew.addEventListener('click',_toPink);
-    if(_eq){ _eq.addEventListener('click',function(){ _en++; if(_en%2) _toBlue(); else _toPink(); }); } }
+    d.keepObs=true;
+    var _eqNote=function(t){ var ul=document.getElementById('obs'); if(!ul) return; var li=document.createElement('li'); li.innerHTML='<span class="b"></span><span>'+t+'</span>'; ul.appendChild(li); };
+    var _eqPaint=function(col,label,lcol,hint){ if(_el) _el.setAttribute('fill',col); if(_es){ _es.textContent=label; _es.setAttribute('fill',lcol); } if(_eh) _eh.textContent=hint; };
+    var _eqPlace=function(){ if(_n>0) return; _n=1;
+      _eqPaint('#e8a7c4','وردي','#5b3f52','المحلول وردي — أضف ماءً مقطرًا بزر الماء');
+      try{ markStep('s0'); }catch(e){} _eqNote('وضعنا محلول كلوريد الكوبالت: وردي في درجة حرارة الغرفة'); };
+    var _eqWater=function(){
+      if(_n===0){ _eqPlace(); return; }
+      if(_n===1){ _n=2; _eqPaint('#e8a7c4','وردي','#5b3f52','الماء لم يغيّر اللون: ما زال ورديًا — أضف الحمض الآن');
+        try{ markStep('s1'); }catch(e){} _eqNote('أضفنا ماءً مقطرًا: اللون وردي — الاتزان نحو [Co(H₂O)₆]²⁺'); return; }
+      if(_n===3){ _n=4; _eqPaint('#e8a7c4','وردي','#5b3f52','رجع ورديًا: التفاعل عكوس ويتزحزح');
+        try{ markStep('s3'); }catch(e){} _eqNote('أضفنا ماءً مرة أخرى: اللون رجع ورديًا — التفاعل عكوس');
+        setTimeout(_eqDone,700); return; }
+      if(_n===2 && _eh) _eh.textContent='الآن أضف حمض الهيدروكلوريك المركز'; };
+    var _eqAcid=function(){
+      if(_n===0){ _eqPlace(); return; }
+      if(_n===2){ _n=3; _eqPaint('#2f6fd0','أزرق','#eaf2ff','زيادة أيون Cl⁻ حرّكت الاتزان نحو الشكل الأزرق — أضف ماءً ليعود');
+        try{ markStep('s2'); }catch(e){} _eqNote('أضفنا حمض هيدروكلوريك مركزًا: اللون تحول إلى أزرق — الاتزان نحو [CoCl₄]²⁻'); return; }
+      if(_n===1 && _eh) _eh.textContent='أضف الماء المقطر أولًا ثم الحمض'; };
+    var _eqDone=function(){ if(_n!==4) return; _n=5;
+      try{ markStep('s4'); }catch(e){} try{ run(); }catch(e){} };
+    if(_ea) _ea.addEventListener('click',_eqAcid);
+    if(_ew) _ew.addEventListener('click',_eqWater);
+    if(_eq) _eq.addEventListener('click',function(){ _eqPlace(); }); }
   if(d.id==='alloys'){ var _al=document.querySelector('#alHit'),_as=document.querySelector('#alStrip'),_ab=document.querySelector('#alBent'),_ap=document.querySelector('#alPuddle'),_ah=document.querySelector('#alHint'),_an=0;
     if(_al){ _al.addEventListener('click',function(){ if(_an>=3) return; _an++;
       if(_an===1){ if(_as) _as.setAttribute('opacity','1');
