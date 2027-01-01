@@ -7733,7 +7733,16 @@ function setupLab(d){
   function markStep(k){
     if(!stepList) return;
     const el=stepList.querySelector('li[data-k="'+k+'"]');
-    if(el&&!el.classList.contains('ok')){ el.classList.add('ok'); const m=el.querySelector('.ok-mark'); if(m) m.textContent='✓'; }
+    if(el&&!el.classList.contains('ok')){ el.classList.add('ok'); const m=el.querySelector('.ok-mark'); if(m) m.textContent='✓'; return; }
+    if(el) return;
+    /* مفتاح مركّب (heat / obs) غير موجود في خطوات هذه التجربة: نعلّم الخطوة المطابقة بالمعنى */
+    const re = (k==='heat') ? /سخّن|أشعل|الموقد|اللهب/ : /لاحِظ/;
+    const alt=[].slice.call(stepList.querySelectorAll('li[data-k]')).filter(function(li){return !li.classList.contains('ok')&&re.test(li.textContent);});
+    if(alt.length){ const li=alt[0]; li.classList.add('ok'); const m=li.querySelector('.ok-mark'); if(m) m.textContent='✓'; }
+  }
+  function markAllSteps(){
+    if(!stepList) return;
+    [].slice.call(stepList.querySelectorAll('li[data-k]')).forEach(function(li){ if(!li.classList.contains('ok')){ li.classList.add('ok'); const m=li.querySelector('.ok-mark'); if(m) m.textContent='✓'; } });
   }
   const need={}; d.tools.forEach((t,i)=>{need[i]=t.q||1;});
   const total=d.tools.length;
@@ -8067,7 +8076,7 @@ function setupLab(d){
     setTimeout(()=>{ if(GEN!==window.SHEET_GEN) return; stopMix(); mergeStack(); runFx(d,parts); },3000);
     setTimeout(()=>{
       if(GEN!==window.SHEET_GEN) return;
-      hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs');
+      hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs'); markAllSteps();
       const gb=$('#gainBox'); if(gb){ gb.classList.add('on'); }
       if(String(d.eq||'').trim()||String(d.eqn||'').trim()) $('#eqBox').style.display='block';
       if(d.twoLayer) twoLayerPaint();
