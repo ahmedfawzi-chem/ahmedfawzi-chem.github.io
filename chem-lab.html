@@ -4093,8 +4093,10 @@ function waterSceneHTML(d){
       '<line x1="282" y1="120" x2="294" y2="120" stroke="#7ea6c4" stroke-width="1.6"/><line x1="282" y1="160" x2="294" y2="160" stroke="#7ea6c4" stroke-width="1.6"/><line x1="282" y1="200" x2="294" y2="200" stroke="#7ea6c4" stroke-width="1.6"/>'+
       '<line x1="516" y1="120" x2="528" y2="120" stroke="#7ea6c4" stroke-width="1.6"/><line x1="516" y1="160" x2="528" y2="160" stroke="#7ea6c4" stroke-width="1.6"/><line x1="516" y1="200" x2="528" y2="200" stroke="#7ea6c4" stroke-width="1.6"/>'+
     '</g>'+
-    '<text id="wtVolH" x="256" y="206" text-anchor="end" font-size="12.5" font-weight="800" fill="#0d2f4a" opacity="0">٢٠ mL</text>'+
-    '<text id="wtVolO" x="558" y="206" text-anchor="start" font-size="12.5" font-weight="800" fill="#0d2f4a" opacity="0">١٠ mL</text>'+
+    '<text id="wtVolH" x="256" y="206" text-anchor="end" font-size="14" font-weight="800" fill="#0d2f4a" opacity="0">٢٠</text>'+
+    '<text id="wtVolO" x="558" y="206" text-anchor="start" font-size="14" font-weight="800" fill="#0d2f4a" opacity="0">١٠</text>'+
+    '<text id="wtVolU" x="256" y="222" text-anchor="end" font-size="9.5" font-weight="700" fill="#2b5573" opacity="0">mL</text>'+
+    '<text id="wtVolU2" x="558" y="222" text-anchor="start" font-size="9.5" font-weight="700" fill="#2b5573" opacity="0">mL</text>'+
     '<rect class="wt-gas" id="wtGasH" x="286" y="80" width="40" height="100" rx="5" fill="#f2f9ff"/>'+
     '<rect class="wt-gas" id="wtGasO" x="484" y="80" width="40" height="50" rx="5" fill="#f2f9ff"/>'+
     '<rect x="300" y="176" width="12" height="60" rx="3" fill="#4b5563"/>'+
@@ -8601,9 +8603,9 @@ function setupLab(d){
       try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){}
       if(_wt2) _wt2.textContent='التيار يمر: فقاعات تتصاعد عند القطبين';
       setTimeout(function(){ if(_wh) _wh.classList.add('on'); if(_wo) _wo.classList.add('on');
-        var _vh=document.querySelector('#wtVolH'),_vo=document.querySelector('#wtVolO'); if(_vh) _vh.setAttribute('opacity','1'); if(_vo) _vo.setAttribute('opacity','1');
+        ['wtVolH','wtVolO','wtVolU','wtVolU2'].forEach(function(id){ var e=document.getElementById(id); if(e) e.setAttribute('opacity','1'); });
         try{ markStep('s3'); }catch(e){} if(_wt2) _wt2.textContent='غازان مختلفان: هيدروجين ٢٠ mL عند السالب وأكسجين ١٠ mL عند الموجب'; },3600);
-      setTimeout(function(){ if(_wt2) _wt2.textContent='حجم الهيدروجين ضعف الأكسجين (٢ : ١)'; try{ markStep('s4'); }catch(e){} },8200);
+      setTimeout(function(){ if(_wt2) _wt2.textContent='حجم الهيدروجين ٢٠ mL والأكسجين ١٠ mL — النسبة ٢ : ١'; try{ markStep('s4'); }catch(e){} },8200);
       run(); }); } }
   if(d.id==='nh3'){ var _nh=document.querySelector('#nhHit'),_nhg=document.querySelector('#nhGas'),_nhc=document.querySelector('#nhCloud'),_nhl=document.querySelector('#nhLab'),_nh2=document.querySelector('#nhHint');
     if(_nh){ _nh.addEventListener('click',function(){ if(done) return;
