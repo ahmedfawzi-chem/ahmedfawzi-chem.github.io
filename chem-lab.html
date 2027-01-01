@@ -628,7 +628,7 @@ body.in-view .wrap{padding-top:4px}
 .applabels b{font-size:11.5px;font-weight:900;color:#33557d;margin-inline-end:2px}
 .applabels span{background:#eef6ff;border:1px solid #cfe3f5;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;color:#12406b;white-space:nowrap}
 @media(max-width:520px){.applabels span{font-size:10.5px;padding:3px 8px}.applabels b{font-size:11px}}
-.vessel{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:136px;height:190px;border:4px solid #a9c0d6;border-top:none;border-radius:0 0 16px 16px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(226,239,250,.28));overflow:hidden;box-shadow:inset 0 -16px 26px rgba(120,160,200,.2),inset 0 0 0 1px rgba(255,255,255,.7);transition:box-shadow .2s}
+.vessel{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:136px;height:190px;border:4px solid #a9c0d6;border-top:none;border-radius:0 0 16px 16px;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(226,239,250,.06) 45%,rgba(255,255,255,.13));overflow:hidden;box-shadow:inset 0 -16px 26px rgba(120,160,200,.2),inset 0 0 0 1px rgba(255,255,255,.7);transition:box-shadow .2s}
 .vessel.tube{width:64px;height:200px;border-radius:0 0 30px 30px}
 .vessel.flask{width:152px;height:182px;border-radius:6px 6px 30px 30px;border-top:4px solid #a9c0d6}.vessel.flask:before{display:none}.vessel.flask:after{height:120px;top:26px}
 .vessel.drop{border-color:#14b8a6;box-shadow:0 0 0 4px rgba(20,184,166,.35),inset 0 -16px 26px rgba(120,160,200,.2)}
@@ -2322,6 +2322,11 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 #sheet select option,#detail select option{background:#fff!important;color:#0b2545!important}
 #sheet input::placeholder,#sheet textarea::placeholder{color:#7d97b5!important}
 #sheet select:disabled{background:#eef4fb!important;color:#4a6a8c!important}
+/* v452: إخفاء النتائج والاستنتاج حتى إكمال كل الخطوات */
+#sheet .reswait{display:none;margin:0 0 12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.28);color:#e8f2fb;font-size:14.5px;font-weight:700;line-height:1.8}
+#sheet:not(.done) .reswait{display:block}
+#sheet:not(.done) .resgate{display:none}
+#sheet:not(.done) #appLabels{display:none}
 /* v449: تباين النصوص — عناصر بقيت داكنة على خلفية داكنة داخل بطاقة المعمل */
 .applabels .lb,.applabels .lb b,.applabels .lb i,.applabels b{color:#dcebf9!important}
 #sheet .shelf .lb,#sheet .shelf .lb b,#sheet .shelf .lb i{color:#dcebf9!important}
@@ -6667,16 +6672,16 @@ function openDetail(id,_nav){
             </div>
             <div class="gear" id="gearShelf"${d.id==='discharge'?' style="display:none"':''}>
               ${usesHeat(d)?'<div class="gtool" data-gear="burner" title="اضغط لتشغيل الموقد أو إطفائه"><i>🔥</i><span data-i18n="gear.burner">موقد بنزن</span></div>':''}
-              <div class="gtool" data-gear="thermo" title="اسحب للمنضدة أو اضغط"><i>🌡️</i><span data-i18n="gear.thermo">مقياس حرارة</span></div>
-              ${hasSolid?'<div class="gtool" data-gear="balance" title="اسحب للمنضدة أو اضغط"><i>⚖️</i><span data-i18n="gear.balance">ميزان رقمي</span></div>':''}
-              <div class="gtool" data-gear="stirrer" title="اسحب للمنضدة أو اضغط"><i>🌀</i><span data-i18n="gear.stirrer">قضيب تحريك</span></div>
-              ${hasLiquid?'<div class="gtool" data-gear="pipette" title="اسحب للمنضدة أو اضغط"><i>💧</i><span data-i18n="gear.pipette">ماصة ٥ mL</span></div>':''}
+              ${M.t?'<div class="gtool" data-gear="thermo" title="اسحب للمنضدة أو اضغط"><i>🌡️</i><span data-i18n="gear.thermo">مقياس حرارة</span></div>':''}
+              ${M.m?'<div class="gtool" data-gear="balance" title="اسحب للمنضدة أو اضغط"><i>⚖️</i><span data-i18n="gear.balance">ميزان رقمي</span></div>':''}
+              ${hasLiquid?'<div class="gtool" data-gear="stirrer" title="اسحب للمنضدة أو اضغط"><i>🌀</i><span data-i18n="gear.stirrer">قضيب تحريك</span></div>':''}
+              ${(hasLiquid&&M.v)?'<div class="gtool" data-gear="pipette" title="اسحب للمنضدة أو اضغط"><i>💧</i><span data-i18n="gear.pipette">ماصة ٥ mL</span></div>':''}
             </div>
             <div class="dock" id="dock"><span class="ph" data-i18n="lab.dock">اسحب الأداة من الأعلى إلى المنضدة (أو اضغط عليها) لاستخدامها في التجربة</span></div>
             <div class="tools">
               ${d.heat?'<button class="tool heat" id="heatBtn" disabled>🔥 <span data-i18n="lab.heat">سخّن</span></button>':''}
               ${d.elec?'<button class="tool heat" id="heatBtn" disabled>⚡ شغّل التيار</button>':''}
-              ${hasLiquid?'<button class="tool" id="burBtn">🧪 <span data-i18n="lab.bur">أضف 1.0 mL بالسحاحة</span></button>':''}
+              ${(hasLiquid&&M.b)?'<button class="tool" id="burBtn">🧪 <span data-i18n="lab.bur">أضف 1.0 mL بالسحاحة</span></button>':''}
               ${d.id==='neut'?'<button class="tool tit-open" id="titBtn">📈 مختبر المعايرة والمنحنى</button>':''}
               ${ST.teacher?'<button class="tool" id="presentBtn">🖥️ عرض كبير</button>':''}
               <button class="tool" id="partBtn">⚛️ <span data-i18n="lab.part">مستوى الجزيئات</span></button>
@@ -6729,10 +6734,13 @@ function openDetail(id,_nav){
           </div>
         </div>
         <div>
+          <div class="reswait">🔒 أكمل خطوات التجربة كلها أولًا، ثم تظهر هنا الملاحظة والتفسير والاستنتاج.</div>
+          <div class="resgate">
           <div class="panel"><h4>النتائج والاستنتاج</h4>
             <div class="note" style="margin:0 0 6px"><b>الملاحظة:</b> ${d.obs.join(' — ')}</div>
             <div class="note" style="margin:0 0 6px"><b>التفسير العلمي:</b> ${d.eqn}</div>
             <div class="note" style="margin:0"><b>الاستنتاج:</b> ${d.conc}</div>
+          </div>
           </div>
           <div class="panel" style="margin-top:12px"><h4>تطبيق من الحياة</h4><div class="note" style="margin:0">${d.app}</div></div>
         </div>
@@ -7058,7 +7066,9 @@ const CHEM={
     var CLEARV=/حمض|هيدروكلوريك|إيثانويك|خل|ماء|هكسان|إيثانول|هيدروكسيد|كلوريد الصوديوم|نترات|يوديد|بيكربونات|كبريتات الصوديوم|كبريتات خارصين|ثيوكبريتات|أمونيا|بروتين|فوق أكسيد/;
     var COLORV=/نحاس|برمنجنات|يود|فينولفثالين|دليل|بندكت|كوبالت|كبريت|حديد/;
     var clearAll=added.length>0;
-    added.forEach(function(a){ if(!CLEARV.test(a.name)||COLORV.test(a.name)) clearAll=false; });
+    added.forEach(function(a){
+      if(/خارصين|حديد|مغنيسيوم|مسمار|سلك|قطعة|شريط|رخم|فحم|رمل|ملح الطعام|سكر|قطع/.test(a.name)) return;
+      if(!CLEARV.test(a.name)||COLORV.test(a.name)) clearAll=false; });
     /* راسب من الأيونات الموجودة في المحلول */
     var precip=null;
     for(var k in SOLUB){
@@ -7667,6 +7677,7 @@ function setupLab(d){
     if(rl&&t0) rl.textContent=t0.n;})();
   let mass=0;
   function paint(){
+    try{var _sh=document.getElementById('sheet'); if(_sh){ var _std=!!document.getElementById('stepList'); var _ok=true; if(_std){ _ok=false; try{_ok=stepsAllOk();}catch(e){} } _sh.classList.toggle('done', _ok); }}catch(e){}
     if(d.id==='cond'){ const nm=(stackItems||[]).map(function(x){return x.n;}).join(' ');
       const lit=/ملح/.test(nm);
       const bEl=document.querySelector('#bench'); if(bEl) bEl.classList.toggle('lit', lit);
@@ -7698,7 +7709,7 @@ function setupLab(d){
       liquid.style.background=st.precip
         ? 'linear-gradient(180deg,rgba(255,255,255,.92) 0%,'+st.precip[1]+' 42%,'+st.precip[1]+' 100%)'
         : (st.clear
-            ? 'linear-gradient(180deg,rgba(255,255,255,.95) 0 3px,rgba(232,246,255,.34) 4px,rgba(214,238,252,.22) 60%,rgba(196,228,248,.26) 100%)'
+            ? 'linear-gradient(180deg,#ffffff 0 2px,#d9ebfa 3px,#cfe5f7 55%,#bfd9f1 100%)'
             : 'linear-gradient(180deg,rgba(255,255,255,.95) 0 3px,rgba(120,190,235,.55) 4px,rgba(96,170,225,.42) 60%,rgba(58,138,200,.48) 100%),'+st.color);
       liquid.style.opacity=st.precip?'.96':'1';
       const bench=document.querySelector('.bench');
@@ -7991,7 +8002,7 @@ function setupLab(d){
     setTimeout(()=>{ if(GEN!==window.SHEET_GEN) return; stopMix(); mergeStack(); runFx(d,parts); },3000);
     setTimeout(()=>{
       if(GEN!==window.SHEET_GEN) return;
-      hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs');
+      hint.textContent=d.doneMsg||'تم التفاعل ✔'; d.doneP=true; markStep('obs'); try{document.getElementById('sheet').classList.add('done');}catch(e){}
       const gb=$('#gainBox'); if(gb){ gb.classList.add('on'); }
       if(String(d.eq||'').trim()||String(d.eqn||'').trim()) $('#eqBox').style.display='block';
       if(d.twoLayer) twoLayerPaint();
@@ -8885,7 +8896,17 @@ function spreadFx(host,color,toPct,ms,dir){
 function diffuseLiquid(color,fromBottom){
   const L=document.querySelector('#liquid'); if(!L) return;
   const s=spreadFx(L,color,100,1600,fromBottom?'up':'down');
-  setTimeout(function(){ L.style.background=color; if(s&&s.parentNode) s.remove(); },1720);
+  setTimeout(function(){
+    /* v452: محلول شفاف عديم اللون لا يصبح كتلة بيضاء — يبقى زجاجًا شفافًا بخط سطح فقط */
+    var m=/^#([0-9a-f]{6})$/i.exec(String(color||''));
+    var light=false;
+    if(m){ var r=parseInt(m[1].slice(0,2),16),g=parseInt(m[1].slice(2,4),16),b=parseInt(m[1].slice(4,6),16);
+      light=((0.2126*r+0.7152*g+0.0722*b)/255)>0.72; }
+    L.style.background=light
+      ? 'linear-gradient(180deg,#ffffff 0 2px,#d9ebfa 3px,#cfe5f7 55%,#bfd9f1 100%)'
+      : color;
+    if(s&&s.parentNode) s.remove();
+  },1720);
 }
 function dissolveFx(parts){
   const pw=document.querySelector('#powder');
