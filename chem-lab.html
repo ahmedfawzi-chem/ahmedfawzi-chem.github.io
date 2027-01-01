@@ -653,17 +653,17 @@ body.in-view .wrap{padding-top:4px}
 /* shelf of reagents (draggable) */
 .shelf{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .bottle{width:86px;cursor:grab;user-select:none;text-align:center;touch-action:none}
-.bottle .body{position:relative;height:56px;border-radius:8px 8px 10px 10px;border:2px solid #c7d6e6;background:linear-gradient(#ffffff,#ffffff);box-shadow:var(--shadow2);overflow:hidden}
-.bottle .body .fill{position:absolute;inset-inline:0;bottom:0;height:62%;transition:height .2s}
+.bottle .body{position:relative;height:56px;border-radius:8px 8px 10px 10px;border:2px solid rgba(196,220,240,.85);background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(226,240,252,.08));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 10px rgba(4,14,28,.28);overflow:hidden}
+.bottle .body .fill{position:absolute;inset-inline:0;bottom:0;height:62%;opacity:.88;transition:height .2s}
 .bottle .cap{height:9px;width:22px;margin:0 auto;background:#94a3b8;border-radius:4px 4px 0 0}
-.bottle.gas .body{border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#fbfdff,#eef5fb)!important;border-color:#cfe0ee}
+.bottle.gas .body{border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(238,245,251,.10))!important;border-color:rgba(207,224,238,.85)}
 .bottle.gas .body .fill{display:none}
 .bottle.gas .cap{width:14px;height:7px;border-radius:3px 3px 0 0;background:#8fa6b8}
 .bottle.gas .body:before{content:"";position:absolute;inset-inline-start:50%;transform:translateX(-50%);top:8px;width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.9)}
 .bottle.gas .body:after{content:"";position:absolute;inset-inline-start:50%;transform:translateX(-50%);bottom:9px;width:38px;height:16px;border-radius:50%;background:rgba(191,219,254,.35)}
 .bottle.solid .body .fill{height:36%;border-radius:50% 50% 0 0/70% 70% 0 0;opacity:.95}
 .bottle.solid .cap{background:#a8b6c4}
-.bottle .lb{font-size:9.6px;font-weight:800;color:#1c3f66;margin-top:4px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.bottle .lb{font-size:9.6px;font-weight:800;color:#d7e9fa;margin-top:4px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .bottle.drag{opacity:.35}
 .bottle.done .body{border-color:#bfe9d2}
 .bottle.done .cap{background:#0b9a63}
@@ -4336,8 +4336,8 @@ function spectrumSceneHTML(d){
     /* ===== نسخة الهاتف: تركيب رأسي وأحجام أكبر ===== */
     return '<div class="spscene" id="spScene"><svg viewBox="0 0 360 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
       '<defs><linearGradient id="spRain" x1="0" y1="0" x2="1" y2="0">'+
-        '<stop offset="0" stop-color="#8a2be2"/><stop offset=".2" stop-color="#3f6bff"/><stop offset=".4" stop-color="#37e0c0"/>'+
-        '<stop offset=".6" stop-color="#ffe066"/><stop offset=".8" stop-color="#ff8a3c"/><stop offset="1" stop-color="#ff3b3b"/>'+
+        '<stop offset="0" stop-color="#ff3b3b"/><stop offset=".2" stop-color="#ff8a3c"/><stop offset=".4" stop-color="#ffe066"/>'+
+        '<stop offset=".6" stop-color="#37e0c0"/><stop offset=".8" stop-color="#3f6bff"/><stop offset="1" stop-color="#8a2be2"/>'+
       '</linearGradient></defs>'+
       '<text x="180" y="30" text-anchor="middle" font-size="15.5" font-weight="800" fill="#eaf6ff">طيف الانبعاث: خطوط… لا شريط متصل</text>'+
       '<text x="180" y="56" text-anchor="middle" font-size="12.5" font-weight="800" fill="#cfe6f7">أنبوب هيدروجين + محزوز طيف</text>'+
@@ -4357,14 +4357,16 @@ function spectrumSceneHTML(d){
         '<text x="72" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٦٥٦</text>'+
         '<text x="154" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٤٨٦</text>'+
         '<text x="214" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">٤٣٤</text>'+
+        '<text x="264" y="348" text-anchor="middle" font-size="11" font-weight="700" fill="#cfe6f7">٤١٠</text>'+
+        '<text x="180" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a9c6dc">الأطوال الموجية بالنانومتر (nm)</text>'+
       '</g>'+
       '<g id="spLines2" opacity="0">'+
-        '<rect x="62" y="248" width="4" height="84" fill="#ff7a45"/>'+
-        '<rect x="90" y="248" width="4" height="84" fill="#ff5a5a"/>'+
-        '<rect x="126" y="248" width="4" height="84" fill="#ffb03c"/>'+
-        '<rect x="188" y="248" width="4" height="84" fill="#ffe066"/>'+
-        '<rect x="240" y="248" width="4" height="84" fill="#7ee787"/>'+
-        '<rect x="286" y="248" width="4" height="84" fill="#5ef0c0"/>'+
+        '<rect x="62" y="248" width="4" height="84" fill="#ff7a45"/><text x="64" y="348" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cfe6f7">٦٦٨</text>'+
+        '<rect x="90" y="248" width="4" height="84" fill="#ff5a5a"/><text x="92" y="348" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cfe6f7">٥٨٧</text>'+
+        '<rect x="126" y="248" width="4" height="84" fill="#ffb03c"/><text x="128" y="348" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cfe6f7">٥٠١</text>'+
+        '<rect x="188" y="248" width="4" height="84" fill="#ffe066"/><text x="190" y="348" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cfe6f7">٤٩٢</text>'+
+        '<rect x="240" y="248" width="4" height="84" fill="#7ee787"/><text x="242" y="348" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cfe6f7">٤٧١</text>'+
+        '<rect x="286" y="248" width="4" height="84" fill="#5ef0c0"/><text x="288" y="348" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cfe6f7">٤٤٧</text>'+
       '</g>'+
       '<text id="spCap" x="180" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#a9c6dc">اضغط: وصّل الأنبوب بمصدر الجهد</text>'+
       '<rect class="sp-hit" id="spHit" x="40" y="70" width="280" height="150" fill="transparent"/>'+
@@ -4372,8 +4374,8 @@ function spectrumSceneHTML(d){
   }
   return '<div class="spscene" id="spScene"><svg viewBox="0 0 725 372" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<defs><linearGradient id="spRain" x1="0" y1="0" x2="1" y2="0">'+
-      '<stop offset="0" stop-color="#8a2be2"/><stop offset=".2" stop-color="#3f6bff"/><stop offset=".4" stop-color="#37e0c0"/>'+
-      '<stop offset=".6" stop-color="#ffe066"/><stop offset=".8" stop-color="#ff8a3c"/><stop offset="1" stop-color="#ff3b3b"/>'+
+      '<stop offset="0" stop-color="#ff3b3b"/><stop offset=".2" stop-color="#ff8a3c"/><stop offset=".4" stop-color="#ffe066"/>'+
+      '<stop offset=".6" stop-color="#37e0c0"/><stop offset=".8" stop-color="#3f6bff"/><stop offset="1" stop-color="#8a2be2"/>'+
     '</linearGradient></defs>'+
     '<text x="362" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">طيف الانبعاث: خطوط… لا شريط متصل</text>'+
     '<text x="362" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">أنبوب هيدروجين + محزوز طيف</text>'+
@@ -4392,14 +4394,16 @@ function spectrumSceneHTML(d){
       '<text x="392" y="222" text-anchor="middle" font-size="9" font-weight="700" fill="#cfe6f7">٦٥٦</text>'+
       '<text x="472" y="222" text-anchor="middle" font-size="9" font-weight="700" fill="#cfe6f7">٤٨٦</text>'+
       '<text x="524" y="222" text-anchor="middle" font-size="9" font-weight="700" fill="#cfe6f7">٤٣٤</text>'+
+      '<text x="568" y="222" text-anchor="middle" font-size="9" font-weight="700" fill="#cfe6f7">٤١٠</text>'+
+      '<text x="506" y="236" text-anchor="middle" font-size="8.5" font-weight="700" fill="#a9c6dc">الطول الموجي بالنانومتر (nm)</text>'+
     '</g>'+
     '<g id="spLines2" opacity="0">'+
-      '<rect x="382" y="160" width="3" height="44" fill="#ff7a45"/>'+
-      '<rect x="400" y="160" width="3" height="44" fill="#ff5a5a"/>'+
-      '<rect x="432" y="160" width="3" height="44" fill="#ffb03c"/>'+
-      '<rect x="486" y="160" width="3" height="44" fill="#ffe066"/>'+
-      '<rect x="540" y="160" width="3" height="44" fill="#7ee787"/>'+
-      '<rect x="588" y="160" width="3" height="44" fill="#5ef0c0"/>'+
+      '<rect x="382" y="160" width="3" height="44" fill="#ff7a45"/><text x="384" y="222" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe6f7">٦٦٨</text>'+
+      '<rect x="400" y="160" width="3" height="44" fill="#ff5a5a"/><text x="402" y="222" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe6f7">٥٨٧</text>'+
+      '<rect x="432" y="160" width="3" height="44" fill="#ffb03c"/><text x="434" y="222" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe6f7">٥٠١</text>'+
+      '<rect x="486" y="160" width="3" height="44" fill="#ffe066"/><text x="488" y="222" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe6f7">٤٩٢</text>'+
+      '<rect x="540" y="160" width="3" height="44" fill="#7ee787"/><text x="542" y="222" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe6f7">٤٧١</text>'+
+      '<rect x="588" y="160" width="3" height="44" fill="#5ef0c0"/><text x="590" y="222" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cfe6f7">٤٤٧</text>'+
     '</g>'+
     '<text id="spGas" x="506" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#eaf6ff" opacity="0">الهيدروجين</text>'+
     '<text id="spCap" x="362" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">اضغط: وصّل الأنبوب بمصدر الجهد</text>'+
@@ -4702,6 +4706,14 @@ function equilibriumSceneHTML(d){
     '<path id="eqLiq" d="M334 186 h62 v52 a31 31 0 0 1 -62 0 z" fill="#e8a7c4"/>'+
     '<text id="eqState" x="365" y="232" text-anchor="middle" font-size="11" font-weight="800" fill="#5b3f52">وردي</text>'+
     '<text x="365" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#a9c6dc">وردي ⇌ أزرق — التفاعل عكوس</text>'+
+    '<g id="eqAddAcid" style="cursor:pointer">'+
+      '<rect x="196" y="296" width="150" height="34" rx="17" fill="rgba(47,111,208,.85)" stroke="#8ec2ff" stroke-width="2"/>'+
+      '<text x="271" y="318" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">أضِف حمض HCl</text>'+
+    '</g>'+
+    '<g id="eqAddWater" style="cursor:pointer">'+
+      '<rect x="380" y="296" width="150" height="34" rx="17" fill="rgba(232,167,196,.9)" stroke="#ffd0e2" stroke-width="2"/>'+
+      '<text x="455" y="318" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4a2436">أضِف ماء مقطر</text>'+
+    '</g>'+
     '<rect class="eq-hit" id="eqHit" x="250" y="120" width="230" height="150" fill="transparent"/>'+
     '</svg><div class="fhint" id="eqHint">اضغط: أضف ماء مقطر</div></div>';
 }
@@ -8318,14 +8330,16 @@ function setupLab(d){
         try{ markStep('s4'); }catch(e){} }
       run(); }); } }
   if(d.id==='equilibrium'){ var _eq=document.querySelector('#eqHit'),_el=document.querySelector('#eqLiq'),_es=document.querySelector('#eqState'),_eh=document.querySelector('#eqHint'),_en=0;
-    if(_eq){ _eq.addEventListener('click',function(){ if(_en>=2) return; _en++;
-      if(_en===1){ if(_el) _el.setAttribute('fill','#2f6fd0'); if(_es){ _es.textContent='أزرق'; _es.setAttribute('fill','#eaf2ff'); }
-        if(_eh) _eh.textContent='زدنا حمض HCl: الاتزان اتحرك ناحية الأزرق';
-        try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} }
-      else { if(_el) _el.setAttribute('fill','#e8a7c4'); if(_es){ _es.textContent='وردي'; _es.setAttribute('fill','#5b3f52'); }
-        if(_eh) _eh.textContent='زدنا ماء: الاتزان رجع ناحية الوردي — التفاعل عكوس';
-        try{ markStep('s3'); markStep('s4'); }catch(e){} }
-      run(); }); } }
+    var _ea=document.querySelector('#eqAddAcid'),_ew=document.querySelector('#eqAddWater');
+    var _toBlue=function(){ if(_el) _el.setAttribute('fill','#2f6fd0'); if(_es){ _es.textContent='أزرق'; _es.setAttribute('fill','#eaf2ff'); }
+      if(_eh) _eh.textContent='زيادة أيون Cl⁻ بالحمض تحرّك الاتزان نحو CoCl₄²⁻ الأزرق';
+      try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} try{run();}catch(e){} };
+    var _toPink=function(){ if(_el) _el.setAttribute('fill','#e8a7c4'); if(_es){ _es.textContent='وردي'; _es.setAttribute('fill','#5b3f52'); }
+      if(_eh) _eh.textContent='إضافة الماء تعيد الاتزان نحو [Co(H₂O)₆]²⁺ الوردي — التفاعل عكوس';
+      try{ markStep('s3'); markStep('s4'); }catch(e){} try{run();}catch(e){} };
+    if(_ea) _ea.addEventListener('click',_toBlue);
+    if(_ew) _ew.addEventListener('click',_toPink);
+    if(_eq){ _eq.addEventListener('click',function(){ _en++; if(_en%2) _toBlue(); else _toPink(); }); } }
   if(d.id==='alloys'){ var _al=document.querySelector('#alHit'),_as=document.querySelector('#alStrip'),_ab=document.querySelector('#alBent'),_ap=document.querySelector('#alPuddle'),_ah=document.querySelector('#alHint'),_an=0;
     if(_al){ _al.addEventListener('click',function(){ if(_an>=3) return; _an++;
       if(_an===1){ if(_as) _as.setAttribute('opacity','1');
