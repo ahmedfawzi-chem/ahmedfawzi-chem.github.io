@@ -3237,7 +3237,7 @@ aim:'أن يتعرّف الطالب على التسامي كتغير حالة م
 safe:'أبخرة اليود سامة ومهيجة — تُجرى بكميات صغيرة جدًا وداخل دولاب تهوية، ولا يُستنشق البخار.',
 tools:[{n:'بلورات يود',c:'#6b3fa0',q:1},{n:'كأس زجاجي',c:'#eaf6ff',q:1},{n:'طبق بارد',c:'#dbe7f2',q:1}],
 fx:['color','whitesmoke'],resColor:'#efe6ff',
-eq:'I₂(s) ⇌ I₂(g)',eqn:'التسامي: انتقال مباشر من الحالة الصلبة إلى الغازية دون انصهار. والتبريد يعيد البخار إلى بلورات صلبة (ترسيب).',
+eq:'I₂(s) ⇌ I₂(g)',eqn:'التسامي هو انتقال اليود مباشرة من الحالة الصلبة إلى الغازية دون انصهار. أما تكوّن البلورات على الطبق البارد فهو ترسيب (عكس التسامي): تحوّل الغاز مباشرة إلى صلب.',
 obs:['بخار بنفسجي كثيف يملأ الكأس','لا تظهر أي بلورات سائلة في الطريق','بلورات دقيقة تتكوّن على الطبق البارد'],
 app:'يُستخدم التسامي في تجفيف الأطعمة بالتجميد، وفي الثلج الجاف (ثاني أكسيد الكربون الصلب).',
 conc:'بعض المواد الصلبة تتسامى مباشرة إلى غاز عند ثبات ظروف معينة، والعملية قابلة للعكس بالتبريد.',
@@ -4093,12 +4093,14 @@ function waterSceneHTML(d){
       '<line x1="282" y1="120" x2="294" y2="120" stroke="#7ea6c4" stroke-width="1.6"/><line x1="282" y1="160" x2="294" y2="160" stroke="#7ea6c4" stroke-width="1.6"/><line x1="282" y1="200" x2="294" y2="200" stroke="#7ea6c4" stroke-width="1.6"/>'+
       '<line x1="516" y1="120" x2="528" y2="120" stroke="#7ea6c4" stroke-width="1.6"/><line x1="516" y1="160" x2="528" y2="160" stroke="#7ea6c4" stroke-width="1.6"/><line x1="516" y1="200" x2="528" y2="200" stroke="#7ea6c4" stroke-width="1.6"/>'+
     '</g>'+
-    '<text id="wtVolH" x="264" y="112" text-anchor="end" font-size="12" font-weight="800" fill="#eaf6ff" opacity="0">٢٠ mL</text>'+
-    '<text id="wtVolO" x="548" y="112" text-anchor="start" font-size="12" font-weight="800" fill="#eaf6ff" opacity="0">١٠ mL</text>'+
+    '<text id="wtVolH" x="258" y="206" text-anchor="end" font-size="12" font-weight="800" fill="#eaf6ff" opacity="0">٢٠ mL</text>'+
+    '<text id="wtVolO" x="556" y="206" text-anchor="start" font-size="12" font-weight="800" fill="#eaf6ff" opacity="0">١٠ mL</text>'+
     '<rect class="wt-gas" id="wtGasH" x="286" y="80" width="40" height="100" rx="5" fill="#f2f9ff"/>'+
     '<rect class="wt-gas" id="wtGasO" x="484" y="80" width="40" height="50" rx="5" fill="#f2f9ff"/>'+
     '<rect x="300" y="176" width="12" height="60" rx="3" fill="#4b5563"/>'+
-    '<rect x="498" y="62" width="12" height="174" rx="3" fill="#4b5563"/>'+
+    '<rect x="498" y="176" width="12" height="60" rx="3" fill="#4b5563"/>'+
+    '<rect x="303" y="62" width="6" height="118" fill="#6b7280"/>'+
+    '<rect x="501" y="62" width="6" height="118" fill="#6b7280"/>'+
     '<g class="wt-cur" id="wtCur">'+bubL+bubR+'</g>'+
     '<text x="306" y="250" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f3b57">هيدروجين H₂</text>'+
     '<text x="504" y="250" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f3b57">أكسجين O₂</text>'+
@@ -4359,7 +4361,7 @@ function spectrumSceneHTML(d){
         '<stop offset=".6" stop-color="#37e0c0"/><stop offset=".8" stop-color="#3f6bff"/><stop offset="1" stop-color="#8a2be2"/>'+
       '</linearGradient></defs>'+
       '<text x="180" y="30" text-anchor="middle" font-size="15.5" font-weight="800" fill="#eaf6ff">طيف الانبعاث: خطوط… لا شريط متصل</text>'+
-      '<text x="180" y="56" text-anchor="middle" font-size="12.5" font-weight="800" fill="#cfe6f7">أنبوب هيدروجين + محزوز طيف</text>'+
+      '<text id="spTitle2" x="180" y="56" text-anchor="middle" font-size="12.5" font-weight="800" fill="#cfe6f7">أنبوب هيدروجين + محزوز طيف</text>'+
       '<rect x="70" y="78" width="220" height="54" rx="27" fill="rgba(226,240,252,.18)" stroke="#9db6cd" stroke-width="3"/>'+
       '<rect id="spGlow" x="76" y="84" width="208" height="42" rx="21" fill="#ff8fc0" opacity="0"/>'+
       '<text id="spTubeLbl" x="180" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe6f7">أنبوب هيدروجين</text>'+
@@ -4398,7 +4400,7 @@ function spectrumSceneHTML(d){
       '<stop offset=".6" stop-color="#37e0c0"/><stop offset=".8" stop-color="#3f6bff"/><stop offset="1" stop-color="#8a2be2"/>'+
     '</linearGradient></defs>'+
     '<text x="362" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#eaf6ff">طيف الانبعاث: خطوط… لا شريط متصل</text>'+
-    '<text x="362" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">أنبوب هيدروجين + محزوز طيف</text>'+
+    '<text id="spTitle2" x="362" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#cfe6f7">أنبوب هيدروجين + محزوز طيف</text>'+
     '<rect x="120" y="168" width="150" height="40" rx="19" fill="rgba(226,240,252,.18)" stroke="#9db6cd" stroke-width="3"/>'+
     '<rect id="spGlow" x="126" y="174" width="138" height="28" rx="14" fill="#ff8fc0" opacity="0"/>'+
     '<text id="spTubeLbl" x="195" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#cfe6f7">أنبوب هيدروجين</text>'+
@@ -8243,7 +8245,7 @@ function setupLab(d){
         try{ markStep('s2'); markStep('s3'); }catch(e){} }
       else { if(_sl) _sl.setAttribute('opacity','0'); if(_sl2) _sl2.setAttribute('opacity','1');
         if(_sgas) _sgas.textContent='غاز آخر (هيليوم)';
-        if(_stl) _stl.textContent='أنبوب هيليوم';
+        if(_stl) _stl.textContent='أنبوب هيليوم'; var _spt=document.querySelector('#spTitle2'); if(_spt) _spt.textContent='أنبوب هيليوم + محزوز طيف';
         if(_scp) _scp.textContent='نفس المحزوز وغاز مختلف: خطوط بمواضع وألوان تانية';
         if(_sh) _sh.textContent='كل غاز له بصمة خطوط مختلفة';
         try{ markStep('s4'); }catch(e){} }
@@ -8533,7 +8535,7 @@ function setupLab(d){
     if(_st){ _st.addEventListener('click',function(){ if(_stN>=2) return; _stN++;
       if(_stN===1){ try{ markStep('s0'); markStep('s1'); markStep('s2'); }catch(e){} if(_st2) _st2.textContent='المشبك والفلفل يستقران على السطح: غشاء التوتر السطحي يحملهما'; }
       else { if(_sts) _sts.classList.add('on');
-        if(_stc){ _stc.style.transform='translateY(16px)'; _stc.style.opacity='.85'; }
+        if(_stc){ _stc.style.transition='transform .9s ease, opacity .9s ease'; _stc.style.transform='translateY(26px) scale(.82) rotate(9deg)'; _stc.style.opacity='.45'; }
         document.querySelectorAll('.st-pep').forEach(function(x){
           var cx=+x.getAttribute('cx'), cy=+x.getAttribute('cy');
           var dx=(cx-362)/106, dy=(cy-216)/28, m=Math.max(Math.abs(dx),Math.abs(dy))||1;
@@ -8600,7 +8602,7 @@ function setupLab(d){
       if(_wt2) _wt2.textContent='التيار يمر: فقاعات تتصاعد عند القطبين';
       setTimeout(function(){ if(_wh) _wh.classList.add('on'); if(_wo) _wo.classList.add('on');
         var _vh=document.querySelector('#wtVolH'),_vo=document.querySelector('#wtVolO'); if(_vh) _vh.setAttribute('opacity','1'); if(_vo) _vo.setAttribute('opacity','1');
-        try{ markStep('s3'); }catch(e){} if(_wt2) _wt2.textContent='غازان مختلفان: هيدروجين عند السالب وأكسجين عند الموجب'; },3600);
+        try{ markStep('s3'); }catch(e){} if(_wt2) _wt2.textContent='غازان مختلفان: هيدروجين ٢٠ mL عند السالب وأكسجين ١٠ mL عند الموجب'; },3600);
       setTimeout(function(){ if(_wt2) _wt2.textContent='حجم الهيدروجين ضعف الأكسجين (٢ : ١)'; try{ markStep('s4'); }catch(e){} },8200);
       run(); }); } }
   if(d.id==='nh3'){ var _nh=document.querySelector('#nhHit'),_nhg=document.querySelector('#nhGas'),_nhc=document.querySelector('#nhCloud'),_nhl=document.querySelector('#nhLab'),_nh2=document.querySelector('#nhHint');
