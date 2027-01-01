@@ -2751,7 +2751,7 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 
   <section class="view" id="view-data">
     <div class="view-head"><h2>بيانات الطلاب على هذا الجهاز</h2>
-      <p>نتائج الطلاب المحفوظة على هذا الجهاز. لو التتبّع مفعّل، بتوصل لمعلمك كمان.</p></div>
+      <p>نتائج الطلاب المحفوظة على هذا الجهاز. وإذا كان التتبّع مفعّلًا تصل النتائج إلى معلمك أيضًا.</p></div>
     <div id="dataBox"></div></section>
   <section class="view" id="view-prog">
     <div class="view-head"><h2>تقدّمي وشاراتي</h2>
@@ -4093,8 +4093,8 @@ function waterSceneHTML(d){
       '<line x1="282" y1="120" x2="294" y2="120" stroke="#7ea6c4" stroke-width="1.6"/><line x1="282" y1="160" x2="294" y2="160" stroke="#7ea6c4" stroke-width="1.6"/><line x1="282" y1="200" x2="294" y2="200" stroke="#7ea6c4" stroke-width="1.6"/>'+
       '<line x1="516" y1="120" x2="528" y2="120" stroke="#7ea6c4" stroke-width="1.6"/><line x1="516" y1="160" x2="528" y2="160" stroke="#7ea6c4" stroke-width="1.6"/><line x1="516" y1="200" x2="528" y2="200" stroke="#7ea6c4" stroke-width="1.6"/>'+
     '</g>'+
-    '<text id="wtVolH" x="258" y="206" text-anchor="end" font-size="12" font-weight="800" fill="#eaf6ff" opacity="0">٢٠ mL</text>'+
-    '<text id="wtVolO" x="556" y="206" text-anchor="start" font-size="12" font-weight="800" fill="#eaf6ff" opacity="0">١٠ mL</text>'+
+    '<text id="wtVolH" x="256" y="206" text-anchor="end" font-size="12.5" font-weight="800" fill="#0d2f4a" opacity="0">٢٠ mL</text>'+
+    '<text id="wtVolO" x="558" y="206" text-anchor="start" font-size="12.5" font-weight="800" fill="#0d2f4a" opacity="0">١٠ mL</text>'+
     '<rect class="wt-gas" id="wtGasH" x="286" y="80" width="40" height="100" rx="5" fill="#f2f9ff"/>'+
     '<rect class="wt-gas" id="wtGasO" x="484" y="80" width="40" height="50" rx="5" fill="#f2f9ff"/>'+
     '<rect x="300" y="176" width="12" height="60" rx="3" fill="#4b5563"/>'+
@@ -9174,7 +9174,26 @@ function renderNb(){
   });
 }
 
+function teacherUnlocked(){ try{ return sessionStorage.getItem('chemLabTeacher')==='1'; }catch(e){ return false; } }
 function renderData(){
+  if(!teacherUnlocked()){
+    var hasPin=''; try{ hasPin=localStorage.getItem('chemLabTeacherPin')||''; }catch(e){}
+    $('#dataBox').innerHTML='<div class="lib-item"><div class="h">🔒 هذه الصفحة للمعلم</div>'+
+      '<div class="note">'+(hasPin?'أدخل رمز المعلم لعرض نتائج الطلاب.':'اختر رمزًا للمعلم (٤ أرقام على الأقل) لتصبح هذه الصفحة مقفلة على الطلاب.')+'</div>'+
+      '<div class="tools" style="margin-top:8px"><input id="tPin" type="password" inputmode="numeric" placeholder="رمز المعلم" style="padding:9px 12px;border-radius:10px;border:1px solid #cfdcea;font-family:inherit;font-size:14px;min-width:180px">'+
+      '<button class="tool go" id="tPinGo">دخول</button></div>'+
+      '<div class="note" id="tPinMsg" style="color:#a02121;min-height:18px"></div></div>';
+    var go=document.getElementById('tPinGo');
+    if(go) go.onclick=function(){
+      var v=(document.getElementById('tPin')||{}).value||'';
+      if(!hasPin){ if(v.length<4){ document.getElementById('tPinMsg').textContent='الرمز قصير — ٤ أرقام على الأقل.'; return; }
+        try{ localStorage.setItem('chemLabTeacherPin',v); sessionStorage.setItem('chemLabTeacher','1'); }catch(e){}
+        renderData(); return; }
+      if(v===hasPin){ try{ sessionStorage.setItem('chemLabTeacher','1'); }catch(e){} renderData(); }
+      else { document.getElementById('tPinMsg').textContent='الرمز غير صحيح.'; }
+    };
+    return;
+  }
   const rows=(ST.results||[]).slice().reverse();
   const st=ST.student;
   $('#dataBox').innerHTML=`<div class="lib-item"><div class="h">${st?st.name+' — '+st.cls:'لم يسجّل بياناته بعد'}</div>
