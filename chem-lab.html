@@ -2322,6 +2322,12 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 #sheet select option,#detail select option{background:#fff!important;color:#0b2545!important}
 #sheet input::placeholder,#sheet textarea::placeholder{color:#7d97b5!important}
 #sheet select:disabled{background:#eef4fb!important;color:#4a6a8c!important}
+/* v446: زر EN مخفي — الترجمة الكاملة غير جاهزة، فلا نعرض ترجمة جزئية */
+#langBtn,.langbtn{display:none!important}
+/* v446: أرقام تدريج السحاحة في مختبر المعايرة (٠ أعلى و٥٠ أسفل) */
+.tl-bur .tl-scale{position:absolute;left:-32px;top:0;height:146px;width:24px;pointer-events:none}
+.tl-bur .tl-scale span{position:absolute;right:0;transform:translateY(-50%);font:700 7.5px/1 system-ui;color:#d6e8f8}
+.tl-bur .tl-scale span::after{content:'';position:absolute;right:-7px;top:50%;width:6px;height:1px;background:rgba(226,244,255,.9)}
 .view input,.view textarea,.view select{background:#fff!important;color:#0b2545!important;border-color:#8fc0ea!important}
 .view select option{background:#fff!important;color:#0b2545!important}
 .view select:disabled{background:#eef4fb!important;color:#4a6a8c!important}
@@ -2558,6 +2564,7 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
           <div class="tl-bur" id="tlBur" aria-hidden="true">
             <span class="tl-bur-tube"><i id="tlBurFill"></i></span>
             <span class="tl-grad"></span>
+            <span class="tl-scale" aria-hidden="true"><span style="top:0%">0</span><span style="top:20%">10</span><span style="top:40%">20</span><span style="top:60%">30</span><span style="top:80%">40</span><span style="top:100%">50</span></span>
             <span class="tl-tap" id="tlTap"></span>
           </div>
           <div class="tl-flask" id="tlFlask" aria-hidden="true"><div class="tl-clip"><span class="tl-liq" id="tlFlaskLiq"></span></div><svg class="tl-glass" viewBox="0 0 104 116" preserveAspectRatio="none" aria-hidden="true"><path d="M40 6 L40 44 L12 102 Q8 112 20 112 L84 112 Q96 112 92 102 L64 44 L64 6" fill="rgba(255,255,255,.07)" stroke="rgba(216,240,255,.85)" stroke-width="3" stroke-linejoin="round"/><path d="M35 6 L69 6" stroke="rgba(216,240,255,.9)" stroke-width="3" stroke-linecap="round"/><path d="M42 22 L42 40 M62 22 L62 40" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/></svg></div>
@@ -2575,7 +2582,8 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
           <button id="tlOpen">افتح الصنبور — نقطة</button>
           <button id="tlFast" class="ghost">أضف 1.0 mL</button>
           <button id="tlClose" class="ghost">أغلق وسجّل القراءة</button>
-          <button id="tlReset" class="ghost">إعادة</button>
+          <button id="tlReset" class="ghost">↺ محاولة جديدة</button>
+          <button id="tlResetAll" class="ghost">⟲ إعادة الافتراضي</button>
         </div>
         <div class="tl-reads">
           <div><b id="tlV0">0.00</b><span>قراءة ابتدائية</span></div>
@@ -3628,7 +3636,7 @@ function askStudent(){
 function addPts(n){ST.pts=(ST.pts||0)+n;save();paintStats();}
 function paintStats(){
   const n=Object.keys(ST.done||{}).length;
-  const a=$('#stDone'),b=$('#stPts'); if(a)a.textContent=arN(n)+' منجزة'; if(b)b.textContent=arN(ST.pts||0)+' نقطة';
+  const a=$('#stDone'),b=$('#stPts'); if(a)a.textContent=arPlural(n,CNT_DONE); if(b)b.textContent=arPlural(ST.pts||0,CNT_PT);
 }
 /* ===== النجوم ولوحة التميّز ===== */
 function studentName(){return (ST.student&&ST.student.name)||'';}
@@ -5665,7 +5673,7 @@ function renderBrowse(){
       return '<button class="sec" style="--c:'+sg.c+'" data-g="'+sg.k+'">'+
         '<span class="g-badge">'+arN(sg.k)+'</span>'+
         '<div class="t">'+sg.name+'</div>'+
-        '<div class="meta-row"><i>'+(un===1?'وحدة واحدة':arN(un)+' وحدات')+'</i><i>'+arN(n)+' تجربة</i><i class="ok">'+arN(dn)+' منجزة</i></div>'+
+        '<div class="meta-row"><i>'+arPlural(un,CNT_UNIT)+'</i><i>'+arPlural(n,CNT_EXP)+'</i><i class="ok">'+arPlural(dn,CNT_DONE)+'</i></div>'+
         '<div class="sec-note">'+sg.desc+'</div>'+
         '<div class="sec-go">ادخل الصف ›</div></button>';
     }).join('')+'</div>';
@@ -5676,7 +5684,7 @@ function renderBrowse(){
   /* ---- بند التجارب اليومية ---- */
   if(browse.g===4){
     const list=gradeExperiments(4);
-    body.innerHTML='<div class="browse-h">تجارب يومية · '+arN(list.length)+' تجربة</div>'+
+    body.innerHTML='<div class="browse-h">تجارب يومية · '+arPlural(list.length,CNT_EXP)+'</div>'+
       '<div style="background:#fff4e6;border:1px solid #f3d7b0;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;line-height:1.85;color:#5b4a33">هذه التجارب تجري حولك كل يوم في المطبخ والبيت، ونفس قواعد الكيمياء التي درستها هي التي تفسّرها.</div>'+
       '<div class="grid">'+list.map(cardHTML).join('')+'</div>';
     bindCards();
@@ -5700,7 +5708,7 @@ function renderBrowse(){
         html+='<button class="sec" style="--c:'+c+'" data-t="'+t+'">'+
           '<span class="g-badge">'+arN(t)+'</span>'+
           '<div class="t">'+T.n+'</div>'+
-          '<div class="meta-row"><i>'+arN(un)+' وحدات</i><i>'+arN(n)+' تجربة</i></div>'+
+          '<div class="meta-row"><i>'+arPlural(un,CNT_UNIT)+'</i><i>'+arPlural(n,CNT_EXP)+'</i></div>'+
           '<div class="sec-note">'+T.b+'</div>'+
           '<div class="sec-go">ادخل الفصل ›</div></button>';
       }
@@ -5783,7 +5791,7 @@ const LIB={
  'غاز ميثان':{f:'CH₄',st:'غاز',col:'عديم اللون',props:'قابل للاشتعال، أخف من الهواء',uses:'وقود الطبخ',prec:'خطر انفجار'},
  'غاز أمونيا (نشادر)':{f:'NH₃',st:'غاز',col:'عديم اللون',props:'قلوي، رائحة نفاذة، يذوب في الماء',uses:'الأسمدة والتنظيف',prec:'خانق — تهوية جيدة'},
  'أكسجين + لهب':{f:'O₂',st:'غاز',col:'عديم اللون',props:'يدعم الاحتراق',uses:'الاحتراق والاتحاد مع الفلزات',prec:'مؤكسد — أبعد اللهب عن المواد القابلة للاشتعال'},
- 'محلول برمنجنات البوتاسيوم':{f:'KMnO₄',st:'محلول',col:'بنفسجي',props:'مؤكسد قوي',uses:'الأكسدة والتحليل',prec:'يصبع الجلد — حذر'},
+ 'محلول برمنجنات البوتاسيوم':{f:'KMnO₄',st:'محلول',col:'بنفسجي',props:'مؤكسد قوي',uses:'الأكسدة والتحليل',prec:'يُصبغ الجلد — حذر'},
  'مسمار حديد نظيف':{f:'Fe',st:'صلب',col:'رمادي',props:'فلز متوسط النشاط، يصدأ بالماء والأكسجين',uses:'الإنشاءات',prec:'آمن'},
  'سلك نحاس':{f:'Cu',st:'صلب',col:'أحمر بني',props:'فلز أقل نشاطًا من الهيدروجين، موصل جيد',uses:'الأسلاك والطلاء',prec:'آمن'},
  'حبيبات خارصين':{f:'Zn',st:'صلب',col:'رمادي مزرق',props:'فلز نشط يطرد الهيدروجين من الأحماض',uses:'الجلفنة والبطاريات',prec:'آمن'},
@@ -5800,22 +5808,116 @@ const LIB={
  'إيثانول':{f:'C₂H₅OH',st:'سائل',col:'عديم اللون',props:'كحول سريع الاشتعال',uses:'وقود ومذيب',prec:'قابل للاشتعال — بعيدًا عن اللهب'},
  'كربونات نحاس خضراء ': {f:'CuCO₃',st:'صلب',col:'أخضر',props:'تتفكك بالحرارة',uses:'التحلل الحراري',prec:'ضار بالاستنشاق'}
 };
-function libOf(name){return LIB[name]||{f:'—',st:'—',col:'—',props:'مادة مستخدمة في تجارب المنصة',uses:'—',prec:'اتبع إرشادات المعلم'};}
+/* ===== v446: بيانات المواد الناقصة + توحيد الأسماء + بحث بالمرادفات ===== */
+const LIB_EXTRA={
+ 'ماء':{f:'H₂O',st:'سائل',col:'عديم اللون',props:'مذيب قطبي، يغلي عند ١٠٠ °س ويتجمد عند ٠ °س',uses:'تحضير المحاليل وإجراء التفاعلات',prec:'آمن'},
+ 'ملح طعام':{f:'NaCl',st:'صلب',col:'أبيض',props:'ملح متعادل يذوب في الماء، ومحلوله يوصل الكهرباء',uses:'تحضير المحاليل القياسية',prec:'آمن'},
+ 'محلول كبريتات خارصين':{f:'ZnSO₄ (aq)',st:'محلول',col:'عديم اللون',props:'يحتوي أيونات الخارصين الثنائي والكبريتات',uses:'الخلية الجلفانية والطلاء الكهربائي',prec:'مهيّج — لا يُشرب'},
+ 'لوح نحاس':{f:'Cu',st:'صلب',col:'أحمر بني',props:'فلز أقل نشاطًا من الهيدروجين وموصل جيد',uses:'أقطاب الخلايا والأسلاك',prec:'آمن'},
+ 'محلول أمونيا مركز':{f:'NH₃ (aq)',st:'محلول',col:'عديم اللون',props:'قاعدة ضعيفة ذات رائحة نفّاذة',uses:'التنظيف والتفاعلات القاعدية',prec:'خانق — تهوية جيدة'},
+ 'فلفل أسود مطحون':{f:'خليط',st:'صلب',col:'أسود',props:'مسحوق لا يذوب في الماء',uses:'تجربة فصل المخاليط بالكهرباء الساكنة',prec:'آمن'},
+ 'سائل غسيل':{f:'خليط',st:'سائل',col:'أزرق أو أخضر',props:'خافض للتوتر السطحي يذوب في الماء',uses:'تجارب التوتر السطحي والتنظيف',prec:'لا يُشرب'},
+ 'بلورات يود':{f:'I₂',st:'صلب',col:'بنفسجي داكن',props:'تتسامى بالحرارة وتعطي بخارًا بنفسجيًا',uses:'التسامي والكشف عن النشا',prec:'مهيّج — بعيدًا عن العين'},
+ 'ملح صوديوم':{f:'NaCl',st:'صلب',col:'أبيض',props:'يعطي لهبًا أصفر في اختبار اللهب',uses:'اختبار اللهب',prec:'آمن'},
+ 'ملح بوتاسيوم':{f:'KCl',st:'صلب',col:'أبيض',props:'يعطي لهبًا بنفسجيًا باهتًا في اختبار اللهب',uses:'اختبار اللهب',prec:'آمن'},
+ 'ملح نحاس':{f:'CuCl₂',st:'صلب',col:'أخضر مزرق',props:'يعطي لهبًا أخضر مزرقًا في اختبار اللهب',uses:'اختبار اللهب',prec:'مهيّج'},
+ 'قرص فوّار':{f:'NaHCO₃ + حمض ستريك',st:'صلب',col:'أبيض',props:'يتفكك في الماء ويعطي ثاني أكسيد الكربون',uses:'تجارب تكون الغاز',prec:'آمن'},
+ 'خليط رمل وملح في ماء':{f:'خليط',st:'خليط',col:'بني عكر',props:'مكوّنات مختلفة الحجم والذوبان',uses:'الفصل بالترشيح والتبخير',prec:'آمن'},
+ 'غاز هيدروجين في أنبوب تفريغ':{f:'H₂',st:'غاز',col:'عديم اللون',props:'أخف الغازات، يعطي ضوءًا ورديًا في أنبوب التفريغ',uses:'مطياف الانبعاث',prec:'قابل للاشتعال'},
+ 'شريحة ليثيوم صغيرة':{f:'Li',st:'صلب',col:'فضي',props:'أخف الفلزات وأشدها نشاطًا',uses:'البطاريات وتجارب نشاط الفلزات',prec:'خطر — يُحفظ تحت زيت معدني'},
+ 'هكسان':{f:'C₆H₁₄',st:'سائل',col:'عديم اللون',props:'هيدروكربون غير قطبي لا يذوب في الماء',uses:'استخلاص اليود والفصل بالمذيب',prec:'قابل للاشتعال'},
+ 'بلورات كبريتات نحاس مائية (زرقاء)':{f:'CuSO₄·5H₂O',st:'صلب',col:'أزرق',props:'تفقد ماء التبلور بالحرارة ويتحول إلى مسحوق أبيض',uses:'تجربة الماء المتبلر',prec:'مهيّج'},
+ 'هواء (أكسجين)':{f:'O₂',st:'غاز',col:'عديم اللون',props:'يدعم الاحتراق ويشكّل ٢١٪ من الهواء',uses:'الاحتراق وصدأ الحديد',prec:'مؤكسد'},
+ 'محاليل أيونية في أنابيب':{f:'محاليل أملاح',st:'محاليل',col:'مختلفة',props:'تحتوي أيونات حرة توصّل الكهرباء',uses:'تجربة التوصيل الكهربائي',prec:'آمنة نسبيًا'},
+ 'محلول ثيوكبريتات صوديوم':{f:'Na₂S₂O₃ (aq)',st:'محلول',col:'عديم اللون',props:'يتفاعل مع الحمض ويعطي راسبًا أصفر',uses:'تجارب سرعة التفاعل',prec:'آمن نسبيًا'},
+ 'محلول فوق أكسيد الهيدروجين':{f:'H₂O₂ (aq)',st:'محلول',col:'عديم اللون',props:'مؤكسد يتفكك إلى ماء وأكسجين',uses:'تطهير الجروح وتجارب العامل المساعد',prec:'مهيّج للجلد'},
+ 'مسحوق ثاني أكسيد المنجنيز':{f:'MnO₂',st:'صلب',col:'أسود',props:'عامل مساعد يسرّع تفكك فوق أكسيد الهيدروجين',uses:'تجربة العامل المساعد',prec:'آمن نسبيًا'},
+ 'محلول كلوريد كوبالت وردي':{f:'CoCl₂ (aq)',st:'محلول',col:'وردي',props:'يتحول إلى أزرق عند الجفاف',uses:'الكشف عن الماء وتجارب الاتزان',prec:'مهيّج'},
+ 'أنبوب تفريغ مغلق بغاز النيون':{f:'Ne',st:'غاز',col:'عديم اللون',props:'غاز نبيل يعطي ضوءًا أحمر برتقاليًا في التفريغ',uses:'إضاءة النيون ومطياف الانبعاث',prec:'آمن'},
+ 'شريط سبيكة وود':{f:'Bi–Pb–Sn–Cd',st:'صلب',col:'رمادي',props:'سبيكة تنصهر عند درجة حرارة منخفضة',uses:'تجربة الانصهار والسبائك',prec:'يُتعامل بقفازات'},
+ 'محلول نشا':{f:'(C₆H₁₀O₅)ₙ',st:'محلول',col:'عكر أبيض',props:'يعطي لونًا أزرق داكنًا مع اليود',uses:'الكشف عن اليود وتجارب الإنزيمات',prec:'آمن'},
+ 'محلول يود':{f:'I₂ (aq)',st:'محلول',col:'بني',props:'يود مذاب في محلول يوديد البوتاسيوم',uses:'الكشف عن النشا',prec:'مهيّج'},
+ 'محلول بروتين (بياض بيض)':{f:'بروتين',st:'محلول',col:'شفاف عكر',props:'يتخثر بالحرارة والأحماض',uses:'اختبارات الكشف عن البروتين',prec:'آمن'},
+ 'هيدروكسيد صوديوم':{f:'NaOH',st:'صلب أو محلول',col:'أبيض',props:'قاعدة قوية تتعادل مع الأحماض',uses:'المعايرة والتنظيف',prec:'كاوٍ — قفازات'},
+ 'محلول جلوكوز':{f:'C₆H₁₂O₆ (aq)',st:'محلول',col:'عديم اللون',props:'سكر أحادي مختزل',uses:'اختبار بندكت',prec:'آمن'},
+ 'كاشف بندكت':{f:'Cu²⁺ في وسط قلوي',st:'محلول',col:'أزرق',props:'يعطي راسبًا أحمر طوبيًا مع السكريات المختزلة',uses:'الكشف عن الجلوكوز',prec:'مهيّج'},
+ 'مسامير حديد':{f:'Fe',st:'صلب',col:'رمادي',props:'فلز متوسط النشاط يصدأ بالماء والأكسجين',uses:'تجارب الصدأ',prec:'آمن'},
+ 'قطبا جرافيت':{f:'C',st:'صلب',col:'أسود',props:'قطب خامل موصل للكهرباء',uses:'التحليل الكهربائي',prec:'آمن'},
+ 'ماء + هواء':{f:'H₂O + O₂',st:'خليط',col:'عديم اللون',props:'شرطان لصدأ الحديد',uses:'تجارب الصدأ',prec:'آمن'},
+ 'كلوريد كالسيوم':{f:'CaCl₂',st:'صلب',col:'أبيض',props:'مادة ماصة للرطوبة تمتص الماء من الهواء',uses:'تجارب الصدأ وتجفيف الغازات',prec:'مهيّج'},
+ 'كاشف بيكربونات':{f:'NaHCO₃ (aq)',st:'محلول',col:'عديم اللون',props:'يعطي ثاني أكسيد الكربون في الماء',uses:'تجربة البناء الضوئي',prec:'آمن'}
+};
+Object.assign(LIB,LIB_EXTRA);
+/* أسماء مكرّرة تُدمج في اسم واحد */
+const LIB_ALIAS={
+ 'حمض هيدروكلوريك مخفف':'حمض هيدروكلوريك',
+ 'محلول نترات الفضة الشفاف':'محلول نترات الفضة',
+ 'محلول يود بني':'محلول يود',
+ 'هكسان (هيدروكربون)':'هكسان',
+ 'محلول كبريتات نحاس (كأس)':'محلول كبريتات نحاس',
+ 'محلول كبريتات خارصين (كأس)':'محلول كبريتات خارصين',
+ 'كبريتات نحاس مخففة':'محلول كبريتات نحاس',
+ 'مسحوق رخام':'قطع رخام',
+ 'كأس ماء':'ماء'
+};
+/* أدوات وأجهزة لا تُعرض في مكتبة المواد الكيميائية */
+const LIB_SKIP=new Set(['قنطرة ملحية + سلك ومصباح','محقنة هواء محكمة','ثقل صغير','مشبك ورق معدني','بطارية + مصباح','دورق زجاجي','بالون','كأس زجاجي','طبق بارد','سلك نيكروم نظيف','مكعب فلزي','محزوز طيف','دورق مخروطي بسدادة','أنابيب اختبار','نبات إلوديا','طبقان','مروحة','شمس','أسطوانة بوتاجاز','موقد بوتاجاز','مصباح','ماء ساخن','ماء بارد']);
+/* مرادفات البحث: كلمة الطالب ← كلمات تساويها أو تدل عليها */
+const LIB_SYN=[
+ {k:['معايره','تصحيح','معايرة','تصحيح المعايره'],x:['معايره','تصحيح','تعادل','سحاحه','فينولفثالين','هيدروكسيد صوديوم','حمض هيدروكلوريك','دليل']},
+ {k:['ph','بي اتش','حموضه','حمضيه','الرقم الهيدروجيني'],x:['ph','حموضه','حمضي','هيدروجيني','فينولفثالين','ميثيل برتقالي','بروموثيمول','حمض','قاعده']},
+ {k:['ترسيب','راسب','مترسب'],x:['راسب','ترسيب','نترات الفضة','كلوريد الباريوم','يوديد البوتاسيوم','نترات الرصاص','كبريتات']},
+ {k:['صدأ','اكسده','تاكسد'],x:['صدأ','اكسده','اكسجين','حديد','مؤكسد']},
+ {k:['تحلل','تفكك حراري'],x:['تحلل','تفكك','كربونات','حرارة']},
+ {k:['غاز','تكون غاز','فقاعات'],x:['غاز','ثاني اكسيد الكربون','هيدروجين','اكسجين','فقاعات']},
+ {k:['نشاط الفلزات','سلسله النشاط','فلز نشط'],x:['نشاط','فلز','صوديوم','بوتاسيوم','كالسيوم','خارصين','مغنيسيوم','نحاس']},
+ {k:['توصيل','موصل','الكهرباء'],x:['توصيل','موصل','كهرباء','ايونات','جرافيت','محلول']},
+ {k:['اختبار اللهب','اللهب'],x:['لهب','اختبار اللهب','صوديوم','بوتاسيوم','نحاس','ليثيوم']},
+ {k:['سبيكه','سبائك','انصهار'],x:['سبيكه','سبائك','انصهار','درجة الانصهار']},
+ {k:['مؤشر','دليل','كاشف'],x:['دليل','كاشف','فينولفثالين','ميثيل برتقالي','بروموثيمول','بندكت','نشا']},
+ {k:['ماء','الماء'],x:['ماء','مذيب','محلول']}
+];
+function libNorm(v){
+  return String(v||'').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[ؤئ]/g,'ء').replace(/ـ/g,'')
+    .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/\s+/g,' ').trim();
+}
+function libToolName(t){ return typeof t==='string'? t : ((t&&t.n)||''); }
+function libOf(name){
+  const n=LIB_ALIAS[name]||name;
+  return LIB[n]||{f:'—',st:'—',col:'—',props:'مادة مستخدمة في تجارب المنصة',uses:'—',prec:'اتبع إرشادات المعلم'};
+}
 function renderLib(){
   const q=($('#libq')?.value||'').trim();
-  const names=[...new Set(DATA.flatMap(d=>d.tools.map(t=>t.n)))].filter(n=>!q||n.includes(q));
-  $('#libList').innerHTML=names.map(n=>{
+  const qn=libNorm(q);
+  let terms=[];
+  if(qn){
+    terms=[qn];
+    LIB_SYN.forEach(g=>{ if(g.k.some(k=>qn.includes(libNorm(k))||libNorm(k).includes(qn))) terms=terms.concat(g.x.map(libNorm)); });
+    terms=[...new Set(terms)];
+  }
+  const raw=[...new Set(DATA.flatMap(d=>d.tools.map(libToolName)).filter(Boolean))];
+  const names=[...new Set(raw.map(n=>LIB_ALIAS[n]||n))].filter(n=>!LIB_SKIP.has(n));
+  const rows=names.map(n=>{
     const L=libOf(n);
-    const ex=DATA.filter(d=>d.tools.some(t=>t.n===n)).map(d=>d.t);
+    const ex=DATA.filter(d=>d.tools.some(t=>{const tn=libToolName(t); return tn&&(LIB_ALIAS[tn]||tn)===n;})).map(d=>d.t);
+    const hay=libNorm([n,L.f,L.st,L.col,L.props,L.uses,ex.join(' ')].join(' '));
+    return {n,L,ex,hay};
+  }).filter(r=>!terms.length||terms.some(t=>r.hay.includes(t)));
+  $('#libList').innerHTML=rows.map(r=>{
+    const L=r.L;
     return `<div class="lib-item">
-      <div class="h">${n} <span class="f">${L.f}</span></div>
+      <div class="h">${r.n} <span class="f">${L.f}</span></div>
       <div class="kv" style="margin-top:6px">
         <b>الحالة</b><span>${L.st} · ${L.col}</span>
         <b>الخواص</b><span>${L.props}</span>
         <b>الاستخدامات</b><span>${L.uses}</span>
         <b>احتياطات</b><span>${L.prec}</span>
-        <b>تجاربها</b><span>${ex.join(' · ')}</span>
-      </div></div>`;}).join('')||'<div class="empty">لا توجد مادة بهذا الاسم</div>';
+        <b>تجاربها</b><span>${r.ex.join(' · ')}</span>
+      </div></div>`;}).join('')||'<div class="empty">لا توجد مادة مطابقة. جرّب كلمة أقصر مثل «حمض» أو «ترسيب» أو «معايرة».</div>';
 }
 document.addEventListener('input',e=>{if(e.target.id==='libq')renderLib();});
 
@@ -6350,7 +6452,7 @@ function openDetail(id,_nav){
                 <rect x="60" y="126" width="70" height="8" rx="4" fill="#94a3b8"/>
                 <rect x="126" y="40" width="28" height="252" rx="9" fill="#f7fbff" stroke="#a9cbe2" stroke-width="2"/>
                 <rect id="burLiq" x="128.5" y="42" width="23" height="0" fill="#bfe3f7"/>
-                ${[0,5,10,15,20,25,30,35,40,45,50].map(n=>{const y=(290-n*4.92).toFixed(1);const big=n%10===0;return `<line x1="126" y1="${y}" x2="${big?112:118}" y2="${y}" stroke="#9fbdd4" stroke-width="1.1"/><text x="${big?107:113}" y="${(+y+3).toFixed(1)}" font-size="7.5" fill="#6b8299" text-anchor="end">${n}</text>`;}).join('')}
+                ${[0,5,10,15,20,25,30,35,40,45,50].map(n=>{const y=(44+n*4.92).toFixed(1);const big=n%10===0;return `<line x1="126" y1="${y}" x2="${big?112:118}" y2="${y}" stroke="#9fbdd4" stroke-width="1.1"/><text x="${big?107:113}" y="${(+y+3).toFixed(1)}" font-size="7.5" fill="#6b8299" text-anchor="end">${n}</text>`;}).join('')}
                 <circle cx="140" cy="298" r="10" fill="#0f9d8f"/>
                 <rect id="titHandle" x="140" y="295" width="19" height="6" rx="3" fill="#0b7c73" transform="rotate(0 140 298)"/>
                 <path d="M136 307 L144 307 L141 326 L139 326 Z" fill="#a9cbe2"/>
@@ -6531,7 +6633,8 @@ function openDetail(id,_nav){
               ${ST.teacher?'<button class="tool" id="presentBtn">🖥️ عرض كبير</button>':''}
               <button class="tool" id="partBtn">⚛️ <span data-i18n="lab.part">مستوى الجزيئات</span></button>
               <button class="tool sfx-toggle" type="button" id="labSfx" aria-pressed="true" title="إيقاف صوت التفاعلات">🔊 الصوت</button>
-              <button class="tool reset" id="resetBtn">↺ <span data-i18n="lab.reset">إعادة من البداية</span></button>
+              <button class="tool reset" id="resetBtn">↺ <span data-i18n="lab.reset">محاولة جديدة</span></button>
+              <button class="tool reset" id="resetAll" type="button">⟲ إعادة الافتراضي</button>
             </div>
             <div class="instr" id="instr">
               <div class="instr-t" data-i18n="instr.t">لوحة الأجهزة والقراءات</div>
@@ -6624,6 +6727,7 @@ function openDetail(id,_nav){
 
   (function(){const tb=new URLSearchParams(location.search).get('tab'); if(tb){const p=$('#pane-'+tb); if(p) setTimeout(()=>p.scrollIntoView({block:'start'}),260);}})();
   $('#resetBtn').onclick=()=>{ try{if(window.__labStop)window.__labStop();}catch(e){} clearTimers();setupLab(d); };
+  const raBtn=$('#resetAll'); if(raBtn) raBtn.onclick=()=>{ if(!confirm('سيُصفَّر كل ما نفّذته في هذه التجربة، وتعود المتغيرات إلى قيمها الافتراضية. هل تريد المتابعة؟')) return; try{if(window.__labStop)window.__labStop();}catch(e){} clearTimers(); try{ if(ST.ans&&ST.ans[d.id]){ delete ST.ans[d.id]; save(); } }catch(e){} setupLab(d); };
 }
 
 
@@ -6631,7 +6735,7 @@ function openDetail(id,_nav){
 /* ================= واجهة عربية / إنجليزية ================= */
 const I18N={
  ar:{'nav.exp':'🧪 التجارب','nav.lib':'📚 مكتبة المواد','nav.nb':'📓 دفتر المختبر','nav.prog':'🏅 تقدّمي','nav.data':'📋 بيانات الطلاب',
-   'lab.heat':'سخّن','lab.bur':'أضف 1.0 mL بالسحاحة','lab.part':'مستوى الجزيئات','lab.reset':'إعادة من البداية',
+   'lab.heat':'سخّن','lab.bur':'أضف 1.0 mL بالسحاحة','lab.part':'مستوى الجزيئات','lab.reset':'محاولة جديدة',
    'lab.dock':'اسحب الأداة من الأعلى إلى المنضدة (أو اضغط عليها) لاستخدامها في التجربة',
    'meter.vol':'الحجم mL','meter.tmp':'الحرارة °C','meter.steps':'خطوات','meter.mass':'الميزان g','meter.bur':'السحاحة mL',
    'gear.burner':'موقد بنزن','gear.thermo':'مقياس حرارة','gear.balance':'ميزان رقمي','gear.stirrer':'قضيب تحريك','gear.pipette':'ماصة ٥ mL',
@@ -8998,6 +9102,17 @@ const st=document.createElement('style');
 st.textContent='@keyframes wiggle{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 6px)) rotate(-1.6deg)}75%{transform:translateX(calc(-50% + 6px)) rotate(1.6deg)}}.rod{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}';
 document.head.appendChild(st);
 function arN(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);}
+/* صيغ العدّ العربية الموحّدة: ١ مفرد، ٢ مثنى، ٣-١٠ جمع قلة، ١١+ مفرد منصوب */
+const CNT_UNIT={one:'وحدة واحدة',two:'وحدتان',few:'وحدات',many:'وحدة'};
+const CNT_EXP={one:'تجربة واحدة',two:'تجربتان',few:'تجارب',many:'تجربة'};
+const CNT_DONE={one:'واحدة منجزة',two:'منجزتان',few:'منجزة',many:'منجزة'};
+const CNT_PT={one:'نقطة واحدة',two:'نقطتان',few:'نقاط',many:'نقطة'};
+function arPlural(n,f){
+  n=Math.max(0,Math.round(n||0));
+  if(n===1)return f.one; if(n===2)return f.two;
+  const d=n%100;
+  return arN(n)+' '+((d>=3&&d<=10)?f.few:f.many);
+}
 document.getElementById('heroStart').onclick=()=>{goBrowse(0,'');const b=document.getElementById('browseBar');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});};
 (function(){const sp=new URLSearchParams(location.search);const s=+sp.get('sec');if(s>=1&&s<=3){browse={g:s,u:''};}
   try{const l=localStorage.getItem('chem-lang'); if(l==='en'||l==='ar')LANG=l;}catch(e){}
@@ -9010,7 +9125,7 @@ renderBrowse();paintStats();
 {const pf=$('#pfull'); if(pf){ pf.onclick=function(ev){ if(ev.target&&(ev.target.id==='pfullGo'||ev.target.id==='pfullSkip')) return; closePraiseFull(); };
  const pfGo=$('#pfullGo'); if(pfGo) pfGo.onclick=function(){ closePraiseFull(); closeSheetNow(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},320); };
  const pfSk=$('#pfullSkip'); if(pfSk) pfSk.onclick=function(){ closePraiseFull(); };}}
-{const pr=$('#praise'); if(pr) pr.onclick=function(ev){ if(ev.target&&ev.target.id==='praiseGo') return; pr.classList.remove('on'); }; const pg=$('#praiseGo'); if(pg) pg.onclick=function(){ $('#praise').classList.remove('on'); closeSheetNow(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},260); };}$('#stExp').textContent=arN(DATA.length)+' تجربة';
+{const pr=$('#praise'); if(pr) pr.onclick=function(ev){ if(ev.target&&ev.target.id==='praiseGo') return; pr.classList.remove('on'); }; const pg=$('#praiseGo'); if(pg) pg.onclick=function(){ $('#praise').classList.remove('on'); closeSheetNow(); showView('prog'); setTimeout(function(){var hb=$('#honorBoard'); if(hb) hb.scrollIntoView({block:'start'});},260); };}$('#stExp').textContent=arPlural(DATA.length,CNT_EXP);
 (function(){
   const q0=new URLSearchParams(location.search);
   if(q0.get('lab')==='tit'){ setTimeout(()=>showView('tit'),150); return; }
@@ -9177,15 +9292,25 @@ const TITLAB=(function(){
     if(c.width!==W*dpr){ c.width=W*dpr; c.height=H*dpr; }
     const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
     g.clearRect(0,0,W,H);
-    const pad={l:40,r:12,t:26,b:22};
+    const pad={l:40,r:12,t:26,b:26};
     const vmax=Math.max(2*veq(), 10);
     const X=v=>pad.l+(v/vmax)*(W-pad.l-pad.r);
     const Y=p=>pad.t+(1-p/14)*(H-pad.t-pad.b);
     g.strokeStyle='rgba(255,255,255,.14)'; g.lineWidth=1;
     for(let p=0;p<=14;p+=2){ g.beginPath(); g.moveTo(pad.l,Y(p)); g.lineTo(W-pad.r,Y(p)); g.stroke(); }
     g.fillStyle='#9fc4dd'; g.font='10px system-ui'; g.textAlign='right';
-    for(let p=0;p<=14;p+=7){ g.fillText(String(p), pad.l-7, Y(p)+3.5); }
+    for(let p=0;p<=14;p+=7){ g.fillText(arN(p), pad.l-7, Y(p)+3.5); }
     g.fillText('pH', pad.l-7, 12);
+    /* ترقيم محور الحجم كل ٥ mL */
+    g.font='10px system-ui'; g.textAlign='center'; g.textBaseline='top';
+    for(let v=0;v<=vmax+0.001;v+=5){
+      const x=X(v);
+      g.strokeStyle='rgba(255,255,255,.09)'; g.lineWidth=1;
+      g.beginPath(); g.moveTo(x,pad.t); g.lineTo(x,H-pad.b); g.stroke();
+      g.fillStyle='#9fc4dd'; g.fillText(arN(v), x, H-pad.b+5);
+    }
+    g.textBaseline='alphabetic';
+    g.textAlign='right'; g.fillStyle='#9fc4dd'; g.fillText('mL', W-pad.r, 12);
     g.textAlign='start';
     // equivalence line — مخفي في وضع التحدي لأنه يكشف الجواب
     if(!S.challenge){
@@ -9199,7 +9324,7 @@ const TITLAB=(function(){
       const last=curvePts[curvePts.length-1];
       g.fillStyle='#38bdf8'; g.beginPath(); g.arc(X(last.v),Y(last.p),4,0,7); g.fill();
     }
-    g.fillStyle='#9fc4dd'; g.fillText('mL', W-pad.r-14, H-6);
+
   }
 
   /* ---------- الرؤية الجزيئية ---------- */
@@ -9334,7 +9459,8 @@ const TITLAB=(function(){
     const o=$s('#tlOpen'); if(o) o.onclick=()=>drop(0.05);
     const f=$s('#tlFast'); if(f) f.onclick=()=>drop(1);
     const c=$s('#tlClose'); if(c) c.onclick=closeTap;
-    const r=$s('#tlReset'); if(r) r.onclick=()=>{ reset(true); toastMsg('تمت الإعادة — الأجهزة كما هي.'); };
+    const r=$s('#tlReset'); if(r) r.onclick=()=>{ reset(true); toastMsg('محاولة جديدة — المتغيرات والأجهزة كما هي.'); };
+    const ra=$s('#tlResetAll'); if(ra) ra.onclick=()=>{ reset(false); toastMsg('أُعيدت التجربة إلى إعداداتها الافتراضية.'); };
     const ck=$s('#tlCheck'); if(ck) ck.onclick=check;
     const sv=$s('#tlSaveNb'); if(sv) sv.onclick=saveNb;
     const ch=$s('#tlChallenge'); if(ch) ch.onchange=()=>{ S.challenge=ch.checked; render(); };
