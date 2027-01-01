@@ -2300,6 +2300,32 @@ body.in-view #topnav{background:linear-gradient(#0f2d52,#0b2545);border-color:rg
 #view-fill .fillleg span{font-size:11.5px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:2px 10px}
 
 </style>
+<style id="v445css">
+/* v445: قراءة النصوص — ساحة التجربة داكنة، ونصوص البطاقات الفاتحة داكنة */
+#sheet .bench{background:radial-gradient(120% 100% at 50% 0%,#153a5c,#0b2545 72%)!important;border-color:rgba(160,200,240,.25)!important}
+#sheet .titbox div,#sheet .titbox b,#sheet .titbox span,#sheet .titbox p,#sheet .titbox label{color:#254a6d!important}
+#sheet .titbox .titread div{color:#5b6b7f!important}
+#sheet .titbox .titread b{color:#0b2545!important}
+#sheet #titHint{color:#254a6d!important}
+#sheet .titbox .titbtn{background:linear-gradient(135deg,#0e3a63,#1e6fb8)!important;color:#fff!important;border:0!important}
+#sheet .titbox .titbtn:disabled{opacity:.55!important}
+/* حقول دفتر المختبر: قيم داكنة على خلفية بيضاء */
+.nb-input{background:#fff!important;color:#0b2545!important}
+.nb-input::placeholder{color:#8ba6c6!important}
+#nbWrap .note,#nbWrap label{color:#cfe3f5!important}
+#nbList .nb-entry h5,#nbList .nb-entry .h{color:#fff!important}
+#nbList .nb-entry .note{color:#d6e6f6!important}
+#nbList .nb-entry .d{color:#a9c6dc!important}
+#nbList .nb-entry .note b{color:#9fe8d8!important}
+/* كل حقول الإدخال والقوائم: خلفية بيضاء ونص داكن — كانت بيضاء على بيضاء */
+#sheet input,#sheet textarea,#sheet select,#detail input,#detail textarea,#detail select{background:#fff!important;color:#0b2545!important;border-color:#8fc0ea!important}
+#sheet select option,#detail select option{background:#fff!important;color:#0b2545!important}
+#sheet input::placeholder,#sheet textarea::placeholder{color:#7d97b5!important}
+#sheet select:disabled{background:#eef4fb!important;color:#4a6a8c!important}
+.view input,.view textarea,.view select{background:#fff!important;color:#0b2545!important;border-color:#8fc0ea!important}
+.view select option{background:#fff!important;color:#0b2545!important}
+.view select:disabled{background:#eef4fb!important;color:#4a6a8c!important}
+</style>
 </head>
 <body>
 <div id="intro" class="intro" role="dialog" aria-label="مقدمة المعمل الافتراضي للكيمياء الرقمية">
@@ -5281,9 +5307,16 @@ function sfGateCheck(){
   const g=document.getElementById('sfGate'); if(!g) return;
   g.style.display = sfPassed() ? 'none' : 'flex';
 }
-document.addEventListener('DOMContentLoaded',function(){ setTimeout(sfGateCheck,300); });
+document.addEventListener('DOMContentLoaded',function(){ setTimeout(sfGateCheck,300); setTimeout(function(){try{roleApply();}catch(e){}},400); });
 
+function roleApply(){
+  const b=document.querySelector('#topnav .navbtn[data-view="data"]');
+  if(b) b.style.display=(ST&&ST.teacher)?'':'none';
+  document.body.classList.toggle('is-teacher',!!(ST&&ST.teacher));
+}
 function showView(name,_nav){
+  if(name==='data'&&!(ST&&ST.teacher)){ try{toast('هذه الصفحة للمعلم فقط',true);}catch(e){} return; }
+  roleApply();
   if(!_nav&&NAV_ON) navPush({ch:'view',v:name});
   $$('#topnav .navbtn').forEach(x=>x.classList.toggle('on', x.dataset.view===name));
   $$('.view').forEach(v=>v.classList.remove('on'));
@@ -5833,6 +5866,7 @@ function enterAsTeacher(){
   if(typeof save==='function') save();
   $('#reg').classList.remove('on'); document.body.style.overflow='';
   toast('أهلًا '+nm+' 👋 وضع المعلم: تقدر تشغّل أي تجربة وتفتح «عرض كبير»');
+  try{roleApply();}catch(e){}
 }
 $('#detail').addEventListener('click',e=>{if(e.target.id==='detail')closeSheet();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
@@ -8857,7 +8891,9 @@ function renderNotebook(d){
   $('#nbSave').onclick=()=>{
     ST.notes=ST.notes||{};
     ST.notes[d.id]={note:$('#nbNote').value,read:$('#nbRead').value,conc:$('#nbConc').value,eq:$('#nbEq').value,fileData,fileName,ts:Date.now()};
-    save(); toast('اتحفظ في دفتر المختبر ✔');
+    let bonus=false;
+    try{ if(typeof stepsAllOk==='function'&&stepsAllOk()&&!ST.done[d.id]){ ST.done[d.id]=Date.now(); addPts(10); logResult('تجربة',d.t,10); bonus=true; } }catch(e){}
+    save(); toast(bonus?'اتحفظ في دفتر المختبر ✔ +10 نقاط':'اتحفظ في دفتر المختبر ✔');
   };
   $('#nbPrint').onclick=()=>{$('#nbSave').click();setTimeout(()=>window.print(),300);};
 }
@@ -8876,7 +8912,11 @@ function renderNb(){
       ${n.fileName?`<div class="note">📎 ${n.fileName}</div>`:''}
       <div class="tools" style="margin-top:6px"><button class="tool" data-open="${id}">فتح التجربة</button></div>
     </div>`;}).join('');
-  $$('#nbList [data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
+  $$('#nbList [data-open]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.open;
+    if(id==='titration'){ try{ showView('tit'); }catch(e){} return; }
+    openDetail(id);
+  });
 }
 
 function renderData(){
@@ -9031,7 +9071,7 @@ const TITLAB=(function(){
       mount:{}, va:keepVars?old.va:25, ca:keepVars?old.ca:0.10, cb:keepVars?old.cb:0.10,
       T:keepVars?old.T:25, ind:keepVars?old.ind:'ph',
       vb:0, filled:false, acid:false, indAdded:false, started:false, endpoint:false, closed:false,
-      v0:0, v1:null, challenge:false
+      v0:0, v1:null, challenge:keepVars?!!old.challenge:false
     };
     curvePts=[]; parts=[]; lastCounts='';
     steps().forEach(li=>{ li.classList.remove('ok'); const i=li.querySelector('i'); if(i) i.textContent='○'; });
@@ -9062,11 +9102,12 @@ const TITLAB=(function(){
     set('#tlV0', S.v0.toFixed(2));
     set('#tlV1', S.closed? S.vb.toFixed(2) : (S.vb>0? S.vb.toFixed(2) : '—'));
     set('#tlVadd', S.vb.toFixed(2));
-    set('#tlPH', ph==null? '—' : ph.toFixed(2));
+    set('#tlPH', S.challenge? '؟' : (ph==null? '—' : ph.toFixed(2)));
     set('#tlCol', (S.indAdded&&ph!=null)? ind().col(ph) : '—');
     set('#tlCaV', S.challenge? '؟ (تحدَّ)' : S.ca.toFixed(2)+' M');
     set('#tlVaV', S.va+' mL'); set('#tlCbV', S.cb.toFixed(2)+' M'); set('#tlTV', S.T+' °C');
-    const ca=$s('#tlCa'); if(ca) ca.value=S.ca;
+    const ca=$s('#tlCa'); if(ca){ ca.value=S.ca; ca.disabled=!!S.challenge; }
+    const chk=$s('#tlChallenge'); if(chk) chk.checked=!!S.challenge;
     const va=$s('#tlVa'); if(va) va.value=S.va;
     const cb=$s('#tlCb'); if(cb) cb.value=S.cb;
     const t=$s('#tlT'); if(t) t.value=S.T;
@@ -9093,13 +9134,13 @@ const TITLAB=(function(){
     let t='';
     if(!S.mount.burette) t='ابدأ بتثبيت السحاحة على الحامل — اضغط «سحاحة 50 mL».';
     else if(!S.mount.flask) t='ضع الدورق المخروطي تحت السحاحة على المنضدة.';
-    else if(!S.acid) t='اسحب الماصة لتضيف '+S.va+' mL من حمض الهيدروكلوريك إلى الدورق.';
+    else if(!S.acid) t=S.challenge?'أضف حجمًا معلومًا من الحمض بالماصة، وسجّله عندك.':'اسحب الماصة لتضيف '+S.va+' mL من حمض الهيدروكلوريك إلى الدورق.';
     else if(!S.indAdded) t='أضف ٢–٣ قطرات من الدليل. لاحظ لونه في الوسط الحمضي: '+ind().col(1.5)+'.';
-    else if(!S.filled) t='املأ السحاحة بمحلول هيدروكسيد الصوديوم القياسي ('+S.cb.toFixed(2)+' M).';
-    else if(!S.started) t='افتح الصنبور نقطة نقطة. راقب الرقم الهيدروجيني واللون. متى تتوقع تغيّر اللون؟';
-    else if(!S.endpoint) t='الحجم المضاف '+S.vb.toFixed(2)+' mL من أصل '+veq().toFixed(2)+' mL تقريبًا للتعادل. كم نقطة باقية؟';
+    else if(!S.filled) t=S.challenge?'املأ السحاحة بمحلول هيدروكسيد الصوديوم القياسي.':'املأ السحاحة بمحلول هيدروكسيد الصوديوم القياسي ('+S.cb.toFixed(2)+' M).';
+    else if(!S.started) t='افتح الصنبور نقطة نقطة. راقب اللون'+(S.challenge?'':' والرقم الهيدروجيني')+'. متى تتوقع تغيّر اللون؟';
+    else if(!S.endpoint) t=S.challenge?'أضفت حتى الآن '+S.vb.toFixed(2)+' mL. راقب اللون: هل بدأ يتغيّر، أم تحتاج نقطة أخرى؟':'الحجم المضاف '+S.vb.toFixed(2)+' mL من أصل '+veq().toFixed(2)+' mL تقريبًا للتعادل. كم نقطة باقية؟';
     else if(!S.closed) t='تغيّر لون الدليل — هذه نقطة النهاية. اقفل الصنبور وسجّل القراءة.';
-    else t='سجّلت '+S.vb.toFixed(2)+' mL. احسب تركيز الحمض في الخطوة ٦ وقارن إجابتك.';
+    else t=S.challenge?'سجّلت قراءتك. احسب تركيز الحمض بنفسك من الحجمين، ثم قارن نتيجتك.':'سجّلت '+S.vb.toFixed(2)+' mL. احسب تركيز الحمض في الخطوة ٦ وقارن إجابتك.';
     el.textContent=t;
   }
 
@@ -9146,9 +9187,11 @@ const TITLAB=(function(){
     for(let p=0;p<=14;p+=7){ g.fillText(String(p), pad.l-7, Y(p)+3.5); }
     g.fillText('pH', pad.l-7, 12);
     g.textAlign='start';
-    // equivalence line
-    g.strokeStyle='rgba(94,234,212,.5)'; g.setLineDash([4,4]);
-    g.beginPath(); g.moveTo(X(veq()),pad.t); g.lineTo(X(veq()),H-pad.b); g.stroke(); g.setLineDash([]);
+    // equivalence line — مخفي في وضع التحدي لأنه يكشف الجواب
+    if(!S.challenge){
+      g.strokeStyle='rgba(94,234,212,.5)'; g.setLineDash([4,4]);
+      g.beginPath(); g.moveTo(X(veq()),pad.t); g.lineTo(X(veq()),H-pad.b); g.stroke(); g.setLineDash([]);
+    }
     if(curvePts.length){
       g.strokeStyle='#5eead4'; g.lineWidth=2.4; g.beginPath();
       curvePts.forEach((pt,i)=>{ const x=X(pt.v), y=Y(pt.p); i? g.lineTo(x,y): g.moveTo(x,y); });
@@ -9220,7 +9263,11 @@ const TITLAB=(function(){
     const trueC=S.ca, err=Math.abs(ans-trueC)/trueC*100;
     const calc='<div class="formula">c(HCl) = ( c(NaOH) × V(NaOH) ) ÷ V(HCl)<br>= ( '+S.cb.toFixed(2)+' × '+S.vb.toFixed(2)+' ) ÷ '+S.va+'<br>= '+(S.cb*S.vb/S.va).toFixed(3)+' M</div>';
     if(!S.endpoint){ show('warn','أغلقت الصنبور قبل أن يتغيّر لون الدليل — وهذه القراءة ليست عند نقطة النهاية. أكمل القطرات حتى أول تغيّر واضح في اللون.'); return; }
-    if(err<=4){ show('ok','✅ إجابة صحيحة (خطأ '+err.toFixed(1)+'%). '+calc+'<br>المولارية الحقيقية في المحاكاة: '+trueC.toFixed(2)+' M. النسبة بين الحمض والقاعدة 1:1، فعدد مولات القاعدة عند التعادل = عدد مولات الحمض.'); return; }
+    if(err<=4){
+      show('ok','✅ إجابة صحيحة (خطأ '+err.toFixed(1)+'%). '+calc+(S.challenge?'':'<br>المولارية الحقيقية في المحاكاة: '+trueC.toFixed(2)+' M.')+'<br>النسبة بين الحمض والقاعدة 1:1، فعدد مولات القاعدة عند التعادل = عدد مولات الحمض.');
+      if(complete()){ try{ toast('أحسنت! سُجّلت المعايرة في تقدّمك +10 نقاط'); }catch(e){} }
+      return;
+    }
     let hint='';
     if(Math.abs(ans-S.cb)<0.01) hint='يبدو إنك كتبت تركيز القاعدة نفسه. لازم تحسب تركيز الحمض من الحجمين.';
     else if(Math.abs(ans-S.cb*S.vb/1000)<0.02) hint='حاسب المولات بس نسيت تقسم على حجم الحمض باللتر.';
@@ -9232,12 +9279,25 @@ const TITLAB=(function(){
   function useTool(t){
     if(t==='burette'){ S.mount.burette=true; tick('burette'); toastMsg('السحاحة اتثبّتت على الحامل.'); }
     else if(t==='flask'){ if(!S.mount.burette){ toastMsg('ثبّت السحاحة الأول.',true); return; } S.mount.flask=true; tick('flask'); toastMsg('الدورق تحت السحاحة.'); }
-    else if(t==='pipette'){ if(!S.mount.flask){ toastMsg('ضع الدورق أولًا.',true); return; } S.acid=true; tick('acid'); toastMsg('أضفت '+S.va+' mL حمض هيدروكلوريك '+S.ca.toFixed(2)+' M.'); }
+    else if(t==='pipette'){ if(!S.mount.flask){ toastMsg('ضع الدورق أولًا.',true); return; } S.acid=true; tick('acid'); toastMsg(S.challenge?'أضفت الحمض إلى الدورق.':'أضفت '+S.va+' mL حمض هيدروكلوريك '+S.ca.toFixed(2)+' M.'); }
     else if(t==='indicator'){ if(!S.acid){ toastMsg('أضف الحمض الأول.',true); return; } S.indAdded=true; tick('ind'); toastMsg('أضفت ٣ قطرات من '+ind().n+'.'); }
-    else if(t==='burettefill'){ if(!S.mount.burette){ toastMsg('ثبّت السحاحة الأول.',true); return; } S.filled=true; tick('fill'); toastMsg('السحاحة اتملّت بمحلول NaOH '+S.cb.toFixed(2)+' M.'); }
+    else if(t==='burettefill'){ if(!S.mount.burette){ toastMsg('ثبّت السحاحة الأول.',true); return; } S.filled=true; tick('fill'); toastMsg(S.challenge?'السحاحة اتملّت بالمحلول القياسي.':'السحاحة اتملّت بمحلول NaOH '+S.cb.toFixed(2)+' M.'); }
     render();
   }
 
+  function complete(){
+    try{
+      ST.done=ST.done||{};
+      if(ST.done['titration']) return false;
+      ST.done['titration']=Date.now();
+      ST.pts=(ST.pts||0)+10;
+      ST.stars=ST.stars||{}; if(!ST.stars['titration']) ST.stars['titration']=Date.now();
+      if(typeof logResult==='function') logResult('معايرة','معايرة حمض بقاعدة',10);
+      if(typeof save==='function') save();
+      if(typeof paintStats==='function') paintStats();
+      return true;
+    }catch(e){ return false; }
+  }
   function saveNb(){
     try{
       ST.notes=ST.notes||{};
@@ -9248,6 +9308,7 @@ const TITLAB=(function(){
         eq:'HCl + NaOH → NaCl + H₂O'};
       if(typeof save==='function') save();
       const m=$s('#tlNbMsg'); if(m){ m.className='tl-fb on ok'; m.textContent='✅ اتسجّلت في دفتر المختبر — هتلاقيها في تبويب «دفتر المختبر».'; }
+      if(S.endpoint&&S.closed&&complete()){ try{ toast('أحسنت! أُضيفت المعايرة إلى تقدّمك +10 نقاط'); }catch(e){} }
     }catch(e){ const m=$s('#tlNbMsg'); if(m){ m.className='tl-fb on no'; m.textContent='لا أستطيع الحفظ على هذا المتصفح.'; } }
   }
 
