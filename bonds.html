@@ -144,6 +144,7 @@
 </div>
 
 <script>
+/*MODEL-START*/
 const EL = {
   H:{z:1,ar:'هيدروجين',g:1,en:2.20,m:0}, Li:{z:3,ar:'ليثيوم',g:1,en:0.98,m:1},
   Na:{z:11,ar:'صوديوم',g:1,en:0.93,m:1}, K:{z:19,ar:'بوتاسيوم',g:1,en:0.82,m:1},
@@ -161,31 +162,218 @@ const EL = {
 const ORDER = ['Na','K','Mg','Ca','Al','Zn','Fe','Cu','Ag','H','C','N','O','F','P','S','Cl','Br','I','He','Ne','Ar'];
 const ANION = {Cl:'كلوريد',F:'فلوريد',Br:'بروميد',I:'يوديد',O:'أكسيد',S:'كبريتيد',N:'نيتريد',P:'فوسفيد',C:'كربيد',H:'هيدريد'};
 const SUB = ['','','₂','₃','₄','₅','₆','₇','₈'];
+const CATQ = {Na:1,K:1,Ag:1,Mg:2,Ca:2,Zn:2,Fe:2,Cu:2,Al:3};
+const ANQ  = {H:1,F:1,Cl:1,Br:1,I:1,O:2,S:2,N:3,P:3,C:4};
+const VAL  = {H:1,C:4,N:5,O:6,F:7,P:5,S:6,Cl:7,Br:7,I:7};
+const QP = {1:'⁺',2:'²⁺',3:'³⁺'};
+const QN = {1:'⁻',2:'²⁻',3:'³⁻',4:'⁴⁻'};
 
-const $ = s => document.querySelector(s);
-const svg = $('#stage');
-const stage = {A:{x:170,y:200,sym:null,els:[]}, B:{x:550,y:200,sym:null,els:[]}};
-const st = {A:null,B:null,bonded:false,type:null,drag:null,sea:null,shared:null};
-
-function valence(sym){ const g = EL[sym].g; if(g<=2) return g; if(g===18) return 8; return g-10; }
-function isMetal(sym){ return !!EL[sym].m; }
-function isNoble(sym){ return EL[sym].g===18; }
+function isMetal(s){ return !!EL[s].m; }
+function isNoble(s){ return EL[s].g===18; }
 function gcd(a,b){ return b? gcd(b,a%b) : a; }
-
-function bondType(){
-  const A=st.A, B=st.B;
+function bondCount(s){ return s==='H' ? 1 : 8-VAL[s]; }
+function bondType(A,B){
   if(!A||!B) return null;
   if(isNoble(A)||isNoble(B)) return 'none';
   if(isMetal(A)&&isMetal(B)) return 'metallic';
   if(isMetal(A)!==isMetal(B)) return 'ionic';
   return 'covalent';
 }
-
-function mark(k){
-  const li = document.querySelector('#steps li[data-k="'+k+'"]');
-  if(!li || li.classList.contains('ok')) return;
-  li.classList.add('ok'); li.querySelector('.mk').textContent='✓';
+const RANK = {H:1,P:2,C:3,S:4,I:5,Br:6,N:7,Cl:8,O:9,F:10};
+function chemOrder(A,B){
+  if(A==='H'||B==='H'){ const o = (A==='H')?B:A; const hFirst = ['O','S','F','Cl','Br','I'].indexOf(o)>=0; return hFirst ? (A==='H') : (A!=='H'); }
+  const hal = ['F','Cl','Br','I'];
+  if(A==='N' && hal.indexOf(B)>=0) return true;
+  if(B==='N' && hal.indexOf(A)>=0) return false;
+  return RANK[A] <= RANK[B];
 }
+function orb(n,r){ const out=[]; for(let i=0;i<n;i++) out.push({a:(-Math.PI/2)+i*2*Math.PI/n, sp:0.5+0.035*n}); return out; }
+function mkAtom(sym,x,y,r,kind,q){
+  return {sym:sym,x:x,y:y,r:r,kind:kind,q:q||'',ring:r*1.42,els:[],lp:[],dash:false,qShown:false};
+}
+
+/* ===== أيونية: العدد الحقيقي للذرات من الصيغة ===== */
+function ionicModel(A,B){
+  const metal = isMetal(A)?A:B, non = isMetal(A)?B:A;
+  const c = CATQ[metal], a = ANQ[non];
+  const g = gcd(c,a), nCat = a/g, nAn = c/g;
+  const total = nCat+nAn;
+  const r = total<=3 ? 42 : (total<=5 ? 34 : 28);
+  const cellW = 150, cellH = Math.max(132, r*2*1.42+34);
+  const W = Math.max(nCat,nAn)*cellW + 40;
+  const yC = 46 + r*1.42, yA = yC + cellH;
+  const H = yA + r*1.42 + 34;
+  const cats=[], ans=[];
+  const wc = nCat*cellW, wa = nAn*cellW;
+  for(let i=0;i<nCat;i++){
+    const at = mkAtom(metal, W/2 - wc/2 + cellW*(i+0.5), yC, r, 'cat', QP[c]);
+    at.els = orb(VAL[metal], at.ring); at.dash = true; cats.push(at);
+  }
+  for(let i=0;i<nAn;i++){
+    const at = mkAtom(non, W/2 - wa/2 + cellW*(i+0.5), yA, r, 'an', QN[a]);
+    at.els = orb(VAL[non], at.ring); ans.push(at);
+  }
+  const atoms = cats.concat(ans);
+  const transfer = [];
+  const left = cats.map(function(){ return c; });
+  let ci = 0;
+  for(let j=0;j<nAn;j++){
+    for(let k=0;k<a;k++){
+      let guard = 0;
+      while(left[ci%nCat]===0 && guard<nCat){ ci++; guard++; }
+      const from = ci%nCat; left[from]--; ci++;
+      transfer.push({from:from, to:nCat+j, delay:260 + j*220 + k*180});
+    }
+  }
+  const lines = [];
+  for(let j=0;j<nAn;j++){
+    let best=0, bd=1e9;
+    for(let i=0;i<nCat;i++){
+      const d = Math.abs(cats[i].x - ans[j].x);
+      if(d<bd){ bd=d; best=i; }
+    }
+    lines.push({i:best, j:nCat+j});
+  }
+  let note = '';
+  if(metal==='Fe') note = 'الحديد له تكافؤان (٢ و٣)، وهذه صيغة أيون الحديد الثاني Fe²⁺.';
+  if(metal==='Cu') note = 'النحاس له تكافؤان (١ و٢)، وهذه صيغة أيون النحاس الثاني Cu²⁺.';
+  return {type:'ionic', drawable:true, formula:metal+SUB[nCat]+non+SUB[nAn],
+    name:(ANION[non]||non)+' ال'+EL[metal].ar, note:note,
+    atoms:atoms, bonds:[], lone:[], lines:lines, transfer:transfer,
+    W:W, H:H, r:r, nCat:nCat, nAn:nAn, anElectrons:(non==='H'?2:8)};
+}
+
+/* ===== تساهمية ===== */
+function sameMol(sym){
+  const di = {H:1,N:3,O:2,F:1,Cl:1,Br:1,I:1};
+  if(di[sym]){
+    const out = {type:'covalent', drawable:true, formula:sym+SUB[2], name:'جزيء '+EL[sym].ar, note:'',
+      atoms:[], bonds:[{i:0,j:1,order:di[sym]}], lone:[], W:0, H:0};
+    out.atoms = [mkAtom(sym,-95,0,32,'n'), mkAtom(sym,95,0,32,'n')];
+    finishMol(out); return out;
+  }
+  if(sym==='P'){
+    const out = {type:'covalent', drawable:true, formula:'P₄', name:'جزيء الفوسفور الأبيض', note:'', atoms:[], bonds:[], lone:[], W:0,H:0};
+    const rr = 110;
+    for(let i=0;i<3;i++){
+      const a = -Math.PI/2 + i*2*Math.PI/3;
+      out.atoms.push(mkAtom('P', Math.cos(a)*rr, Math.sin(a)*rr, 30,'n'));
+    }
+    out.atoms.push(mkAtom('P', 0, 0, 30,'n'));
+    for(let i=0;i<3;i++){ out.bonds.push({i:i,j:3,order:1}); out.bonds.push({i:i,j:(i+1)%3,order:1}); }
+    finishMol(out); return out;
+  }
+  if(sym==='S'){
+    const out = {type:'covalent', drawable:true, formula:'S₈', name:'جزيء الكبريت الحلقي', note:'', atoms:[], bonds:[], lone:[], W:0,H:0};
+    const rr = 128;
+    for(let i=0;i<8;i++){
+      const a = -Math.PI/2 + i*2*Math.PI/8;
+      out.atoms.push(mkAtom('S', Math.cos(a)*rr, Math.sin(a)*rr, 26,'n'));
+    }
+    for(let i=0;i<8;i++) out.bonds.push({i:i,j:(i+1)%8,order:1});
+    finishMol(out); return out;
+  }
+  return {type:'covalent', drawable:false, formula:'C', name:'شبكة الألماس', note:'الكربون في الألماس شبكة ذرية ممتدة، لا جزيء صغير؛ لذلك لا نرسم شكلًا هنا.', atoms:[], bonds:[], lone:[], W:600, H:220};
+}
+
+function finishMol(m){
+  /* مواقع أزواج الإلكترونات غير المشاركة + حدود الرسم */
+  const used = m.atoms.map(function(){ return 0; });
+  m.bonds.forEach(function(b){ used[b.i]+=b.order; used[b.j]+=b.order; });
+  let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+  m.atoms.forEach(function(a,i){
+    const rem = VAL[a.sym] - used[i];
+    const pairs = Math.max(0, Math.round(rem/2));
+    const angs = [];
+    m.bonds.forEach(function(b){ if(b.i===i) angs.push(Math.atan2(m.atoms[b.j].y-a.y, m.atoms[b.j].x-a.x)); });
+    m.atoms.forEach(function(o,j){ if(j!==i && m.bonds.some(function(b){ return (b.i===i&&b.j===j)||(b.i===j&&b.j===i); })) {} });
+    angs.sort(function(p,q){ return p-q; });
+    const gaps = [];
+    if(angs.length===0){ gaps.push({mid:0,w:6.28}); }
+    else {
+      for(let k=0;k<angs.length;k++){
+        const a1 = angs[k], a2 = (k===angs.length-1) ? angs[0]+Math.PI*2 : angs[k+1];
+        gaps.push({mid:(a1+a2)/2, w:a2-a1});
+      }
+      gaps.sort(function(p,q){ return q.w-p.w; });
+    }
+    for(let p=0;p<pairs;p++){
+      const g = gaps[p % gaps.length];
+      const step = (p<gaps.length) ? 0 : 0;
+      const ang = g.mid + step;
+      a.lp.push({a:ang, r:a.ring*0.98});
+    }
+    minx = Math.min(minx, a.x-a.ring-14); maxx = Math.max(maxx, a.x+a.ring+14);
+    miny = Math.min(miny, a.y-a.ring-14); maxy = Math.max(maxy, a.y+a.ring+14);
+  });
+  const dx = -(minx+maxx)/2, dy = -(miny+maxy)/2;
+  m.atoms.forEach(function(a){ a.x+=dx; a.y+=dy; });
+  m.W = (maxx-minx); m.H = (maxy-miny);
+  return m;
+}
+
+function covalentModel(A,B){
+  if(A===B) return sameMol(A);
+  const bA = bondCount(A), bB = bondCount(B);
+  let nA = bB/gcd(bA,bB), nB = bA/gcd(bA,bB), order;
+  let cen, term, nT;
+  if((A==='S'&&B==='O')||(A==='O'&&B==='S')){
+    cen='S'; term='O'; nT=2; order=2; nA=1; nB=2;
+  } else if(nA===1 && nB===1){
+    const first = chemOrder(A,B) ? A : B, second = chemOrder(A,B) ? B : A;
+    const out = {type:'covalent', drawable:true, formula:first+second, name:'جزيء '+EL[first].ar+' و'+EL[second].ar, note:'', atoms:[], bonds:[{i:0,j:1,order:bA}], lone:[], W:0,H:0};
+    out.atoms = [mkAtom(A,-95,0,32,'n'), mkAtom(B,95,0,32,'n')];
+    finishMol(out); return out;
+  } else if(nA===1){ cen=A; term=B; nT=nB; order=bB; }
+  else if(nB===1){ cen=B; term=A; nT=nA; order=bA; }
+  else {
+    return {type:'covalent', drawable:false, formula:A+' + '+B, name:'لا نعرض شكلًا لهذا الزوج', note:'هذان العنصران يكوّنان شبكة أو مركبًا معقّدًا، لا جزيئًا بسيطًا؛ لذلك لا نرسم شكلًا هنا. المطلوب منك الآن معرفة نوع الرابطة فقط.', atoms:[], bonds:[], lone:[], W:600, H:220};
+  }
+  const out = {type:'covalent', drawable:true, formula:'', name:'', note:'', atoms:[], bonds:[], lone:[], W:0,H:0};
+  const cFirst = chemOrder(cen, term);
+  out.formula = cFirst ? (cen + term + SUB[nT]) : (term + SUB[nT] + cen);
+  const D = 140;
+  let angs;
+  if(nT===1) angs=[0];
+  else if(nT===2) angs = (order>1) ? [0, Math.PI] : [Math.PI*0.28, Math.PI*0.72];
+  else if(nT===3) angs = [Math.PI*0.5, Math.PI*0.5+2*Math.PI/3, Math.PI*0.5-2*Math.PI/3];
+  else angs = [Math.PI*0.25, Math.PI*0.75, Math.PI*1.25, Math.PI*1.75];
+  out.atoms.push(mkAtom(cen,0,0,34,'n'));
+  for(let i=0;i<nT;i++){
+    out.atoms.push(mkAtom(term, Math.cos(angs[i])*D, Math.sin(angs[i])*D, 32,'n'));
+    out.bonds.push({i:0,j:i+1,order:order});
+  }
+  const nm = {'H₂O':'ماء','CO₂':'ثاني أكسيد الكربون','NH₃':'أمونيا','CH₄':'ميثان','HCl':'كلوريد الهيدروجين',
+    'H₂S':'كبريتيد الهيدروجين','SO₂':'ثاني أكسيد الكبريت','HF':'فلوريد الهيدروجين','HBr':'بروميد الهيدروجين',
+    'HI':'يوديد الهيدروجين','CCl₄':'رابع كلوريد الكربون','CF₄':'رابع فلوريد الكربون','CS₂':'ثاني كبريتيد الكربون',
+    'NCl₃':'ثلاثي كلوريد النيتروجين','PCl₃':'ثلاثي كلوريد الفوسفور','SCl₂':'ثاني كلوريد الكبريت',
+    'OF₂':'ثاني فلوريد الأكسجين','Cl₂O':'أحادي أكسيد ثنائي الكلور','PF₃':'ثلاثي فلوريد الفوسفور',
+    'SF₂':'ثاني فلوريد الكبريت','CBr₄':'رابع بروميد الكربون','CI₄':'رابع يوديد الكربون','NF₃':'ثلاثي فلوريد النيتروجين',
+    'NBr₃':'ثلاثي بروميد النيتروجين','NI₃':'ثلاثي يوديد النيتروجين','PBr₃':'ثلاثي بروميد الفوسفور',
+    'PI₃':'ثلاثي يوديد الفوسفور','SBr₂':'ثاني بروميد الكبريت','SI₂':'ثاني يوديد الكبريت',
+    'ClF':'أحادي فلوريد الكلور','BrF':'أحادي فلوريد البروم','IF':'أحادي فلوريد اليود',
+    'BrCl':'أحادي كلوريد البروم','ClI':'أحادي يوديد الكلور','BrI':'أحادي يوديد البروم',
+    'PN':'أحادي فوسفيد النيتروجين','PH₃':'فوسفين','Br₂O':'أحادي أكسيد ثنائي البروم','I₂O':'أحادي أكسيد ثنائي اليود'};
+  out.name = nm[out.formula] || 'مركب تساهمي';
+  if(out.formula==='SO₂') out.note = 'الكبريت يتجاوز الثمانية في هذا المركب، وهذا ما تقبله كتب المدرسة.';
+  finishMol(out);
+  return out;
+}
+
+function analyze(A,B){
+  const t = bondType(A,B);
+  if(t==='none') return {type:'none', drawable:false, formula:A+' + '+B, name:'لا تتكوّن رابطة', note:'', atoms:[], bonds:[], lone:[], W:600, H:200};
+  if(t==='metallic') return {type:'metallic', drawable:false, formula:A+' + '+B, name:'شبكة فلزية', note:'', atoms:[], bonds:[], lone:[], W:600, H:200};
+  if(t==='ionic') return ionicModel(A,B);
+  return covalentModel(A,B);
+}
+/*MODEL-END*/
+
+/* ================= الواجهة والرسم ================= */
+const $ = function(s){ return document.querySelector(s); };
+const svg = $('#stage');
+const st = {A:null, B:null, bonded:false, type:null, drag:null, model:null, intro:null,
+            flying:[], sea:null, qDone:false};
 
 function chips(host, side){
   host.innerHTML = ORDER.map(function(s){
@@ -197,79 +385,41 @@ function chips(host, side){
     b.addEventListener('click', function(){
       if(st.bonded) return;
       if(side==='A'){ st.A = b.dataset.s; } else { st.B = b.dataset.s; }
-      host.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===b));
+      host.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x===b); });
       if(side==='A') mark('s1'); else mark('s2');
       buildAtoms();
     });
   });
 }
-chips($('#pickA'),'A'); chips($('#pickB'),'B');
+function mark(k){
+  const li = document.querySelector('#steps li[data-k="'+k+'"]');
+  if(!li || li.classList.contains('ok')) return;
+  li.classList.add('ok'); li.querySelector('.mk').textContent = '✓';
+}
 
-/* ===== بناء الذرتين وإلكتروناتهما ===== */
+/* ===== المرحلة الأولى: ذرتان تسحبهما ===== */
 function buildAtoms(){
+  st.bonded = false; st.model = null; st.flying = []; st.sea = null; st.qDone = false;
+  document.getElementById('atomA').style.display = '';
+  document.getElementById('atomB').style.display = '';
+  const w = document.getElementById('world'); if(w) w.remove();
+  $('#elLayer').innerHTML = ''; $('#fxLayer').innerHTML = '';
   $('#symA').textContent = st.A || '—';
   $('#symB').textContent = st.B || '—';
-  stage.A.sym = st.A; stage.B.sym = st.B;
-  stage.A.els = st.A ? ringElectrons(st.A) : [];
-  stage.B.els = st.B ? ringElectrons(st.B) : [];
-  $('#fxLayer').innerHTML=''; $('#elLayer').innerHTML='';
-  st.shared=null; st.sea=null;
-  paintAtoms();
+  st.intro = {A:{x:170,y:200,sym:st.A,els: st.A ? orb(VAL[st.A],76) : []},
+              B:{x:550,y:200,sym:st.B,els: st.B ? orb(VAL[st.B],76) : []}};
+  paintIntro();
   $('#cap').textContent = (st.A&&st.B) ? ('اسحب ذرة '+EL[st.A].ar+' نحو ذرة '+EL[st.B].ar) : 'اختر عنصرين، ثم اسحب إحدى الذرتين نحو الأخرى';
   $('#cap2').textContent = '';
   $('#approach').disabled = !(st.A&&st.B) || st.bonded;
   $('#typeRow').style.display = 'none';
-  $('#verdict').className='verdict';
-  $('#result').className='result';
+  $('#verdict').className = 'verdict';
+  $('#result').className = 'result';
 }
-
-function ringElectrons(sym){
-  const n = valence(sym), out=[];
-  for(let i=0;i<n;i++) out.push({a: (-Math.PI/2) + i*(2*Math.PI/n), sp: 0.6 + 0.05*n});
-  return out;
+function paintIntro(){
+  $('#atomA').setAttribute('transform','translate('+st.intro.A.x+','+st.intro.A.y+')');
+  $('#atomB').setAttribute('transform','translate('+st.intro.B.x+','+st.intro.B.y+')');
 }
-
-function paintAtoms(){
-  $('#atomA').setAttribute('transform','translate('+stage.A.x+','+stage.A.y+')');
-  $('#atomB').setAttribute('transform','translate('+stage.B.x+','+stage.B.y+')');
-}
-
-/* إلكترونات تدور حول النواة */
-let last = performance.now();
-function tick(now){
-  const dt = Math.min(50, now-last)/1000; last = now;
-  ['A','B'].forEach(function(k){
-    const at = stage[k];
-    at.els.forEach(function(e){ e.a += e.sp*dt; });
-  });
-  drawElectrons();
-  if(st.sea) drawSea(now);
-  if(st.attract) drawAttraction(now);
-  requestAnimationFrame(tick);
-}
-
-function drawElectrons(){
-  let html='';
-  ['A','B'].forEach(function(k){
-    const at = stage[k];
-    at.els.forEach(function(e){
-      if(e.taken) return;
-      const r = 76;
-      const x = at.x + Math.cos(e.a)*r, y = at.y + Math.sin(e.a)*r;
-      html += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5.5" fill="#ffe98a" stroke="#7a5b00" stroke-width=".8"/>';
-    });
-  });
-  if(st.shared){
-    const t = performance.now()/700;
-    for(let i=0;i<2;i++){
-      const a = t + i*Math.PI;
-      html += '<circle cx="'+(360+Math.cos(a)*13).toFixed(1)+'" cy="'+(200+Math.sin(a)*13).toFixed(1)+'" r="5.5" fill="#ffe98a" stroke="#7a5b00" stroke-width=".8"/>';
-    }
-  }
-  $('#elLayer').innerHTML = html;
-}
-
-/* ===== السحب ===== */
 function svgPoint(ev){
   const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
   return pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -280,141 +430,207 @@ function svgPoint(ev){
     if(st.bonded) return;
     ev.preventDefault();
     const p = svgPoint(ev);
-    st.drag = {k:k, dx: p.x-stage[k].x, dy: p.y-stage[k].y};
+    st.drag = {k:k, dx:p.x-st.intro[k].x, dy:p.y-st.intro[k].y};
     try{ g.setPointerCapture(ev.pointerId); }catch(e){}
   });
 });
 svg.addEventListener('pointermove', function(ev){
   if(!st.drag) return;
-  const p = svgPoint(ev);
-  const at = stage[st.drag.k];
+  const p = svgPoint(ev), at = st.intro[st.drag.k];
   at.x = Math.max(80, Math.min(640, p.x - st.drag.dx));
-  at.y = Math.max(120, Math.min(280, p.y - st.drag.dy));
-  paintAtoms();
+  at.y = Math.max(110, Math.min(300, p.y - st.drag.dy));
+  paintIntro();
 });
 function endDrag(){
   if(!st.drag) return;
-  const k = st.drag.k; st.drag = null;
-  const d = Math.hypot(stage.A.x-stage.B.x, stage.A.y-stage.B.y);
-  if(d <= 190) formBond();
+  st.drag = null;
+  const d = Math.hypot(st.intro.A.x-st.intro.B.x, st.intro.A.y-st.intro.B.y);
+  if(d <= 200) formBond();
 }
 svg.addEventListener('pointerup', endDrag);
 svg.addEventListener('pointercancel', endDrag);
 svg.addEventListener('pointerleave', endDrag);
+$('#approach').addEventListener('click', function(){ formBond(); });
 
+/* ===== تكوين الرابطة: نبني المركب الحقيقي ===== */
 function formBond(){
   if(st.bonded || !(st.A&&st.B)) return;
   st.bonded = true; mark('s3');
   $('#approach').disabled = true;
-  stage.A.x = 282; stage.A.y = 200; stage.B.x = 438; stage.B.y = 200;
-  paintAtoms();
+  st.intro.A.x = 282; st.intro.B.x = 438; paintIntro();
   $('#cap').textContent = 'الذرتان على مسافة الرابطة — راقب الإلكترونات';
   setTimeout(function(){
-    const t = bondType();
-    if(t==='ionic') ionicFx();
-    else if(t==='covalent') covalentFx();
-    else if(t==='metallic') metallicFx();
-    else noneFx();
+    st.model = analyze(st.A, st.B);
+    document.getElementById('atomA').style.display = 'none';
+    document.getElementById('atomB').style.display = 'none';
+    $('#elLayer').innerHTML = ''; $('#fxLayer').innerHTML = '';
+    renderScene();
+    if(st.model.type==='ionic') startTransfer();
+    if(st.model.type==='metallic') startSea();
     $('#typeRow').style.display = 'flex';
     $('#cap2').textContent = 'ما نوع الرابطة التي ستتكوّن؟ اختر من الأزرار';
-  }, 700);
+    if(st.model.type==='ionic') $('#cap').textContent = 'الفلز يفقد إلكتروناته الخارجية، واللافلز يكتسبها — راقب انتقالها';
+    else if(st.model.type==='covalent') $('#cap').textContent = 'اللافلزات تتشارك أزواجًا من الإلكترونات — انظر إلى وسط الرابطة';
+    else if(st.model.type==='metallic') $('#cap').textContent = 'إلكترونات حرة تتحرك بين أيونات موجبة — رابطة فلزية';
+    else $('#cap').textContent = 'الغاز النبيل مداره الأخير ممتلئ، فلا يميل إلى تكوين رابطة';
+  }, 650);
 }
 
-$('#approach').addEventListener('click', function(){ formBond(); });
+function sceneText(){
+  const m = st.model;
+  let t = '';
+  t += '<text x="360" y="180" text-anchor="middle" font-size="34" font-weight="800" fill="#ffe08a" direction="ltr" style="unicode-bidi:isolate">'+m.formula+'</text>';
+  if(m.name) t += '<text x="360" y="222" text-anchor="middle" font-size="17" fill="#dff1ff">'+m.name+'</text>';
+  if(m.note) t += '<text x="360" y="258" text-anchor="middle" font-size="14" fill="#ffd76e">'+m.note+'</text>';
+  return t;
+}
 
-/* ===== مشاهد الحركة ===== */
-function ionicFx(){
-  const metalIsA = isMetal(st.A);
-  const from = metalIsA ? stage.A : stage.B;
-  const to = metalIsA ? stage.B : stage.A;
-  const e = from.els[0];
-  if(e){
-    e.taken = true;
-    const sx = from.x + Math.cos(e.a)*76, sy = from.y + Math.sin(e.a)*76;
-    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    dot.setAttribute('r','6'); dot.setAttribute('fill','#ffe98a'); dot.setAttribute('stroke','#7a5b00');
-    dot.setAttribute('cx',sx); dot.setAttribute('cy',sy);
-    $('#fxLayer').appendChild(dot);
-    const t0 = performance.now(), dur = 1200;
-    (function step(){
-      const k = Math.min(1,(performance.now()-t0)/dur);
-      const ease = k<.5 ? 2*k*k : -1+(4-2*k)*k;
-      const cx = sx + (to.x-sx)*ease, cy = sy + (to.y-sy)*ease - Math.sin(k*Math.PI)*60;
-      dot.setAttribute('cx',cx); dot.setAttribute('cy',cy);
-      if(k<1) requestAnimationFrame(step);
-      else { to.els.push({a:Math.PI, sp:0.6}); st.attract = true; }
-    })();
+function renderScene(){
+  const m = st.model;
+  let old = document.getElementById('world'); if(old) old.remove();
+  const W = m.W || 600, H = m.H || 200;
+  const s = Math.min(660/W, 290/H);
+  const tx = 360 - (W*s)/2, ty = 200 - (H*s)/2;
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('id','world');
+  g.setAttribute('transform','translate('+tx+','+ty+') scale('+s+')');
+  let stat = '', dyn = '';
+  if(!m.drawable){
+    stat = sceneText();
+    g.innerHTML = '<g id="wstat">'+stat+'</g><g id="wdyn"></g>';
+  } else {
+    m.lines.forEach(function(l){
+      const a = m.atoms[l.i], b = m.atoms[l.j];
+      stat += '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="rgba(143,227,255,.5)" stroke-width="2.5" stroke-dasharray="7 9"/>';
+    });
+    m.bonds.forEach(function(b){
+      const a = m.atoms[b.i], c = m.atoms[b.j];
+      const dx = c.x-a.x, dy = c.y-a.y, len = Math.hypot(dx,dy) || 1;
+      const ux = dx/len, uy = dy/len, px = -uy, py = ux;
+      const x1 = a.x+ux*(a.r+3), y1 = a.y+uy*(a.r+3), x2 = c.x-ux*(c.r+3), y2 = c.y-uy*(c.r+3);
+      for(let k=0;k<b.order;k++){
+        const off = (k-(b.order-1)/2)*10;
+        stat += '<line x1="'+(x1+px*off).toFixed(1)+'" y1="'+(y1+py*off).toFixed(1)+'" x2="'+(x2+px*off).toFixed(1)+'" y2="'+(y2+py*off).toFixed(1)+'" stroke="rgba(255,233,138,.8)" stroke-width="3" stroke-linecap="round"/>';
+      }
+    });
+    m.atoms.forEach(function(a){
+      const fill = (a.kind==='cat') ? '#f6b17a' : '#8fe0d2';
+      stat += '<circle cx="'+a.x+'" cy="'+a.y+'" r="'+a.r+'" fill="'+fill+'"/>';
+      stat += '<circle cx="'+a.x+'" cy="'+a.y+'" r="'+(a.r*0.72)+'" fill="rgba(255,255,255,.35)"/>';
+      stat += '<circle cx="'+a.x+'" cy="'+a.y+'" r="'+a.ring+'" fill="none" stroke="rgba(255,255,255,'+(a.dash?0.18:0.3)+')" stroke-width="1.2" '+(a.dash?'stroke-dasharray="5 8"':'')+'/>';
+      stat += '<text x="'+a.x+'" y="'+(a.y+6)+'" text-anchor="middle" font-size="'+(a.r*0.72)+'" font-weight="800" fill="#08202f" direction="ltr" style="unicode-bidi:isolate">'+a.sym+'</text>';
+      if(a.qShown) stat += '<text x="'+a.x+'" y="'+(a.y+a.ring+24)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#ffe08a" direction="ltr" style="unicode-bidi:isolate">'+a.sym+a.q+'</text>';
+    });
+    g.innerHTML = '<g id="wstat">'+stat+'</g><g id="wdyn"></g>';
   }
-  const mS = metalIsA ? st.A : st.B, nS = metalIsA ? st.B : st.A;
-  const qm = (EL[mS].g===1||mS==='Ag')?'⁺':(EL[mS].g===2?'²⁺':'³⁺');
-  const qn = (EL[nS].g===17)?'⁻':(EL[nS].g===16?'²⁻':'³⁻');
-  $('#symA').textContent = (metalIsA ? mS+qm : nS+qn);
-  $('#symB').textContent = (metalIsA ? nS+qn : mS+qm);
-  $('#cap').textContent = 'الفلز فقد إلكترونًا (أيون موجب) واللافلز اكتسبه (أيون سالب) — بينهما تجاذب كهربائي';
+  svg.insertBefore(g, document.getElementById('cap'));
 }
 
-let attrT = 0;
-function drawAttraction(now){
-  attrT = (attrT+1)%100;
-  const op = 0.35 + 0.35*Math.abs(Math.sin(now/500));
-  const g = $('#fxLayer');
-  let ln = document.getElementById('attrLine');
-  if(!ln){
-    ln = document.createElementNS('http://www.w3.org/2000/svg','line');
-    ln.setAttribute('id','attrLine'); ln.setAttribute('stroke','#8fe3ff'); ln.setAttribute('stroke-width','3');
-    ln.setAttribute('stroke-dasharray','7 7');
-    g.appendChild(ln);
-  }
-  ln.setAttribute('x1',stage.A.x+40); ln.setAttribute('y1',stage.A.y);
-  ln.setAttribute('x2',stage.B.x-40); ln.setAttribute('y2',stage.B.y);
-  ln.setAttribute('opacity', op.toFixed(2));
-}
-
-function covalentFx(){
-  const metalIsA = false;
-  stage.A.els.forEach(function(e,i){ if(i===0) e.taken = true; });
-  stage.B.els.forEach(function(e,i){ if(i===0) e.taken = true; });
-  st.shared = true;
-  const ln = document.createElementNS('http://www.w3.org/2000/svg','line');
-  ln.setAttribute('x1',stage.A.x+52); ln.setAttribute('y1',200);
-  ln.setAttribute('x2',stage.B.x-52); ln.setAttribute('y2',200);
-  ln.setAttribute('stroke','rgba(255,233,138,.5)'); ln.setAttribute('stroke-width','3');
-  $('#fxLayer').appendChild(ln);
-  $('#cap').textContent = 'الذرتان تتشاركان زوجًا من الإلكترونات في الوسط — لا أحد يأخذه كاملًا';
-}
-
-function metallicFx(){
-  st.sea = [];
-  for(let i=0;i<30;i++){
-    st.sea.push({x: stage.A.x-30 + Math.random()*(stage.B.x-stage.A.x+60),
-                 y: 130 + Math.random()*140,
-                 vx: (Math.random()-.5)*40, vy: (Math.random()-.5)*40});
-  }
-  $('#cap').textContent = 'إلكترونات حرة تتحرك بين الأيونات الموجبة — رابطة فلزية';
-}
-
-let seaLast = performance.now();
-function drawSea(now){
-  const dt = Math.min(50, now-seaLast)/1000; seaLast = now;
-  let html='';
-  st.sea.forEach(function(p){
-    p.x += p.vx*dt; p.y += p.vy*dt;
-    if(p.x < stage.A.x-60 || p.x > stage.B.x+60) p.vx *= -1;
-    if(p.y < 120 || p.y > 280) p.vy *= -1;
-    html += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#ffe98a" opacity=".85"/>';
+function startTransfer(){
+  const m = st.model;
+  m.transfer.forEach(function(t){
+    const from = m.atoms[t.from], to = m.atoms[t.to];
+    const a0 = Math.random()*Math.PI*2;
+    st.flying.push({
+      from: from, to: to,
+      x: from.x + Math.cos(a0)*from.ring, y: from.y + Math.sin(a0)*from.ring,
+      sx: 0, sy: 0, t0: performance.now()+t.delay, dur: 900, done:false
+    });
+    const f = st.flying[st.flying.length-1];
+    f.sx = f.x; f.sy = f.y;
+    f.tx = to.x; f.ty = to.y;
   });
-  $('#fxLayer').innerHTML = html;
+}
+function startSea(){
+  st.sea = [];
+  const m = st.model;
+  for(let i=0;i<34;i++){
+    st.sea.push({x: 60+Math.random()*600, y: 80+Math.random()*240,
+                 vx:(Math.random()-.5)*70, vy:(Math.random()-.5)*70});
+  }
 }
 
-function noneFx(){
-  $('#cap').textContent = 'الغاز النبيل مداره الأخير ممتلئ، فلا يميل إلى تكوين رابطة';
+/* ===== حلقة الرسم ===== */
+let lastT = performance.now();
+function tick(now){
+  const dt = Math.min(50, now-lastT)/1000; lastT = now;
+  let dyn = '';
+  if(st.intro && !st.bonded){
+    ['A','B'].forEach(function(k){
+      const at = st.intro[k];
+      at.els.forEach(function(e){
+        e.a += e.sp*dt;
+        dyn += '<circle cx="'+(at.x+Math.cos(e.a)*76).toFixed(1)+'" cy="'+(at.y+Math.sin(e.a)*76).toFixed(1)+'" r="5.5" fill="#ffe98a" stroke="#7a5b00" stroke-width=".8"/>';
+      });
+    });
+    $('#elLayer').innerHTML = dyn;
+  } else if(st.model && st.model.drawable){
+    st.model.atoms.forEach(function(a){
+      a.els.forEach(function(e){
+        e.a += e.sp*dt;
+        dyn += '<circle cx="'+(a.x+Math.cos(e.a)*a.ring).toFixed(1)+'" cy="'+(a.y+Math.sin(e.a)*a.ring).toFixed(1)+'" r="4.6" fill="#ffe98a" stroke="#7a5b00" stroke-width=".7"/>';
+      });
+      const pulse = 0.9 + 0.1*Math.sin(now/600);
+      a.lp.forEach(function(l){
+        const ang = l.a;
+        for(let q=-1;q<=1;q+=2){
+          const aa = ang + q*0.14;
+          dyn += '<circle cx="'+(a.x+Math.cos(aa)*l.r).toFixed(1)+'" cy="'+(a.y+Math.sin(aa)*l.r).toFixed(1)+'" r="3.8" fill="#ffe98a" opacity="'+pulse.toFixed(2)+'"/>';
+        }
+      });
+    });
+    const t = now/900;
+    st.model.bonds.forEach(function(b){
+      const a = st.model.atoms[b.i], c = st.model.atoms[b.j];
+      const mx = (a.x+c.x)/2, my = (a.y+c.y)/2;
+      for(let j=0;j<b.order*2;j++){
+        const ang = t + j*Math.PI*2/(b.order*2);
+        const rr = 15 + (j%2)*9;
+        dyn += '<circle cx="'+(mx+Math.cos(ang)*rr).toFixed(1)+'" cy="'+(my+Math.sin(ang)*rr).toFixed(1)+'" r="4.2" fill="#ffe98a" stroke="#7a5b00" stroke-width=".6"/>';
+      }
+    });
+    /* إلكترونات في الطريق */
+    let pending = false;
+    st.flying.forEach(function(f){
+      if(f.done) return;
+      if(now < f.t0){ pending = true; dyn += '<circle cx="'+f.x.toFixed(1)+'" cy="'+f.y.toFixed(1)+'" r="6" fill="#ffe98a" stroke="#7a5b00"/>'; return; }
+      const k = Math.min(1,(now-f.t0)/f.dur);
+      const cx = f.sx + (f.tx-f.sx)*k, cy = f.sy + (f.ty-f.sy)*k - Math.sin(k*Math.PI)*70;
+      dyn += '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="6" fill="#ffe98a" stroke="#7a5b00"/>';
+      if(k>=1){
+        f.done = true;
+        if(f.from.els.length) f.from.els.pop();
+        f.to.els.push({a:Math.PI*(0.2+Math.random()), sp:0.5});
+      } else pending = true;
+    });
+    if(st.flying.length && !pending && !st.qDone){
+      st.qDone = true;
+      st.model.atoms.forEach(function(a){ a.qShown = true; });
+      renderScene();
+    }
+    const gd = document.getElementById('wdyn'); if(gd) gd.innerHTML = dyn;
+  } else if(st.model && st.model.type==='metallic' && st.sea){
+    st.sea.forEach(function(p){
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      if(p.x<50||p.x>670) p.vx*=-1;
+      if(p.y<70||p.y>330) p.vy*=-1;
+      dyn += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#ffe98a" opacity=".85"/>';
+    });
+    const gd = document.getElementById('wdyn'); if(gd) gd.innerHTML = dyn;
+  }
+  requestAnimationFrame(tick);
 }
 
+/* ===== نوع الرابطة والنتيجة ===== */
+function explainType(t){
+  if(t==='ionic') return 'الفلز يفقد إلكترونات مداره الأخير فيصبح أيونًا موجبًا، واللافلز يكتسبها فيصبح أيونًا سالبًا، ويتجاذبان كهربائيًا.';
+  if(t==='covalent') return 'اللافلزات لا تفقد إلكتروناتها، بل تتشارك أزواجًا منها ليكتمل المدار الأخير لكل ذرة.';
+  if(t==='metallic') return 'الفلزات تتخلى عن إلكتروناتها لتصبح شبكة أيونات موجبة تغمرها إلكترونات حرة.';
+  return '';
+}
 document.querySelectorAll('#typeRow .btn').forEach(function(b){
   b.addEventListener('click', function(){
-    const t = bondType();
-    const chosen = b.dataset.t;
-    const v = $('#verdict');
+    const t = bondType(st.A, st.B), chosen = b.dataset.t, v = $('#verdict');
     if(chosen !== t){
       v.className = 'verdict bad on';
       v.innerHTML = t==='none' ? 'ليست هذه. الغاز النبلي مستقر ولا يكوّن رابطة.'
@@ -429,70 +645,36 @@ document.querySelectorAll('#typeRow .btn').forEach(function(b){
     showResult(t);
   });
 });
-
-function explainType(t){
-  if(t==='ionic') return 'الفلز يفقد إلكترونات المدار الأخير فيصبح أيونًا موجبًا، واللافلز يكتسبها فيصبح أيونًا سالبًا، ويتجاذبان كهربائيًا.';
-  if(t==='covalent') return 'اللافلزات لا تفقد إلكتروناتها، بل تتشارك أزواجًا منها ليكتمل المدار الأخير لكل ذرة.';
-  if(t==='metallic') return 'الفلزات تتخلى عن إلكتروناتها لتصبح شبكة أيونات موجبة تغمرها إلكترونات حرة.';
-  return '';
-}
-
 function showResult(t){
-  const r = $('#result'); r.className='result on';
+  const r = $('#result'), m = st.model;
+  r.className = 'result on';
   if(t==='none'){
     r.innerHTML = '<div class="f">'+st.A+' + '+st.B+'</div><div class="n">لا تتكوّن رابطة</div>'
       + '<div>الغازات النبيلة مدارها الأخير ممتلئ بالإلكترونات، فهي مستقرة ولا تحتاج إلى مشاركة أو اكتساب.</div>';
     return;
   }
-  const f = t==='ionic' ? ionicFormula() : (t==='covalent' ? covalentFormula() : null);
-  if(!f){
+  if(t==='metallic'){
     r.innerHTML = '<div class="f">شبكة فلزية</div><div class="n">'+EL[st.A].ar+' + '+EL[st.B].ar+'</div>'
       + '<div>'+explainType('metallic')+'</div>';
     return;
   }
-  r.innerHTML = '<div class="f">'+f.formula+'</div><div class="n">'+f.name+'</div>'
+  r.innerHTML = '<div class="f">'+m.formula+'</div><div class="n">'+m.name+'</div>'
     + '<div>'+explainType(t)+'</div>'
-    + (f.note ? '<div style="color:#ffd76e">'+f.note+'</div>' : '');
-}
-
-function ionicFormula(){
-  const metal = isMetal(st.A) ? st.A : st.B;
-  const non = isMetal(st.A) ? st.B : st.A;
-  const g = EL[metal].g;
-  const cat = (g===1)?1:(g===2)?2:(g===13)?3:(metal==='Ag'?1:2);
-  const an = 8 - valence(non);
-  if(!an || an<1) return null;
-  const d = gcd(cat, an);
-  const nCat = an/d, nAn = cat/d;
-  const formula = metal + SUB[nCat] + non + SUB[nAn];
-  const name = (ANION[non]||non) + ' ال' + EL[metal].ar;
-  let note = '';
-  if(['Fe','Cu'].indexOf(metal)>=0) note = 'لاحظ: الحديد والنحاس لهما أكثر من تكافؤ، وهذه الصيغة بأصغر تكافؤ.';
-  return {formula:formula, name:name, note:note};
-}
-
-function covalentFormula(){
-  const bonds = s => (s==='H' ? 1 : 8 - valence(s));
-  const a = bonds(st.A), b = bonds(st.B);
-  if(!a||!b) return null;
-  const d = gcd(a,b);
-  const nA = b/d, nB = a/d;
-  const formula = st.A + SUB[nA] + st.B + SUB[nB];
-  const names = {'H₂O':'ماء','CO₂':'ثاني أكسيد الكربون','NH₃':'أمونيا','CH₄':'ميثان','HCl':'كلوريد الهيدروجين','H₂':'جزيء هيدروجين','O₂':'جزيء أكسجين','N₂':'جزيء نيتروجين','Cl₂':'جزيء كلور','H₂S':'كبريتيد الهيدروجين','SO₂':'ثاني أكسيد الكبريت','HF':'فلوريد الهيدروجين'};
-  return {formula:formula, name:names[formula]||'مركب تساهمي', note:''};
+    + (m.note ? '<div style="color:#ffd76e">'+m.note+'</div>' : '');
 }
 
 $('#recBtn').addEventListener('click', function(){ mark('s5'); });
 $('#reset').addEventListener('click', function(){
-  st.A=null; st.B=null; st.bonded=false; st.type=null; st.shared=null; st.sea=null; st.attract=false;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
-  document.querySelectorAll('#steps li').forEach(function(li){ li.classList.remove('ok'); li.querySelector('.mk').textContent='○'; });
-  stage.A.x=170; stage.A.y=200; stage.B.x=550; stage.B.y=200;
+  st.A = null; st.B = null; st.type = null;
+  document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+  document.querySelectorAll('#steps li').forEach(function(li){ li.classList.remove('ok'); li.querySelector('.mk').textContent = '○'; });
   buildAtoms();
 });
 
+chips($('#pickA'),'A'); chips($('#pickB'),'B');
 buildAtoms();
 requestAnimationFrame(tick);
+
 </script>
 </body>
 </html>
