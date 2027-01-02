@@ -97,28 +97,18 @@
         <line x1="40" y1="200" x2="680" y2="200" stroke="#1f4a6d" stroke-dasharray="4 8" stroke-width="1"/>
         <g id="atomA" class="e" transform="translate(170,200)">
           <circle r="52" fill="url(#gA)" opacity=".95"/>
-          <text y="6" text-anchor="middle" font-size="22" font-weight="700" fill="#08202f" id="symA">—</text>
+          <text y="6" text-anchor="middle" font-size="22" font-weight="700" fill="#08202f" id="symA" direction="ltr" style="unicode-bidi:isolate">—</text>
           <g id="shellA"></g>
         </g>
         <g id="atomB" class="e" transform="translate(550,200)">
           <circle r="52" fill="url(#gB)" opacity=".95"/>
-          <text y="6" text-anchor="middle" font-size="22" font-weight="700" fill="#08202f" id="symB">—</text>
+          <text y="6" text-anchor="middle" font-size="22" font-weight="700" fill="#08202f" id="symB" direction="ltr" style="unicode-bidi:isolate">—</text>
           <g id="shellB"></g>
         </g>
         <g id="bondFx"></g>
         <text x="360" y="34" text-anchor="middle" font-size="14" fill="#9db6cd" id="cap">اختر عنصرين ليبدآ الاقتراب</text>
         <text x="360" y="368" text-anchor="middle" font-size="13" fill="#9db6cd" id="cap2"></text>
       </svg>
-
-      <div class="result" id="result"></div>
-
-      <ol class="steps" id="steps">
-        <li data-k="s1"><b>١.</b><span>اختر العنصر الأول من القائمة</span><i class="mk">○</i></li>
-        <li data-k="s2"><b>٢.</b><span>اختر العنصر الثاني</span><i class="mk">○</i></li>
-        <li data-k="s3"><b>٣.</b><span>قرّب الذرتين حتى تتلامسا</span><i class="mk">○</i></li>
-        <li data-k="s4"><b>٤.</b><span>حدّد نوع الرابطة التي ستتكوّن</span><i class="mk">○</i></li>
-        <li data-k="s5"><b>٥.</b><span>سجّل الصيغة والاسم في دفترك</span><button type="button" class="recBtn" id="recBtn">سجّل الملاحظة</button><i class="mk">○</i></li>
-      </ol>
 
       <div class="row">
         <button class="btn" id="approach" disabled>قرّب الذرتين</button>
@@ -133,6 +123,17 @@
       </div>
 
       <div class="verdict" id="verdict"></div>
+
+      <div class="result" id="result"></div>
+
+      <ol class="steps" id="steps">
+        <li data-k="s1"><b>١.</b><span>اختر العنصر الأول من القائمة</span><i class="mk">○</i></li>
+        <li data-k="s2"><b>٢.</b><span>اختر العنصر الثاني</span><i class="mk">○</i></li>
+        <li data-k="s3"><b>٣.</b><span>قرّب الذرتين حتى تتلامسا</span><i class="mk">○</i></li>
+        <li data-k="s4"><b>٤.</b><span>حدّد نوع الرابطة التي ستتكوّن</span><i class="mk">○</i></li>
+        <li data-k="s5"><b>٥.</b><span>سجّل الصيغة والاسم في دفترك</span><button type="button" class="recBtn" id="recBtn">سجّل الملاحظة</button><i class="mk">○</i></li>
+      </ol>
+
     </div>
   </div>
 
