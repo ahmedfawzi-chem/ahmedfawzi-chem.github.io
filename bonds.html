@@ -158,7 +158,7 @@ const EL = {
 const ORDER = ['Na','K','Mg','Ca','Al','Zn','Fe','Cu','Ag','H','C','N','O','F','P','S','Cl','Br','I','He','Ne','Ar'];
 
 const ANION = {Cl:'كلوريد',F:'فلوريد',Br:'بروميد',I:'يوديد',O:'أكسيد',S:'كبريتيد',N:'نيتريد',P:'فوسفيد',C:'كربيد',H:'هيدريد'};
-const SUB = ['','','₂','₃','₄','₅','₆','٧','٨'];
+const SUB = ['','','₂','₃','₄','₅','₆','₇','₈'];
 
 const st = {A:null,B:null,approached:false,type:null,step:{}};
 const $ = s => document.querySelector(s);
@@ -353,7 +353,8 @@ function ionicFormula(){
 }
 
 function covalentFormula(){
-  const a = 8 - valence(st.A), b = 8 - valence(st.B);
+  const bonds = s => (s==='H' ? 1 : 8 - valence(s));
+  const a = bonds(st.A), b = bonds(st.B);
   if(!a||!b) return null;
   const d = gcd(a,b);
   const nA = b/d, nB = a/d;
