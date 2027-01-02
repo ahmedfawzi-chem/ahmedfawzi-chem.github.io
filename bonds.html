@@ -110,6 +110,8 @@
         <text x="360" y="368" text-anchor="middle" font-size="13" fill="#9db6cd" id="cap2"></text>
       </svg>
 
+      <div class="result" id="result"></div>
+
       <ol class="steps" id="steps">
         <li data-k="s1"><b>١.</b><span>اختر العنصر الأول من القائمة</span><i class="mk">○</i></li>
         <li data-k="s2"><b>٢.</b><span>اختر العنصر الثاني</span><i class="mk">○</i></li>
@@ -131,7 +133,6 @@
       </div>
 
       <div class="verdict" id="verdict"></div>
-      <div class="result" id="result"></div>
     </div>
   </div>
 
@@ -263,6 +264,11 @@ function ionicFx(){
     dot.style.transition='transform 1.1s ease';
     dot.style.transform = 'translate('+(b.x-a.x)+'px,'+(b.y-a.y)+'px)';
   }
+  const mS = metalIsA ? st.A : st.B, nS = metalIsA ? st.B : st.A;
+  const qm = (EL[mS].g===1||mS==='Ag')?'⁺':(EL[mS].g===2?'²⁺':'³⁺');
+  const qn = (EL[nS].g===17)?'⁻':(EL[nS].g===16?'²⁻':'³⁻');
+  $('#symA').textContent = (metalIsA ? mS+qm : nS+qn);
+  $('#symB').textContent = (metalIsA ? nS+qn : mS+qm);
   $('#cap').textContent = 'الفلز فقد إلكترونًا (أصبح أيونًا موجبًا) واللافلز اكتسبه (أصبح أيونًا سالبًا)';
 }
 
