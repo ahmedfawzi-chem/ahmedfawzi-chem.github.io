@@ -36,8 +36,8 @@
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
   .scroller{overflow-x:auto;overflow-y:hidden;padding:4px 12px 18px;-webkit-overflow-scrolling:touch}
   .table{
-    display:grid; grid-template-columns:repeat(32, minmax(40px, 1fr));
-    gap:4px; min-width:1400px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(32, minmax(46px, 1fr));
+    gap:4px; min-width:1700px; margin:0 auto; direction:ltr;
   }
   .cell{
     position:relative; border-radius:9px; border:1px solid rgba(255,255,255,.12);
@@ -50,7 +50,7 @@
   .cell:hover,.cell:focus-visible{transform:translateY(-2px); border-color:var(--accent); box-shadow:0 6px 18px rgba(0,0,0,.35); outline:none}
   .cell .z{font-size:9.5px;color:#cfe4f7;opacity:.85;line-height:1}
   .cell .sym{font-size:16px;font-weight:800;letter-spacing:.3px;line-height:1.1}
-  .cell .nm{font-size:9.5px;color:#e6f2ff;opacity:.9;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cell .nm{font-size:10px;color:#e6f2ff;opacity:.92;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}
   .cell.f{background:linear-gradient(180deg, rgba(201,162,39,.20), rgba(201,162,39,.06))}
   .cell.a{background:linear-gradient(180deg, rgba(192,112,63,.20), rgba(192,112,63,.06))}
   .cell .bar{position:absolute;inset:0 auto 0 0;width:3px;border-radius:9px 0 0 9px;opacity:.9}
@@ -79,7 +79,7 @@
   .back{display:inline-block;margin:18px auto 0;color:var(--accent);text-decoration:none;font-size:14px}
   @media (max-width:640px){
     h1{font-size:19px}
-    .table{min-width:1180px;gap:3px}
+    .table{min-width:1320px;gap:3px}
     .cell{min-height:50px}
     .cell .sym{font-size:14px}
     .cell .nm{font-size:8.5px}
