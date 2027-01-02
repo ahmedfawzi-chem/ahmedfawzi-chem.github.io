@@ -36,9 +36,14 @@
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
   .scroller{overflow-x:auto;overflow-y:hidden;padding:4px 12px 18px;-webkit-overflow-scrolling:touch;direction:ltr}
   .table{
-    display:grid; grid-template-columns:repeat(32, minmax(46px, 1fr));
-    gap:4px; min-width:1700px; margin:0 auto; direction:ltr;
+    display:grid; grid-template-columns:repeat(32, minmax(50px, 1fr));
+    gap:4px; min-width:1850px; margin:0 auto; direction:ltr;
   }
+  .gnums{
+    display:grid; grid-template-columns:repeat(32, minmax(50px, 1fr)); gap:4px;
+    min-width:1850px; margin:0 auto 6px; direction:ltr; color:#8fb3cf; font-size:11px; text-align:center;
+  }
+  .gnums span{display:block;padding:2px 0}
   .cell{
     position:relative; border-radius:9px; border:1px solid rgba(255,255,255,.12);
     background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
@@ -79,7 +84,8 @@
   .back{display:inline-block;margin:18px auto 0;color:var(--accent);text-decoration:none;font-size:14px}
   @media (max-width:640px){
     h1{font-size:19px}
-    .table{min-width:1320px;gap:3px}
+    .table{min-width:1400px;gap:3px}
+    .gnums{min-width:1400px;gap:3px}
     .cell{min-height:50px}
     .cell .sym{font-size:14px}
     .cell .nm{font-size:8.5px}
@@ -101,6 +107,7 @@
 <div class="legend" id="legend"></div>
 
 <div class="scroller">
+  <div class="gnums" id="gnums" aria-hidden="true"></div>
   <div class="table" id="table" role="grid" aria-label="الجدول الدوري للعناصر"></div>
 </div>
 
@@ -173,6 +180,14 @@ q.addEventListener('input', function(){
     c.classList.toggle('dim', !!v && c.dataset.s.indexOf(v)<0);
   });
 });
+
+const gnums = document.getElementById('gnums');
+for(let g=1; g<=18; g++){
+  const s = document.createElement('span');
+  s.textContent = g;
+  s.style.gridColumn = (g<=2? g : g+14);
+  gnums.appendChild(s);
+}
 
 const scroller = document.querySelector('.scroller');
 function homeScroll(){ if(scroller) scroller.scrollLeft = 0; }
