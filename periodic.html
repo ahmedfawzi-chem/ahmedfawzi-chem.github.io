@@ -173,6 +173,11 @@ q.addEventListener('input', function(){
     c.classList.toggle('dim', !!v && c.dataset.s.indexOf(v)<0);
   });
 });
+
+const scroller = document.querySelector('.scroller');
+function homeScroll(){ if(scroller) scroller.scrollLeft = 0; }
+homeScroll();
+window.addEventListener('load', homeScroll);
 </script>
 </body>
 </html>
