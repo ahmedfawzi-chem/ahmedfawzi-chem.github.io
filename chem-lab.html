@@ -5450,7 +5450,7 @@ function showView(name,_nav){
   if(name==='nb')renderNb();
   if(name==='prog')renderProg();
   if(name==='data')renderData();
-  if(name==='pt')renderPT();
+  if(name==='pt'){ try{ location.assign('periodic.html'); }catch(e){ renderPT(); } }
   if(name==='safe')renderSafe();
   if(name==='tit')TITLAB.init();
   if(name==='orb')ORBLAB.init();
